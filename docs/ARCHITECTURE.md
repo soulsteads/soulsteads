@@ -1,92 +1,102 @@
-# Architecture
+# Soulsteads architecture
 
-Soulsteads is the public **catalog and documentation site** for a family of
-independently installable agent tools. It is not a monolithic application,
-shared control plane, or source tree for the products it lists. Product code
-and issue tracking live in the linked repositories. Runtime state, credentials,
-and deployment decisions belong to each product's operators and stay outside
-this catalog. The catalog describes the public lineup and points readers to
-releases and setup guides.
+Soulsteads is a family of tools you can install separately. Keep your existing
+agent harness, or try the experimental Soulsteads Agent Harness. Add only the
+pieces you need: a portable agent definition, a chat bridge, a skills registry,
+a work board, a workflow runner, or a model gateway. There is no required
+Soulsteads control plane, shared database, or all-in-one installation. This
+repository is the public catalog and website; it does not sit on any runtime path.
 
-## Components and boundaries
+## What each tool owns
 
-```mermaid
-flowchart LR
-  Catalog[data/products.json: public catalog] --> Render[scripts/render-lineup.mjs]
-  Render --> Readme[README generated sections]
-  Render --> Site[docs/index.html generated sections]
-  Render --> Release[RELEASES.md and setup pins]
-  Skills[Setup and connection skills] --> People[Operators and coding agents]
-  Assets[Static images, CSS, and JavaScript] --> Site
-  Site --> Pages[GitHub Pages serves docs/ directly]
-  Catalog --> Products[Linked public product repositories]
-  Readme --> People
-  Release --> People
-```
+| Tool | What it owns | Use it on its own when you want to… |
+| --- | --- | --- |
+| [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | A local Git-backed definition: identity, instructions, curated memory, skills, and the native configuration it generates. | Prepare and version an agent for a supported harness. The harness is installed and authenticated separately, and owns live sessions and tool permissions. |
+| [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | The agent loop: model requests, explicitly granted tools and approvals, and a local session journal. | Run or resume a local agent against a configured model endpoint. This experimental harness is one option, not a prerequisite for the other products. |
+| [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | Chat access rules, bindings from conversations to backend sessions, and delivery of replies. | Reach an existing compatible backend from chat. Messaging does not run the model, grant tools, or migrate native session history. |
+| [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | Reviewed skill versions, local install receipts and rollback, and private tracking snapshots. | Distribute reviewed skills into a compatible local skills directory or back one up without a registry. No model or agent loop is needed. |
+| [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | Issues, claims, leases, evidence, and review decisions in SQLite. | Coordinate workers through CLI, MCP, or HTTP and follow progress in a read-only dashboard. The board does not execute work or verify external outcomes. |
+| [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | Workflow definitions, schedules, runs, checkpoints, and effect receipts; its native execution uses PostgreSQL. | Run and inspect a workflow without an agent or model. Model- or harness-backed steps are optional and require separate configuration. |
+| [Model Router](https://github.com/soulsteads/soulsteads-model-router) | An OpenAI-compatible gateway: authorized aliases, route selection, and capacity limits. | Give a compatible client one endpoint in front of configured inference servers. Router does not host models and is not required for a harness to contact its provider. |
 
-`data/products.json` is the source of the public lineup: product identity,
-repository and release references, maturity text, capability boundaries,
-journeys, and setup metadata live there. The rendering script derives marked
-sections in the root README, the release catalog, the website, and the setup
-skill pins from that one record. The checked-in output is intentional: GitHub
-Pages serves `docs/` directly, with no site build, tracker, or third-party
-request in this repository.
+## How the pieces connect
 
-The root README is the compact entry point. `RELEASES.md` is the release and
-artifact reference. The site in `docs/index.html` is a static presentation of
-the same catalog, supported by hand-maintained static files in `docs/assets/`.
-The `.agents/skills/` directory provides procedural setup and connection
-advice; it is guidance for a person or an agent, not an installer or a product
-runtime. The aliases in `.claude` and `.codex` point at that guidance when the
-checkout preserves symlinks.
-
-The linked repositories are deliberately outside this architecture boundary.
-Each product has its own install, state, recovery path, and documented
-interfaces. A listing here does not establish a shared database, automatic
-configuration, service, credential store, or agent network. Optional product
-to product connections must use interfaces documented by both products.
-
-## Example: publishing a corrected catalog fact
+Dashed arrows show optional connections an operator configures. An arrow points
+from the caller to its destination, or from a tool that prepares files to their
+consumer. The solid arrow is Router's ordinary forwarding path when it is used.
 
 ```mermaid
 flowchart TD
-  Check[Verify public tag, resolved commit, guide, and release assets] --> Edit[Edit data/products.json]
-  Edit --> Generate[Run scripts/render-lineup.mjs]
-  Generate --> Outputs[Refresh marked README, release, site, and skill-pin sections]
-  Outputs --> Test[Run the Node test suite]
-  Test --> Review[Review generated output and publish the repository change]
+  Chat[Chat users] -.-> M[Agent Messaging]
+  M -. ACP .-> H[Chosen agent harness]
+  Home[Agent Home] -. native configuration .-> H
+  Skills[Agent Skillstore] -. reviewed skill files .-> H
+  H -. scoped work API .-> W[Agent Workboard]
+  H -. scoped workflow API .-> F[Agent Forge]
+  F -. optional harness step .-> H
+  H -. compatible model requests .-> R[Model Router]
+  R --> Models[Configured inference servers]
 ```
 
-For example, a maintainer updating a version, checksum, or setup link first
-checks the public source record and release assets. They then change the
-catalog rather than hand-editing the corresponding generated blocks. Rendering
-keeps the README, website, release information, and setup skill references in
-agreement; the Node tests catch drift and basic publication-site regressions.
-The `<!-- readme-* -->`, site, and related generated regions should therefore
-be treated as outputs, not competing sources of truth.
+- **Give an existing agent a chat interface.** Point Messaging at a supported
+  backend. Add Home if you want to version the agent's definition. Messaging's
+  generic `acp.agentHome` only sets an existing working directory: it does not
+  import a Home, generate settings, move credentials, or migrate history. The
+  [Home-managed ACP example](https://github.com/soulsteads/soulsteads-agent-home/blob/10418132e8d51adbe55cfd49afeeb66fe1ffa39a/docs/runtimes.md#launch-through-messaging)
+  is a separate, explicit launch path that needs a compatible Soulsteads
+  Harness installed and a matching workspace grant.
+- **Give workers a shared board or run scheduled work.** A worker can use
+  Workboard's JSON CLI, stdio MCP, or authenticated HTTP API to claim work and
+  submit evidence. A distinct reviewer records a decision; a separate
+  transition closes approved work. Run Forge separately for scheduled or
+  on-demand execution. An authorized client can also call Forge via its CLI,
+  MCP, or HTTP API, and a configured Forge runner can launch a supported
+  harness. There is no built-in Workboard-to-Forge dispatcher or shared run
+  and issue lifecycle.
+- **Share skills or route inference independently.** Skillstore installs into a
+  supported skills directory. For a tracked Agent Home, stage the reviewed
+  package outside the Home and import the skill with Home's own command. A
+  compatible client can independently point its provider configuration at
+  Router using a permitted model alias and a separately scoped credential.
 
-This repository can still contain authored material around those generated
-regions, such as this guide, maintainership notes, and static assets. Keep that
-separation explicit: add a factual product entry to the catalog, adjust a
-renderer only when presentation rules need to change, and edit an asset only
-when the static site itself needs it. Do not put secrets, host-specific paths,
-or a private product snapshot into the catalog or setup skills.
+### Example: a chat reply through a Home-managed harness
 
-## Where to look
+This is one documented composition, not the default setup. It assumes an
+admitted chat, a compatible installed Harness, and a configured model. Omit
+Router to use the harness's compatible model endpoint directly.
 
-- [`data/products.json`](../data/products.json) — catalog schema and current
-  public product records.
-- [`scripts/render-lineup.mjs`](../scripts/render-lineup.mjs) — the generator
-  for catalog-derived documents and site sections.
-- [`MAINTAIN.md`](../MAINTAIN.md) — required verification before catalog edits
-  and the render/test commands.
-- [`README.md`](../README.md) and [`RELEASES.md`](../RELEASES.md) — human-facing
-  entry points and release records.
-- [`docs/index.html`](index.html) and [`docs/assets/`](assets/) — Pages content
-  and the static files it serves.
-- [`.agents/skills/`](../.agents/skills/) — setup and optional-connection
-  guidance, including its reviewed source pins.
+```mermaid
+sequenceDiagram
+  actor Person
+  participant Chat as Messaging
+  participant Home as Home launcher
+  participant H as Harness
+  participant Model as Model endpoint
+  Person->>Chat: Send a permitted message
+  Chat->>Home: Launch configured ACP backend
+  Home->>H: Start with prepared config
+  Chat->>H: Send prompt over ACP
+  H->>Model: Request completion
+  Model-->>H: Return output
+  H-->>Chat: Return session output
+  Chat-->>Person: Reply in chat
+```
 
-The practical rule is simple: use Soulsteads to choose and understand one
-public tool, then follow that tool's own tagged documentation for installation
-and operation.
+Messaging retains the chat binding; the harness owns the conversation history
+and execution. Neither the launch nor the reply transfers a login, permission,
+or state to another product. Start with each tool's own setup guide, then use
+the [connection guide](../.agents/skills/soulsteads-connect/SKILL.md) for the
+specific interfaces and version requirements. A documented connection is not
+proof that every combination or version has been tested together.
+
+## How this repository works
+
+[`data/products.json`](../data/products.json) is the catalog source.
+[`scripts/render-lineup.mjs`](../scripts/render-lineup.mjs) generates marked
+sections of the [README](../README.md), [release catalog](../RELEASES.md),
+[website](index.html), and [setup skills](../.agents/skills/). GitHub Pages
+serves `docs/` directly with [static assets](assets/). To update catalog facts,
+verify the release and its assets, edit the catalog, regenerate the marked
+sections, and run the Node tests described in [MAINTAIN.md](../MAINTAIN.md).
+Product code and issue tracking live in their own repositories; credentials,
+runtime data, and deployment decisions remain with their operators.
