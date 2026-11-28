@@ -6,7 +6,7 @@
 
 Keep the coding agent you already use. Take its settings with you, reach it from chat, or give several agents one board to coordinate their work. Each tool installs separately; start with what you need.
 
-**[Tools](#tools-at-a-glance)** · [How the tools fit together](#how-the-tools-fit-together) · [Install](#install-a-tool) · [Start here](#start-here) · [Releases and setup](RELEASES.md) · [Set up with an agent](#set-up-with-an-agent)
+**[Tools](#tools-at-a-glance)** · [How the tools fit together](#how-the-tools-fit-together) · [Architecture](docs/ARCHITECTURE.md) · [Install](#install-a-tool) · [Start here](#start-here) · [Releases and setup](RELEASES.md) · [Set up with an agent](#set-up-with-an-agent)
 
 Just exploring? [Create a local Workboard](#create-a-local-workboard) without a model or a database server.
 
