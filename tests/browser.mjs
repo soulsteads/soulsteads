@@ -35,9 +35,20 @@ try {
     if (!r.url().startsWith(new URL(base).origin)) remoteRequests.push(r.url());
   });
   await page.goto(base);
+  const canvas = "rgb(245, 247, 251)";
   const white = "rgb(255, 255, 255)";
-  assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), white, "Homepage canvas");
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#ffffff");
+  assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "Homepage canvas stays bright in dark OS mode");
+  assert.equal(await page.locator(".product-card").first().evaluate(el => getComputedStyle(el).backgroundColor), white, "Raised product surface");
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#f5f7fb");
+  await page.getByRole("link", { name: "The lineup", exact: true }).focus();
+  assert.deepEqual(
+    await page.evaluate(() => {
+      const style = getComputedStyle(document.activeElement);
+      return [style.outlineWidth, style.outlineStyle, style.outlineColor, style.outlineOffset];
+    }),
+    ["3px", "solid", "rgb(67, 56, 202)", "3px"],
+    "Keyboard focus ring",
+  );
   for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg", "social.svg", "social.png"]) {
     const pixel = await page.evaluate(async (asset) => {
       const image = new Image();
@@ -52,9 +63,12 @@ try {
     assert.deepEqual(pixel, [255, 255, 255, 255], `${asset} canvas`);
   }
   const missing = await context.newPage();
-  await missing.goto(new URL("404.html", base).href);
-  assert.equal(await missing.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), white, "404 canvas");
-  assert.equal(await missing.locator('meta[name="theme-color"]').getAttribute("content"), "#ffffff");
+  const missingResponse = await missing.goto(new URL("missing-from-browser-coverage/", base).href);
+  assert.equal(missingResponse?.status(), 404, "Unknown project-subpath URL returns Pages 404");
+  assert.equal(await missing.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "404 canvas");
+  assert.equal(await missing.locator('meta[name="theme-color"]').getAttribute("content"), "#f5f7fb");
+  assert.equal(await missing.getByRole("heading", { name: /left the page/i }).isVisible(), true);
+  assert.equal(await missing.getByRole("link", { name: /Back to Soulsteads/ }).getAttribute("href"), "/soulsteads/");
   await missing.close();
   await page.locator(".filter-row").waitFor();
   assert.equal(await page.locator(".product-card:visible").count(), 6);
@@ -172,9 +186,11 @@ try {
   const nojs = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
+    colorScheme: "dark",
   });
   const fallback = await nojs.newPage();
   await fallback.goto(base);
+  assert.equal(await fallback.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "No-JS canvas stays light in dark OS mode");
   assert.equal(await fallback.locator(".product-card:visible").count(), 6);
   assert.equal(await fallback.locator('.setup-choices li:visible').count(), 6);
   assert.equal(await fallback.getByRole('link', { name: 'Agent Skillstore details' }).isVisible(), true);

@@ -59,6 +59,30 @@ test("setup and safety information survive without JavaScript", () => {
   assert.match(html, /do not sandbox/);
 });
 
+test("site ships the bright indigo visual system without remote fonts", () => {
+  const css = readFileSync(resolve(root, "docs/assets/style.css"), "utf8");
+  for (const token of [
+    ["--ss-canvas", "#f5f7fb"],
+    ["--ss-surface", "#ffffff"],
+    ["--ss-ink", "#14213a"],
+    ["--ss-muted", "#4c5c75"],
+    ["--ss-border", "#dbe4f0"],
+    ["--ss-control-border", "#7889a3"],
+    ["--ss-action", "#4338ca"],
+    ["--ss-action-hover", "#3730a3"],
+    ["--ss-selected", "#eeedff"],
+  ]) {
+    assert.match(css, new RegExp(`${token[0]}:\\s*${token[1]}`, "i"), token[0]);
+  }
+  assert.match(css, /color-scheme:\s*light/);
+  assert.match(css, /body\s*\{[^}]*background:\s*var\(--ss-canvas\)/s);
+  assert.match(css, /font-family:\s*system-ui,/);
+  assert.doesNotMatch(css, /font-family:\s*Inter/);
+  assert.match(css, /outline:\s*3px solid var\(--ss-action\)/);
+  assert.match(css, /outline-offset:\s*[23]px/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
 test("Router is documented with setup links and release limitations", () => {
   const card = html.match(/<article\b[^>]*id="model-router"[\s\S]*?<\/article>/)[0];
   assert.match(card, /data-status="available"/);
