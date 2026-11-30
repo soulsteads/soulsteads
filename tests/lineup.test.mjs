@@ -12,7 +12,7 @@ test("committed lineup exactly reflects public source data",()=>{
   assert.equal(renderReadme(data,readme),readme);
   assert.equal(renderReleases(data,releasesDoc),releasesDoc);
   assert.equal(renderSetupSkill(data,skill),skill);
-  assert.doesNotMatch(html,/data-filter="preview"/);
+  assert.match(html, /data-filter="preview"[^>]*>Source previews/);
   for(const product of data.products.filter(p=>p.published.implementation))assert.ok(html.includes(`id="${product.slug}"`));
   for(const item of data.faq)assert.ok(html.includes(item.q));
   assert.doesNotMatch(html,/undefined/);
@@ -25,7 +25,7 @@ test("regeneration updates counts and FAQ without publishing the catalog review 
   const rendered=renderLineup(changed,html);
   assert.ok(!rendered.includes(changed.factsCheckedOn), 'review date must not appear on the website');
   assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>05<\/span>/);
-  assert.match(rendered,/data-filter="preview"[^>]*>[^<]*<span>01<\/span>/);
+  assert.match(rendered,/data-filter="preview"[^>]*>[^<]*<span>02<\/span>/);
   assert.ok(rendered.includes("Updated fixture answer."));
   assert.equal(renderLineup(changed,rendered),rendered);
   assert.ok(!renderReadme(changed,readme).includes(changed.factsCheckedOn), 'review date must not appear in the README');
@@ -63,9 +63,9 @@ test('Tools at a glance links each product name to its GitHub repository', () =>
   const products = data.products.filter(p => p.published.implementation);
   assert.deepEqual(lineup.trim().split('\n'), products.map(p => {
     const prefix = `- **[${p.name}](${data.organization}/${p.published.repo})**`;
-    return p.published.releaseTag
-      ? `${prefix} — ${p.taggedSetup.summary}`
-      : `${prefix} (source preview) — ${p.purpose}`;
+    if (!p.published.releaseTag) return `${prefix} (source preview) — ${p.purpose}`;
+    const suffix = p.maturity === 'preview' ? ' (source preview)' : '';
+    return `${prefix}${suffix} — ${p.taggedSetup.summary}`;
   }));
 });
 
@@ -78,7 +78,7 @@ test('the separate catalog gives each tagged tool a purpose and matching links',
   const entries = tagged.split('\n## ').slice(1);
   const products = data.products.filter(p => p.published.implementation && p.published.releaseTag);
   assert.deepEqual(entries.map(entry => entry.split('\n')[0]), products.map(p => p.name));
-  assert.doesNotMatch(text, /No release to install|\[Agent Voice\]|\[Agent Harness\]/);
+  assert.doesNotMatch(text, /No release to install|\[Agent Voice\]/);
   for (const [i, p] of products.entries()) {
     const { repo, releaseTag } = p.published;
     const repoUrl = `${data.organization}/${repo}`;

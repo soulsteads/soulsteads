@@ -19,6 +19,7 @@ Just exploring? [Create a local Workboard](#create-a-local-workboard) without a 
 - **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Route compatible requests to existing inference servers through one endpoint.
 - **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Run and schedule workflows, then inspect their step results.
 - **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and recover versioned agent skills.
+- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Run and resume a local agent session against a model endpoint you configure.
 <!-- end-readme-lineup -->
 
 <a name="released-on-github"></a>

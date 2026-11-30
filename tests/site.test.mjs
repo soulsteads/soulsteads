@@ -8,8 +8,8 @@ const html = readFileSync(resolve(root, "docs/index.html"), "utf8");
 
 test("complete lineup has truthful public availability", () => {
   assert.equal((html.match(/data-status="available"/g) || []).length, 6);
-  assert.equal((html.match(/data-status="preview"/g) || []).length, 0);
-  assert.doesNotMatch(html, /data-(?:status|filter)="planned"|id="agent-(?:voice|harness)"|no public implementation to install/);
+  assert.equal((html.match(/data-status="preview"/g) || []).length, 1);
+  assert.doesNotMatch(html, /data-(?:status|filter)="planned"|id="agent-voice"|no public implementation to install/);
   for (const name of [
     "agent-home",
     "agent-messaging",
@@ -17,13 +17,30 @@ test("complete lineup has truthful public availability", () => {
     "model-router",
     "agent-workboard",
     "agent-skillstore",
+    "agent-harness",
   ]) {
     assert.ok(html.includes(`id="${name}"`));
     assert.ok(
       html.includes(`https://github.com/soulsteads/soulsteads-${name}`),
     );
   }
-  assert.doesNotMatch(html, /Forge is an early preview|data-filter="preview"/);
+  assert.doesNotMatch(html, /Forge is an early preview/);
+});
+
+test("Harness is discoverable as a source preview, not a Bash installer target", () => {
+  const card = html.match(/<article\b[^>]*id="agent-harness"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card, "Harness has a public product card");
+  assert.match(card, /data-status="preview"/);
+  assert.match(card, /SOURCE PREVIEW/);
+  assert.match(card, /No prebuilt packages/);
+  assert.match(card, /soulsteads-agent-harness\/blob\/[a-f0-9]{40}\/README\.md#install-from-source/);
+
+  const readme = readFileSync(resolve(root, "README.md"), "utf8");
+  const releases = readFileSync(resolve(root, "RELEASES.md"), "utf8");
+  const installer = readFileSync(resolve(root, "install.sh"), "utf8");
+  assert.match(readme, /\[Agent Harness\][^\n]*\(source preview\)/);
+  assert.match(releases, /## Agent Harness\n\n[^\n]+\n\n[^\n]+ · Source only/);
+  assert.doesNotMatch(installer, /^harness\|agent-harness\|/m);
 });
 
 test("Skillstore is released with a setup guide and no model requirement", () => {

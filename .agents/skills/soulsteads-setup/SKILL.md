@@ -31,6 +31,7 @@ These are reviewed public source pins for this skill, not claims that the pinned
 | Model Router | `https://github.com/soulsteads/soulsteads-model-router.git` / `v0.3.0` | `2fe51ad7bbb8be4e01e7db072896dead812366cb` | [Setup guide](https://github.com/soulsteads/soulsteads-model-router/blob/v0.3.0/docs/SETUP.md#prerequisites) |
 | Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.2.0` | `04d78410d41ce9f239a6c17d39fc331e6702ab06` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.2.0/README.md#quick-start) |
 | Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.2.0` | `9dbe5d3eb2bb9337a4a07ddde456fe3311c433c7` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.2.0/README.md#quickstart) |
+| Agent Harness | `https://github.com/soulsteads/soulsteads-agent-harness.git` / `v0.1.0` | `85905b2d9c934559db624a6d250f1ad32cb35da6` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.1.0/README.md#install-from-source) |
 <!-- end-setup-pins -->
 
 Do not treat an empty public repository or an unpublished name as installable source.
