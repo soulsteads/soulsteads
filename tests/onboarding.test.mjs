@@ -25,7 +25,7 @@ test('Claude and Codex aliases resolve both skills to the canonical files', () =
 
 test('every public implementation gets one setup entry, including Forge and Skillstore', () => {
   const setup = html.match(/<section\b[^>]*id="start"[\s\S]*?<\/section>/)[0];
-  const expected = ['agent-forge', 'agent-home', 'agent-messaging', 'agent-skillstore', 'agent-workboard', 'model-router'];
+  const expected = ['agent-forge', 'agent-harness', 'agent-home', 'agent-messaging', 'agent-skillstore', 'agent-workboard', 'model-router'];
   assert.deepEqual([...setup.matchAll(/href="#(agent-[\w-]+|model-router)"/g)].map(([, slug]) => slug).sort(), expected);
   assert.match(setup, /id="agent-setup-prompt"/);
   assert.match(setup, /\/blob\/main\/\.agents\/skills\/soulsteads-setup\/SKILL\.md/);

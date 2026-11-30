@@ -196,8 +196,9 @@
           hidden
         >
           <!-- product-filters -->
-<button data-filter="all" aria-pressed="true">All products <span>06</span></button>
+<button data-filter="all" aria-pressed="true">All products <span>07</span></button>
 <button data-filter="available" aria-pressed="false">Available now <span>06</span></button>
+<button data-filter="preview" aria-pressed="false">Source previews <span>01</span></button>
 <!-- end-product-filters -->
           <span id="filter-status" class="sr-only" role="status"></span>
         </div>
@@ -310,6 +311,21 @@ soulsteads-workboard web</code></pre>
     <p>Follow the disposable quickstart to review, install, and recover a sample skill without changing your harness configuration.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart">Try the local quickstart <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/docs/usage.md#tracking-only-mode">Back up skills without a registry <span aria-hidden="true">↗</span></a></details>
     <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore">Agent Skillstore on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
+<article class="product-card preview-card" data-status="preview" id="agent-harness">
+    <div class="card-top"><span class="product-icon mint" aria-hidden="true">⌘</span><span class="badge">SOURCE PREVIEW</span></div>
+    <h3>Agent Harness</h3><p class="card-description">Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.</p><p class="fine-print">Source-only prerelease for Linux x86-64. No prebuilt packages.</p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build Agent Harness from source <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Linux x86-64, stable Rust/Cargo, a C compiler and linker</li><li>An operator-configured model endpoint</li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>Runs local CLI tasks with explicitly granted tools and approval rules.</li><li>Records the session in a local journal for inspection and recovery.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>The agent turn loop and its local session journal</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>The model endpoint or the other Soulsteads products</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li>Optional protocols and integrations have separate setup and qualification limits.</li></ul>
+
+    <h4>Build and try the preview</h4>
+
+    <p>Build from the reviewed source, then run a read-only task in a disposable workspace.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build Agent Harness from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#run-a-read-only-task">Run a read-only task <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness">Agent Harness on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
 <!-- end-product-cards -->
 </div>
 </section>
@@ -403,7 +419,8 @@ soulsteads-workboard web</code></pre>
 <li><div><strong>Agent Workboard</strong><p>Give multiple agents one shared issue board</p></div><div><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#quickstart">Create a sandbox board <span aria-hidden="true">↗</span></a><a href="#agent-workboard">Agent Workboard details</a></div></li>
 <li><div><strong>Model Router</strong><p>Give compatible clients one endpoint for existing models</p></div><div><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md">Router setup guide <span aria-hidden="true">↗</span></a><a href="#model-router">Model Router details</a></div></li>
 <li><div><strong>Agent Forge</strong><p>Run recurring workflows and inspect what happened</p></div><div><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge#quick-start">Run the first workflow <span aria-hidden="true">↗</span></a><a href="#agent-forge">Agent Forge details</a></div></li>
-<li><div><strong>Agent Skillstore</strong><p>Review, install, and recover agent skills</p></div><div><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source <span aria-hidden="true">↗</span></a><a href="#agent-skillstore">Agent Skillstore details</a></div></li></ul>
+<li><div><strong>Agent Skillstore</strong><p>Review, install, and recover agent skills</p></div><div><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source <span aria-hidden="true">↗</span></a><a href="#agent-skillstore">Agent Skillstore details</a></div></li>
+<li><div><strong>Agent Harness</strong> <span class="badge">SOURCE PREVIEW</span><p>Run a local agent session with your own model endpoint</p></div><div><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build Agent Harness from source <span aria-hidden="true">↗</span></a><a href="#agent-harness">Agent Harness details</a></div></li></ul>
 <!-- end-setup-links -->
           <div class="quickstart">
             <div class="setup-copy">
@@ -449,14 +466,14 @@ Report what passed and what remains untested.</code></pre>
         <div class="faq-list">
 <!-- faq-items -->
 <details><summary>Do I need the whole lineup?<span aria-hidden="true">+</span></summary><p>No. Every product is meant to be useful on its own; start with one and add another only if it helps. Independence does not mean no dependencies: Messaging needs a harness and a chat account, and Model Router needs an inference server. It means those needs never force you to adopt the rest of Soulsteads.</p></details>
-<details><summary>What is available now?<span aria-hidden="true">+</span></summary><p>Agent Home, Agent Messaging, Agent Workboard, Model Router, Agent Forge, Agent Skillstore have public source and setup guides.</p></details>
+<details><summary>What is available now?<span aria-hidden="true">+</span></summary><p>Agent Home, Agent Messaging, Agent Workboard, Model Router, Agent Forge, Agent Skillstore, Agent Harness have public source and setup guides. Agent Harness is an early preview.</p></details>
 <details><summary>Is this a hosted AI service?<span aria-hidden="true">+</span></summary><p>No. The published tools run on your machine. You bring your own harness, model access, chat accounts, and credentials. Your model and messaging providers' costs and privacy policies still apply.</p></details>
 <details><summary>Is my agent sandboxed?<span aria-hidden="true">+</span></summary><p>No. Agent Home and Agent Messaging do not sandbox your agent: it keeps its machine permissions. Keep secrets out of tracked files, and use an account and workspace you are comfortable giving the agent.</p></details>
 <details><summary>Can I cancel a remote task safely?<span aria-hidden="true">+</span></summary><p>Messaging's <code>/cancel</code> is not a kill switch. In the known Codex cancellation case a shell process can keep running, and unattended remote command execution is not qualified. Read the Messaging README before connecting a powerful agent.</p></details>
 <details><summary>Can I bring an existing Hermes agent?<span aria-hidden="true">+</span></summary><p>Agent Home has an optional Hermes importer. Inspect an explicitly selected source first; applying creates a fresh home, not a live messaging cutover. Unsupported settings are reported, and incomplete imports need acknowledgement.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/hermes-import.md">Read the import guide <span aria-hidden="true">↗</span></a></details>
 <details><summary>Is there an agent network?<span aria-hidden="true">+</span></summary><p>No. Messaging's optional local agent tools let one conversation ask another already-attached agent on the same machine a question, with nothing queued and no cross-machine delivery. A separate agent network is a possible future decision, not a product.</p></details>
-<details><summary>Are binaries available, or do I build from source?<span aria-hidden="true">+</span></summary><p>Agent Home, Agent Messaging, Agent Workboard, Model Router, Agent Forge, Agent Skillstore publish downloads on GitHub Releases. Check the release for the platform and checksum.</p></details>
-<details><summary>Is Soulsteads open source?<span aria-hidden="true">+</span></summary><p>Agent Home: Apache 2.0; Agent Messaging: Apache 2.0; Agent Workboard: Apache 2.0; Model Router: Apache 2.0; Agent Forge: Apache 2.0; Agent Skillstore: Apache 2.0. See each repository’s license and notices.</p></details>
+<details><summary>Are binaries available, or do I build from source?<span aria-hidden="true">+</span></summary><p>Agent Home, Agent Messaging, Agent Workboard, Model Router, Agent Forge, Agent Skillstore publish downloads on GitHub Releases. Check the release for the platform and checksum. Agent Harness installs from tagged source.</p></details>
+<details><summary>Is Soulsteads open source?<span aria-hidden="true">+</span></summary><p>Agent Home: Apache 2.0; Agent Messaging: Apache 2.0; Agent Workboard: Apache 2.0; Model Router: Apache 2.0; Agent Forge: Apache 2.0; Agent Skillstore: Apache 2.0; Agent Harness: Apache 2.0. See each repository’s license and notices.</p></details>
 <!-- end-faq-items -->
 </div>
       </section>

@@ -23,6 +23,7 @@ The tools install separately and do not share a database or credential store. Us
 - [Agent Forge quick start](https://github.com/soulsteads/soulsteads-agent-forge/blob/main/README.md#quick-start): Run a two-step workflow, inspect its result, and optionally schedule it. The example uses a dedicated PostgreSQL database, but no model or agent harness.
 - [Agent Home: preview a Hermes import](https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/hermes-import.md): Use the reviewed release guide to inspect a profile without changing it or creating a new home. Applying an import is separate.
 - [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart): Review, install, and recover versioned skills. Try the local quickstart without a harness or model account, or use tracking-only mode for private backups.
+- [Agent Harness source preview](https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source): Build a Linux CLI for running and resuming local sessions with a model endpoint you configure. No prebuilt package is available for the preview.
 
 ## Optional
 

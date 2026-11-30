@@ -74,4 +74,12 @@ Share reviewed, versioned Agent Skills across projects and harnesses. Preview an
 [Agent Skillstore setup](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.2.0/README.md#quickstart) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.2.0) · Python packages
 
 **Before you start:** Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.
+
+## Agent Harness
+
+Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.
+
+[Agent Harness setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.1.0/README.md#install-from-source) · [Release v0.1.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.1.0) · Source only
+
+**Before you start:** Linux x86-64, stable Rust/Cargo, a C compiler and linker, and a model endpoint for the first task.
 <!-- end-release-catalog -->

@@ -37,7 +37,7 @@ test('lists the installer products and previews their pinned releases offline', 
   const available = run(script, ['--list'], env);
   assert.equal(available.status, 0, available.stderr);
   assert.deepEqual(available.stdout.trim().split('\n').map(line => line.split(/\s+/)[0]), Object.values(selectors));
-  for (const p of catalog.products.filter(p => p.published.releaseTag)) {
+  for (const p of catalog.products.filter(p => p.published.installer)) {
     const selector = selectors[p.slug];
     const preview = run(script, ['--dry-run', selector], env);
     assert.equal(preview.status, 0, preview.stderr);
@@ -58,7 +58,7 @@ test('lists the installer products and previews their pinned releases offline', 
 test('rejects invalid selections before trying an install', (t) => {
   const dir = scratch(t);
   const env = { HOME: join(dir, 'not created'), PATH: process.env.PATH, TMPDIR: dir };
-  for (const args of [['all'], ['agent-router'], ['home', 'workboard'], ['--force', 'home'], ['--dry-run']]) {
+  for (const args of [['all'], ['agent-router'], ['--dry-run', 'harness'], ['--dry-run', 'agent-harness'], ['home', 'workboard'], ['--force', 'home'], ['--dry-run']]) {
     const result = run(script, args, env);
     assert.notEqual(result.status, 0, args.join(' '));
     assert.match(result.stderr, /install\.sh:/);
