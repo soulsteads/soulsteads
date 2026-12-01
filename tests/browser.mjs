@@ -70,6 +70,36 @@ try {
   assert.equal(await missing.getByRole("heading", { name: /left the page/i }).isVisible(), true);
   assert.equal(await missing.getByRole("link", { name: /Back to Soulsteads/ }).getAttribute("href"), "/soulsteads/");
   await missing.close();
+  const discovery = page.locator("#browser-capabilities");
+  await discovery.scrollIntoViewIfNeeded();
+  assert.equal(await discovery.getByRole("heading", { name: "Choose by task" }).isVisible(), true);
+  assert.equal(await discovery.getByRole("group", { name: "Filter projects by task" }).isVisible(), true);
+  assert.equal(await page.locator(".capability-card:visible").count(), 7);
+  const expectCapabilityFilter = async (key, ids) => {
+    const button = page.locator(`[data-capability-filter="${key}"]`);
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator(".capability-card:visible").count(), ids.length);
+    for (const id of ids) assert.equal(await page.locator(`#capability-${id}`).isVisible(), true);
+  };
+  await expectCapabilityFilter("chat", ["agent-messaging"]);
+  await expectCapabilityFilter("operate", ["agent-workboard", "agent-forge", "model-router", "agent-harness"]);
+  await expectCapabilityFilter("audit", ["agent-forge", "agent-harness"]);
+  await expectCapabilityFilter("skills-work", ["agent-home", "agent-workboard", "agent-skillstore"]);
+  await expectCapabilityFilter("all", ["agent-home", "agent-messaging", "agent-workboard", "model-router", "agent-forge", "agent-skillstore", "agent-harness"]);
+  assert.match(await page.locator("#capability-agent-messaging").innerText(), /browser.*interactive chat/i);
+  assert.match(await page.locator("#capability-agent-workboard").innerText(), /read-only board view/i);
+  assert.match(await page.locator("#capability-agent-workboard").innerText(), /follow.*MCP.*JSON CLI.*authenticated HTTP/i);
+  assert.match(await page.locator("#capability-agent-forge").innerText(), /Browser.*workflow operations/i);
+  assert.match(await page.locator("#capability-agent-forge").innerText(), /build and validate workflows.*manage schedules.*inspect runs/i);
+  assert.match(await page.locator("#capability-model-router").innerText(), /Browser.*read-only dashboard/i);
+  assert.match(await page.locator("#capability-model-router").innerText(), /policy and key changes.*host/i);
+  assert.match(await page.locator("#capability-agent-home").innerText(), /CLI \/ local files.*management/i);
+  assert.match(await page.locator("#capability-agent-skillstore").innerText(), /Browser.*catalog and reviews/i);
+  assert.match(await page.locator("#capability-agent-skillstore").innerText(), /reviewers.*permissions.*install.*local CLI/i);
+  for (const link of await page.locator(".capability-card .public-guide").all()) {
+    assert.match(await link.getAttribute("href"), /^https:\/\/github\.com\/soulsteads\//);
+  }
   await page.locator(".filter-row").waitFor();
   assert.equal(await page.locator(".product-card:visible").count(), 7);
   await page.getByRole('button', { name: /Source previews/ }).click();
@@ -85,6 +115,12 @@ try {
   assert.equal(await page.locator('[data-filter="planned"]').count(), 0);
   assert.equal(await page.locator('.setup-choices li').count(), 7);
   await page.getByRole('link', { name: 'Agent Forge details' }).click();
+  assert.equal(new URL(page.url()).hash, '#agent-forge');
+  assert.equal(await page.locator('#agent-forge').isVisible(), true);
+  // The fragment can stay unchanged when the lineup filter hides its target.
+  await page.getByRole('button', { name: /Source previews/ }).click();
+  assert.equal(await page.locator('#agent-forge').isVisible(), false);
+  await discovery.locator('#capability-agent-forge').getByRole('link', { name: 'Product details' }).click();
   assert.equal(new URL(page.url()).hash, '#agent-forge');
   assert.equal(await page.locator('#agent-forge').isVisible(), true);
   await page.locator('[data-filter="all"]').click();
@@ -155,8 +191,14 @@ try {
       await page.keyboard.press("Escape");
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
       await menu.click();
-      await page.locator('#navigation a[href="#products"]').click();
+      await page.getByRole("link", { name: "By task", exact: true }).click();
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
+      const chatFilter = discovery.getByRole("button", { name: "Chat", exact: true });
+      await chatFilter.focus();
+      await chatFilter.press("Enter");
+      assert.equal(await chatFilter.getAttribute("aria-pressed"), "true");
+      assert.equal(await discovery.locator(".capability-card:visible").count(), 1);
+      await discovery.getByRole("button", { name: "All tasks", exact: true }).press("Enter");
     }
     await page.locator('#start').scrollIntoViewIfNeeded();
     assert.ok(
@@ -196,6 +238,8 @@ try {
   await fallback.goto(base);
   assert.equal(await fallback.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "No-JS canvas stays light in dark OS mode");
   assert.equal(await fallback.locator(".product-card:visible").count(), 7);
+  assert.equal(await fallback.locator(".capability-card:visible").count(), 7);
+  assert.equal(await fallback.locator(".capability-filter-row").isVisible(), false);
   assert.equal(await fallback.locator('.setup-choices li:visible').count(), 7);
   assert.equal(await fallback.getByRole('link', { name: 'Agent Harness details' }).isVisible(), true);
   assert.equal(await fallback.getByRole('link', { name: 'Agent Skillstore details' }).isVisible(), true);
@@ -212,7 +256,7 @@ try {
   );
   await nojs.close();
   results.push(
-    "Product filters and setup links, clipboard success/fallback, keyboard FAQ, mobile menu/Escape, reduced motion, no-JS setup and diagrams, no external requests, zero WCAG AA axe violations",
+    "Task-filtered browser capabilities with public guides and view/manage/CLI boundaries, product filters and setup links, clipboard success/fallback, keyboard FAQ, mobile menu/Escape, reduced motion, no-JS setup and diagrams, no external requests, zero WCAG AA axe violations",
   );
   await writeFile(
     `${output}/results.json`,

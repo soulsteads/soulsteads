@@ -56,7 +56,7 @@ function revealCard(hash) {
   filterCards("all");
   return card;
 }
-for (const link of document.querySelectorAll('.setup-choices a[href^="#"]')) {
+for (const link of document.querySelectorAll('.setup-choices a[href^="#"], .capability-links a[href^="#"]')) {
   // Reveal before native fragment navigation, even if the hash is unchanged.
   link.addEventListener("click", () => revealCard(link.hash));
 }
@@ -83,3 +83,29 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     }
   });
 });
+
+const capabilityFilters = [...document.querySelectorAll("[data-capability-filter]")];
+const capabilityCards = [...document.querySelectorAll(".capability-card")];
+const capabilityFilterRow = document.querySelector(".capability-filter-row");
+const capabilityStatus = document.querySelector(".capability-status");
+if (capabilityFilters.length && capabilityCards.length && capabilityFilterRow && capabilityStatus) {
+  const filterCapabilities = (filter) => {
+    let visible = 0;
+    for (const card of capabilityCards) {
+      card.hidden = filter !== "all" && !card.dataset.capability.split(/\s+/).includes(filter);
+      if (!card.hidden) visible += 1;
+    }
+    for (const button of capabilityFilters) {
+      button.setAttribute("aria-pressed", String(button.dataset.capabilityFilter === filter));
+    }
+    const task = capabilityFilters.find((button) => button.dataset.capabilityFilter === filter)?.textContent.trim();
+    capabilityStatus.textContent = filter === "all"
+      ? `Showing all ${visible} products.`
+      : `Showing ${visible} ${visible === 1 ? "product" : "products"} for ${task}.`;
+  };
+  for (const button of capabilityFilters) {
+    button.addEventListener("click", () => filterCapabilities(button.dataset.capabilityFilter));
+  }
+  filterCapabilities("all");
+  capabilityFilterRow.hidden = false;
+}
