@@ -131,7 +131,7 @@ test('Start here stories render from shared metadata on the README and website',
     'workboard-sqlite', 'messaging-chat', 'forge-postgres', 'home-hermes-import',
   ]);
   assert.deepEqual(journeys.map(({ source }) => source), ['tagged', 'tagged', 'tagged', 'tagged']);
-  assert.ok(html.indexOf('id="start-here"') < html.indexOf('id="lineup-title"'));
+  assert.ok(html.indexOf('id="lineup-title"') < html.indexOf('id="start-here"'));
   const sectionStart = html.indexOf('id="start-here"');
   const sectionClose = html.indexOf('</section>', sectionStart);
   const journeySection = sectionStart < 0 || sectionClose < 0 ? '' : html.slice(sectionStart, sectionClose + '</section>'.length);
