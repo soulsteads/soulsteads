@@ -2,24 +2,24 @@
 
 # Soulsteads
 
-**Open-source tools for running AI agents on your own infrastructure.**
+**Open-source tools for AI agents. Run them on your own machine or server.**
 
-Keep the coding agent you already use. Take its settings with you, reach it from chat, or give several agents one board to coordinate their work. Each tool installs separately; start with what you need.
+Keep the coding agent you already use. Talk to it from chat, keep its settings in your own files, or give several agents a shared task board. The tools install separately, so you only need to set up the one you want.
 
-**[Tools](#tools-at-a-glance)** · [How the tools fit together](#how-the-tools-fit-together) · [Architecture](docs/ARCHITECTURE.md) · [Install](#install-a-tool) · [Start here](#start-here) · [Releases and setup](RELEASES.md) · [Set up with an agent](#set-up-with-an-agent)
+**[Browse the tools](#tools-at-a-glance)** · [Try a quickstart](#start-here) · [Find downloads and setup guides](RELEASES.md)
 
 Just exploring? [Create a local Workboard](#create-a-local-workboard) without a model or a database server.
 
 ## Tools at a glance
 
 <!-- readme-lineup -->
-- **[Agent Home](https://github.com/soulsteads/soulsteads-agent-home)** — Keep one agent’s instructions, skills, and configuration in a portable, Git-tracked home.
-- **[Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging)** — Talk to an existing coding agent from chat or the built-in web interface.
-- **[Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard)** — Coordinate issues, dependencies, and agent claims on a shared board.
-- **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Route compatible requests to existing inference servers through one endpoint.
-- **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Run and schedule workflows, then inspect their step results.
-- **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and recover versioned agent skills.
-- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Run and resume a local agent session against a model endpoint you configure.
+- **[Agent Home](https://github.com/soulsteads/soulsteads-agent-home)** — Keep your agent’s instructions, skills, and settings in files you control.
+- **[Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging)** — Talk to your existing coding agent from a supported chat app or your browser.
+- **[Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard)** — Give your agents one board to claim tasks and track progress.
+- **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Give compatible apps one address for the model servers you already run.
+- **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Schedule workflows and see what happened at each step.
+- **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and roll back versions of agent skills.
+- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Connect a model, choose its tools, and resume sessions from a local log.
 <!-- end-readme-lineup -->
 
 <a name="released-on-github"></a>

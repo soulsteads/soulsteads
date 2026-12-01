@@ -97,7 +97,7 @@
       },
       "purpose": "Keep your agent\u2019s identity, instructions, skills, and configuration in files you control, with local Git history.",
       "taggedSetup": {
-        "summary": "Keep one agent’s instructions, skills, and configuration in a portable, Git-tracked home.",
+        "summary": "Keep your agent’s instructions, skills, and settings in files you control.",
         "requirements": "Python 3.11+, Git, and a supported agent runtime to launch it.",
         "guide": "README.md#get-started"
       },
@@ -198,7 +198,7 @@
       },
       "purpose": "Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.",
       "taggedSetup": {
-        "summary": "Talk to an existing coding agent from chat or the built-in web interface.",
+        "summary": "Talk to your existing coding agent from a supported chat app or your browser.",
         "requirements": "A supported, authenticated coding agent and connector credentials. Guided Telegram setup on Linux needs Git, Rust/Cargo, Python 3.11+, and a systemd user session. Set a nonempty sender allowlist before enabling a remote connector.",
         "guide": "docs/SETUP.md#before-you-start"
       },
@@ -321,7 +321,7 @@
       },
       "purpose": "Give agents a shared issue board with dependencies, one active claim per issue, and a dashboard people can follow.",
       "taggedSetup": {
-        "summary": "Coordinate issues, dependencies, and agent claims on a shared board.",
+        "summary": "Give your agents one board to claim tasks and track progress.",
         "requirements": "SQLite is bundled; no database server needed. A source build needs stable Rust and a C compiler.",
         "guide": "README.md#quickstart"
       },
@@ -441,7 +441,7 @@
       },
       "purpose": "Route compatible requests to existing model servers through stable aliases, per-client access rules, and shared capacity limits.",
       "taggedSetup": {
-        "summary": "Route compatible requests to existing inference servers through one endpoint.",
+        "summary": "Give compatible apps one address for the model servers you already run.",
         "requirements": "An inference server and either Tailnet IPv4 or explicit loopback mode. A source build needs Rust/Cargo and a C toolchain.",
         "guide": "docs/SETUP.md#prerequisites"
       },
@@ -527,7 +527,7 @@
       },
       "purpose": "Run one-off or recurring workflows, inspect step results, and recover carefully after an interruption.",
       "taggedSetup": {
-        "summary": "Run and schedule workflows, then inspect their step results.",
+        "summary": "Schedule workflows and see what happened at each step.",
         "requirements": "Linux, a dedicated PostgreSQL database, and `jq` for the quickstart. Building from source also needs Rust 1.97+ and a C compiler.",
         "guide": "README.md#quick-start"
       },
@@ -586,7 +586,7 @@
       "tagline": "Share skills without losing control.",
       "need": "Review, install, and recover agent skills",
       "maturity": "early",
-      "maturityDetail": "Python wheel and source distribution are available. Linux tested; macOS qualification pending.",
+      "maturityDetail": "Python wheel and source packages. Tested on Linux; not yet verified on macOS.",
       "published": {
         "repo": "soulsteads-agent-skillstore",
         "repoExists": true,
@@ -606,7 +606,7 @@
       },
       "purpose": "Share reviewed, versioned Agent Skills across projects and harnesses. Preview an update before installing it and recover previous versions offline.",
       "taggedSetup": {
-        "summary": "Review, install, and recover versioned agent skills.",
+        "summary": "Review, install, and roll back versions of agent skills.",
         "requirements": "Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.",
         "guide": "README.md#quickstart"
       },
@@ -675,7 +675,7 @@
       },
       "purpose": "Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.",
       "taggedSetup": {
-        "summary": "Run and resume a local agent session against a model endpoint you configure.",
+        "summary": "Connect a model, choose its tools, and resume sessions from a local log.",
         "requirements": "Linux x86-64, stable Rust/Cargo, a C compiler and linker, and a model endpoint for the first task.",
         "guide": "README.md#install-from-source"
       },

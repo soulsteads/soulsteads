@@ -11,6 +11,7 @@ const link = ({ href, label }) => `<a class="text-link" href="${escape(href)}">$
 const links = (items) => items.map(link).join(' · ');
 const state = (p) => p.maturity === 'early' ? 'available' : p.maturity;
 const publicProducts = (data) => data.products.filter((p) => p.published.implementation);
+const productSummary = (p) => p.published.releaseTag ? p.taggedSetup.summary : p.purpose;
 
 function journeyContext(data, journey, { website = false } = {}) {
   const product = data.products.find((p) => p.slug === journey.product);
@@ -44,8 +45,8 @@ function renderStartHereHtml(data) {
   }).join('\n');
   return `<section class="section wrap start-here-section" id="start-here" aria-labelledby="start-here-title">
     <div class="section-heading">
-      <div><p class="eyebrow">00 / START HERE</p><h2 id="start-here-title">Start here</h2></div>
-      <p>Choose a task and open its source guide. If you’re just exploring, try Workboard first. For instructions for a specific release, see the <a href="${escape(data.organization)}/soulsteads/blob/main/RELEASES.md">release catalog</a>.</p>
+      <h2 id="start-here-title">Try a quickstart</h2>
+      <p>New to Soulsteads? Try Workboard without setting up a model or database server. For downloads and guides that match each release, see the <a href="${escape(data.organization)}/soulsteads/blob/main/RELEASES.md">release catalog</a>.</p>
     </div>
     <div class="start-here-grid">${cards}</div>
   </section>`;
@@ -83,10 +84,14 @@ function block(text, name, content, marker = (label) => `<!-- ${label} -->`) {
 }
 
 function card(data, p) {
+  const releaseGuide = p.published.releaseTag ? {
+    label: p.maturity === 'preview' ? 'Build from source' : `Set up ${p.name}`,
+    href: `${data.organization}/${p.published.repo}/blob/${p.published.ref}/${p.taggedSetup.guide}`,
+  } : p.journey?.guides[0];
   const setup = p.journey && `
     <h4>${escape(p.journey.title)}</h4>
 ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${prose(s.note)}</p>` : ''}<pre tabindex="0" role="region" aria-label="${escape(s.title)}"><code>${escape(s.code)}</code></pre>`).join('\n')}
-    <p>${prose(p.journey.after)}</p>${links(p.journey.guides)}`;
+    <p>${prose(p.journey.after)}</p><h4>Guides for this example</h4>${links(p.journey.guides)}`;
   const sections = [
     ['Before you start', p.prerequisites],
     [p.does ? 'Published capabilities' : 'Proposed direction', p.does || p.direction],
@@ -95,9 +100,10 @@ ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${pr
   const details = [...sections.filter(([, items]) => items?.length).map(([title, items]) => `<h4>${title}</h4>${list(items)}`),
     setup || `<p><strong>${escape(p.notPublished.headline)}</strong> — ${prose(p.notPublished.body)}</p>`].join('\n');
   return `<article class="product-card${p.maturity === 'preview' ? ' preview-card' : ''}" data-status="${state(p)}" id="${escape(p.slug)}">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">${escape(p.icon)}</span><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span></div>
-    <h3>${escape(p.name)}</h3><p class="card-description">${escape(p.purpose)}</p><p class="fine-print">${prose(p.maturityDetail)}</p>
-${p.journey ? `    <p class="card-guide">${link(p.journey.guides[0])}</p>` : ''}
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/${escape(p.slug)}.png" width="40" height="40" alt="" /><h3>${escape(p.name)}</h3></div>
+    <p class="card-description">${escape(productSummary(p))}</p>
+    <p class="product-status"><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span> <span>${prose(p.maturityDetail)}</span></p>
+${releaseGuide ? `    <p class="card-guide">${link(releaseGuide)}</p>` : ''}
     <details class="product-details"><summary>${p.journey ? 'Setup details and limits' : 'Direction and availability'}</summary>${details}</details>
 ${p.links.length ? `    <div class="card-bottom">${links(p.links)}</div>` : ''}
   </article>`;
@@ -107,7 +113,7 @@ export function renderLineup(data, html) {
   const available = publicProducts(data);
   html = block(html, 'start-here', renderStartHereHtml(data));
   html = block(html, 'product-cards', available.map((p) => card(data, p)).join('\n'));
-  const buttons = [['all', 'All products'], ['available', 'Available now'], ['preview', 'Source previews']]
+  const buttons = [['all', 'All products'], ['available', 'Early releases'], ['preview', 'Source previews']]
     .map(([filter, label]) => {
       const count = available.filter((p) => filter === 'all' || state(p) === filter).length;
       return count ? `<button data-filter="${filter}" aria-pressed="${filter === 'all'}">${label} <span>${String(count).padStart(2, '0')}</span></button>` : '';
@@ -143,8 +149,7 @@ export function renderReadme(data, markdown) {
   const entries = publicProducts(data).map(p => {
     const name = `**[${p.name}](${data.organization}/${p.published.repo})**`;
     const label = p.maturity === 'preview' || !p.published.releaseTag ? ' (source preview)' : '';
-    const summary = p.published.releaseTag ? p.taggedSetup.summary : p.purpose;
-    return `- ${name}${label} — ${summary}`;
+    return `- ${name}${label} — ${productSummary(p)}`;
   });
   return block(markdown, 'readme-lineup', entries.join('\n'));
 }

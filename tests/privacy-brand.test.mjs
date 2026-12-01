@@ -3,15 +3,18 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 const root = new URL("../", import.meta.url);
 const html = readFileSync(new URL("docs/index.html", root), "utf8");
-test("official logo is used in header, footer, hero and favicon", () => {
-  for (const tag of ["header", "footer"]) {
-    const area = html.match(
-      new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`),
-    )[1];
-    assert.match(area, /assets\/soulsteads-logo\.png/);
-  }
-  assert.match(html, /core-logo/);
-  assert.match(html, /rel="icon"[^>]+href="assets\/soulsteads-logo\.png"/);
+test("the official logo appears once in the page", () => {
+  assert.match(html, /<header\b[^>]*>[\s\S]*?src="assets\/soulsteads-logo\.png"[\s\S]*?<\/header>/);
+  assert.equal([...html.matchAll(/src="assets\/soulsteads-logo\.png"/g)].length, 1);
+});
+test("home and 404 use the same square PNG favicon", () => {
+  const notFound = readFileSync(new URL("docs/404.html", root), "utf8");
+  assert.match(html, /rel="icon"[^>]+href="assets\/favicon\.png"/);
+  assert.match(notFound, /rel="icon"[^>]+href="\/soulsteads\/assets\/favicon\.png"/);
+  const png = readFileSync(new URL("docs/assets/favicon.png", root));
+  assert.equal(png.toString("ascii", 12, 16), "IHDR");
+  assert.equal(png.readUInt32BE(16), 64);
+  assert.equal(png.readUInt32BE(20), 64);
 });
 test("published textual files contain no personal email or private address literals", () => {
   function visit(path) {

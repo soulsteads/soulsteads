@@ -39,6 +39,11 @@ try {
   const white = "rgb(255, 255, 255)";
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "Homepage canvas stays bright in dark OS mode");
   assert.equal(await page.locator(".product-card").first().evaluate(el => getComputedStyle(el).backgroundColor), white, "Raised product surface");
+  assert.equal(await page.locator(".hero").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(16, 24, 50)", "A dark hero creates a clear focal point without changing the catalog canvas");
+  assert.deepEqual(await page.locator(".product-card").evaluateAll(cards => {
+    const styles = cards.map(card => getComputedStyle(card));
+    return [styles.every(style => parseFloat(style.borderBlockStartWidth) >= 3), new Set(styles.map(style => style.borderBlockStartColor)).size];
+  }), [true, 7], "Each product has a distinct color accent");
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#f5f7fb");
   await page.getByRole("link", { name: "The lineup", exact: true }).focus();
   assert.deepEqual(
@@ -49,7 +54,7 @@ try {
     ["3px", "solid", "rgb(67, 56, 202)", "3px"],
     "Keyboard focus ring",
   );
-  for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg", "social.svg", "social.png"]) {
+  for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg", "social.svg"]) {
     const pixel = await page.evaluate(async (asset) => {
       const image = new Image();
       image.src = new URL(`assets/${asset}`, document.baseURI);
@@ -62,6 +67,12 @@ try {
     }, asset);
     assert.deepEqual(pixel, [255, 255, 255, 255], `${asset} canvas`);
   }
+  assert.deepEqual(await page.evaluate(async () => {
+    const image = new Image();
+    image.src = new URL("assets/social.png", document.baseURI);
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  }), [1280, 640], "The current website share image loads at GitHub preview size");
   const missing = await context.newPage();
   const missingResponse = await missing.goto(new URL("missing-from-browser-coverage/", base).href);
   assert.equal(missingResponse?.status(), 404, "Unknown project-subpath URL returns Pages 404");
@@ -72,6 +83,10 @@ try {
   await missing.close();
   await page.locator(".filter-row").waitFor();
   assert.equal(await page.locator(".product-card:visible").count(), 7);
+  for (const card of await page.locator(".product-card").all()) {
+    await card.locator(".product-mark").evaluate(img => img.decode());
+    assert.ok(await card.locator(".card-description").evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 16));
+  }
   await page.getByRole('button', { name: /Source previews/ }).click();
   assert.equal(await page.locator(".product-card:visible").count(), 1);
   assert.equal(await page.locator("#agent-harness").isVisible(), true);
@@ -115,9 +130,9 @@ try {
   await page.keyboard.press("Enter");
   assert.equal(
     await page
-      .locator(".orbit-two")
-      .evaluate((el) => getComputedStyle(el).animationName),
-    "none",
+      .locator(".product-card").first()
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+    "0s",
   );
   const axe = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

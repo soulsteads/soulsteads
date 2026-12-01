@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#f5f7fb" />
     <meta
       name="description"
-      content="Open-source tools to run and coordinate AI agents on your own infrastructure. Start with one tool and keep the harness you already use."
+      content="Open-source tools for AI agents. Chat with a coding agent, share a task board, or schedule workflows on your own machine or server."
     />
     <meta
       property="og:title"
-      content="Soulsteads — Your agents. On your terms."
+      content="Soulsteads — Open-source tools for AI agents"
     />
     <meta
       property="og:description"
-      content="Portable agent homes, chat connectors, shared work, model routing, and scheduled workflows. Start with the tool you need."
+      content="Open-source tools for AI agents. Run them yourself and start with the one you need."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -25,9 +25,9 @@
       property="og:image"
       content="https://soulsteads.github.io/soulsteads/assets/social.png"
     />
-    <link rel="icon" href="assets/soulsteads-logo.png" type="image/png" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64" />
     <link rel="stylesheet" href="assets/style.css" />
-    <title>Soulsteads — Your agents. On your terms.</title>
+    <title>Soulsteads — Open-source tools for AI agents</title>
     <script src="assets/site.js" defer></script>
   </head>
   <body>
@@ -62,90 +62,177 @@
     </header>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="pulse" aria-hidden="true"></span> SELF-HOSTED AGENT TOOLS
-          </div>
-          <h1 id="hero-title">Your agents.<br />On <em>your terms.</em></h1>
-          <p class="hero-description">
-            Open-source tools for people running one agent or coordinating several.
-            Keep your harness. Pick the tools that fit the work.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#products"
-              >Explore the lineup <span aria-hidden="true">↘</span></a
-            ><a class="button secondary" href="#start"
-              >Choose a setup guide <span aria-hidden="true">→</span></a
-            >
-          </div>
-          <div class="hero-footnote">
-            <span class="mini-cross" aria-hidden="true">✳</span> Self-hosted. Separate setup for each tool.
-          </div>
-        </div>
-        <div
-          class="constellation"
-          aria-hidden="true"
-        >
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orbit orbit-three"></div>
-          <div class="orbit-axis"></div>
-          <span class="orbit-caption">YOUR STACK / YOUR RULES</span>
-          <div class="core">
-            <img
-              class="core-logo"
-              src="assets/soulsteads-logo.png"
-              width="47"
-              height="53"
-              alt=""
-            /><span>your agent</span><small>YOU'RE IN CONTROL</small>
-          </div>
-          <div class="satellite satellite-home">
-            <span class="node-icon mint">⌂</span>
-            <div>
-              <strong>Agent Home</strong><small>Identity, with history.</small>
-            </div>
-            <span class="node-dot"></span>
-          </div>
-          <div class="satellite satellite-chat">
-            <span class="node-icon blue">↔</span>
-            <div>
-              <strong>Messaging</strong><small>Reach it in chat.</small>
-            </div>
-            <span class="node-dot"></span>
-          </div>
-          <div class="satellite satellite-forge">
-            <span class="node-icon violet">✳</span>
-            <div>
-              <strong>Agent Forge</strong><small>Scheduled workflows.</small>
-            </div>
-            <span class="preview-dot"></span>
-          </div>
-          <div class="satellite satellite-router">
-            <span class="node-icon amber">⑂</span>
-            <div>
-              <strong>Model Router</strong><small>One model endpoint.</small>
-            </div>
-            <span class="node-dot"></span>
-          </div>
-          <span class="orbit-coordinate">EST. FOR THE BUILDERS</span>
+        <p class="eyebrow">RUN ON YOUR OWN MACHINE OR SERVER</p>
+        <h1 id="hero-title">Open-source tools <em>for AI agents</em></h1>
+        <p class="hero-description">
+          Keep the coding agent you already use. Talk to it from chat, keep its settings in your own files, or give several agents a shared task board. Start with one tool.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#products">Browse the tools <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#start-here">Try a quickstart <span aria-hidden="true">→</span></a>
         </div>
       </section>
-      <div class="principle-strip">
-        <div class="wrap">
-          <span>Fast.</span><span>Less baggage.</span
-          ><span>No BS<span class="mint-text">.</span></span
-          ><span class="strip-note"
-            >SMALL TOOLS. BIG POSSIBILITIES.
-            <span aria-hidden="true">↗</span></span
-          >
+      <section
+        id="products"
+        class="section wrap"
+        aria-labelledby="lineup-title"
+      >
+        <div class="section-heading">
+          <div>
+            <h2 id="lineup-title">Choose a tool</h2>
+          </div>
+          <p class="section-intro">
+            Compare the tools and find the setup guide for the one you need.
+          </p>
         </div>
-      </div>
+        <div
+          class="filter-row"
+          role="group"
+          aria-label="Filter products"
+          hidden
+        >
+          <!-- product-filters -->
+<button data-filter="all" aria-pressed="true">All products <span>07</span></button>
+<button data-filter="available" aria-pressed="false">Early releases <span>06</span></button>
+<button data-filter="preview" aria-pressed="false">Source previews <span>01</span></button>
+<!-- end-product-filters -->
+          <span id="filter-status" class="sr-only" role="status"></span>
+        </div>
+        <div class="product-grid">
+<!-- product-cards -->
+<article class="product-card" data-status="available" id="agent-home">
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-home.png" width="40" height="40" alt="" /><h3>Agent Home</h3></div>
+    <p class="card-description">Keep your agent’s instructions, skills, and settings in files you control.</p>
+    <p class="product-status"><span class="badge">EARLY RELEASE</span> <span>Python wheel and source distribution are available.</span></p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/README.md#get-started">Set up Agent Home <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Python 3.11 or newer, and Git</li><li><code>uv</code> for the source install shown below</li><li>One supported harness (OpenCode, pi, Claude Code, or Codex), installed and authenticated separately</li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>Maps one portable agent definition into native configuration for pi, OpenCode, Codex, and Claude Code.</li><li>Keeps each home in a private local Git repository: commit changes, read the history, and restore earlier tracked contents as a new commit.</li><li>Refreshes native files from your edited Markdown with <code>soulsteads config &lt;agent&gt; --sync</code>.</li><li>Installs local skill directories, and can inspect and then optionally import selected Hermes profile files.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>The agent definition: identity, instructions, memory documents, skills, and learning preferences</li><li>Generated native configuration files inside the home</li><li>The home's tracked local Git history</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>Execution, native sessions, tools, or permissions: your harness keeps those</li><li>Harness installation, authentication, or global harness configuration</li><li>Models, gateways, scheduled jobs, or chat accounts</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li>Not a sandbox or a secret scanner: your harness keeps its machine permissions and can still load its own global configuration.</li><li>Start a new native session to load refreshed settings. Home-managed runs refresh the settings they own; native-only options remain harness-specific.</li><li><code>soulsteads verify</code> is an offline structural check. It never launches an agent, so it does not prove that a harness loaded the configuration.</li></ul>
+
+    <h4>Create a home and preview its launch</h4>
+    <h5>Install the CLI, create a home, preview the launch command</h5><pre tabindex="0" role="region" aria-label="Install the CLI, create a home, preview the launch command"><code>uv tool install git+https://github.com/soulsteads/soulsteads-agent-home.git@2873e7d7b5d863a3463c452d8103331d3d1dedd7
+soulsteads create helper --runtime opencode --path &quot;$HOME/agent-home-example&quot;
+soulsteads verify &quot;$HOME/agent-home-example&quot;
+soulsteads run &quot;$HOME/agent-home-example&quot; --dry-run</code></pre>
+    <p>Choose <code>pi</code>, <code>claude</code>, or <code>codex</code> instead of <code>opencode</code> if that is the harness you use. Once it is installed and authenticated, launch it with <code>soulsteads run &quot;$HOME/agent-home-example&quot;</code>.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/README.md#get-started">Create and verify a home <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/runtimes.md">Harness adapters and limits <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home">Agent Home on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+<article class="product-card" data-status="available" id="agent-messaging">
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-messaging.png" width="40" height="40" alt="" /><h3>Agent Messaging</h3></div>
+    <p class="card-description">Talk to your existing coding agent from a supported chat app or your browser.</p>
+    <p class="product-status"><span class="badge">EARLY RELEASE</span> <span>Linux x86-64 archive available; source builds are also supported.</span></p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#before-you-start">Set up Agent Messaging <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>A coding agent (harness) that is already installed and signed in</li><li>A chat account and that connector's credentials, such as a Telegram bot token, kept in a private file</li><li>Rust/Cargo and Git to build the bridge from source</li><li>For the guided Telegram helper: Linux, Python 3.11+, and a systemd user session</li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>Runs on your machine and relays messages between your own chat account and the coding agent you already have signed in.</li><li>Includes connectors for Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, and a built-in web interface. Connectors are included, not preconfigured.</li><li>Works with Claude Code, OpenAI Codex, OpenCode, and Pi, or another compatible ACP server through a custom command. GitHub Copilot CLI is supported through native ACP.</li><li>Guided setup covers one path: Telegram with Claude Code or Codex on Linux. Every other combination is configured by hand.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>Connector admission and access rules</li><li>Chat transport</li><li>Bindings between chat conversations and agent sessions</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>Execution: the harness does the work, with its own permissions</li><li>Your terminal sessions: chat sessions are separate and terminal history is not transferred</li><li>Sandboxing, or a guaranteed stop for work that is already running</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li><code>/cancel</code> is not a kill switch. In the known Codex cancellation case a shell process can keep running, and unattended remote command execution is not qualified.</li><li>Telegram is not an end-to-end-encrypted connection to your machine. Matrix encrypted replies are not yet qualified for interoperability.</li><li>Approval prompts do not cover every tool: tools the agent already allows may run without another prompt.</li><li>Optional local agent tools (a build feature plus a runtime opt-in) let one conversation ask another already-attached agent in the same bridge process a question. Nothing is queued, there is no offline inbox, and there is no cross-machine transport. It is not a remote agent network.</li></ul>
+
+    <h4>Connect an existing agent</h4>
+
+    <p>Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code and Codex on Linux; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md">Messaging setup guide <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging#know-before-you-connect">Know before you connect <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging">Agent Messaging on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+<article class="product-card" data-status="available" id="agent-workboard">
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-workboard.png" width="40" height="40" alt="" /><h3>Agent Workboard</h3></div>
+    <p class="card-description">Give your agents one board to claim tasks and track progress.</p>
+    <p class="product-status"><span class="badge">EARLY RELEASE</span> <span>Linux x86-64 archive available; source builds are also supported.</span></p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/main/README.md#quickstart">Set up Agent Workboard <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Rust's stable toolchain and a C compiler (SQLite is bundled)</li><li>A checkout of the repository: the install command runs from it</li><li>Agents that can call a CLI, MCP, or HTTP</li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>A Rust issue board for agents: projects, epics, stories, tasks, and bugs, with dependencies, priorities, and acceptance criteria.</li><li>Gives each claim one owner: expiring leases, heartbeats, and tokens that reject stale workers. Required revisions stop silent overwrites.</li><li>Agents work through MCP, a JSON CLI, or an authenticated HTTP API. People follow progress in a live, read-only web dashboard.</li><li>One binary and one SQLite database. An optional idempotency key makes a retried change safe.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>Issue, dependency, and claim lifecycles</li><li>The audit trail of which agent changed what</li><li>Per-agent API keys for access to the board</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>Execution: agents keep their own tools and do the work</li><li>External outcomes: a <code>done</code> issue is coordination state, not independent proof that something happened</li><li>Project-specific roles: keys identify agents in one trusted pool</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li>Designed for one host that owns the SQLite database. Remote agents use HTTP; do not share the database file over a network filesystem.</li><li><code>soulsteads-workboard web</code> listens on <code>127.0.0.1:7878</code> by default. Put any remote access behind an HTTPS reverse proxy.</li><li>API keys identify agents; they are not project-specific authorization roles. Any keyed agent can coordinate work across the board.</li><li>Changes are deduplicated only when you send an idempotency key. Without one, inspect state and events before retrying.</li></ul>
+
+    <h4>Install it, create a board, open the dashboard</h4>
+    <h5>Install from a checkout of the repository</h5><p>Use an absolute database path so every local process opens the same board. Its parent directory must already exist.</p><pre tabindex="0" role="region" aria-label="Install from a checkout of the repository"><code>cargo install --locked --path .
+export WORKBOARD_DB=&quot;$PWD/workboard.sqlite3&quot;
+export WORKBOARD_ACTOR=&quot;coordinator&quot;</code></pre>
+    <h5>Create a workspace</h5><p>Run these in a fresh database, with <code>WORKBOARD_API_KEY</code> unset.</p><pre tabindex="0" role="region" aria-label="Create a workspace"><code>soulsteads-workboard run '{&quot;op&quot;:&quot;agent_register&quot;,&quot;id&quot;:&quot;coordinator&quot;,&quot;name&quot;:&quot;Coordinator&quot;}'
+soulsteads-workboard run '{&quot;op&quot;:&quot;agent_register&quot;,&quot;id&quot;:&quot;forge&quot;,&quot;name&quot;:&quot;Forge&quot;,&quot;capabilities&quot;:[&quot;rust&quot;,&quot;tests&quot;]}'
+soulsteads-workboard run '{&quot;op&quot;:&quot;project_create&quot;,&quot;key&quot;:&quot;AG&quot;,&quot;name&quot;:&quot;Agent platform&quot;}'
+soulsteads-workboard run '{&quot;op&quot;:&quot;issue_create&quot;,&quot;project&quot;:&quot;AG&quot;,&quot;kind&quot;:&quot;epic&quot;,&quot;title&quot;:&quot;Ship agent coordination&quot;}'
+soulsteads-workboard run '{&quot;op&quot;:&quot;issue_create&quot;,&quot;project&quot;:&quot;AG&quot;,&quot;kind&quot;:&quot;story&quot;,&quot;title&quot;:&quot;Implement the work loop&quot;,&quot;parent&quot;:&quot;AG-1&quot;,&quot;acceptance_criteria&quot;:[&quot;Integration tests pass&quot;]}'
+soulsteads-workboard run '{&quot;op&quot;:&quot;issue_transition&quot;,&quot;key&quot;:&quot;AG-2&quot;,&quot;expected_revision&quot;:1,&quot;state&quot;:&quot;ready&quot;}'</code></pre>
+    <h5>Issue a key and open the dashboard</h5><p>Save the returned <code>api_key</code> privately; it is shown only once. Then open <code>http://127.0.0.1:7878</code> and enter that key.</p><pre tabindex="0" role="region" aria-label="Issue a key and open the dashboard"><code>soulsteads-workboard run '{&quot;op&quot;:&quot;api_key_create&quot;,&quot;agent&quot;:&quot;forge&quot;,&quot;label&quot;:&quot;Forge workstation&quot;}'
+soulsteads-workboard web</code></pre>
+    <p>The ready story appears on the board, waiting for an agent to claim it. Leave the server running and connect a worker from another terminal or client.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#quickstart">Create a sandbox board <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#connect-your-agents">Connect your agents <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/main/docs/operations.md">Command and workflow reference <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard">Agent Workboard on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+<article class="product-card" data-status="available" id="model-router">
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/model-router.png" width="40" height="40" alt="" /><h3>Model Router</h3></div>
+    <p class="card-description">Give compatible apps one address for the model servers you already run.</p>
+    <p class="product-status"><span class="badge">EARLY RELEASE</span> <span>Linux x86-64 archive available; source builds are also supported.</span></p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md#prerequisites">Set up Model Router <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>A Linux/Unix host with Rust/Cargo and a C toolchain</li><li>A running local OpenAI-compatible inference server whose exact model ID and tested limits you know</li><li>An assigned Tailnet IPv4 address in default mode, or explicit loopback mode for same-host clients. LAN and wildcard binds are rejected; port <code>4001</code> is reserved.</li><li>Python 3 for the setup guide's configuration and request examples</li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>Puts stable model aliases in front of your own inference servers, and restricts each client key to the aliases and routes it needs.</li><li>Checks declared capabilities and available capacity before choosing a backend, with bounded retries before any response is exposed.</li><li>Opt-in routing policies (rules or a local decision model) choose among explicitly authorized local, Codex, and Copilot aliases.</li><li>Shows health, admission, and request timing without logging prompt text by default.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>Request admission and placement across authorized routes</li><li>Client keys and what each key may reach</li><li>Shared capacity limits for the backends it fronts</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>The router does not host models or load them: bring an existing inference server</li><li>Task planning</li><li>Provider subscriptions or cloud accounts</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li>Not a universal OpenAI drop-in. It exposes an OpenAI-compatible subset, and support depends on your exact backend and the capabilities you declare.</li><li>Serves HTTP without built-in TLS. Keep it on a protected network and do not expose it directly to the internet.</li><li>A routing policy never grants permission: cloud routes need explicit grants on the client key.</li><li>Optional passthrough mode bypasses managed capacity and safety checks. Leave it off unless you accept that different contract.</li></ul>
+
+    <h4>Configure one model route</h4>
+
+    <p>Use an existing inference server with an exact model ID and verified limits. Validate the policy with <code>soulsteads-router --check-config</code> before starting. Configuration validation does not prove inference.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md">Router setup guide <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/COMPATIBILITY.md">Compatibility and limits <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router">Model Router on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+<article class="product-card" data-status="available" id="agent-forge">
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-forge.png" width="40" height="40" alt="" /><h3>Agent Forge</h3></div>
+    <p class="card-description">Schedule workflows and see what happened at each step.</p>
+    <p class="product-status"><span class="badge">EARLY RELEASE</span> <span>Linux x86-64 archive available; source builds are also supported.</span></p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge/blob/main/README.md#quick-start">Set up Agent Forge <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Linux, Rust 1.97 or later, and a C compiler</li><li>An empty, dedicated PostgreSQL database for DBOS</li><li><code>jq</code> for the upstream quick-start example</li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>Runs typed workflows on demand or on a recurring schedule, with explicit time zones.</li><li>Shows runs, step output, failures, and the status of external effects through a local dashboard, CLI, authenticated HTTP, or stdio MCP.</li><li>Deterministic workflows need no model or harness. Configured models, harnesses, and trusted executable plugins are optional.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>Workflow and schedule definitions, run history, and effect admission and receipts</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>Agent identity, issue and claim state, or model routing</li><li>Automatic undo or proof that an external effect happened</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li>Early release, not a production deployment claim. Listener is loopback only.</li><li>SQLite stores local admission and effect receipts; it is not a substitute for PostgreSQL.</li><li>Verify unknown external outcomes independently before retrying. Do not give untrusted executables access.</li></ul>
+
+    <h4>Run a deterministic workflow</h4>
+
+    <p>Use the upstream quick start to initialize a fresh Forge home and run the sample workflow against a disposable PostgreSQL database. Check the output before adding a schedule, model, or plugin.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge#quick-start">Run the first workflow <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge/blob/main/docs/support.md">Requirements and verification <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge">Agent Forge on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+<article class="product-card" data-status="available" id="agent-skillstore">
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-skillstore.png" width="40" height="40" alt="" /><h3>Agent Skillstore</h3></div>
+    <p class="card-description">Review, install, and roll back versions of agent skills.</p>
+    <p class="product-status"><span class="badge">EARLY RELEASE</span> <span>Python wheel and source packages. Tested on Linux; not yet verified on macOS.</span></p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart">Set up Agent Skillstore <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Python 3.11 or later; use a release package or a source checkout with <code>uv</code> or <code>pip</code></li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>Review an exact skill version and inspect the proposed file changes before installing.</li><li>Protect local edits and roll back or restore skills from local snapshots.</li><li>Use tracking-only mode for private skill backups without a registry.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>Skill distribution and installation records</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>Agent identity, permissions, or sessions</li><li>Execution of installed skills</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li>The local quickstart needs no harness or model account.</li><li>Installation copies skill files without executing them.</li></ul>
+
+    <h4>Try a local skill registry</h4>
+
+    <p>Follow the disposable quickstart to review, install, and recover a sample skill without changing your harness configuration.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart">Try the local quickstart <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/docs/usage.md#tracking-only-mode">Back up skills without a registry <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore">Agent Skillstore on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+<article class="product-card preview-card" data-status="preview" id="agent-harness">
+    <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-harness.png" width="40" height="40" alt="" /><h3>Agent Harness</h3></div>
+    <p class="card-description">Connect a model, choose its tools, and resume sessions from a local log.</p>
+    <p class="product-status"><span class="badge">SOURCE PREVIEW</span> <span>Source-only prerelease for Linux x86-64. No prebuilt packages.</span></p>
+    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build from source <span aria-hidden="true">↗</span></a></p>
+    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Linux x86-64, stable Rust/Cargo, a C compiler and linker</li><li>An operator-configured model endpoint</li></ul>
+<h4>Published capabilities</h4><ul class="feature-list"><li>Runs local CLI tasks with explicitly granted tools and approval rules.</li><li>Records the session in a local journal for inspection and recovery.</li></ul>
+<h4>What it owns</h4><ul class="feature-list"><li>The agent turn loop and its local session journal</li></ul>
+<h4>What stays separate</h4><ul class="feature-list"><li>The model endpoint or the other Soulsteads products</li></ul>
+<h4>Current limits</h4><ul class="feature-list"><li>Optional protocols and integrations have separate setup and qualification limits.</li></ul>
+
+    <h4>Build and try the preview</h4>
+
+    <p>Build from the reviewed source, then run a read-only task in a disposable workspace.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build Agent Harness from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#run-a-read-only-task">Run a read-only task <span aria-hidden="true">↗</span></a></details>
+    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness">Agent Harness on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+<!-- end-product-cards -->
+</div>
+</section>
       <!-- start-here -->
 <section class="section wrap start-here-section" id="start-here" aria-labelledby="start-here-title">
     <div class="section-heading">
-      <div><p class="eyebrow">00 / START HERE</p><h2 id="start-here-title">Start here</h2></div>
-      <p>Choose a task and open its source guide. If you’re just exploring, try Workboard first. For instructions for a specific release, see the <a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">release catalog</a>.</p>
+      <h2 id="start-here-title">Try a quickstart</h2>
+      <p>New to Soulsteads? Try Workboard without setting up a model or database server. For downloads and guides that match each release, see the <a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">release catalog</a>.</p>
     </div>
     <div class="start-here-grid"><article class="start-here-card" data-journey="workboard-sqlite" data-source="tagged">
       <h3>Create a local workboard</h3>
@@ -173,162 +260,6 @@
     </article></div>
   </section>
 <!-- end-start-here -->
-      <section
-        id="products"
-        class="section wrap"
-        aria-labelledby="lineup-title"
-      >
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">01 / THE LINEUP</p>
-            <h2 id="lineup-title">
-              Start with the <span class="mint-text">job you need.</span>
-            </h2>
-          </div>
-          <p class="section-intro">
-            Choose one tool. Each has its own setup and can run without the others.
-          </p>
-        </div>
-        <div
-          class="filter-row"
-          role="group"
-          aria-label="Filter products"
-          hidden
-        >
-          <!-- product-filters -->
-<button data-filter="all" aria-pressed="true">All products <span>07</span></button>
-<button data-filter="available" aria-pressed="false">Available now <span>06</span></button>
-<button data-filter="preview" aria-pressed="false">Source previews <span>01</span></button>
-<!-- end-product-filters -->
-          <span id="filter-status" class="sr-only" role="status"></span>
-        </div>
-        <p class="fine-print">Source availability does not imply a supported deployment.</p>
-        <figure class="marketing-figure lineup-figure">
-          <img src="assets/lineup-map.svg" width="1600" height="900" loading="lazy" alt="Five examples of independent Soulsteads tools." />
-        </figure>
-        <div class="product-grid">
-<!-- product-cards -->
-<article class="product-card" data-status="available" id="agent-home">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">⌂</span><span class="badge">EARLY RELEASE</span></div>
-    <h3>Agent Home</h3><p class="card-description">Keep your agent’s identity, instructions, skills, and configuration in files you control, with local Git history.</p><p class="fine-print">Python wheel and source distribution are available.</p>
-    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/README.md#get-started">Create and verify a home <span aria-hidden="true">↗</span></a></p>
-    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Python 3.11 or newer, and Git</li><li><code>uv</code> for the source install shown below</li><li>One supported harness (OpenCode, pi, Claude Code, or Codex), installed and authenticated separately</li></ul>
-<h4>Published capabilities</h4><ul class="feature-list"><li>Maps one portable agent definition into native configuration for pi, OpenCode, Codex, and Claude Code.</li><li>Keeps each home in a private local Git repository: commit changes, read the history, and restore earlier tracked contents as a new commit.</li><li>Refreshes native files from your edited Markdown with <code>soulsteads config &lt;agent&gt; --sync</code>.</li><li>Installs local skill directories, and can inspect and then optionally import selected Hermes profile files.</li></ul>
-<h4>What it owns</h4><ul class="feature-list"><li>The agent definition: identity, instructions, memory documents, skills, and learning preferences</li><li>Generated native configuration files inside the home</li><li>The home's tracked local Git history</li></ul>
-<h4>What stays separate</h4><ul class="feature-list"><li>Execution, native sessions, tools, or permissions: your harness keeps those</li><li>Harness installation, authentication, or global harness configuration</li><li>Models, gateways, scheduled jobs, or chat accounts</li></ul>
-<h4>Current limits</h4><ul class="feature-list"><li>Not a sandbox or a secret scanner: your harness keeps its machine permissions and can still load its own global configuration.</li><li>Start a new native session to load refreshed settings. Home-managed runs refresh the settings they own; native-only options remain harness-specific.</li><li><code>soulsteads verify</code> is an offline structural check. It never launches an agent, so it does not prove that a harness loaded the configuration.</li></ul>
-
-    <h4>Create a home and preview its launch</h4>
-    <h5>Install the CLI, create a home, preview the launch command</h5><pre tabindex="0" role="region" aria-label="Install the CLI, create a home, preview the launch command"><code>uv tool install git+https://github.com/soulsteads/soulsteads-agent-home.git@2873e7d7b5d863a3463c452d8103331d3d1dedd7
-soulsteads create helper --runtime opencode --path &quot;$HOME/agent-home-example&quot;
-soulsteads verify &quot;$HOME/agent-home-example&quot;
-soulsteads run &quot;$HOME/agent-home-example&quot; --dry-run</code></pre>
-    <p>Choose <code>pi</code>, <code>claude</code>, or <code>codex</code> instead of <code>opencode</code> if that is the harness you use. Once it is installed and authenticated, launch it with <code>soulsteads run &quot;$HOME/agent-home-example&quot;</code>.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/README.md#get-started">Create and verify a home <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/runtimes.md">Harness adapters and limits <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home">Agent Home on GitHub <span aria-hidden="true">↗</span></a></div>
-  </article>
-<article class="product-card" data-status="available" id="agent-messaging">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">↔</span><span class="badge">EARLY RELEASE</span></div>
-    <h3>Agent Messaging</h3><p class="card-description">Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.</p><p class="fine-print">Linux x86-64 archive available; source builds are also supported.</p>
-    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md">Messaging setup guide <span aria-hidden="true">↗</span></a></p>
-    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>A coding agent (harness) that is already installed and signed in</li><li>A chat account and that connector's credentials, such as a Telegram bot token, kept in a private file</li><li>Rust/Cargo and Git to build the bridge from source</li><li>For the guided Telegram helper: Linux, Python 3.11+, and a systemd user session</li></ul>
-<h4>Published capabilities</h4><ul class="feature-list"><li>Runs on your machine and relays messages between your own chat account and the coding agent you already have signed in.</li><li>Includes connectors for Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, and a built-in web interface. Connectors are included, not preconfigured.</li><li>Works with Claude Code, OpenAI Codex, OpenCode, and Pi, or another compatible ACP server through a custom command. GitHub Copilot CLI is supported through native ACP.</li><li>Guided setup covers one path: Telegram with Claude Code or Codex on Linux. Every other combination is configured by hand.</li></ul>
-<h4>What it owns</h4><ul class="feature-list"><li>Connector admission and access rules</li><li>Chat transport</li><li>Bindings between chat conversations and agent sessions</li></ul>
-<h4>What stays separate</h4><ul class="feature-list"><li>Execution: the harness does the work, with its own permissions</li><li>Your terminal sessions: chat sessions are separate and terminal history is not transferred</li><li>Sandboxing, or a guaranteed stop for work that is already running</li></ul>
-<h4>Current limits</h4><ul class="feature-list"><li><code>/cancel</code> is not a kill switch. In the known Codex cancellation case a shell process can keep running, and unattended remote command execution is not qualified.</li><li>Telegram is not an end-to-end-encrypted connection to your machine. Matrix encrypted replies are not yet qualified for interoperability.</li><li>Approval prompts do not cover every tool: tools the agent already allows may run without another prompt.</li><li>Optional local agent tools (a build feature plus a runtime opt-in) let one conversation ask another already-attached agent in the same bridge process a question. Nothing is queued, there is no offline inbox, and there is no cross-machine transport. It is not a remote agent network.</li></ul>
-
-    <h4>Connect an existing agent</h4>
-
-    <p>Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code and Codex on Linux; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md">Messaging setup guide <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging#know-before-you-connect">Know before you connect <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging">Agent Messaging on GitHub <span aria-hidden="true">↗</span></a></div>
-  </article>
-<article class="product-card" data-status="available" id="agent-workboard">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">▤</span><span class="badge">EARLY RELEASE</span></div>
-    <h3>Agent Workboard</h3><p class="card-description">Give agents a shared issue board with dependencies, one active claim per issue, and a dashboard people can follow.</p><p class="fine-print">Linux x86-64 archive available; source builds are also supported.</p>
-    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#quickstart">Create a sandbox board <span aria-hidden="true">↗</span></a></p>
-    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Rust's stable toolchain and a C compiler (SQLite is bundled)</li><li>A checkout of the repository: the install command runs from it</li><li>Agents that can call a CLI, MCP, or HTTP</li></ul>
-<h4>Published capabilities</h4><ul class="feature-list"><li>A Rust issue board for agents: projects, epics, stories, tasks, and bugs, with dependencies, priorities, and acceptance criteria.</li><li>Gives each claim one owner: expiring leases, heartbeats, and tokens that reject stale workers. Required revisions stop silent overwrites.</li><li>Agents work through MCP, a JSON CLI, or an authenticated HTTP API. People follow progress in a live, read-only web dashboard.</li><li>One binary and one SQLite database. An optional idempotency key makes a retried change safe.</li></ul>
-<h4>What it owns</h4><ul class="feature-list"><li>Issue, dependency, and claim lifecycles</li><li>The audit trail of which agent changed what</li><li>Per-agent API keys for access to the board</li></ul>
-<h4>What stays separate</h4><ul class="feature-list"><li>Execution: agents keep their own tools and do the work</li><li>External outcomes: a <code>done</code> issue is coordination state, not independent proof that something happened</li><li>Project-specific roles: keys identify agents in one trusted pool</li></ul>
-<h4>Current limits</h4><ul class="feature-list"><li>Designed for one host that owns the SQLite database. Remote agents use HTTP; do not share the database file over a network filesystem.</li><li><code>soulsteads-workboard web</code> listens on <code>127.0.0.1:7878</code> by default. Put any remote access behind an HTTPS reverse proxy.</li><li>API keys identify agents; they are not project-specific authorization roles. Any keyed agent can coordinate work across the board.</li><li>Changes are deduplicated only when you send an idempotency key. Without one, inspect state and events before retrying.</li></ul>
-
-    <h4>Install it, create a board, open the dashboard</h4>
-    <h5>Install from a checkout of the repository</h5><p>Use an absolute database path so every local process opens the same board. Its parent directory must already exist.</p><pre tabindex="0" role="region" aria-label="Install from a checkout of the repository"><code>cargo install --locked --path .
-export WORKBOARD_DB=&quot;$PWD/workboard.sqlite3&quot;
-export WORKBOARD_ACTOR=&quot;coordinator&quot;</code></pre>
-    <h5>Create a workspace</h5><p>Run these in a fresh database, with <code>WORKBOARD_API_KEY</code> unset.</p><pre tabindex="0" role="region" aria-label="Create a workspace"><code>soulsteads-workboard run '{&quot;op&quot;:&quot;agent_register&quot;,&quot;id&quot;:&quot;coordinator&quot;,&quot;name&quot;:&quot;Coordinator&quot;}'
-soulsteads-workboard run '{&quot;op&quot;:&quot;agent_register&quot;,&quot;id&quot;:&quot;forge&quot;,&quot;name&quot;:&quot;Forge&quot;,&quot;capabilities&quot;:[&quot;rust&quot;,&quot;tests&quot;]}'
-soulsteads-workboard run '{&quot;op&quot;:&quot;project_create&quot;,&quot;key&quot;:&quot;AG&quot;,&quot;name&quot;:&quot;Agent platform&quot;}'
-soulsteads-workboard run '{&quot;op&quot;:&quot;issue_create&quot;,&quot;project&quot;:&quot;AG&quot;,&quot;kind&quot;:&quot;epic&quot;,&quot;title&quot;:&quot;Ship agent coordination&quot;}'
-soulsteads-workboard run '{&quot;op&quot;:&quot;issue_create&quot;,&quot;project&quot;:&quot;AG&quot;,&quot;kind&quot;:&quot;story&quot;,&quot;title&quot;:&quot;Implement the work loop&quot;,&quot;parent&quot;:&quot;AG-1&quot;,&quot;acceptance_criteria&quot;:[&quot;Integration tests pass&quot;]}'
-soulsteads-workboard run '{&quot;op&quot;:&quot;issue_transition&quot;,&quot;key&quot;:&quot;AG-2&quot;,&quot;expected_revision&quot;:1,&quot;state&quot;:&quot;ready&quot;}'</code></pre>
-    <h5>Issue a key and open the dashboard</h5><p>Save the returned <code>api_key</code> privately; it is shown only once. Then open <code>http://127.0.0.1:7878</code> and enter that key.</p><pre tabindex="0" role="region" aria-label="Issue a key and open the dashboard"><code>soulsteads-workboard run '{&quot;op&quot;:&quot;api_key_create&quot;,&quot;agent&quot;:&quot;forge&quot;,&quot;label&quot;:&quot;Forge workstation&quot;}'
-soulsteads-workboard web</code></pre>
-    <p>The ready story appears on the board, waiting for an agent to claim it. Leave the server running and connect a worker from another terminal or client.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#quickstart">Create a sandbox board <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#connect-your-agents">Connect your agents <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/main/docs/operations.md">Command and workflow reference <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard">Agent Workboard on GitHub <span aria-hidden="true">↗</span></a></div>
-  </article>
-<article class="product-card" data-status="available" id="model-router">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">⑂</span><span class="badge">EARLY RELEASE</span></div>
-    <h3>Model Router</h3><p class="card-description">Route compatible requests to existing model servers through stable aliases, per-client access rules, and shared capacity limits.</p><p class="fine-print">Linux x86-64 archive available; source builds are also supported.</p>
-    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md">Router setup guide <span aria-hidden="true">↗</span></a></p>
-    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>A Linux/Unix host with Rust/Cargo and a C toolchain</li><li>A running local OpenAI-compatible inference server whose exact model ID and tested limits you know</li><li>An assigned Tailnet IPv4 address in default mode, or explicit loopback mode for same-host clients. LAN and wildcard binds are rejected; port <code>4001</code> is reserved.</li><li>Python 3 for the setup guide's configuration and request examples</li></ul>
-<h4>Published capabilities</h4><ul class="feature-list"><li>Puts stable model aliases in front of your own inference servers, and restricts each client key to the aliases and routes it needs.</li><li>Checks declared capabilities and available capacity before choosing a backend, with bounded retries before any response is exposed.</li><li>Opt-in routing policies (rules or a local decision model) choose among explicitly authorized local, Codex, and Copilot aliases.</li><li>Shows health, admission, and request timing without logging prompt text by default.</li></ul>
-<h4>What it owns</h4><ul class="feature-list"><li>Request admission and placement across authorized routes</li><li>Client keys and what each key may reach</li><li>Shared capacity limits for the backends it fronts</li></ul>
-<h4>What stays separate</h4><ul class="feature-list"><li>The router does not host models or load them: bring an existing inference server</li><li>Task planning</li><li>Provider subscriptions or cloud accounts</li></ul>
-<h4>Current limits</h4><ul class="feature-list"><li>Not a universal OpenAI drop-in. It exposes an OpenAI-compatible subset, and support depends on your exact backend and the capabilities you declare.</li><li>Serves HTTP without built-in TLS. Keep it on a protected network and do not expose it directly to the internet.</li><li>A routing policy never grants permission: cloud routes need explicit grants on the client key.</li><li>Optional passthrough mode bypasses managed capacity and safety checks. Leave it off unless you accept that different contract.</li></ul>
-
-    <h4>Configure one model route</h4>
-
-    <p>Use an existing inference server with an exact model ID and verified limits. Validate the policy with <code>soulsteads-router --check-config</code> before starting. Configuration validation does not prove inference.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md">Router setup guide <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/COMPATIBILITY.md">Compatibility and limits <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router">Model Router on GitHub <span aria-hidden="true">↗</span></a></div>
-  </article>
-<article class="product-card" data-status="available" id="agent-forge">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">✳</span><span class="badge">EARLY RELEASE</span></div>
-    <h3>Agent Forge</h3><p class="card-description">Run one-off or recurring workflows, inspect step results, and recover carefully after an interruption.</p><p class="fine-print">Linux x86-64 archive available; source builds are also supported.</p>
-    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge#quick-start">Run the first workflow <span aria-hidden="true">↗</span></a></p>
-    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Linux, Rust 1.97 or later, and a C compiler</li><li>An empty, dedicated PostgreSQL database for DBOS</li><li><code>jq</code> for the upstream quick-start example</li></ul>
-<h4>Published capabilities</h4><ul class="feature-list"><li>Runs typed workflows on demand or on a recurring schedule, with explicit time zones.</li><li>Shows runs, step output, failures, and the status of external effects through a local dashboard, CLI, authenticated HTTP, or stdio MCP.</li><li>Deterministic workflows need no model or harness. Configured models, harnesses, and trusted executable plugins are optional.</li></ul>
-<h4>What it owns</h4><ul class="feature-list"><li>Workflow and schedule definitions, run history, and effect admission and receipts</li></ul>
-<h4>What stays separate</h4><ul class="feature-list"><li>Agent identity, issue and claim state, or model routing</li><li>Automatic undo or proof that an external effect happened</li></ul>
-<h4>Current limits</h4><ul class="feature-list"><li>Early release, not a production deployment claim. Listener is loopback only.</li><li>SQLite stores local admission and effect receipts; it is not a substitute for PostgreSQL.</li><li>Verify unknown external outcomes independently before retrying. Do not give untrusted executables access.</li></ul>
-
-    <h4>Run a deterministic workflow</h4>
-
-    <p>Use the upstream quick start to initialize a fresh Forge home and run the sample workflow against a disposable PostgreSQL database. Check the output before adding a schedule, model, or plugin.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge#quick-start">Run the first workflow <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge/blob/main/docs/support.md">Requirements and verification <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge">Agent Forge on GitHub <span aria-hidden="true">↗</span></a></div>
-  </article>
-<article class="product-card" data-status="available" id="agent-skillstore">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">❖</span><span class="badge">EARLY RELEASE</span></div>
-    <h3>Agent Skillstore</h3><p class="card-description">Share reviewed, versioned Agent Skills across projects and harnesses. Preview an update before installing it and recover previous versions offline.</p><p class="fine-print">Python wheel and source distribution are available. Linux tested; macOS qualification pending.</p>
-    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source <span aria-hidden="true">↗</span></a></p>
-    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Python 3.11 or later; use a release package or a source checkout with <code>uv</code> or <code>pip</code></li></ul>
-<h4>Published capabilities</h4><ul class="feature-list"><li>Review an exact skill version and inspect the proposed file changes before installing.</li><li>Protect local edits and roll back or restore skills from local snapshots.</li><li>Use tracking-only mode for private skill backups without a registry.</li></ul>
-<h4>What it owns</h4><ul class="feature-list"><li>Skill distribution and installation records</li></ul>
-<h4>What stays separate</h4><ul class="feature-list"><li>Agent identity, permissions, or sessions</li><li>Execution of installed skills</li></ul>
-<h4>Current limits</h4><ul class="feature-list"><li>The local quickstart needs no harness or model account.</li><li>Installation copies skill files without executing them.</li></ul>
-
-    <h4>Try a local skill registry</h4>
-
-    <p>Follow the disposable quickstart to review, install, and recover a sample skill without changing your harness configuration.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart">Try the local quickstart <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/docs/usage.md#tracking-only-mode">Back up skills without a registry <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore">Agent Skillstore on GitHub <span aria-hidden="true">↗</span></a></div>
-  </article>
-<article class="product-card preview-card" data-status="preview" id="agent-harness">
-    <div class="card-top"><span class="product-icon mint" aria-hidden="true">⌘</span><span class="badge">SOURCE PREVIEW</span></div>
-    <h3>Agent Harness</h3><p class="card-description">Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.</p><p class="fine-print">Source-only prerelease for Linux x86-64. No prebuilt packages.</p>
-    <p class="card-guide"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build Agent Harness from source <span aria-hidden="true">↗</span></a></p>
-    <details class="product-details"><summary>Setup details and limits</summary><h4>Before you start</h4><ul class="feature-list"><li>Linux x86-64, stable Rust/Cargo, a C compiler and linker</li><li>An operator-configured model endpoint</li></ul>
-<h4>Published capabilities</h4><ul class="feature-list"><li>Runs local CLI tasks with explicitly granted tools and approval rules.</li><li>Records the session in a local journal for inspection and recovery.</li></ul>
-<h4>What it owns</h4><ul class="feature-list"><li>The agent turn loop and its local session journal</li></ul>
-<h4>What stays separate</h4><ul class="feature-list"><li>The model endpoint or the other Soulsteads products</li></ul>
-<h4>Current limits</h4><ul class="feature-list"><li>Optional protocols and integrations have separate setup and qualification limits.</li></ul>
-
-    <h4>Build and try the preview</h4>
-
-    <p>Build from the reviewed source, then run a read-only task in a disposable workspace.</p><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build Agent Harness from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#run-a-read-only-task">Run a read-only task <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness">Agent Harness on GitHub <span aria-hidden="true">↗</span></a></div>
-  </article>
-<!-- end-product-cards -->
-</div>
-</section>
 <section class="section wrap" id="stack" aria-labelledby="stack-title">
         <p class="eyebrow">02 / HOW IT FITS</p>
         <h2 id="stack-title">How the tools fit together</h2>
@@ -336,6 +267,7 @@ soulsteads-workboard web</code></pre>
           <img src="assets/agent-connections.svg" width="1600" height="1048" loading="lazy" alt="Your agent harness can connect to Home, Messaging, Workboard, and Model Router. Forge runs workflows separately." />
           <figcaption><a class="text-link" href="assets/agent-connections.svg">Open full-size diagram</a> · <a class="text-link" href="assets/agent-connections-compact.svg">Compact diagram</a></figcaption>
         </figure>
+        <p><a class="text-link" href="assets/lineup-map.svg">Open the lineup diagram</a></p>
         <!-- optional-combination -->
 <div class="optional-combination"><h3>Keep your harness. Run workflows separately.</h3><p>Add tools to your existing agent only when you need them. You can also run Forge without connecting an agent.</p><ul class="feature-list"><li>Prepare the agent: Define the agent once in a home directory and generate native configuration for your harness.</li><li>Reach it from chat: Bridge a supported chat to an independently configured backend. Messaging's <code>acp.agentHome</code> sets a working directory, not an Agent Home import. Do not move existing session bindings as part of a fresh setup.</li><li>Coordinate shared work: Give each agent the Workboard MCP server, CLI, or HTTP API, with its own key, to claim and hand off issues.</li><li>Reach models through one endpoint: Point a compatible client at the router's endpoint, limited to the routes its key allows.</li><li>Run workflows with Forge: Run workflows on demand or on a schedule and inspect each step. The quick start works without a model or harness; harness-backed steps are optional.</li></ul><p>Products have separate installs, databases, and recovery paths. The setup helper prints a plan; it does not install anything.</p><p>Messaging's local agent tools are a bounded exchange between already-attached agents in one bridge process on one machine. They are not a cross-machine agent network, and Soulsteads has no agent network product.</p></div>
 <!-- end-optional-combination -->
@@ -490,13 +422,7 @@ Report what passed and what remains untested.</code></pre>
     <footer class="wrap">
       <div class="footer-top">
         <a class="brand" href="#"
-          ><img
-            class="brand-logo"
-            src="assets/soulsteads-logo.png"
-            width="32"
-            height="36"
-            alt=""
-          />soulsteads<span class="brand-dot">.</span></a
+          >soulsteads<span class="brand-dot">.</span></a
         >
         <p>Fast. Less baggage. No BS.</p>
         <a href="https://github.com/soulsteads/soulsteads"
