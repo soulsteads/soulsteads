@@ -11,6 +11,15 @@ const catalog = JSON.parse(read('data/products.json'));
 const html = read('docs/index.html');
 const readme = read('README.md');
 
+test('expanded website journeys do not grow the README quickstarts', async () => {
+  const { renderReadme } = await import('../scripts/render-lineup.mjs');
+  const markdown = renderReadme(catalog, readme).split('<!-- readme-start-here -->')[1].split('<!-- end-readme-start-here -->')[0];
+  assert.deepEqual([...markdown.matchAll(/^### (.+)$/gm)].map(([, title]) => title), [
+    'Create a local workboard', 'Chat with your agent', 'Run your first Forge workflow', 'Preview a Hermes import',
+  ]);
+  assert.doesNotMatch(markdown, /\*\*First check:\*\*/);
+});
+
 test('Claude and Codex aliases resolve both skills to the canonical files', () => {
   assert.equal(existsSync(new URL('skills', repoUrl)), false, 'no duplicate top-level skills directory');
   for (const alias of ['.claude', '.codex']) {
@@ -124,7 +133,7 @@ test('Messaging working directory is not treated as Home translation or a histor
   assert.match(readme, /working directory, not an Agent Home import/);
 });
 
-test('Start here stories render from shared metadata on the README and website', () => {
+test('all seven Start here stories render on the website', () => {
   const journeys = catalog.journeys;
   assert.ok(Array.isArray(journeys), 'journeys must come from the common lineup metadata');
   assert.deepEqual(journeys.map(({ id }) => id), [
@@ -139,7 +148,6 @@ test('Start here stories render from shared metadata on the README and website',
   assert.equal(journeySection.includes('<pre'), false, 'setup commands stay in component guides');
   assert.doesNotMatch(journeySection, /git clone|pip install/i, 'journey cards must not repeat commands');
   for (const { title } of journeys) {
-    assert.ok(readme.includes(title), `README is missing ${title}`);
     assert.ok(html.includes(title), `website is missing ${title}`);
   }
   const copy = journeys.map(({ title, summary, guides }) => [title, summary, ...guides.map(guide => guide.label)].join('\n')).join('\n');
@@ -156,9 +164,9 @@ test('the README keeps release tags in guide links, not in visible journey label
   const markdown = readme.split('<!-- readme-start-here -->')[1].split('<!-- end-readme-start-here -->')[0];
   const labels = markdown.split('\n').filter(line => /· Tagged source /i.test(line));
   assert.deepEqual(labels, []);
-  for (const journey of catalog.journeys.filter(({ source }) => source === 'tagged')) {
+  for (const journey of catalog.journeys.filter(({ source, readme }) => source === 'tagged' && readme)) {
     const { published: { repo, releaseTag } } = catalog.products.find(({ slug }) => slug === journey.product);
-    for (const { path, label } of journey.guides) {
+    for (const { path, label } of journey.guides.filter(guide => !guide.websiteOnly)) {
       assert.ok(markdown.includes(`[${label}](${catalog.organization}/${repo}/blob/${releaseTag}/${path})`), label);
     }
   }

@@ -57,10 +57,12 @@ test('overview pages leave versions to dedicated product pages and the release c
   const readme = read('README.md');
   for (const journey of catalog.journeys.filter(({ source }) => source === 'tagged')) {
     const { published } = catalog.products.find(({ slug }) => slug === journey.product);
-    for (const { path, websitePath = path } of journey.guides ?? [journey.guide]) {
+    for (const { path, websitePath = path, websiteOnly } of journey.guides ?? [journey.guide]) {
       const repo = `${catalog.organization}/${published.repo}`;
       assert.ok(html.includes(`${repo}/blob/${published.ref}/${websitePath}`), `${journey.id} website guide`);
-      assert.ok(readme.includes(`${repo}/blob/${published.releaseTag}/${path}`), `${journey.id} README release guide`);
+      if (journey.readme && !websiteOnly) {
+        assert.ok(readme.includes(`${repo}/blob/${published.releaseTag}/${path}`), `${journey.id} README release guide`);
+      }
     }
   }
   for (const journey of catalog.journeys.filter(({ source }) => source === 'preview')) {

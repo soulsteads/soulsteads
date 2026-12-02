@@ -24,6 +24,10 @@
       "product": "agent-workboard",
       "source": "tagged",
       "summary": "Start with Workboard and your choice of worker harnesses. Create a local SQLite board before connecting workers; the board itself needs no model or database server.",
+      "readme": {
+        "title": "Create a local workboard",
+        "summary": "Track issues locally with SQLite. No model or database server needed."
+      },
       "related": ["agent-home"],
       "check": "Create a ready issue, confirm one worker can claim it, then have a separate reviewer check the submitted evidence. Use separate worker identities. Workboard does not launch agents.",
       "guides": [{ "path": "README.md#quickstart", "label": "Workboard quickstart" }]
@@ -34,6 +38,10 @@
       "product": "agent-messaging",
       "source": "tagged",
       "summary": "Use Agent Messaging with your existing agent harness. Start with a dedicated bot, one allowlisted sender, and an isolated workspace. Choose a Linux setup guide:",
+      "readme": {
+        "title": "Chat with your agent",
+        "summary": "Keep your existing agent harness. Choose a Linux setup guide:"
+      },
       "check": "Send a harmless prompt from the allowlisted account and confirm the reply. If it does not arrive, check connector logs and test the harness locally before widening access.",
       "guides": [
         { "path": "docs/SETUP.md#telegram", "label": "Telegram setup", "note": "Guided setup on Linux for Claude Code or Codex." },
@@ -47,6 +55,7 @@
       "product": "agent-forge",
       "source": "tagged",
       "summary": "Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.",
+      "readme": { "title": "Run your first Forge workflow" },
       "check": "Verify a manual run first. Enable the example schedule and confirm a scheduled run in the run log. If no run appears, check the worker, schedule enablement, and time zone.",
       "guides": [{ "path": "README.md#quick-start", "label": "Forge quickstart" }]
     },
@@ -57,8 +66,12 @@
       "source": "tagged",
 
       "summary": "Use Agent Home to inspect a Hermes import in read-only mode or preview an OpenClaw workspace import. Copy selected files into a separate Home only after review. This is not a full replacement or a live cutover.",
+      "readme": {
+        "title": "Preview a Hermes import",
+        "summary": "Use Agent Home to inspect a Hermes import in read-only mode. No files in the source are changed."
+      },
       "check": "Verify the new Home before launching anything. Keep the old runtime and data untouched; configure credentials, chats, schedules, and permissions separately.",
-      "guides": [{ "path": "docs/hermes-import.md", "label": "Hermes import guide" }, { "path": "docs/openclaw-import.md", "label": "OpenClaw import guide" }]
+      "guides": [{ "path": "docs/hermes-import.md", "label": "Hermes import guide" }, { "path": "docs/openclaw-import.md", "label": "OpenClaw import guide", "websiteOnly": true }]
     },
     {
       "id": "personal-assistant",

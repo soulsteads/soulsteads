@@ -14,7 +14,6 @@ const state = (p) => p.maturity === 'early' ? 'available' : p.maturity;
 const publicProducts = (data) => data.products.filter((p) => p.published.implementation);
 const productSummary = (p) => p.published.releaseTag ? p.taggedSetup.summary : p.purpose;
 const productPath = (p) => `products/${p.slug}.html`;
-const legacyJourneyAnchor = { 'workboard-sqlite': 'create-a-local-workboard', 'messaging-chat': 'chat-with-your-agent', 'forge-postgres': 'run-your-first-forge-workflow', 'home-hermes-import': 'preview-a-hermes-import' };
 
 function journeyContext(data, journey, { website = false } = {}) {
   const product = data.products.find((p) => p.slug === journey.product);
@@ -32,7 +31,7 @@ function journeyContext(data, journey, { website = false } = {}) {
       if (!related) throw Error(`Journey ${journey.id} references an unknown component: ${slug}`);
       return related;
     }),
-    guides: journey.guides.map(({ path, label, note }) => ({
+    guides: journey.guides.filter(guide => website || !guide.websiteOnly).map(({ path, label, note }) => ({
       href: `${data.organization}/${product.published.repo}/blob/${ref}/${path}`,
       label,
       note,
@@ -62,17 +61,15 @@ function renderStartHereHtml(data) {
 }
 
 function renderStartHereReadme(data) {
-  const cards = data.journeys.map((journey) => {
+  const cards = data.journeys.filter(journey => journey.readme).map((journey) => {
     const { product, guides, sourceLabel } = journeyContext(data, journey);
     return [
-      ...(legacyJourneyAnchor[journey.id] ? [`<a name="${legacyJourneyAnchor[journey.id]}"></a>`, ''] : []),
-      `### ${journey.title}`,
+      `### ${journey.readme.title}`,
       '',
       ...(journey.source === 'preview' ? [`*${product.name} · ${sourceLabel}*`, ''] : []),
-      journey.summary,
+      journey.readme.summary ?? journey.summary,
       '',
       ...guides.map(({ href, label, note }) => `- [${label}](${href})${note ? ` — ${note}` : ''}`),
-      ...(journey.check ? ['', `**First check:** ${journey.check}`] : []),
       '',
     ].join('\n');
   });
