@@ -1,12 +1,14 @@
-<img src="docs/assets/soulsteads-logo.png" alt="Soulsteads logo" width="64" />
+![Soulsteads — Your agents. Your infrastructure. Your rules.](docs/assets/social.png)
 
 # Soulsteads
 
-**Open-source tools for AI agents. Run them on your own machine or server.**
+**Your agents. Your infrastructure. Your rules.**
 
-Keep the coding agent you already use. Talk to it from chat, keep its settings in your own files, or give several agents a shared task board. The tools install separately, so you only need to set up the one you want.
+Soulsteads is modular, open-source infrastructure for AI agents you run yourself. Keep your current harness, store your agent’s identity and instructions in inspectable files, and use a compatible hosted provider or your own inference servers. Start with one component; nothing requires the whole lineup.
 
-**[Browse the tools](#tools-at-a-glance)** · [Try a quickstart](#start-here) · [Find downloads and setup guides](RELEASES.md)
+**[Explore the ecosystem](https://soulsteads.github.io/soulsteads/)** · [Get started](#start-here) · [Downloads and setup guides](RELEASES.md) · [Architecture](docs/ARCHITECTURE.md)
+
+[![Website checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml) [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [Website releases](https://github.com/soulsteads/soulsteads/releases)
 
 Just exploring? [Create a local Workboard](#create-a-local-workboard) without a model or a database server.
 
@@ -25,6 +27,10 @@ Just exploring? [Create a local Workboard](#create-a-local-workboard) without a 
 <a name="released-on-github"></a>
 
 **[See releases and setup guides](RELEASES.md)** for downloads, checksums, and prerequisites.
+
+**[See Workboard in action](https://soulsteads.github.io/soulsteads/#demo)** — a capture of the real application with disposable demo data and reproduction steps.
+
+**Planned, not released:** [Agent Continuity](https://soulsteads.github.io/soulsteads/products/agent-continuity.html) is intended to keep accumulated experience separate from the harness. It is not required by any released component.
 
 ## How the tools fit together
 
@@ -55,31 +61,74 @@ The script verifies the pinned release asset and installs the CLI for your user.
 
 Try one of these tasks with a guide for the matching release.
 
-### Create a local workboard
+<a name="create-a-local-workboard"></a>
 
-Track issues locally with SQLite. No model or database server needed.
+### Coordinate multiple AI agents
+
+Start with Workboard and your choice of worker harnesses. Create a local SQLite board before connecting workers; the board itself needs no model or database server.
 
 - [Workboard quickstart](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#quickstart)
 
-### Chat with your agent
+**First check:** Create a ready issue, confirm one worker can claim it, then have a separate reviewer check the submitted evidence. Use separate worker identities. Workboard does not launch agents.
 
-Keep your existing agent harness. Choose a Linux setup guide:
+<a name="chat-with-your-agent"></a>
+
+### Access a coding agent remotely
+
+Use Agent Messaging with your existing agent harness. Start with a dedicated bot, one allowlisted sender, and an isolated workspace. Choose a Linux setup guide:
 
 - [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/SETUP.md#telegram) — Guided setup on Linux for Claude Code or Codex.
 - [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
 - [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
 
-### Run your first Forge workflow
+**First check:** Send a harmless prompt from the allowlisted account and confirm the reply. If it does not arrive, check connector logs and test the harness locally before widening access.
+
+<a name="run-your-first-forge-workflow"></a>
+
+### Automate recurring tasks
 
 Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.
 
 - [Forge quickstart](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.2.0/README.md#quick-start)
 
-### Preview a Hermes import
+**First check:** Verify a manual run first. Enable the example schedule and confirm a scheduled run in the run log. If no run appears, check the worker, schedule enablement, and time zone.
 
-Use Agent Home to inspect a Hermes import in read-only mode. No files in the source are changed.
+<a name="preview-a-hermes-import"></a>
+
+### Migrate from Hermes or OpenClaw
+
+Use Agent Home to inspect a Hermes import in read-only mode or preview an OpenClaw workspace import. Copy selected files into a separate Home only after review. This is not a full replacement or a live cutover.
 
 - [Hermes import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/docs/hermes-import.md)
+- [OpenClaw import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/docs/openclaw-import.md)
+
+**First check:** Verify the new Home before launching anything. Keep the old runtime and data untouched; configure credentials, chats, schedules, and permissions separately.
+
+### Build a personal AI assistant
+
+Define the assistant’s instructions in Home and use a supported, separately configured harness. Add Messaging for chat only after it works locally.
+
+- [Create and verify an Agent Home](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/README.md#get-started)
+- [Harness adapters and limits](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/docs/runtimes.md)
+
+**First check:** Run Home’s offline verification and preview the launch. Start a fresh session in your chosen harness and check that it loads your instructions. An offline pass does not prove that the harness read them.
+
+### Run local inference infrastructure
+
+Run your model server separately and use Model Router to give compatible clients one endpoint. Add another server only after the first route works.
+
+- [Set up Model Router](https://github.com/soulsteads/soulsteads-model-router/blob/v0.3.0/docs/SETUP.md#prerequisites)
+- [Check client compatibility](https://github.com/soulsteads/soulsteads-model-router/blob/v0.3.0/docs/COMPATIBILITY.md)
+
+**First check:** Confirm the backend is healthy, check which aliases the client key can see, then send one small request. If it fails, verify the client key, model alias, and upstream URL without exposing the listener.
+
+### Manage reusable agent skills
+
+Use Skillstore to review and install a specific skill version in a temporary directory. Add Agent Home only if you want to import the reviewed skill into a tracked agent definition.
+
+- [Try the Skillstore local quickstart](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.2.0/README.md#quickstart)
+
+**First check:** Inspect the diff and installed files. Test rollback before relying on the package. Review tool instructions and scripts independently; a version is not a safety guarantee.
 
 <!-- end-readme-start-here -->
 
@@ -111,4 +160,6 @@ The tools do not share a database. Connecting tools does not create an agent net
 
 <a name="maintain-this-lineup"></a>
 
-[Maintain this lineup](MAINTAIN.md)
+See [how to maintain the catalog and website](MAINTAIN.md). Report product bugs in the relevant repository; use this repository for website, catalog, and onboarding fixes. [Open an issue](https://github.com/soulsteads/soulsteads/issues/new).
+
+*More agents. No BS.*

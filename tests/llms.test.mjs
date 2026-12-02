@@ -44,11 +44,14 @@ test('Agent Home website guides use the same release commit as the catalog', () 
   }
 });
 
-test('the site does not advertise specific tagged releases', () => {
-  const pages = readdirSync(new URL('../docs/', import.meta.url), { recursive: true }).filter(path => path.endsWith('.html'));
+test('overview pages leave versions to dedicated product pages and the release catalog', () => {
+  const pages = readdirSync(new URL('../docs/', import.meta.url)).filter(path => path.endsWith('.html'));
   const version = /(?<![\w.])v?\d+\.\d+\.\d+(?!\w|\.\d)/i;
   for (const name of [...pages, 'llms.txt']) {
-    assert.equal(read(`docs/${name}`).match(version)?.[0], undefined, name);
+    const content = read(`docs/${name}`);
+    // Reproduction links may be pinned; don't market a version in overview copy.
+    const visible = name.endsWith('.html') ? content.replace(/<[^>]*>/g, '') : content;
+    assert.equal(visible.match(version)?.[0], undefined, name);
   }
   const html = read('docs/index.html');
   const readme = read('README.md');

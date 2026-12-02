@@ -4,21 +4,37 @@
   "organization": "https://github.com/soulsteads",
   "siteUrl": "https://soulsteads.github.io/soulsteads/",
   "journeyIntro": "Try one of these tasks with a guide for the matching release.",
+  "planned": {
+    "slug": "agent-continuity",
+    "name": "Agent Continuity",
+    "tagline": "Change your harness. Keep your experience.",
+    "audience": "Operators who want to change compatible harnesses without discarding useful experience.",
+    "summary": "The planned home for accumulated agent experience and learning, independent of the harness that runs the agent.",
+    "scope": [
+      "Normalize lifecycle events and make session history searchable across compatible harnesses.",
+      "Retrieve and assemble context without pretending one harness can resume another’s native session.",
+      "Explore background reflection, memory consolidation, procedural learning, skill improvement proposals, and discovery of recurring workflows.",
+      "Evaluate Hermes session migration separately from importing Agent Home files. Learning should be governed, auditable, and reversible."
+    ]
+  },
   "journeys": [
     {
       "id": "workboard-sqlite",
-      "title": "Create a local workboard",
+      "title": "Coordinate multiple AI agents",
       "product": "agent-workboard",
       "source": "tagged",
-      "summary": "Track issues locally with SQLite. No model or database server needed.",
+      "summary": "Start with Workboard and your choice of worker harnesses. Create a local SQLite board before connecting workers; the board itself needs no model or database server.",
+      "related": ["agent-home"],
+      "check": "Create a ready issue, confirm one worker can claim it, then have a separate reviewer check the submitted evidence. Use separate worker identities. Workboard does not launch agents.",
       "guides": [{ "path": "README.md#quickstart", "label": "Workboard quickstart" }]
     },
     {
       "id": "messaging-chat",
-      "title": "Chat with your agent",
+      "title": "Access a coding agent remotely",
       "product": "agent-messaging",
       "source": "tagged",
-      "summary": "Keep your existing agent harness. Choose a Linux setup guide:",
+      "summary": "Use Agent Messaging with your existing agent harness. Start with a dedicated bot, one allowlisted sender, and an isolated workspace. Choose a Linux setup guide:",
+      "check": "Send a harmless prompt from the allowlisted account and confirm the reply. If it does not arrive, check connector logs and test the harness locally before widening access.",
       "guides": [
         { "path": "docs/SETUP.md#telegram", "label": "Telegram setup", "note": "Guided setup on Linux for Claude Code or Codex." },
         { "path": "docs/MATTERMOST.md", "label": "Mattermost setup", "note": "Manual Linux setup with a dedicated bot." },
@@ -27,20 +43,51 @@
     },
     {
       "id": "forge-postgres",
-      "title": "Run your first Forge workflow",
+      "title": "Automate recurring tasks",
       "product": "agent-forge",
       "source": "tagged",
       "summary": "Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.",
+      "check": "Verify a manual run first. Enable the example schedule and confirm a scheduled run in the run log. If no run appears, check the worker, schedule enablement, and time zone.",
       "guides": [{ "path": "README.md#quick-start", "label": "Forge quickstart" }]
     },
     {
       "id": "home-hermes-import",
-      "title": "Preview a Hermes import",
+      "title": "Migrate from Hermes or OpenClaw",
       "product": "agent-home",
       "source": "tagged",
 
-      "summary": "Use Agent Home to inspect a Hermes import in read-only mode. No files in the source are changed.",
-      "guides": [{ "path": "docs/hermes-import.md", "label": "Hermes import guide" }]
+      "summary": "Use Agent Home to inspect a Hermes import in read-only mode or preview an OpenClaw workspace import. Copy selected files into a separate Home only after review. This is not a full replacement or a live cutover.",
+      "check": "Verify the new Home before launching anything. Keep the old runtime and data untouched; configure credentials, chats, schedules, and permissions separately.",
+      "guides": [{ "path": "docs/hermes-import.md", "label": "Hermes import guide" }, { "path": "docs/openclaw-import.md", "label": "OpenClaw import guide" }]
+    },
+    {
+      "id": "personal-assistant",
+      "title": "Build a personal AI assistant",
+      "product": "agent-home",
+      "source": "tagged",
+      "summary": "Define the assistant’s instructions in Home and use a supported, separately configured harness. Add Messaging for chat only after it works locally.",
+      "related": ["agent-messaging"],
+      "check": "Run Home’s offline verification and preview the launch. Start a fresh session in your chosen harness and check that it loads your instructions. An offline pass does not prove that the harness read them.",
+      "guides": [{ "path": "README.md#get-started", "label": "Create and verify an Agent Home" }, { "path": "docs/runtimes.md", "label": "Harness adapters and limits" }]
+    },
+    {
+      "id": "local-inference",
+      "title": "Run local inference infrastructure",
+      "product": "model-router",
+      "source": "tagged",
+      "summary": "Run your model server separately and use Model Router to give compatible clients one endpoint. Add another server only after the first route works.",
+      "check": "Confirm the backend is healthy, check which aliases the client key can see, then send one small request. If it fails, verify the client key, model alias, and upstream URL without exposing the listener.",
+      "guides": [{ "path": "docs/SETUP.md#prerequisites", "label": "Set up Model Router" }, { "path": "docs/COMPATIBILITY.md", "label": "Check client compatibility" }]
+    },
+    {
+      "id": "reusable-skills",
+      "title": "Manage reusable agent skills",
+      "product": "agent-skillstore",
+      "source": "tagged",
+      "summary": "Use Skillstore to review and install a specific skill version in a temporary directory. Add Agent Home only if you want to import the reviewed skill into a tracked agent definition.",
+      "related": ["agent-home"],
+      "check": "Inspect the diff and installed files. Test rollback before relying on the package. Review tool instructions and scripts independently; a version is not a safety guarantee.",
+      "guides": [{ "path": "README.md#quickstart", "label": "Try the Skillstore local quickstart" }]
     }
   ],
   "lineup": [
@@ -74,7 +121,8 @@
       "icon": "\u2302",
       "tone": "mint",
       "kicker": "THE FOUNDATION",
-      "tagline": "Keep the agent yours.",
+      "tagline": "Define your agent once. Keep its identity when you switch compatible harnesses.",
+      "audience": "Operators who keep their agent across projects or want to evaluate a second harness without recreating its instructions.",
       "need": "Keep my agent\u2019s identity and instructions portable",
       "maturity": "early",
       "maturityDetail": "Python wheel and source distribution are available.",
@@ -168,7 +216,8 @@
       "icon": "\u2194",
       "tone": "blue",
       "kicker": "THE CONNECTION",
-      "tagline": "Your agent in your chat.",
+      "tagline": "Reach your coding agent from the chat apps you already use.",
+      "audience": "People who already have a supported coding agent and want to reach it from another device without making their terminal public.",
       "need": "Talk to my coding agent from chat",
       "maturity": "early",
       "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
@@ -297,7 +346,8 @@
       "icon": "\u25a4",
       "tone": "teal",
       "kicker": "THE SHARED PLAN",
-      "tagline": "Shared work without collisions.",
+      "tagline": "A shared task board for autonomous AI agents.",
+      "audience": "Teams running more than one agent, or a worker and a reviewer that must coordinate without silently overwriting one another’s work.",
       "need": "Give multiple agents one shared issue board",
       "maturity": "early",
       "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
@@ -417,7 +467,8 @@
       "icon": "\u2442",
       "tone": "amber",
       "kicker": "THE MODEL GATEWAY",
-      "tagline": "Predictable access to suitable models.",
+      "tagline": "One API. Multiple inference servers. Capacity-aware routing.",
+      "audience": "Operators with one or more local inference servers who need stable client endpoints and per-client routing limits.",
       "need": "Give compatible clients one endpoint for existing models",
       "maturity": "early",
       "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
@@ -503,7 +554,8 @@
       "icon": "\u2733",
       "tone": "violet",
       "kicker": "THE STANDING WORK",
-      "tagline": "Schedule work. Inspect the result.",
+      "tagline": "Schedule recurring work and inspect what happened at each step.",
+      "audience": "Operators who need more than a cron entry: recorded steps, run and effect status, and a way to inspect failures.",
       "need": "Run recurring workflows and inspect what happened",
       "maturity": "early",
       "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
@@ -583,7 +635,8 @@
       "icon": "\u2756",
       "tone": "slate",
       "kicker": "THE SKILL LIBRARY",
-      "tagline": "Share skills without losing control.",
+      "tagline": "Review and distribute versioned agent skills. Roll back when needed.",
+      "audience": "People maintaining the same skills across agents, repos, or machines who want to inspect and reverse changes.",
       "need": "Review, install, and recover agent skills",
       "maturity": "early",
       "maturityDetail": "Python wheel and source packages. Tested on Linux; not yet verified on macOS.",
@@ -660,6 +713,8 @@
     {
       "slug": "agent-harness",
       "name": "Agent Harness",
+      "tagline": "A lightweight, inspectable AI agent runtime built in Rust.",
+      "audience": "Early adopters who want to inspect a local agent session and choose which tools the runtime can use.",
       "icon": "⌘",
       "need": "Run a local agent session with your own model endpoint",
       "maturity": "preview",

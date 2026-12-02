@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Model Router | Soulsteads</title>
+  <meta name="description" content="Give compatible apps one address for the model servers you already run." />
+  <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/model-router.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Model Router | Soulsteads" />
+  <meta property="og:description" content="Give compatible apps one address for the model servers you already run." />
+  <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/model-router.html" />
+  <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social/model-router.png" />
+  <meta property="og:image:alt" content="Model Router — Early release" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="wrap product-page">
+    <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">Ecosystem</a></nav>
+    <header id="model-router" class="product-intro">
+      <p class="product-status"><span class="badge">Early release</span></p>
+      <h1 id="product-title">Model Router</h1>
+      <p class="product-tagline">One API. Multiple inference servers. Capacity-aware routing.</p>
+      <p>Give compatible apps one address for the model servers you already run.</p>
+      <p>Linux x86-64 archive available; source builds are also supported.</p>
+      <p><a class="button primary" href="https://github.com/soulsteads/soulsteads-model-router/blob/v0.3.0/docs/SETUP.md#prerequisites">Get started</a></p><p><a href="https://github.com/soulsteads/soulsteads-model-router">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.3.0">Release v0.3.0</a></p>
+    </header>
+    <section><h2>Who it’s for</h2><p>Operators with one or more local inference servers who need stable client endpoints and per-client routing limits.</p></section>
+    <section><h2>What it does</h2><ul class="feature-list"><li>Puts stable model aliases in front of your own inference servers, and restricts each client key to the aliases and routes it needs.</li><li>Checks declared capabilities and available capacity before choosing a backend, with bounded retries before any response is exposed.</li><li>Opt-in routing policies (rules or a local decision model) choose among explicitly authorized local, Codex, and Copilot aliases.</li><li>Shows health, admission, and request timing without logging prompt text by default.</li></ul></section>
+    <section><h2>Before you start</h2><ul class="feature-list"><li>A Linux/Unix host with Rust/Cargo and a C toolchain</li><li>A running local OpenAI-compatible inference server whose exact model ID and tested limits you know</li><li>An assigned Tailnet IPv4 address in default mode, or explicit loopback mode for same-host clients. LAN and wildcard binds are rejected; port <code>4001</code> is reserved.</li><li>Python 3 for the setup guide's configuration and request examples</li></ul><p><a href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md">Router setup guide</a> · <a href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/COMPATIBILITY.md">Compatibility and limits</a></p></section>
+
+    <section><h2>How it fits</h2><ul class="feature-list"><li>Request admission and placement across authorized routes</li><li>Client keys and what each key may reach</li><li>Shared capacity limits for the backends it fronts</li></ul><h3>What stays separate</h3><ul class="feature-list"><li>The router does not host models or load them: bring an existing inference server</li><li>Task planning</li><li>Provider subscriptions or cloud accounts</li></ul></section>
+    <section><h2>Current limits</h2><ul class="feature-list"><li>Not a universal OpenAI drop-in. It exposes an OpenAI-compatible subset, and support depends on your exact backend and the capabilities you declare.</li><li>Serves HTTP without built-in TLS. Keep it on a protected network and do not expose it directly to the internet.</li><li>A routing policy never grants permission: cloud routes need explicit grants on the client key.</li><li>Optional passthrough mode bypasses managed capacity and safety checks. Leave it off unless you accept that different contract.</li></ul></section>
+    <section><h2>Explore the ecosystem</h2><ul><li><a href="agent-home.html">Agent Home</a> — Keep your agent’s instructions, skills, and settings in files you control.</li><li><a href="agent-messaging.html">Agent Messaging</a> — Talk to your existing coding agent from a supported chat app or your browser.</li><li><a href="agent-workboard.html">Agent Workboard</a> — Give your agents one board to claim tasks and track progress.</li><li><a href="agent-forge.html">Agent Forge</a> — Schedule workflows and see what happened at each step.</li><li><a href="agent-skillstore.html">Agent Skillstore</a> — Review, install, and roll back versions of agent skills.</li><li><a href="agent-harness.html">Agent Harness</a> — Connect a model, choose its tools, and resume sessions from a local log.</li></ul></section>
+  </main>
+  <footer class="wrap"><p><a href="../#start-here">Find a setup guide</a> · <a href="../">Soulsteads home</a></p></footer>
+</body>
+</html>

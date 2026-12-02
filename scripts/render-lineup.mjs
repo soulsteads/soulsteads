@@ -1,7 +1,8 @@
 // Maintainer-only generation. README and docs are committed; no runtime build.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
+import { renderProductPages } from './product-pages.mjs';
 
 const root = new URL('../', import.meta.url);
 const escape = (x) => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -12,6 +13,8 @@ const links = (items) => items.map(link).join(' · ');
 const state = (p) => p.maturity === 'early' ? 'available' : p.maturity;
 const publicProducts = (data) => data.products.filter((p) => p.published.implementation);
 const productSummary = (p) => p.published.releaseTag ? p.taggedSetup.summary : p.purpose;
+const productPath = (p) => `products/${p.slug}.html`;
+const legacyJourneyAnchor = { 'workboard-sqlite': 'create-a-local-workboard', 'messaging-chat': 'chat-with-your-agent', 'forge-postgres': 'run-your-first-forge-workflow', 'home-hermes-import': 'preview-a-hermes-import' };
 
 function journeyContext(data, journey, { website = false } = {}) {
   const product = data.products.find((p) => p.slug === journey.product);
@@ -24,6 +27,11 @@ function journeyContext(data, journey, { website = false } = {}) {
   }
   return {
     product,
+    related: (journey.related ?? []).map(slug => {
+      const related = publicProducts(data).find(p => p.slug === slug);
+      if (!related) throw Error(`Journey ${journey.id} references an unknown component: ${slug}`);
+      return related;
+    }),
     guides: journey.guides.map(({ path, label, note }) => ({
       href: `${data.organization}/${product.published.repo}/blob/${ref}/${path}`,
       label,
@@ -35,18 +43,19 @@ function journeyContext(data, journey, { website = false } = {}) {
 
 function renderStartHereHtml(data) {
   const cards = data.journeys.map((journey) => {
-    const { product, guides, sourceLabel } = journeyContext(data, journey, { website: true });
+    const { product, guides, related, sourceLabel } = journeyContext(data, journey, { website: true });
     return `<article class="start-here-card" data-journey="${escape(journey.id)}" data-source="${escape(journey.source)}">
       <h3>${escape(journey.title)}</h3>
-      <p class="journey-source">${escape(product.name)} · ${escape(sourceLabel)}</p>
+      <p class="journey-source"><a href="${escape(productPath(product))}">${escape(product.name)}</a>${related.map(p => ` · <a href="${escape(productPath(p))}">${escape(p.name)} (optional)</a>`).join('')} · ${escape(sourceLabel)}</p>
       <p>${prose(journey.summary)}</p>
       <ul class="journey-guides">${guides.map(guide => `<li>${link(guide)}${guide.note ? `<div>${prose(guide.note)}</div>` : ''}</li>`).join('')}</ul>
+      ${journey.check ? `<p><strong>First check:</strong> ${prose(journey.check)}</p>` : ''}
     </article>`;
   }).join('\n');
   return `<section class="section wrap start-here-section" id="start-here" aria-labelledby="start-here-title">
     <div class="section-heading">
-      <h2 id="start-here-title">Try a quickstart</h2>
-      <p>New to Soulsteads? Try Workboard without setting up a model or database server. For downloads and guides that match each release, see the <a href="${escape(data.organization)}/soulsteads/blob/main/RELEASES.md">release catalog</a>.</p>
+      <h2 id="start-here-title">What do you want to do?</h2>
+      <p>Choose a task to find the components, setup guides, and a first check. Just exploring? Try Workboard without a model or database server. See the <a href="${escape(data.organization)}/soulsteads/blob/main/RELEASES.md">release catalog</a> for version-matched downloads.</p>
     </div>
     <div class="start-here-grid">${cards}</div>
   </section>`;
@@ -56,12 +65,14 @@ function renderStartHereReadme(data) {
   const cards = data.journeys.map((journey) => {
     const { product, guides, sourceLabel } = journeyContext(data, journey);
     return [
+      ...(legacyJourneyAnchor[journey.id] ? [`<a name="${legacyJourneyAnchor[journey.id]}"></a>`, ''] : []),
       `### ${journey.title}`,
       '',
       ...(journey.source === 'preview' ? [`*${product.name} · ${sourceLabel}*`, ''] : []),
       journey.summary,
       '',
       ...guides.map(({ href, label, note }) => `- [${label}](${href})${note ? ` — ${note}` : ''}`),
+      ...(journey.check ? ['', `**First check:** ${journey.check}`] : []),
       '',
     ].join('\n');
   });
@@ -105,7 +116,7 @@ ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${pr
     <p class="product-status"><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span> <span>${prose(p.maturityDetail)}</span></p>
 ${releaseGuide ? `    <p class="card-guide">${link(releaseGuide)}</p>` : ''}
     <details class="product-details"><summary>${p.journey ? 'Setup details and limits' : 'Direction and availability'}</summary>${details}</details>
-${p.links.length ? `    <div class="card-bottom">${links(p.links)}</div>` : ''}
+    <div class="card-bottom"><a class="text-link" href="${escape(productPath(p))}">Explore ${escape(p.name)}</a>${p.links.length ? ` · ${links(p.links)}` : ''}</div>
   </article>`;
 }
 
@@ -113,6 +124,7 @@ export function renderLineup(data, html) {
   const available = publicProducts(data);
   html = block(html, 'start-here', renderStartHereHtml(data));
   html = block(html, 'product-cards', available.map((p) => card(data, p)).join('\n'));
+  html = block(html, 'planned-component', `<aside class="planned-component" aria-label="Planned component"><strong>Planned · not released:</strong> <a href="${escape(productPath(data.planned))}">${escape(data.planned.name)}</a>. ${prose(data.planned.summary)}</aside>`);
   const buttons = [['all', 'All products'], ['available', 'Early releases'], ['preview', 'Source previews']]
     .map(([filter, label]) => {
       const count = available.filter((p) => filter === 'all' || state(p) === filter).length;
@@ -241,6 +253,19 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         process.exitCode = 1;
       }
     } else if (updated !== current) {
+      writeFileSync(file, updated);
+    }
+  }
+  for (const [path, updated] of Object.entries(renderProductPages(data))) {
+    const file = new URL(`docs/${path}`, root);
+    if (process.argv.includes('--check')) {
+      const current = readFileSync(file, { encoding: 'utf8', flag: 'r' });
+      if (updated !== current) {
+        console.error(`docs/${path} is out of date; run node scripts/render-lineup.mjs`);
+        process.exitCode = 1;
+      }
+    } else {
+      mkdirSync(dirname(fileURLToPath(file)), { recursive: true });
       writeFileSync(file, updated);
     }
   }

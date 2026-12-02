@@ -64,7 +64,7 @@ test("local resources and anchor targets exist", () => {
 });
 test("no third-party runtime requests or tracking", () => {
   assert.ok(!html.match(/<script[^>]+src="https?:/));
-  assert.ok(!html.match(/<link[^>]+href="https?:/));
+  assert.ok(!html.match(/<link(?![^>]*rel="canonical")[^>]+href="https?:/));
   const js = readFileSync(resolve(root, "docs/assets/site.js"), "utf8");
   assert.ok(!js.match(/\b(fetch|localStorage|document\.cookie|eval)\s*[.(]/));
   assert.ok(!js.includes("innerHTML"));

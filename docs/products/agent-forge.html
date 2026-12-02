@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Agent Forge | Soulsteads</title>
+  <meta name="description" content="Schedule workflows and see what happened at each step." />
+  <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/agent-forge.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agent Forge | Soulsteads" />
+  <meta property="og:description" content="Schedule workflows and see what happened at each step." />
+  <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/agent-forge.html" />
+  <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social/agent-forge.png" />
+  <meta property="og:image:alt" content="Agent Forge — Early release" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="wrap product-page">
+    <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">Ecosystem</a></nav>
+    <header id="agent-forge" class="product-intro">
+      <p class="product-status"><span class="badge">Early release</span></p>
+      <h1 id="product-title">Agent Forge</h1>
+      <p class="product-tagline">Schedule recurring work and inspect what happened at each step.</p>
+      <p>Schedule workflows and see what happened at each step.</p>
+      <p>Linux x86-64 archive available; source builds are also supported.</p>
+      <p><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.2.0/README.md#quick-start">Get started</a></p><p><a href="https://github.com/soulsteads/soulsteads-agent-forge">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.2.0">Release v0.2.0</a></p>
+    </header>
+    <section><h2>Who it’s for</h2><p>Operators who need more than a cron entry: recorded steps, run and effect status, and a way to inspect failures.</p></section>
+    <section><h2>What it does</h2><ul class="feature-list"><li>Runs typed workflows on demand or on a recurring schedule, with explicit time zones.</li><li>Shows runs, step output, failures, and the status of external effects through a local dashboard, CLI, authenticated HTTP, or stdio MCP.</li><li>Deterministic workflows need no model or harness. Configured models, harnesses, and trusted executable plugins are optional.</li></ul></section>
+    <section><h2>Before you start</h2><ul class="feature-list"><li>Linux, Rust 1.97 or later, and a C compiler</li><li>An empty, dedicated PostgreSQL database for DBOS</li><li><code>jq</code> for the upstream quick-start example</li></ul><p><a href="https://github.com/soulsteads/soulsteads-agent-forge#quick-start">Run the first workflow</a> · <a href="https://github.com/soulsteads/soulsteads-agent-forge/blob/main/docs/support.md">Requirements and verification</a></p></section>
+
+    <section><h2>How it fits</h2><ul class="feature-list"><li>Workflow and schedule definitions, run history, and effect admission and receipts</li></ul><h3>What stays separate</h3><ul class="feature-list"><li>Agent identity, issue and claim state, or model routing</li><li>Automatic undo or proof that an external effect happened</li></ul></section>
+    <section><h2>Current limits</h2><ul class="feature-list"><li>Early release, not a production deployment claim. Listener is loopback only.</li><li>SQLite stores local admission and effect receipts; it is not a substitute for PostgreSQL.</li><li>Verify unknown external outcomes independently before retrying. Do not give untrusted executables access.</li></ul></section>
+    <section><h2>Explore the ecosystem</h2><ul><li><a href="agent-home.html">Agent Home</a> — Keep your agent’s instructions, skills, and settings in files you control.</li><li><a href="agent-messaging.html">Agent Messaging</a> — Talk to your existing coding agent from a supported chat app or your browser.</li><li><a href="agent-workboard.html">Agent Workboard</a> — Give your agents one board to claim tasks and track progress.</li><li><a href="model-router.html">Model Router</a> — Give compatible apps one address for the model servers you already run.</li><li><a href="agent-skillstore.html">Agent Skillstore</a> — Review, install, and roll back versions of agent skills.</li><li><a href="agent-harness.html">Agent Harness</a> — Connect a model, choose its tools, and resume sessions from a local log.</li></ul></section>
+  </main>
+  <footer class="wrap"><p><a href="../#start-here">Find a setup guide</a> · <a href="../">Soulsteads home</a></p></footer>
+</body>
+</html>

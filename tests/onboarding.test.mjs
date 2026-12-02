@@ -128,9 +128,9 @@ test('Start here stories render from shared metadata on the README and website',
   const journeys = catalog.journeys;
   assert.ok(Array.isArray(journeys), 'journeys must come from the common lineup metadata');
   assert.deepEqual(journeys.map(({ id }) => id), [
-    'workboard-sqlite', 'messaging-chat', 'forge-postgres', 'home-hermes-import',
+    'workboard-sqlite', 'messaging-chat', 'forge-postgres', 'home-hermes-import', 'personal-assistant', 'local-inference', 'reusable-skills',
   ]);
-  assert.deepEqual(journeys.map(({ source }) => source), ['tagged', 'tagged', 'tagged', 'tagged']);
+  assert.ok(journeys.every(({ source, check }) => source === 'tagged' && check));
   assert.ok(html.indexOf('id="lineup-title"') < html.indexOf('id="start-here"'));
   const sectionStart = html.indexOf('id="start-here"');
   const sectionClose = html.indexOf('</section>', sectionStart);
