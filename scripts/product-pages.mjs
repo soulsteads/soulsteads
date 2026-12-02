@@ -6,6 +6,24 @@ const link = (href, label) => `<a href="${escape(href)}">${escape(label)}</a>`;
 const section = (name, body) => `<section><h2>${name}</h2>${body}</section>`;
 const summary = (product) => product.taggedSetup?.summary ?? product.purpose;
 
+const demos = {
+  'agent-home': ['agent-home-change-the-default-harness-keep-the-same-identity', 'home', 'One Home prepares native files and launch previews for OpenCode and Codex. Neither harness is launched.'],
+  'agent-messaging': ['agent-messaging-send-a-telegram-request', null, 'The guide covers a dedicated test bot and a supported coding agent. This is setup guidance, not a live recording.'],
+  'agent-workboard': ['agent-workboard-claim-submit-review-close', 'workboard', 'Two scripted workers claim and submit separate tasks on the real board. A separate reviewer checks their results.'],
+  'model-router': ['model-router-route-two-requests-through-one-alias', 'router', 'The router handles two overlapping requests under one alias. The two endpoints are scripted fixtures, not loaded models.'],
+  'agent-forge': ['agent-forge-check-a-real-scheduled-workflow', 'forge', 'A real UTC schedule runs the release-readiness workflow against disposable PostgreSQL. No model or plugin runs.'],
+  'agent-skillstore': ['agent-skillstore-approve-preview-install-restore', 'skillstore', 'Review and install a sample skill, then restore it without access to the registry. The skill is not executed.'],
+  'agent-harness': ['agent-harness-read-a-file-and-write-a-session-journal', 'harness', 'The tagged runtime reads a file and writes a journal. The model endpoint is scripted.'],
+};
+
+function renderDemo(data, slug) {
+  const demo = demos[slug];
+  if (!demo) return '';
+  const [anchor, recording, note] = demo;
+  const base = `${data.organization}/soulsteads/blob/main/examples/adoption/`;
+  return section('Try it with disposable data', `<p>${escape(note)}</p><p>${link(`${base}README.md#${anchor}`, 'Reproduction guide')}${recording ? ` · ${link(`${base}recordings/${recording}.cast`, 'Terminal recording (.cast)')}` : ''}</p>`);
+}
+
 function renderPage(data, p, products, planned = false) {
   const url = new URL(`products/${p.slug}.html`, data.siteUrl).href;
   const repo = planned ? null : `${data.organization}/${p.published.repo}`;
@@ -53,7 +71,7 @@ function renderPage(data, p, products, planned = false) {
     ${section('Who it’s for', `<p>${escape(p.audience ?? p.purpose)}</p>`)}
     ${distinct}
     ${!planned ? section('Before you start', `${list(p.prerequisites)}<p>${(p.journey?.guides ?? []).map(guide => link(guide.href, guide.label)).join(' · ')}</p>`) : ''}
-    ${p.slug === 'agent-workboard' ? section('See the real dashboard', '<p><a href="../#demo">View the capture and reproduction guide</a>. The data is disposable; the dashboard is the real application.</p>') : ''}
+    ${p.slug === 'agent-workboard' ? section('See the real dashboard', '<p><a href="../#demo">View the capture and reproduction guide</a>. The data is disposable; the dashboard is the real application.</p>') : ''}${!planned ? `\n    ${renderDemo(data, p.slug)}` : ''}
     ${section('How it fits', fit)}
     ${section('Current limits', planned ? '<p>There is no public release, no verified compatibility matrix, and no claim of Hermes or OpenClaw replacement.</p>' : list(p.limits))}
     ${section('Explore the ecosystem', `<ul>${products.filter(other => other !== p).map(other => `<li>${link(`${other.slug}.html`, other.name)} — ${escape(summary(other))}</li>`).join('')}</ul>`)}

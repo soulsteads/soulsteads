@@ -67,3 +67,24 @@ test('planned Continuity is discoverable without looking installable', () => {
   assert.ok(sitemap.includes(`<loc>${data.siteUrl}${route}</loc>`));
   assert.doesNotMatch(read('install.sh'), /^continuity\|/m);
 });
+
+test('product pages link to scoped recordings or label the unrecorded Telegram path', () => {
+  for (const product of data.products.filter(p => p.published.implementation)) {
+    const page = read(`docs/products/${product.slug}.html`);
+    assert.match(page, /<h2>Try it with disposable data<\/h2>/, product.slug);
+    assert.ok(page.includes(`examples/adoption/README.md#${product.slug}-`), product.slug);
+    if (product.slug === 'agent-messaging') {
+      assert.match(page, /not a live recording/);
+      assert.doesNotMatch(page, /\/recordings\//);
+    } else {
+      assert.match(page, /\/recordings\/[a-z]+\.cast/);
+    }
+  }
+  assert.doesNotMatch(read('docs/products/agent-continuity.html'), /Try it with disposable data/);
+});
+
+test('the Workboard capture leads to the recorded coordination run', () => {
+  const demo = home.match(/<section id="demo"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(demo, /examples\/adoption\/README\.md#agent-workboard-claim-submit-review-close/);
+  assert.match(demo, /scripted workers/);
+});
