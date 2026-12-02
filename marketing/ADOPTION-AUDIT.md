@@ -17,7 +17,7 @@ The public GitHub namespace is a user profile. Its same-name repository is the p
 ## Delivery order
 
 1. **P0 — website and first run.** Ownership-first message, seven task routes, tagged setup links, and a real dashboard capture. Keep release and install mechanics unchanged. Six runnable examples exercise released components or tagged preview source with disposable state. The live Telegram proof needs a dedicated test bot and account; keep it separate from production.
-2. **P1 — discovery.** Standalone product pages and previews, a comparison and migration guide, a public roadmap, and focused README PRs. Land the [demo guide](../examples/adoption/README.md) before merging product READMEs that link to it. Website Open Graph images and GitHub repository Settings previews are separate; don't report an upload until the repository preview reads back correctly.
+2. **P1 — discovery.** Standalone product pages and previews, a comparison and migration guide, a public roadmap, and factual README corrections. Land the [demo guide](../examples/adoption/README.md) before the website changes that link to it. Website Open Graph images and GitHub repository Settings previews are separate; don't report an upload until the repository preview reads back correctly.
 3. **P2 — launch.** Use the [launch kit](LAUNCH.md) when its demo gates pass. Keep aggregate baseline metrics private. Use observed deployment friction to decide whether to add a unified setup entry point; do not require one to install components independently.
 
 Continuity has no verified public implementation or release in this audit. Its website treatment is planned only and does not supersede its separate technical plan.

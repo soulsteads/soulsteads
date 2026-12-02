@@ -109,14 +109,6 @@ Both skills live in `.agents/skills/`. In a Git checkout with symlinks enabled, 
 
 The tools do not share a database. Connecting tools does not create an agent network. Home and Messaging do not sandbox an agent. Keep credentials out of tracked files, and review each tool’s access limits before connecting it to a network or chat account.
 
-## Guides and roadmap
-
-- [Try the reproducible demos](examples/adoption/README.md) with disposable state.
-- [Compare alternatives](docs/COMPARE.md) and [rehearse a migration](docs/MIGRATE.md) without replacing your existing setup.
-- [Read the public roadmap](docs/ROADMAP.md) for what is released, experimental, or planned.
-
-Maintainers: see the [adoption audit](marketing/ADOPTION-AUDIT.md) and [community launch kit](marketing/LAUNCH.md).
-
 <a name="maintain-this-lineup"></a>
 
 [Maintain this lineup](MAINTAIN.md)
