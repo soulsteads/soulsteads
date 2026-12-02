@@ -4,11 +4,13 @@
 
 **Open-source tools for AI agents. Run them on your own machine or server.**
 
-Keep the coding agent you already use. Talk to it from chat, keep its settings in your own files, or give several agents a shared task board. The tools install separately, so you only need to set up the one you want.
+Keep the coding agent you already use. Talk to it from chat, keep its settings in your own files, or give several agents a shared task board.
 
-**[Browse the tools](#tools-at-a-glance)** · [Try a quickstart](#start-here) · [Find downloads and setup guides](RELEASES.md)
+<a name="released-on-github"></a>
 
-Just exploring? [Create a local Workboard](#create-a-local-workboard) without a model or a database server.
+Start with **[releases and setup guides](RELEASES.md)** for downloads, checksums, prerequisites, and the guide that matches each release.
+
+Each product installs and runs independently: there is no required Soulsteads control plane, shared database, or all-in-one installation.
 
 ## Tools at a glance
 
@@ -22,33 +24,13 @@ Just exploring? [Create a local Workboard](#create-a-local-workboard) without a 
 - **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Connect a model, choose its tools, and resume sessions from a local log.
 <!-- end-readme-lineup -->
 
-<a name="released-on-github"></a>
-
-**[See releases and setup guides](RELEASES.md)** for downloads, checksums, and prerequisites.
-
 ## How the tools fit together
 
 [![The agent can connect to Home, Messaging, Workboard, and Model Router. Forge runs workflows separately.](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
 
-[Compact diagram](docs/assets/agent-connections-compact.svg) · [Lineup diagram](docs/assets/lineup-map.svg) · [Browse the website](https://soulsteads.github.io/soulsteads/)
+[Compact diagram](docs/assets/agent-connections-compact.svg) · [Lineup diagram](docs/assets/lineup-map.svg) · [Architecture and connection details](docs/ARCHITECTURE.md)
 
-For example, you can talk to a supported coding agent through **Messaging** while that agent uses **Workboard** to claim and update issues. Workboard tracks the work; the agent does it. The agent still owns its sessions and permissions, and neither tool requires the other.
-
-**Home** prepares the agent’s configuration, and **Model Router** gives compatible clients one endpoint for model servers you already run. **Skillstore** can manage skills without Home. **Forge** runs workflows separately; its quickstart needs no agent or model.
-
-Messaging’s `acp.agentHome` sets a working directory, not an Agent Home import. See the [connection guide](.agents/skills/soulsteads-connect/SKILL.md) for supported combinations.
-
-## Install a tool
-
-From a checkout of this repository, choose one product:
-
-```bash
-bash install.sh --list
-bash install.sh --dry-run workboard
-bash install.sh workboard
-```
-
-The script verifies the pinned release asset and installs the CLI for your user. It doesn't configure or start anything. See the [installer requirements and removal instructions](RELEASES.md#bash-installer), then follow the setup guide for your tool.
+Messaging’s `acp.agentHome` sets a working directory, not an Agent Home import. Connections are optional; for a walkthrough of standalone setup, the setup planner, and connections you choose to configure, see the [getting-started guide](docs/GETTING_STARTED.md).
 
 <!-- readme-start-here -->
 ## Start here
@@ -83,31 +65,15 @@ Use Agent Home to inspect a Hermes import in read-only mode. No files in the sou
 
 <!-- end-readme-start-here -->
 
-## Print a setup plan
+<a name="install-a-tool"></a><a name="print-a-setup-plan"></a><a name="set-up-with-an-agent"></a>
 
-Use Node.js 24 or later to print a plan for one tool. No Node.js? Follow the [tagged setup guides](RELEASES.md).
+## Continue with one tool
 
-```sh
-git clone https://github.com/soulsteads/soulsteads.git
-cd soulsteads
-node scripts/setup.mjs
-node scripts/setup.mjs agent-workboard
-```
+- [Detailed setup walkthrough](docs/GETTING_STARTED.md) — choose, plan, install, or connect a tool.
+- [**soulsteads-setup**](.agents/skills/soulsteads-setup/SKILL.md) — select and prepare one public tool.
+- [**soulsteads-connect**](.agents/skills/soulsteads-connect/SKILL.md) — connect tools that already work independently.
 
-With no argument, the script lists the tools. With a tool name, it prints requirements, release downloads, and the matching guide. It works offline and does not install anything, write configuration, or start services. Verify the checksum before installing a download.
-
-## Set up with an agent
-
-| Skill | Use it to |
-| --- | --- |
-| [**soulsteads-setup**](.agents/skills/soulsteads-setup/SKILL.md) | Select one public tool, check the reviewed source and prerequisites, prepare it, and distinguish local checks from live success. |
-| [**soulsteads-connect**](.agents/skills/soulsteads-connect/SKILL.md) | Connect tools that already work independently, using their documented interfaces and keeping each change reversible. |
-
-Both skills live in `.agents/skills/`. In a Git checkout with symlinks enabled, `.claude` and `.codex` point to `.agents`, so the aliases use the same files. Review the skill first, then ask your agent to read it from the checkout or copy it to your agent’s documented skills location.
-
-> Help me set up one Soulsteads tool. Read `.agents/skills/soulsteads-setup/SKILL.md` from `soulsteads/soulsteads` and ask which tool I want. Show me the plan before making changes. Keep credentials out of chat and Git. Ask before starting services or making live requests, and report what was actually verified.
-
-The tools do not share a database. Connecting tools does not create an agent network. Home and Messaging do not sandbox an agent. Keep credentials out of tracked files, and review each tool’s access limits before connecting it to a network or chat account.
+The tools do not share a database. Connecting them does not create an agent network. Keep credentials out of tracked files and review each tool’s access limits before connecting it to a network or chat account.
 
 <a name="maintain-this-lineup"></a>
 
