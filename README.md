@@ -6,7 +6,7 @@
 
 Keep the coding agent you already use. Talk to it from chat, keep its settings in your own files, or give several agents a shared task board. The tools install separately, so you only need to set up the one you want.
 
-**[Browse the tools](#tools-at-a-glance)** · [Try a quickstart](#start-here) · [Find downloads and setup guides](RELEASES.md)
+**[Install a tool](#install-a-tool)** · [Browse the tools](#tools-at-a-glance) · [Try a quickstart](#start-here) · [Find downloads and setup guides](RELEASES.md)
 
 Just exploring? [Create a local Workboard](#create-a-local-workboard) without a model or a database server.
 
@@ -40,15 +40,22 @@ Messaging’s `acp.agentHome` sets a working directory, not an Agent Home import
 
 ## Install a tool
 
-From a checkout of this repository, choose one product:
+[Download `install.sh`](https://github.com/soulsteads/soulsteads/raw/main/install.sh) from the `main` branch. No clone needed. You can also download it from your terminal:
 
 ```bash
-bash install.sh --list
-bash install.sh --dry-run workboard
-bash install.sh workboard
+curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh
 ```
 
-The script verifies the pinned release asset and installs the CLI for your user. It doesn't configure or start anything. See the [installer requirements and removal instructions](RELEASES.md#bash-installer), then follow the setup guide for your tool.
+After the download succeeds, review the script, then list the available tools and preview a Workboard install:
+
+```bash
+bash soulsteads-install.sh --list
+bash soulsteads-install.sh --dry-run workboard
+```
+
+If the preview looks right, run `bash soulsteads-install.sh workboard` as your normal user, without `sudo`. For a different tool, replace `workboard` in both commands with its name from `--list`.
+
+The script verifies the pinned release asset and installs one CLI. It doesn't configure accounts or start services. See the [installer requirements and removal instructions](RELEASES.md#bash-installer), then follow the setup guide printed by the installer.
 
 <!-- readme-start-here -->
 ## Start here
