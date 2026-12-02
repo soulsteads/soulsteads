@@ -28,7 +28,7 @@ Use the released `soulsteads-workboard` v0.3.0 executable and Python 3.11+:
 python3 examples/adoption/workboard.py /path/to/soulsteads-workboard
 ```
 
-Two concurrent scripted workers claim two distinct SQLite tasks, count words, and submit real text artifacts. A separate reviewer checks the files and closes both issues. Read-back verifies the persisted review and `done` state. The workers are scripts, not model-backed agents. To connect actual workers, follow the [tagged guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#connect-your-agents) to give each its own identity and scoped key. A missing claim means no eligible work; check readiness, dependencies, and leases first. Reproduce the [real board dashboard capture](https://github.com/soulsteads/soulsteads-agent-workboard/tree/v0.3.0/docs/screenshots) separately with disposable seed data.
+Two concurrent scripted workers claim two distinct SQLite tasks, count words, and submit real text artifacts. A separate reviewer checks the files and closes both issues. Read-back verifies the persisted review and `done` state. The workers are scripts, not model-backed agents. To connect actual workers, follow the [tagged guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#connect-your-agents) to give each worker its own identity and revocable key. Keys identify members of a trusted board; they do not restrict access to individual projects. If no claim is returned, check readiness, dependencies, and leases first. Reproduce the [real board dashboard capture](https://github.com/soulsteads/soulsteads-agent-workboard/tree/v0.3.0/docs/screenshots) separately with disposable seed data.
 
 ## Model Router: route two requests through one alias
 
