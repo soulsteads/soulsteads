@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#f5f7fb" />
     <meta
       name="description"
-      content="Open-source tools for AI agents. Chat with a coding agent, share a task board, or schedule workflows on your own machine or server."
+      content="Modular, open-source infrastructure for AI agents you run yourself. Keep your harness, choose compatible models and providers, and add only the tools you need."
     />
     <meta
       property="og:title"
-      content="Soulsteads — Open-source tools for AI agents"
+      content="Soulsteads — Your agents. Your infrastructure. Your rules."
     />
     <meta
       property="og:description"
-      content="Open-source tools for AI agents. Run them yourself and start with the one you need."
+      content="Self-hosted AI agent infrastructure. Keep your harness, own your agent definition, and add only the tools you need."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -26,8 +26,10 @@
       content="https://soulsteads.github.io/soulsteads/assets/social.png"
     />
     <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64" />
+    <meta property="og:image:alt" content="Soulsteads. Your agents. Your infrastructure. Your rules." />
+    <link rel="canonical" href="https://soulsteads.github.io/soulsteads/" />
     <link rel="stylesheet" href="assets/style.css" />
-    <title>Soulsteads — Open-source tools for AI agents</title>
+    <title>Soulsteads — Self-hosted infrastructure for AI agents</title>
     <script src="assets/site.js" defer></script>
   </head>
   <body>
@@ -62,15 +64,16 @@
     </header>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
-        <p class="eyebrow">RUN ON YOUR OWN MACHINE OR SERVER</p>
-        <h1 id="hero-title">Open-source tools <em>for AI agents</em></h1>
+        <p class="eyebrow">SELF-HOSTED INFRASTRUCTURE FOR AI AGENTS</p>
+        <h1 id="hero-title">Your agents. <span>Your infrastructure.</span> <em>Your rules.</em></h1>
         <p class="hero-description">
-          Keep the coding agent you already use. Talk to it from chat, keep its settings in your own files, or give several agents a shared task board. Start with one tool.
+          Soulsteads is modular, open-source infrastructure for AI agents you run yourself. Keep your harness. Choose compatible hosted or local models. Store your agent’s identity in files you can inspect and version. Install only what you need.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#products">Browse the tools <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="#start-here">Try a quickstart <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="#start-here">Get Started <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#products">Explore the Ecosystem <span aria-hidden="true">→</span></a>
         </div>
+        <p class="hero-links"><a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">Documentation</a> · <a href="https://github.com/soulsteads">GitHub</a></p>
       </section>
       <section
         id="products"
@@ -117,7 +120,7 @@ soulsteads create helper --runtime opencode --path &quot;$HOME/agent-home-exampl
 soulsteads verify &quot;$HOME/agent-home-example&quot;
 soulsteads run &quot;$HOME/agent-home-example&quot; --dry-run</code></pre>
     <p>Choose <code>pi</code>, <code>claude</code>, or <code>codex</code> instead of <code>opencode</code> if that is the harness you use. Once it is installed and authenticated, launch it with <code>soulsteads run &quot;$HOME/agent-home-example&quot;</code>.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/README.md#get-started">Create and verify a home <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/runtimes.md">Harness adapters and limits <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home">Agent Home on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="card-bottom"><a class="text-link" href="products/agent-home.html">Explore Agent Home</a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home">Agent Home on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
 <article class="product-card" data-status="available" id="agent-messaging">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-messaging.png" width="40" height="40" alt="" /><h3>Agent Messaging</h3></div>
@@ -133,7 +136,7 @@ soulsteads run &quot;$HOME/agent-home-example&quot; --dry-run</code></pre>
     <h4>Connect an existing agent</h4>
 
     <p>Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code and Codex on Linux; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md">Messaging setup guide <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging#know-before-you-connect">Know before you connect <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging">Agent Messaging on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="card-bottom"><a class="text-link" href="products/agent-messaging.html">Explore Agent Messaging</a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging">Agent Messaging on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
 <article class="product-card" data-status="available" id="agent-workboard">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-workboard.png" width="40" height="40" alt="" /><h3>Agent Workboard</h3></div>
@@ -159,7 +162,7 @@ soulsteads-workboard run '{&quot;op&quot;:&quot;issue_transition&quot;,&quot;key
     <h5>Issue a key and open the dashboard</h5><p>Save the returned <code>api_key</code> privately; it is shown only once. Then open <code>http://127.0.0.1:7878</code> and enter that key.</p><pre tabindex="0" role="region" aria-label="Issue a key and open the dashboard"><code>soulsteads-workboard run '{&quot;op&quot;:&quot;api_key_create&quot;,&quot;agent&quot;:&quot;forge&quot;,&quot;label&quot;:&quot;Forge workstation&quot;}'
 soulsteads-workboard web</code></pre>
     <p>The ready story appears on the board, waiting for an agent to claim it. Leave the server running and connect a worker from another terminal or client.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#quickstart">Create a sandbox board <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard#connect-your-agents">Connect your agents <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/main/docs/operations.md">Command and workflow reference <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard">Agent Workboard on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="card-bottom"><a class="text-link" href="products/agent-workboard.html">Explore Agent Workboard</a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard">Agent Workboard on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
 <article class="product-card" data-status="available" id="model-router">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/model-router.png" width="40" height="40" alt="" /><h3>Model Router</h3></div>
@@ -175,7 +178,7 @@ soulsteads-workboard web</code></pre>
     <h4>Configure one model route</h4>
 
     <p>Use an existing inference server with an exact model ID and verified limits. Validate the policy with <code>soulsteads-router --check-config</code> before starting. Configuration validation does not prove inference.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md">Router setup guide <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/COMPATIBILITY.md">Compatibility and limits <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router">Model Router on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="card-bottom"><a class="text-link" href="products/model-router.html">Explore Model Router</a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router">Model Router on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
 <article class="product-card" data-status="available" id="agent-forge">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-forge.png" width="40" height="40" alt="" /><h3>Agent Forge</h3></div>
@@ -191,7 +194,7 @@ soulsteads-workboard web</code></pre>
     <h4>Run a deterministic workflow</h4>
 
     <p>Use the upstream quick start to initialize a fresh Forge home and run the sample workflow against a disposable PostgreSQL database. Check the output before adding a schedule, model, or plugin.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge#quick-start">Run the first workflow <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge/blob/main/docs/support.md">Requirements and verification <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge">Agent Forge on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="card-bottom"><a class="text-link" href="products/agent-forge.html">Explore Agent Forge</a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge">Agent Forge on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
 <article class="product-card" data-status="available" id="agent-skillstore">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-skillstore.png" width="40" height="40" alt="" /><h3>Agent Skillstore</h3></div>
@@ -207,7 +210,7 @@ soulsteads-workboard web</code></pre>
     <h4>Try a local skill registry</h4>
 
     <p>Follow the disposable quickstart to review, install, and recover a sample skill without changing your harness configuration.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart">Try the local quickstart <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/docs/usage.md#tracking-only-mode">Back up skills without a registry <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore">Agent Skillstore on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="card-bottom"><a class="text-link" href="products/agent-skillstore.html">Explore Agent Skillstore</a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore">Agent Skillstore on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
 <article class="product-card preview-card" data-status="preview" id="agent-harness">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/agent-harness.png" width="40" height="40" alt="" /><h3>Agent Harness</h3></div>
@@ -223,7 +226,7 @@ soulsteads-workboard web</code></pre>
     <h4>Build and try the preview</h4>
 
     <p>Build from the reviewed source, then run a read-only task in a disposable workspace.</p><h4>Guides for this example</h4><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source">Build Agent Harness from source <span aria-hidden="true">↗</span></a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#run-a-read-only-task">Run a read-only task <span aria-hidden="true">↗</span></a></details>
-    <div class="card-bottom"><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness">Agent Harness on GitHub <span aria-hidden="true">↗</span></a></div>
+    <div class="card-bottom"><a class="text-link" href="products/agent-harness.html">Explore Agent Harness</a> · <a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-harness">Agent Harness on GitHub <span aria-hidden="true">↗</span></a></div>
   </article>
 <!-- end-product-cards -->
 </div>
@@ -231,32 +234,57 @@ soulsteads-workboard web</code></pre>
       <!-- start-here -->
 <section class="section wrap start-here-section" id="start-here" aria-labelledby="start-here-title">
     <div class="section-heading">
-      <h2 id="start-here-title">Try a quickstart</h2>
-      <p>New to Soulsteads? Try Workboard without setting up a model or database server. For downloads and guides that match each release, see the <a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">release catalog</a>.</p>
+      <h2 id="start-here-title">What do you want to do?</h2>
+      <p>Choose a task to find the components, setup guides, and a first check. Just exploring? Try Workboard without a model or database server. See the <a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">release catalog</a> for version-matched downloads.</p>
     </div>
     <div class="start-here-grid"><article class="start-here-card" data-journey="workboard-sqlite" data-source="tagged">
-      <h3>Create a local workboard</h3>
-      <p class="journey-source">Agent Workboard · Source guide</p>
-      <p>Track issues locally with SQLite. No model or database server needed.</p>
+      <h3>Coordinate multiple AI agents</h3>
+      <p class="journey-source"><a href="products/agent-workboard.html">Agent Workboard</a> · <a href="products/agent-home.html">Agent Home (optional)</a> · Source guide</p>
+      <p>Start with Workboard and your choice of worker harnesses. Create a local SQLite board before connecting workers; the board itself needs no model or database server.</p>
       <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/main/README.md#quickstart">Workboard quickstart <span aria-hidden="true">↗</span></a></li></ul>
+      <p><strong>First check:</strong> Create a ready issue, confirm one worker can claim it, then have a separate reviewer check the submitted evidence. Use separate worker identities. Workboard does not launch agents.</p>
     </article>
 <article class="start-here-card" data-journey="messaging-chat" data-source="tagged">
-      <h3>Chat with your agent</h3>
-      <p class="journey-source">Agent Messaging · Source guide</p>
-      <p>Keep your existing agent harness. Choose a Linux setup guide:</p>
+      <h3>Access a coding agent remotely</h3>
+      <p class="journey-source"><a href="products/agent-messaging.html">Agent Messaging</a> · Source guide</p>
+      <p>Use Agent Messaging with your existing agent harness. Start with a dedicated bot, one allowlisted sender, and an isolated workspace. Choose a Linux setup guide:</p>
       <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#telegram">Telegram setup <span aria-hidden="true">↗</span></a><div>Guided setup on Linux for Claude Code or Codex.</div></li><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATTERMOST.md">Mattermost setup <span aria-hidden="true">↗</span></a><div>Manual Linux setup with a dedicated bot.</div></li><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATRIX.md">Matrix setup <span aria-hidden="true">↗</span></a><div>Manual Linux setup in an unencrypted room.</div></li></ul>
+      <p><strong>First check:</strong> Send a harmless prompt from the allowlisted account and confirm the reply. If it does not arrive, check connector logs and test the harness locally before widening access.</p>
     </article>
 <article class="start-here-card" data-journey="forge-postgres" data-source="tagged">
-      <h3>Run your first Forge workflow</h3>
-      <p class="journey-source">Agent Forge · Source guide</p>
+      <h3>Automate recurring tasks</h3>
+      <p class="journey-source"><a href="products/agent-forge.html">Agent Forge</a> · Source guide</p>
       <p>Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.</p>
       <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-forge/blob/main/README.md#quick-start">Forge quickstart <span aria-hidden="true">↗</span></a></li></ul>
+      <p><strong>First check:</strong> Verify a manual run first. Enable the example schedule and confirm a scheduled run in the run log. If no run appears, check the worker, schedule enablement, and time zone.</p>
     </article>
 <article class="start-here-card" data-journey="home-hermes-import" data-source="tagged">
-      <h3>Preview a Hermes import</h3>
-      <p class="journey-source">Agent Home · Source guide</p>
-      <p>Use Agent Home to inspect a Hermes import in read-only mode. No files in the source are changed.</p>
-      <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/hermes-import.md">Hermes import guide <span aria-hidden="true">↗</span></a></li></ul>
+      <h3>Migrate from Hermes or OpenClaw</h3>
+      <p class="journey-source"><a href="products/agent-home.html">Agent Home</a> · Source guide</p>
+      <p>Use Agent Home to inspect a Hermes import in read-only mode or preview an OpenClaw workspace import. Copy selected files into a separate Home only after review. This is not a full replacement or a live cutover.</p>
+      <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/hermes-import.md">Hermes import guide <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/openclaw-import.md">OpenClaw import guide <span aria-hidden="true">↗</span></a></li></ul>
+      <p><strong>First check:</strong> Verify the new Home before launching anything. Keep the old runtime and data untouched; configure credentials, chats, schedules, and permissions separately.</p>
+    </article>
+<article class="start-here-card" data-journey="personal-assistant" data-source="tagged">
+      <h3>Build a personal AI assistant</h3>
+      <p class="journey-source"><a href="products/agent-home.html">Agent Home</a> · <a href="products/agent-messaging.html">Agent Messaging (optional)</a> · Source guide</p>
+      <p>Define the assistant’s instructions in Home and use a supported, separately configured harness. Add Messaging for chat only after it works locally.</p>
+      <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/README.md#get-started">Create and verify an Agent Home <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/runtimes.md">Harness adapters and limits <span aria-hidden="true">↗</span></a></li></ul>
+      <p><strong>First check:</strong> Run Home’s offline verification and preview the launch. Start a fresh session in your chosen harness and check that it loads your instructions. An offline pass does not prove that the harness read them.</p>
+    </article>
+<article class="start-here-card" data-journey="local-inference" data-source="tagged">
+      <h3>Run local inference infrastructure</h3>
+      <p class="journey-source"><a href="products/model-router.html">Model Router</a> · Source guide</p>
+      <p>Run your model server separately and use Model Router to give compatible clients one endpoint. Add another server only after the first route works.</p>
+      <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md#prerequisites">Set up Model Router <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/COMPATIBILITY.md">Check client compatibility <span aria-hidden="true">↗</span></a></li></ul>
+      <p><strong>First check:</strong> Confirm the backend is healthy, check which aliases the client key can see, then send one small request. If it fails, verify the client key, model alias, and upstream URL without exposing the listener.</p>
+    </article>
+<article class="start-here-card" data-journey="reusable-skills" data-source="tagged">
+      <h3>Manage reusable agent skills</h3>
+      <p class="journey-source"><a href="products/agent-skillstore.html">Agent Skillstore</a> · <a href="products/agent-home.html">Agent Home (optional)</a> · Source guide</p>
+      <p>Use Skillstore to review and install a specific skill version in a temporary directory. Add Agent Home only if you want to import the reviewed skill into a tracked agent definition.</p>
+      <ul class="journey-guides"><li><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart">Try the Skillstore local quickstart <span aria-hidden="true">↗</span></a></li></ul>
+      <p><strong>First check:</strong> Inspect the diff and installed files. Test rollback before relying on the package. Review tool instructions and scripts independently; a version is not a safety guarantee.</p>
     </article></div>
   </section>
 <!-- end-start-here -->
@@ -272,6 +300,19 @@ soulsteads-workboard web</code></pre>
 <div class="optional-combination"><h3>Keep your harness. Run workflows separately.</h3><p>Add tools to your existing agent only when you need them. You can also run Forge without connecting an agent.</p><ul class="feature-list"><li>Prepare the agent: Define the agent once in a home directory and generate native configuration for your harness.</li><li>Reach it from chat: Bridge a supported chat to an independently configured backend. Messaging's <code>acp.agentHome</code> sets a working directory, not an Agent Home import. Do not move existing session bindings as part of a fresh setup.</li><li>Coordinate shared work: Give each agent the Workboard MCP server, CLI, or HTTP API, with its own key, to claim and hand off issues.</li><li>Reach models through one endpoint: Point a compatible client at the router's endpoint, limited to the routes its key allows.</li><li>Run workflows with Forge: Run workflows on demand or on a schedule and inspect each step. The quick start works without a model or harness; harness-backed steps are optional.</li></ul><p>Products have separate installs, databases, and recovery paths. The setup helper prints a plan; it does not install anything.</p><p>Messaging's local agent tools are a bounded exchange between already-attached agents in one bridge process on one machine. They are not a cross-machine agent network, and Soulsteads has no agent network product.</p></div>
 <!-- end-optional-combination -->
       </section>
+      <section id="demo" class="section wrap demo-section" aria-labelledby="demo-title">
+        <p class="eyebrow">RUNNING SOFTWARE</p>
+        <h2 id="demo-title">See work move through a shared board</h2>
+        <p>This capture shows the real Agent Workboard with disposable demo data. The board tracks claims and review; it does not run the agents.</p>
+        <p><a class="text-link" href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/README.md#agent-workboard-claim-submit-review-close">Reproduce the recorded run</a> with two scripted workers and an independent reviewer.</p>
+        <figure class="marketing-figure">
+          <a href="assets/demos/workboard.png"><img src="assets/demos/workboard.png" width="2000" height="1148" loading="lazy" alt="Workboard dashboard with tasks moving through Ready, In Progress, Review, and Done. Simulated team data in the real application." /></a>
+          <figcaption><a class="text-link" href="https://github.com/soulsteads/soulsteads-agent-workboard/tree/v0.3.0/docs/screenshots">Reproduce this screenshot</a> · <a class="text-link" href="products/agent-workboard.html">Try Agent Workboard</a></figcaption>
+        </figure>
+      </section>
+      <!-- planned-component -->
+<aside class="planned-component" aria-label="Planned component"><strong>Planned · not released:</strong> <a href="products/agent-continuity.html">Agent Continuity</a>. The planned home for accumulated agent experience and learning, independent of the harness that runs the agent.</aside>
+<!-- end-planned-component -->
       <section
         class="section wrap"
         id="connections"
@@ -424,7 +465,7 @@ Report what passed and what remains untested.</code></pre>
         <a class="brand" href="#"
           >soulsteads<span class="brand-dot">.</span></a
         >
-        <p>Fast. Less baggage. No BS.</p>
+        <p>More agents. No BS.</p>
         <a href="https://github.com/soulsteads/soulsteads"
           >Website source <span aria-hidden="true">↗</span></a
         >
