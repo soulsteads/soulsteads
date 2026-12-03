@@ -90,7 +90,7 @@ function fixture(t, wheel = false) {
   const dir = scratch(t, realpathSync(process.env.RUNNER_TEMP || process.env.TMPDIR || homedir()));
   const env = { HOME: join(dir, 'home with spaces'), TMPDIR: join(dir, 'temp'), LOG: join(dir, 'calls') };
   const stubs = join(dir, 'stubs');
-  for (const path of [env.HOME, env.TMPDIR, stubs]) mkdirSync(path);
+  for (const path of [env.HOME, env.TMPDIR, stubs]) mkdirSync(path, { mode: 0o700 });
   env.PATH = `${stubs}:${process.env.PATH}`;
   const legacy = wheel ? 'agent-home' : 'agent-workboard';
   const slug = selectors[legacy];
@@ -193,7 +193,8 @@ test('does not report a Python install in a new bin directory when uv kept its p
 
 test('refuses an unrelated command in the Python bin directory before tool install', (t) => {
   const { env, copy, slug, bin, dest } = fixture(t, true);
-  mkdirSync(bin, { recursive: true });
+  mkdirSync(join(env.HOME, '.local'), { mode: 0o700 });
+  mkdirSync(bin, { mode: 0o700 });
   writeFileSync(dest, 'keep this command', { mode: 0o755 });
   const result = run(copy, [slug], env);
   assert.notEqual(result.status, 0);
@@ -256,14 +257,16 @@ test('refuses a download staging directory writable by other users', (t) => {
 
 test('checks the native bin directory again after download', (t) => {
   const { dir, env, bin, copy, slug, stub } = fixture(t);
-  mkdirSync(bin, { recursive: true });
+  mkdirSync(join(env.HOME, '.local'), { mode: 0o700 });
+  mkdirSync(bin, { mode: 0o700 });
   env.BIN = bin;
   env.OTHER = join(dir, 'other');
-  mkdirSync(env.OTHER);
+  mkdirSync(env.OTHER, { mode: 0o700 });
   stub('curl', `out=\nfor arg do\n  if [ "\${prev:-}" = --output ]; then out=$arg; fi\n  prev=$arg\ndone\ncp "$PAYLOAD" "$out"\nmv "$BIN" "$BIN.original"\nln -s "$OTHER" "$BIN"`);
   const result = run(copy, [slug], env);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Unsafe install directory/);
   assert.deepEqual(readdirSync(env.OTHER), []);
+  assert.equal(realpathSync(bin), env.OTHER, 'the directory was replaced during download');
   assert.deepEqual(readdirSync(`${bin}.original`), []);
 });
