@@ -21,6 +21,15 @@ repository is the public catalog and website; it does not sit on any runtime pat
 
 ## How the pieces connect
 
+**Planned, not released:** [Agent Continuity](https://soulsteads.github.io/soulsteads/products/agent-continuity.html) would own accumulated experience and learning, not identity, execution, or scheduling. It is not a dependency of any released component. The proposed boundary below does not establish a working integration.
+
+```mermaid
+flowchart LR
+  H[Compatible harnesses: execution] -. proposed lifecycle evidence .-> C[Agent Continuity: experience and learning]
+  C -. proposed context retrieval .-> H
+  Home[Agent Home: identity] -. native configuration .-> H
+```
+
 Dashed arrows show optional connections an operator configures. An arrow points
 from the caller to its destination, or from a tool that prepares files to their
 consumer. The solid arrow is Router's ordinary forwarding path when it is used.

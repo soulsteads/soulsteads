@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Agent Skillstore | Soulsteads</title>
+  <meta name="description" content="Review, install, and roll back versions of agent skills." />
+  <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/agent-skillstore.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agent Skillstore | Soulsteads" />
+  <meta property="og:description" content="Review, install, and roll back versions of agent skills." />
+  <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/agent-skillstore.html" />
+  <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social/agent-skillstore.png" />
+  <meta property="og:image:alt" content="Agent Skillstore — Early release" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="wrap product-page">
+    <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">Ecosystem</a></nav>
+    <header id="agent-skillstore" class="product-intro">
+      <p class="product-status"><span class="badge">Early release</span></p>
+      <h1 id="product-title">Agent Skillstore</h1>
+      <p class="product-tagline">Review and distribute versioned agent skills. Roll back when needed.</p>
+      <p>Review, install, and roll back versions of agent skills.</p>
+      <p>Python wheel and source packages. Tested on Linux; not yet verified on macOS.</p>
+      <p><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.2.0/README.md#quickstart">Get started</a></p><p><a href="https://github.com/soulsteads/soulsteads-agent-skillstore">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.2.0">Release v0.2.0</a></p>
+    </header>
+    <section><h2>Who it’s for</h2><p>People maintaining the same skills across agents, repos, or machines who want to inspect and reverse changes.</p></section>
+    <section><h2>What it does</h2><ul class="feature-list"><li>Review an exact skill version and inspect the proposed file changes before installing.</li><li>Protect local edits and roll back or restore skills from local snapshots.</li><li>Use tracking-only mode for private skill backups without a registry.</li></ul></section>
+    <section><h2>Before you start</h2><ul class="feature-list"><li>Python 3.11 or later; use a release package or a source checkout with <code>uv</code> or <code>pip</code></li></ul><p><a href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source">Install Skillstore from source</a> · <a href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart">Try the local quickstart</a> · <a href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/docs/usage.md#tracking-only-mode">Back up skills without a registry</a></p></section>
+
+    <section><h2>Try it with disposable data</h2><p>Review and install a sample skill, then restore it without access to the registry. The skill is not executed.</p><p><a href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/README.md#agent-skillstore-approve-preview-install-restore">Reproduction guide</a> · <a href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/recordings/skillstore.cast">Terminal recording (.cast)</a></p></section>
+    <section><h2>How it fits</h2><ul class="feature-list"><li>Skill distribution and installation records</li></ul><h3>What stays separate</h3><ul class="feature-list"><li>Agent identity, permissions, or sessions</li><li>Execution of installed skills</li></ul></section>
+    <section><h2>Current limits</h2><ul class="feature-list"><li>The local quickstart needs no harness or model account.</li><li>Installation copies skill files without executing them.</li></ul></section>
+    <section><h2>Explore the ecosystem</h2><ul><li><a href="agent-home.html">Agent Home</a> — Keep your agent’s instructions, skills, and settings in files you control.</li><li><a href="agent-messaging.html">Agent Messaging</a> — Talk to your existing coding agent from a supported chat app or your browser.</li><li><a href="agent-workboard.html">Agent Workboard</a> — Give your agents one board to claim tasks and track progress.</li><li><a href="model-router.html">Model Router</a> — Give compatible apps one address for the model servers you already run.</li><li><a href="agent-forge.html">Agent Forge</a> — Schedule workflows and see what happened at each step.</li><li><a href="agent-harness.html">Agent Harness</a> — Connect a model, choose its tools, and resume sessions from a local log.</li></ul></section>
+  </main>
+  <footer class="wrap"><p><a href="../#start-here">Find a setup guide</a> · <a href="../">Soulsteads home</a></p></footer>
+</body>
+</html>

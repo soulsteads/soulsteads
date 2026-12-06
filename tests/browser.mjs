@@ -54,7 +54,7 @@ try {
     ["3px", "solid", "rgb(67, 56, 202)", "3px"],
     "Keyboard focus ring",
   );
-  for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg", "social.svg"]) {
+  for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg"]) {
     const pixel = await page.evaluate(async (asset) => {
       const image = new Image();
       image.src = new URL(`assets/${asset}`, document.baseURI);
@@ -225,9 +225,33 @@ try {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   );
+  for (const product of await fallback.locator('.product-card [href^="products/"]').all()) {
+    const url = new URL(await product.getAttribute('href'), base).href;
+    const detail = await nojs.newPage();
+    assert.equal((await detail.goto(url)).status(), 200, url);
+    assert.equal(await detail.getByRole('heading', { level: 1 }).count(), 1, url);
+    assert.ok(await detail.getByRole('link', { name: /get started|build from source/i }).first().isVisible(), url);
+    assert.equal(await detail.locator('link[rel="canonical"]').getAttribute('href'),
+      `https://soulsteads.github.io${new URL(url).pathname}`);
+    assert.ok(await detail.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), url);
+    await detail.keyboard.press('Tab');
+    assert.equal(await detail.evaluate(() => document.activeElement.textContent), 'Skip to content');
+    await detail.close();
+  }
+  const continuity = await nojs.newPage();
+  assert.equal((await continuity.goto(new URL('products/agent-continuity.html', base).href)).status(), 200);
+  assert.equal(await continuity.getByText('Planned · not released', { exact: true }).isVisible(), true);
+  assert.equal(await continuity.getByRole('link', { name: /install|build from source/i }).count(), 0);
   await nojs.close();
+  const light = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+  const detail = await light.newPage();
+  await detail.goto(new URL('products/agent-messaging.html', base).href);
+  const detailAxe = await new AxeBuilder({ page: detail }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  assert.deepEqual(detailAxe.violations.map(v => v.id), [], 'Product page accessibility violations');
+  await detail.screenshot({ path: `${output}/product.png`, fullPage: true });
+  await light.close();
   results.push(
-    "Product filters and setup links, clipboard success/fallback, keyboard FAQ, mobile menu/Escape, reduced motion, no-JS setup and diagrams, no external requests, zero WCAG AA axe violations",
+    "Product filters and setup links, clipboard success/fallback, keyboard FAQ, mobile menu/Escape, reduced motion, no-JS setup and diagrams, all eight product pages, no external requests, zero WCAG AA axe violations",
   );
   await writeFile(
     `${output}/results.json`,

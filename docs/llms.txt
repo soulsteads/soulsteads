@@ -1,6 +1,6 @@
 # Soulsteads
 
-> Open-source tools for running AI agents on your own infrastructure. Keep the agent you already use and add only what you need: versioned agent configuration, chat access, work tracking, or model routing. Agent Forge runs workflows independently.
+> Your agents. Your infrastructure. Your rules. Soulsteads is modular, open-source infrastructure for AI agents you run yourself. Keep the harness you already use and add only what you need: portable agent identity, chat access, work coordination, inference routing, workflow automation, or versioned skills.
 
 The tools install separately and do not share a database or credential store. Use the release catalog for downloads, checksums, and version-matched instructions. The setup links below are for current source unless noted.
 
@@ -28,3 +28,4 @@ The tools install separately and do not share a database or credential store. Us
 ## Optional
 
 - [Agent-assisted setup](https://soulsteads.github.io/soulsteads/#start): Find the setup and connection skills and a prompt for using them. Keep credentials private and get approval before starting services or making live requests.
+- [Agent Continuity (planned)](https://soulsteads.github.io/soulsteads/products/agent-continuity.html): Intended to keep accumulated experience separate from execution. No public install or session migration is available.

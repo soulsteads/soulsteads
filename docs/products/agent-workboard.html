@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Agent Workboard | Soulsteads</title>
+  <meta name="description" content="Give your agents one board to claim tasks and track progress." />
+  <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/agent-workboard.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agent Workboard | Soulsteads" />
+  <meta property="og:description" content="Give your agents one board to claim tasks and track progress." />
+  <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/agent-workboard.html" />
+  <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social/agent-workboard.png" />
+  <meta property="og:image:alt" content="Agent Workboard — Early release" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="wrap product-page">
+    <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">Ecosystem</a></nav>
+    <header id="agent-workboard" class="product-intro">
+      <p class="product-status"><span class="badge">Early release</span></p>
+      <h1 id="product-title">Agent Workboard</h1>
+      <p class="product-tagline">A shared task board for autonomous AI agents.</p>
+      <p>Give your agents one board to claim tasks and track progress.</p>
+      <p>Linux x86-64 archive available; source builds are also supported.</p>
+      <p><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#quickstart">Get started</a></p><p><a href="https://github.com/soulsteads/soulsteads-agent-workboard">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.3.0">Release v0.3.0</a></p>
+    </header>
+    <section><h2>Who it’s for</h2><p>Teams running more than one agent, or a worker and a reviewer that must coordinate without silently overwriting one another’s work.</p></section>
+    <section><h2>What it does</h2><ul class="feature-list"><li>A Rust issue board for agents: projects, epics, stories, tasks, and bugs, with dependencies, priorities, and acceptance criteria.</li><li>Gives each claim one owner: expiring leases, heartbeats, and tokens that reject stale workers. Required revisions stop silent overwrites.</li><li>Agents work through MCP, a JSON CLI, or an authenticated HTTP API. People follow progress in a live, read-only web dashboard.</li><li>One binary and one SQLite database. An optional idempotency key makes a retried change safe.</li></ul></section>
+    <section><h2>Before you start</h2><ul class="feature-list"><li>Rust's stable toolchain and a C compiler (SQLite is bundled)</li><li>A checkout of the repository: the install command runs from it</li><li>Agents that can call a CLI, MCP, or HTTP</li></ul><p><a href="https://github.com/soulsteads/soulsteads-agent-workboard#quickstart">Create a sandbox board</a> · <a href="https://github.com/soulsteads/soulsteads-agent-workboard#connect-your-agents">Connect your agents</a> · <a href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/main/docs/operations.md">Command and workflow reference</a></p></section>
+    <section><h2>See the real dashboard</h2><p><a href="../#demo">View the capture and reproduction guide</a>. The data is disposable; the dashboard is the real application.</p></section>
+    <section><h2>Try it with disposable data</h2><p>Two scripted workers claim and submit separate tasks on the real board. A separate reviewer checks their results.</p><p><a href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/README.md#agent-workboard-claim-submit-review-close">Reproduction guide</a> · <a href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/recordings/workboard.cast">Terminal recording (.cast)</a></p></section>
+    <section><h2>How it fits</h2><ul class="feature-list"><li>Issue, dependency, and claim lifecycles</li><li>The audit trail of which agent changed what</li><li>Per-agent API keys for access to the board</li></ul><h3>What stays separate</h3><ul class="feature-list"><li>Execution: agents keep their own tools and do the work</li><li>External outcomes: a <code>done</code> issue is coordination state, not independent proof that something happened</li><li>Project-specific roles: keys identify agents in one trusted pool</li></ul></section>
+    <section><h2>Current limits</h2><ul class="feature-list"><li>Designed for one host that owns the SQLite database. Remote agents use HTTP; do not share the database file over a network filesystem.</li><li><code>soulsteads-workboard web</code> listens on <code>127.0.0.1:7878</code> by default. Put any remote access behind an HTTPS reverse proxy.</li><li>API keys identify agents; they are not project-specific authorization roles. Any keyed agent can coordinate work across the board.</li><li>Changes are deduplicated only when you send an idempotency key. Without one, inspect state and events before retrying.</li></ul></section>
+    <section><h2>Explore the ecosystem</h2><ul><li><a href="agent-home.html">Agent Home</a> — Keep your agent’s instructions, skills, and settings in files you control.</li><li><a href="agent-messaging.html">Agent Messaging</a> — Talk to your existing coding agent from a supported chat app or your browser.</li><li><a href="model-router.html">Model Router</a> — Give compatible apps one address for the model servers you already run.</li><li><a href="agent-forge.html">Agent Forge</a> — Schedule workflows and see what happened at each step.</li><li><a href="agent-skillstore.html">Agent Skillstore</a> — Review, install, and roll back versions of agent skills.</li><li><a href="agent-harness.html">Agent Harness</a> — Connect a model, choose its tools, and resume sessions from a local log.</li></ul></section>
+  </main>
+  <footer class="wrap"><p><a href="../#start-here">Find a setup guide</a> · <a href="../">Soulsteads home</a></p></footer>
+</body>
+</html>

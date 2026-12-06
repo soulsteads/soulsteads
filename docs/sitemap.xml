@@ -1,2 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://soulsteads.github.io/soulsteads/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://soulsteads.github.io/soulsteads/</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/agent-home.html</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/agent-messaging.html</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/agent-workboard.html</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/model-router.html</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/agent-forge.html</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/agent-skillstore.html</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/agent-harness.html</loc></url>
+<url><loc>https://soulsteads.github.io/soulsteads/products/agent-continuity.html</loc></url>
+</urlset>

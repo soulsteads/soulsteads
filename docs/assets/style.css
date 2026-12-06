@@ -1919,13 +1919,14 @@ footer {
   color: #ffffff;
 }
 .hero h1 {
-  max-width: 22ch;
+  max-width: none;
   font-size: clamp(2.15rem, 5.3vw, 4.45rem);
   letter-spacing: -0.035em;
   line-height: 1.08;
   margin-bottom: 17px;
 }
 .hero h1 em { display: block; color: #a7f3df; }
+.hero h1 span { display: inline-block; }
 .hero .eyebrow { color: #dce5f6; font-size: 0.8rem; margin-bottom: 15px; }
 .hero-description { max-width: 61ch; color: #dce5f6; font-size: 1.0625rem; line-height: 1.55; margin-bottom: 22px; }
 .hero-actions .button { font-size: 0.9375rem; }
@@ -1966,6 +1967,37 @@ footer {
 .product-card .card-bottom { padding-block: 12px; flex-wrap: wrap; }
 @media (max-width: 540px) {
   .hero { margin-block: 15px 14px; padding: 21px 19px 24px; border-radius: 17px; }
-  .hero h1 { font-size: clamp(2rem, 8.5vw, 2.45rem); }
+  .hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.45rem); }
   .hero .eyebrow { font-size: 0.75rem; letter-spacing: 0.045em; }
 }
+
+.hero-links { margin: 16px 0 0; color: #dce5f6; }
+.hero-links a { color: #a7f3df; }
+.hero-links a:focus-visible { outline-color: #a5b4fc; }
+.hero-links a, .journey-source a, .planned-component a, .product-page a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.planned-component {
+  width: min(var(--max), calc(100% - 32px));
+  margin: 0 auto;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid #a3e635;
+  border-radius: 8px;
+}
+.product-page { max-width: 860px; padding-block: 24px 48px; }
+.product-page nav { margin-bottom: 20px; }
+.product-page section { margin-block: 36px; }
+.product-page h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; }
+.product-intro {
+  padding: clamp(16px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--product-accent, #a3e635);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.product-intro h1 { font-size: clamp(2.15rem, 5vw, 4rem); letter-spacing: -0.045em; margin: 12px 0; }
+.product-intro p:last-child { margin-bottom: 0; }
+.product-tagline { font-size: 1.25rem; font-weight: 650; }

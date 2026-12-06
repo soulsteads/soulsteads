@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>Agent Messaging | Soulsteads</title>
+  <meta name="description" content="Talk to your existing coding agent from a supported chat app or your browser." />
+  <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/agent-messaging.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agent Messaging | Soulsteads" />
+  <meta property="og:description" content="Talk to your existing coding agent from a supported chat app or your browser." />
+  <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/agent-messaging.html" />
+  <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social/agent-messaging.png" />
+  <meta property="og:image:alt" content="Agent Messaging — Early release" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="wrap product-page">
+    <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">Ecosystem</a></nav>
+    <header id="agent-messaging" class="product-intro">
+      <p class="product-status"><span class="badge">Early release</span></p>
+      <h1 id="product-title">Agent Messaging</h1>
+      <p class="product-tagline">Reach your coding agent from the chat apps you already use.</p>
+      <p>Talk to your existing coding agent from a supported chat app or your browser.</p>
+      <p>Linux x86-64 archive available; source builds are also supported.</p>
+      <p><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/SETUP.md#before-you-start">Get started</a></p><p><a href="https://github.com/soulsteads/soulsteads-agent-messaging">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.4.0">Release v0.4.0</a></p>
+    </header>
+    <section><h2>Who it’s for</h2><p>People who already have a supported coding agent and want to reach it from another device without making their terminal public.</p></section>
+    <section><h2>What it does</h2><ul class="feature-list"><li>Runs on your machine and relays messages between your own chat account and the coding agent you already have signed in.</li><li>Includes connectors for Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, and a built-in web interface. Connectors are included, not preconfigured.</li><li>Works with Claude Code, OpenAI Codex, OpenCode, and Pi, or another compatible ACP server through a custom command. GitHub Copilot CLI is supported through native ACP.</li><li>Guided setup covers one path: Telegram with Claude Code or Codex on Linux. Every other combination is configured by hand.</li></ul></section>
+    <section><h2>Before you start</h2><ul class="feature-list"><li>A coding agent (harness) that is already installed and signed in</li><li>A chat account and that connector's credentials, such as a Telegram bot token, kept in a private file</li><li>Rust/Cargo and Git to build the bridge from source</li><li>For the guided Telegram helper: Linux, Python 3.11+, and a systemd user session</li></ul><p><a href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md">Messaging setup guide</a> · <a href="https://github.com/soulsteads/soulsteads-agent-messaging#know-before-you-connect">Know before you connect</a></p></section>
+
+    <section><h2>Try it with disposable data</h2><p>The guide covers a dedicated test bot and a supported coding agent. This is setup guidance, not a live recording.</p><p><a href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/README.md#agent-messaging-send-a-telegram-request">Reproduction guide</a></p></section>
+    <section><h2>How it fits</h2><ul class="feature-list"><li>Connector admission and access rules</li><li>Chat transport</li><li>Bindings between chat conversations and agent sessions</li></ul><h3>What stays separate</h3><ul class="feature-list"><li>Execution: the harness does the work, with its own permissions</li><li>Your terminal sessions: chat sessions are separate and terminal history is not transferred</li><li>Sandboxing, or a guaranteed stop for work that is already running</li></ul></section>
+    <section><h2>Current limits</h2><ul class="feature-list"><li><code>/cancel</code> is not a kill switch. In the known Codex cancellation case a shell process can keep running, and unattended remote command execution is not qualified.</li><li>Telegram is not an end-to-end-encrypted connection to your machine. Matrix encrypted replies are not yet qualified for interoperability.</li><li>Approval prompts do not cover every tool: tools the agent already allows may run without another prompt.</li><li>Optional local agent tools (a build feature plus a runtime opt-in) let one conversation ask another already-attached agent in the same bridge process a question. Nothing is queued, there is no offline inbox, and there is no cross-machine transport. It is not a remote agent network.</li></ul></section>
+    <section><h2>Explore the ecosystem</h2><ul><li><a href="agent-home.html">Agent Home</a> — Keep your agent’s instructions, skills, and settings in files you control.</li><li><a href="agent-workboard.html">Agent Workboard</a> — Give your agents one board to claim tasks and track progress.</li><li><a href="model-router.html">Model Router</a> — Give compatible apps one address for the model servers you already run.</li><li><a href="agent-forge.html">Agent Forge</a> — Schedule workflows and see what happened at each step.</li><li><a href="agent-skillstore.html">Agent Skillstore</a> — Review, install, and roll back versions of agent skills.</li><li><a href="agent-harness.html">Agent Harness</a> — Connect a model, choose its tools, and resume sessions from a local log.</li></ul></section>
+  </main>
+  <footer class="wrap"><p><a href="../#start-here">Find a setup guide</a> · <a href="../">Soulsteads home</a></p></footer>
+</body>
+</html>
