@@ -1112,8 +1112,10 @@ h3 {
 .copy-status {
   font-size: 11px;
   color: var(--mint);
-  min-height: 20px;
-  margin: 10px 0 0;
+  margin: 0;
+}
+.copy-status:not(:empty) {
+  padding: 8px 14px 0;
 }
 .faq-section {
   display: grid;

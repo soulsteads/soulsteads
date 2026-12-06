@@ -202,6 +202,51 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(remoteRequests, [], "No runtime third-party requests");
   await context.close();
+  const short = await browser.newContext({
+    viewport: { width: 390, height: 600 },
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  try {
+    const copyPage = await short.newPage();
+    await copyPage.goto(new URL("#start", base).href);
+    const button = copyPage.getByRole("button", { name: "Copy prompt" });
+    const status = copyPage.locator("#copy-status");
+    assert.equal(await status.getAttribute("role"), "status");
+    await button.evaluate(async (el) => {
+      await document.fonts.ready;
+      window.scrollBy({ top: el.getBoundingClientRect().top - 348, behavior: "instant" });
+    });
+    const buttonBounds = await button.boundingBox();
+    assert.ok(buttonBounds.y >= 0 && buttonBounds.y + buttonBounds.height <= 600);
+    const scrollTop = await copyPage.evaluate(() => scrollY);
+    const assertFeedback = async (text) => {
+      await copyPage.waitForFunction((prefix) =>
+        document.querySelector("#copy-status").textContent.startsWith(prefix), text);
+      const bounds = await status.boundingBox();
+      assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 600,
+        `${text} feedback must be within the 390 × 600 viewport: ${JSON.stringify(bounds)}`);
+      assert.equal(await copyPage.evaluate(() => scrollY), scrollTop, "Copy must not scroll the page");
+    };
+    await button.click();
+    await assertFeedback("Copied.");
+    assert.equal(await copyPage.evaluate(() => navigator.clipboard.readText()),
+      await copyPage.locator("#agent-setup-prompt").textContent());
+    await copyPage.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: () => Promise.reject(new Error("denied")) },
+      });
+    });
+    await button.press("Enter");
+    await assertFeedback("Clipboard unavailable.");
+    assert.equal(await copyPage.evaluate(() => window.getSelection().toString()),
+      await copyPage.locator("#agent-setup-prompt").textContent());
+    assert.equal(await copyPage.evaluate(() => document.activeElement?.getAttribute("data-copy")),
+      "agent-setup-prompt");
+  } finally {
+    await short.close();
+  }
+
   const nojs = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
