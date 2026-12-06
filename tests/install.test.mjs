@@ -134,6 +134,24 @@ fi`);
   return { dir, env, copy, slug, bin, dest: join(bin, executable), asset, scriptBytes, stub };
 }
 
+test('accepts a trailing slash on the native binary destination', (t) => {
+  const { copy, slug, env } = fixture(t);
+  const bin = join(env.HOME, 'bin');
+  env.SOULSTEADS_BIN_DIR = `${bin}/`;
+  const result = run(copy, [slug], env);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(result.stdout.includes(`Bin directory: ${bin}\n`));
+});
+
+test('accepts a trailing slash on the wheel data directory', (t) => {
+  const { copy, slug, env } = fixture(t, true);
+  const data = join(env.HOME, 'data');
+  env.XDG_DATA_HOME = `${data}/`;
+  const result = run(copy, [slug], env);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(readdirSync(join(data, 'soulsteads', 'wheels')).length, 1);
+});
+
 test('a mismatched digest stops before publishing or invoking uv', (t) => {
   for (const wheel of [false, true]) {
     const { env, copy, slug } = fixture(t, wheel);
