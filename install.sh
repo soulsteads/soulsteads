@@ -65,8 +65,13 @@ url="$base/releases/download/$tag/$asset"
 setup="$base/blob/$tag/$guide"
 [[ ${HOME:-} == /* ]] || die 'HOME must be an absolute path.'
 bin_dir=${SOULSTEADS_BIN_DIR:-$HOME/.local/bin}
+bin_dir=${bin_dir%/}
 [[ $bin_dir == /* && $bin_dir != / ]] || die 'SOULSTEADS_BIN_DIR must be an absolute user-owned directory, not /.'
-wheel_dir=${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels
+data_dir=${XDG_DATA_HOME:-$HOME/.local/share}
+# Treat a trailing slash as a directory spelling, without resolving any path
+# components or relaxing the checks on the directory used for installation.
+if [[ $data_dir != / ]]; then data_dir=${data_dir%/}; fi
+wheel_dir=$data_dir/soulsteads/wheels
 case $asset in
   *.whl) method='Python wheel (Python 3.11+ and uv)';;
   *) method="Prebuilt binary (Linux x86-64, glibc $min_glibc+)";;
