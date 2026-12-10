@@ -1,6 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="870" viewBox="0 0 1080 870" role="img" aria-labelledby="title desc">
   <title id="title">How the Soulsteads tools fit together</title>
   <desc id="desc">Keep the agent runtime you use or try Agent Harness. Agent Home prepares its files and settings; Agent Skillstore supplies reviewed skills. Agent Messaging connects chat, and Agent Workboard tracks shared tasks. Model Router forwards inference to configured model servers; Agent Gateway controls approved external service actions. Agent Forge can run scheduled workflows on its own, with no harness required for workflows that do not call one.</desc>
+  <defs>
+    <symbol id="glyph-home" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#e8f3ef"/>
+      <g fill="none" stroke="#146254" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 23l12-10 12 10M15 22v13h18V22M21 35v-9h6v9"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-skillstore" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#e8f3ef"/>
+      <g fill="none" stroke="#146254" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m24 12 12 6-12 6-12-6zM12 24l12 6 12-6M12 30l12 6 12-6"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-runtime" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#0d5146" stroke="#76a99e"/>
+      <g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="11" y="14" width="26" height="20" rx="3"/>
+        <path d="m17 20 4 4-4 4m8 0h6"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-harness" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#0d5146" stroke="#76a99e"/>
+      <g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="16" y="16" width="16" height="16" rx="3"/>
+        <path d="M20 12v4m8-4v4m-8 16v4m8-4v4M12 20h4m-4 8h4m16-8h4m-4 8h4"/>
+        <path d="m23 20 5 4-5 4z" fill="#fff" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-messaging" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#e8f3ef"/>
+      <g fill="none" stroke="#146254" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 14h18a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H22l-7 5v-5a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z"/>
+        <path d="M18 22h12m-12 4h8"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-workboard" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#e8f3ef"/>
+      <g fill="none" stroke="#146254" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="12" y="13" width="24" height="23" rx="3"/>
+        <path d="M12 19h24M20 19v17m8-17v17m-12-12v5m8-5v8m8-8v3"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-router" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#edf1fc"/>
+      <g fill="none" stroke="#31579d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 24h10m0 0c4 0 4-8 9-8h5m-14 8c4 0 4 8 9 8h5m-4-12 4-4-4-4m0 24 4-4-4-4"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-gateway" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#edf1fc"/>
+      <g fill="none" stroke="#31579d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m24 12 11 4v9c0 6-4 10-11 13-7-3-11-7-11-13v-9z"/>
+        <path d="m19 24 3 3 7-7"/>
+      </g>
+    </symbol>
+    <symbol id="glyph-forge" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="13" fill="#263849" stroke="#526274"/>
+      <g fill="none" stroke="#cfe5dd" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 17h6m8 0h6v14h-6m-8 0h-6v-6"/>
+        <rect x="20" y="13" width="8" height="8" rx="2"/>
+        <rect x="20" y="27" width="8" height="8" rx="2"/>
+        <path d="m11 28 3-3 3 3"/>
+      </g>
+    </symbol>
+  </defs>
   <rect width="1080" height="870" rx="28" fill="#ffffff"/>
   <rect x="14" y="14" width="1052" height="842" rx="24" fill="#f3f5f7" stroke="#d8e0e8" stroke-width="2"/>
   <g font-family="system-ui, sans-serif" fill="#152333">
@@ -28,10 +93,16 @@
       <path d="M748 349h270"/>
     </g>
     <path d="M405 349h270" stroke="#76a99e" stroke-width="2"/>
-    <g font-weight="700" font-size="25">
+    <use id="icon-home" href="#glyph-home" x="296" y="239" width="38" height="38" aria-hidden="true"/>
+    <use id="icon-skillstore" href="#glyph-skillstore" x="296" y="364" width="38" height="38" aria-hidden="true"/>
+    <use id="icon-runtime" href="#glyph-runtime" x="639" y="239" width="38" height="38" aria-hidden="true"/>
+    <use id="icon-harness" href="#glyph-harness" x="639" y="364" width="38" height="38" aria-hidden="true"/>
+    <use id="icon-messaging" href="#glyph-messaging" x="982" y="239" width="38" height="38" aria-hidden="true"/>
+    <use id="icon-workboard" href="#glyph-workboard" x="982" y="364" width="38" height="38" aria-hidden="true"/>
+    <g font-weight="700" font-size="22">
       <text x="62" y="266">Agent Home</text>
       <text x="62" y="391">Agent Skillstore</text>
-      <text x="405" y="266" fill="#fff">Your agent runtime</text>
+      <text x="405" y="266" font-size="20" fill="#fff">Your agent runtime</text>
       <text x="405" y="391" fill="#fff">Agent Harness</text>
       <text x="748" y="266">Agent Messaging</text>
       <text x="748" y="391">Agent Workboard</text>
@@ -59,6 +130,8 @@
       <text x="62" y="611">Model Router</text>
       <text x="574" y="611">Agent Gateway</text>
     </g>
+    <use id="icon-router" href="#glyph-router" x="458" y="563" width="48" height="48" aria-hidden="true"/>
+    <use id="icon-gateway" href="#glyph-gateway" x="970" y="563" width="48" height="48" aria-hidden="true"/>
     <g font-size="20" fill="#526274">
       <text x="62" y="647"><tspan x="62">Forward inference requests to the</tspan><tspan x="62" dy="25">model servers you configure.</tspan></text>
       <text x="574" y="647"><tspan x="574">Permit specific outside actions</tspan><tspan x="574" dy="25">without giving the agent service keys.</tspan></text>
@@ -67,6 +140,7 @@
     <!-- Forge sits on a separate lane, not in the live agent’s request path. -->
     <g id="standalone-forge">
       <rect x="42" y="722" width="996" height="104" rx="16" fill="#132131"/>
+      <use id="icon-forge" href="#glyph-forge" x="966" y="750" width="52" height="52" aria-hidden="true"/>
       <text x="62" y="756" font-size="17" font-weight="700" letter-spacing="1.2" fill="#cfe5dd">AUTOMATE SEPARATELY</text>
       <text x="62" y="796" font-size="26" font-weight="700" fill="#fff">Agent Forge</text>
       <text x="332" y="763" font-size="21" fill="#dce7f2">

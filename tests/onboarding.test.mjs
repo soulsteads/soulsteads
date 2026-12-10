@@ -92,6 +92,16 @@ test('the compact diagram shows a distinct icon for each labeled tool and the ha
   }
 });
 
+test('the shared overview gives each tool a distinct inline pictogram', () => {
+  const svg = read('docs/assets/agent-connections.svg');
+  const marks = ['home', 'skillstore', 'runtime', 'harness', 'messaging', 'workboard', 'router', 'gateway', 'forge'];
+  for (const name of marks) {
+    assert.match(svg, new RegExp(`<symbol id="glyph-${name}"[^>]*>[\\s\\S]+?<\\/symbol>`), `${name} has its own glyph`);
+    assert.match(svg, new RegExp(`<use id="icon-${name}" href="#glyph-${name}"[^>]*aria-hidden="true"`), `${name} has a decorative icon in the diagram`);
+  }
+  assert.doesNotMatch(svg, /<(?:image|foreignObject)\b/);
+});
+
 test('the shared overview covers the optional tool roles and keeps Forge separate', () => {
   const svg = read('docs/assets/agent-connections.svg');
   for (const name of [...catalog.products.map(p => p.name), 'Agent Gateway']) {
