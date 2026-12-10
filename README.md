@@ -2,7 +2,7 @@
 
 **Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
 
-[Explore the lineup](https://soulsteads.github.io/soulsteads/) · [Try it](#try-it) · [Guides](#guides)
+[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides)
 
 ## What you can do
 
@@ -22,7 +22,12 @@
 
 ## How the tools fit together
 
-For example, keep your existing coding agent, connect it to Messaging, and give it a Workboard for shared tasks. Use Forge for repeatable runs you want to schedule and review. You don't have to deploy the whole lineup.
+- **Talk to an agent or run one?** Messaging brings a supported agent you already run into chat. Harness runs sessions itself: it connects a model to selected tools and records the session so you can resume it.
+- **Keep one agent's setup or share skills?** Home keeps an agent's instructions, skills and settings in files you control. Skillstore reviews and publishes specific skill versions so other agents can discover and install them.
+- **Track work or run it automatically?** Workboard holds tasks, claims and progress. Forge executes the steps of a repeatable workflow and records the result of each run.
+- **Route model requests or control outside actions?** Model Router forwards inference requests to configured model servers; it does not run those models. Gateway controls which external service operations an isolated agent can call, without giving the agent the service credentials.
+
+For example, keep your existing coding agent and connect it to Messaging first. Add Workboard only when you need to coordinate tasks across agents, and Forge when there's a repeatable process worth automating.
 
 [See the connection map](https://soulsteads.github.io/soulsteads/#connections) · [Read the architecture guide](docs/ARCHITECTURE.md)
 
