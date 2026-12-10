@@ -73,7 +73,7 @@ Try one of these tasks with a guide for the matching release.
 
 Track issues locally with SQLite. No model or database server needed.
 
-- [Workboard quickstart](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#quickstart)
+- [Workboard quickstart](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart)
 
 ### Chat with your agent
 
@@ -87,7 +87,7 @@ Keep your existing agent harness. Choose a Linux setup guide:
 
 Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.
 
-- [Forge quickstart](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.2.0/README.md#quick-start)
+- [Forge quickstart](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start)
 
 ### Preview a Hermes import
 
