@@ -1,15 +1,15 @@
 :root {
   color-scheme: light;
-  --ss-canvas: #f5f7fb;
+  --ss-canvas: #f3f5f7;
   --ss-surface: #ffffff;
-  --ss-ink: #14213a;
-  --ss-muted: #4c5c75;
-  --ss-border: #dbe4f0;
-  --ss-control-border: #7889a3;
-  --ss-action: #4338ca;
-  --ss-action-hover: #3730a3;
-  --ss-selected: #eeedff;
-  --ss-action-line: #bcb8f6;
+  --ss-ink: #152333;
+  --ss-muted: #526274;
+  --ss-border: #d8e0e8;
+  --ss-control-border: #8695a5;
+  --ss-action: #146254;
+  --ss-action-hover: #0d5146;
+  --ss-selected: #e8f3ef;
+  --ss-action-line: #a0c2b8;
   --ss-shadow: 0 16px 34px rgb(20 33 58 / 10%);
   --bg: var(--ss-canvas);
   --panel: #eef2f8;

@@ -3,10 +3,12 @@
 set -euo pipefail
 
 usage() {
-  printf '%s\n' 'Usage: bash install.sh --list' \
+  printf '%s\n' 'Choose and install one Soulsteads command-line tool.' '' \
+    'Usage: bash install.sh --list' \
     '       bash install.sh [--dry-run] PRODUCT' \
     '' 'Use a product name from --list, such as home or workboard.' \
-    'Installs one CLI. Does not configure or start it. Do not use sudo.'
+    'Installs one CLI. Does not configure or start it. Do not use sudo.' \
+    'Documentation: https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md#bash-installer'
 }
 
 die() { printf 'install.sh: %s\n' "$*" >&2; exit 1; }
