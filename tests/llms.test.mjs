@@ -22,6 +22,18 @@ test('the published llms.txt points to current setup guides', () => {
   assert.ok(urls.has(`${catalog.organization}/soulsteads#print-a-setup-plan`));
 });
 
+test('llms.txt explains the shared diagram and links to the Gateway guide', () => {
+  const index = read('docs/llms.txt');
+  const overview = index.split('## How the tools fit together\n')[1]?.split('\n## ')[0];
+  assert.ok(overview, 'the diagram needs a text equivalent');
+  assert.ok(overview.includes('https://soulsteads.github.io/soulsteads/#stack'));
+  for (const name of [...catalog.products.map(p => p.name), 'Agent Gateway']) {
+    assert.ok(overview.includes(name), `the text explains ${name}`);
+  }
+  assert.match(overview, /Forge can run workflows without an agent harness/);
+  assert.ok(index.includes('https://github.com/soulsteads/soulsteads-agent-gateway/blob/main/docs/operator-console.md'));
+});
+
 test('Agent Home website guides use the same release commit as the catalog', () => {
   const { published, taggedSetup } = catalog.products.find(p => p.slug === 'agent-home');
   const repo = `${catalog.organization}/${published.repo}`;
