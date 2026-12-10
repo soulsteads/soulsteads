@@ -25,6 +25,8 @@
 
 ## How the tools fit together
 
+[![How Soulsteads tools connect, including Forge running on its own](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
+
 - **Talk to an agent or run one?** Messaging brings a supported agent you already run into chat. Harness runs sessions itself: it connects a model to selected tools and records the session so you can resume it.
 - **Keep one agent's setup or share skills?** Home keeps an agent's instructions, skills and settings in files you control. Skillstore reviews and publishes specific skill versions so other agents can discover and install them.
 - **Track work or run it automatically?** Workboard holds tasks, claims and progress. Forge executes the steps of a repeatable workflow and records the result of each run.
@@ -32,7 +34,9 @@
 
 For example, keep your existing coding agent and connect it to Messaging first. Add Workboard only when you need to coordinate tasks across agents, and Forge when there's a repeatable process worth automating.
 
-[See the connection map](https://soulsteads.github.io/soulsteads/#connections) · [Read the architecture guide](docs/ARCHITECTURE.md)
+When connecting Messaging to an agent, pointing it at an existing workspace sets the working directory, not an Agent Home import or a migration of chat history.
+
+[Lineup diagram](docs/assets/lineup-map.svg) · [Compact diagram](docs/assets/agent-connections-compact.svg) · [Read the architecture guide](docs/ARCHITECTURE.md)
 
 ## Try it
 

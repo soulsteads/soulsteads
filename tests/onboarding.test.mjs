@@ -48,7 +48,8 @@ test('both public surfaces explain the lineup and share the diagrams', () => {
 
 test('the README opens with the lineup followed by the connection diagram and explanation', () => {
   const sections = readme.split(/^## /m).slice(1);
-  assert.match(sections[0] ?? '', /^Tools at a glance\n/);
+  assert.match(sections[0] ?? '', /^What you can do\n/);
+  assert.match(sections[0] ?? '', /<a name="tools-at-a-glance"><\/a>/);
   assert.match(sections[1] ?? '', /^How the tools fit together\n\n\[!\[[^\]]+\]\(docs\/assets\/agent-connections\.svg\)/);
 });
 
