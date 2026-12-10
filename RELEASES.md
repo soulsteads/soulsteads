@@ -22,7 +22,8 @@ The installer lists short names such as `home` and `workboard`. Older names such
 
 - **Requirements:** Bash, `curl`, `stat`, and `sha256sum` or `shasum`. Messaging, Workboard, Model Router, and Forge use prebuilt Linux x86-64 binaries and need `tar`. `--list` shows the minimum glibc version for each. On other platforms or older systems, check the tagged guide for supported source builds. Home and Skillstore use release wheels and need `uv` and an installed Python 3.11 or newer; `uv` may fetch wheel dependencies. Skillstore is tested on Linux.
 - **Install location:** Commands go in `~/.local/bin` by default. Set `SOULSTEADS_BIN_DIR` to another absolute directory you own if needed. Install paths (including the wheel and `uv` tool directories) must not pass through symlinks or group/world-writable directories. Add the bin directory to `PATH` yourself if it isn't already there. The installer verifies the release asset against the SHA-256 pinned in the catalog. It doesn't invoke `sudo`, edit your shell startup files, provision databases or credentials, or start services.
-- **Updates and removal:** Native binaries are never overwritten. To update one, move the current file aside, get a newer checkout, and rerun the installer. To uninstall, remove the corresponding executable from the printed bin directory. `uv` manages the Python tools; to uninstall use `uv tool uninstall soulsteads` or `uv tool uninstall soulsteads-agent-skillstore`. Keep the verified wheel in `${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels` while its tool is installed; `uv` records that path. None of these steps removes product data or configuration.
+- **Native updates:** Preview the new pin with `bash install.sh --dry-run PRODUCT` from an updated checkout. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Verify the installed version with `--version` before resuming the service. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
+- **Removal:** For native tools, remove the corresponding executable from the printed bin directory. For Python tools, use `uv tool uninstall soulsteads` or `uv tool uninstall soulsteads-agent-skillstore`. Keep the verified wheel in `${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels` while its tool is installed; `uv` records that path. Neither step removes product data or configuration.
 
 Once installed, follow the matching guide below for any configuration, dependencies, and first run.
 
@@ -47,7 +48,7 @@ Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord
 
 Give agents a shared issue board with dependencies, one active claim per issue, and a dashboard people can follow.
 
-[Agent Workboard setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#quickstart) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.3.0) · Linux x86-64 archive
+[Agent Workboard setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart) · [Release v0.4.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.4.0) · Linux x86-64 archive
 
 **Before you start:** SQLite is bundled; no database server needed. A source build needs stable Rust and a C compiler.
 
@@ -63,7 +64,7 @@ Route compatible requests to existing model servers through stable aliases, per-
 
 Run one-off or recurring workflows, inspect step results, and recover carefully after an interruption.
 
-[Agent Forge setup](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.2.0/README.md#quick-start) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.2.0) · Linux x86-64 archive
+[Agent Forge setup](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.3.0) · Linux x86-64 archive
 
 **Before you start:** Linux, a dedicated PostgreSQL database, and `jq` for the quickstart. Building from source also needs Rust 1.97+ and a C compiler.
 
