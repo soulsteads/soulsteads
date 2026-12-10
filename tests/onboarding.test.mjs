@@ -82,8 +82,8 @@ test('both connection diagrams have an opaque white canvas', () => {
   }
 });
 
-test('both diagram versions show a distinct icon for each labeled tool and the harness', () => {
-  for (const name of ['agent-connections', 'agent-connections-compact']) {
+test('the compact diagram shows a distinct icon for each labeled tool and the harness', () => {
+  for (const name of ['agent-connections-compact']) {
     const svg = read(`docs/assets/${name}.svg`);
     for (const node of ['harness', 'home', 'messaging', 'workboard', 'router', 'forge']) {
       assert.match(svg, new RegExp(`<symbol id="glyph-${node}"(?:\\s|>)`), `${name}: ${node} icon artwork`);
@@ -92,18 +92,21 @@ test('both diagram versions show a distinct icon for each labeled tool and the h
   }
 });
 
-test('the diagram shows four optional connections to a chosen harness and no connection to Forge', () => {
+test('the shared overview covers the optional tool roles and keeps Forge separate', () => {
   const svg = read('docs/assets/agent-connections.svg');
-  assert.match(svg, /<text\b[^>]*>User’s chosen agent<\/text>\s*<text\b[^>]*>\/ harness<\/text>/);
-  assert.match(svg, /Works on its own\. Connections stay optional\./);
-  assert.match(svg, /No direct dependencies between capabilities\. Your agent remains the center of the system\.<\/text>\s*<g\b[^>]*id="standalone-forge"/);
-  assert.equal([...svg.matchAll(/<text\b[^>]*>OPTIONAL CONNECTION<\/text>/g)].length, 4);
-  const connections = svg.match(/<g\b[^>]*id="harness-connections"[^>]*>([\s\S]*?)<\/g>/)?.[1];
-  assert.ok(connections, 'The harness needs an explicit group of optional connections');
-  assert.equal([...connections.matchAll(/<path\b/g)].length, 4);
-  const forge = svg.match(/<g\b[^>]*id="standalone-forge"[^>]*>([\s\S]*?)<\/g>/)?.[1];
-  assert.match(forge ?? '', /No agent needed to start/);
+  for (const name of [...catalog.products.map(p => p.name), 'Agent Gateway']) {
+    assert.ok(svg.includes(`>${name}</text>`), `overview labels ${name}`);
+  }
+  assert.match(svg, /aria-labelledby="title desc"/);
+  assert.match(svg, /One agent, optional connections\. Start with the tool you need\./);
+  assert.match(svg, /MODEL REQUESTS<\/text>[\s\S]*>Model Router<\/text>/);
+  assert.match(svg, /EXTERNAL ACTIONS<\/text>[\s\S]*>Agent Gateway<\/text>/);
+  const forge = svg.match(/<g id="standalone-forge">([\s\S]*?)<\/g>/)?.[1];
+  assert.ok(forge, 'Forge has a separate visual lane');
+  assert.match(forge, /Forge can run without an agent harness\./);
   assert.doesNotMatch(forge, /<path\b/);
+  const [, width, height] = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+  assert.match(html, new RegExp(`src="assets/agent-connections.svg" width="${width}" height="${height}"`));
 });
 
 test('setup skill covers exactly the published implementations at the reviewed pins', () => {
