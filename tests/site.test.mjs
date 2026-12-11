@@ -27,6 +27,13 @@ test("complete lineup has truthful public availability", () => {
   assert.doesNotMatch(html, /Forge is an early preview/);
 });
 
+test("the tool chooser links to Gateway's separate setup without changing the release filters", () => {
+  const chooser = html.match(/id="products"[\s\S]*?<!-- product-filters -->/)?.[0];
+  assert.ok(chooser, "tool chooser before the release filters");
+  assert.match(chooser, /href="https:\/\/github\.com\/soulsteads\/soulsteads-agent-gateway#try-it">Agent Gateway setup<\/a>/);
+  assert.match(chooser, /separate from the release catalog/);
+});
+
 test("Harness is discoverable as a source preview, not a Bash installer target", () => {
   const card = html.match(/<article\b[^>]*id="agent-harness"[\s\S]*?<\/article>/)?.[0];
   assert.ok(card, "Harness has a public product card");

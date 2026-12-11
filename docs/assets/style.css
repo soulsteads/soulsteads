@@ -1944,6 +1944,13 @@ footer {
 #products { padding-block-start: 12px; }
 #products .section-heading { align-items: flex-start; margin-bottom: 20px; }
 #products .section-intro { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; }
+#products .gateway-setup {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.gateway-setup .text-link { text-decoration: underline; text-underline-offset: 0.18em; }
 #products .filter-row { margin-bottom: 16px; }
 #products .filter-row button { font-size: 0.875rem; padding-inline: 9px; }
 #products .filter-row button span { font-size: 0.75rem; }
