@@ -46,11 +46,13 @@ test('both public surfaces explain the lineup and share the diagrams', () => {
   assert.match(readme, /\]\(\.agents\/skills\/soulsteads-connect\/SKILL\.md\)/);
 });
 
-test('the README opens with the lineup followed by the connection diagram and explanation', () => {
+test('the README opens with the inline demo, then the lineup and connection diagram', () => {
   const sections = readme.split(/^## /m).slice(1);
-  assert.match(sections[0] ?? '', /^What you can do\n/);
-  assert.match(sections[0] ?? '', /<a name="tools-at-a-glance"><\/a>/);
-  assert.match(sections[1] ?? '', /^How the tools fit together\n\n\[!\[[^\]]+\]\(docs\/assets\/agent-connections\.svg\)/);
+  assert.match(sections[0] ?? '', /^Watch the demo\n/);
+  assert.match(sections[0] ?? '', /\n\nhttps:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]+\n\n/);
+  assert.match(sections[1] ?? '', /^What you can do\n/);
+  assert.match(sections[1] ?? '', /<a name="tools-at-a-glance"><\/a>/);
+  assert.match(sections[2] ?? '', /^How the tools fit together\n\n\[!\[[^\]]+\]\(docs\/assets\/agent-connections\.svg\)/);
 });
 
 test('the connection diagrams show that Forge can run standalone', () => {
