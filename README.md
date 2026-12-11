@@ -5,13 +5,7 @@
 
 **Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
 
-[Watch the demo](#watch-the-demo) · [Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides)
-
-## Watch the demo
-
-Follow a Telegram request from chat to a completed Workboard task. See where each Soulsteads tool fits and which pieces you can use on their own.
-
-**Soulsteads: From Telegram to Done** (1:31, captioned)
+[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides)
 
 https://github.com/user-attachments/assets/6a8856f7-9dc5-4406-9418-3ed93d17b004
 
