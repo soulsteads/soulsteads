@@ -7,7 +7,7 @@
 
 [Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides)
 
-https://github.com/user-attachments/assets/6a8856f7-9dc5-4406-9418-3ed93d17b004
+https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 ## What you can do
 
