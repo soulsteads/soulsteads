@@ -42,9 +42,9 @@ When connecting Messaging to an agent, pointing it at an existing workspace sets
 
 Follow a Telegram request from chat to a completed Workboard task. See where each Soulsteads tool fits and which pieces you can use on their own.
 
-[![Watch the Soulsteads demo: a Telegram chat with a coding agent](docs/assets/soulsteads-telegram-demo.jpg)](docs/assets/soulsteads-telegram-demo.mp4?raw=true)
+**Soulsteads: From Telegram to Done** (1:31, captioned)
 
-[Watch or download *Soulsteads: From Telegram to Done* (1:31, MP4)](docs/assets/soulsteads-telegram-demo.mp4?raw=true)
+https://github.com/user-attachments/assets/6a8856f7-9dc5-4406-9418-3ed93d17b004
 
 ## Try it
 
