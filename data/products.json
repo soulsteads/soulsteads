@@ -177,8 +177,8 @@
         "repoExists": true,
         "implementation": true,
         "ref": "main",
-        "commit": "32660af4a43b8b9bbf261a24e8584c9616bc51c3",
-        "version": "0.4.0",
+        "commit": "ba1a68ab34381b41f37bee6d68f5a200af659c61",
+        "version": "0.5.0",
         "license": "Apache-2.0",
         "otherRefs": [
           {
@@ -187,11 +187,11 @@
             "version": "0.1.0"
           }
         ],
-        "releaseTag": "v0.4.0",
+        "releaseTag": "v0.5.0",
         "assets": ["SHA256SUMS", "soulsteads-agent-messaging-linux-x86_64.tar.gz"],
         "installer": {
           "asset": "soulsteads-agent-messaging-linux-x86_64.tar.gz",
-          "sha256": "bfb0aff6004a37da492ab2de64c6da58eed944bb189d9713027c8d791a8d557a",
+          "sha256": "4880e6d4c70c4f073b082f4d0a7398f8c126282bf1b610f1453113cdbecc582e",
           "commands": ["soulsteads-messaging"],
           "glibc": "2.39"
         }
@@ -284,6 +284,10 @@
       },
       "notPublished": null,
       "links": [
+        {
+          "label": "Latest Agent Messaging release",
+          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/releases/latest"
+        },
         {
           "label": "Agent Messaging on GitHub",
           "href": "https://github.com/soulsteads/soulsteads-agent-messaging"

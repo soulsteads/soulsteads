@@ -187,7 +187,7 @@ test('Start here offers current website chat guides and version-matched README g
   const repo = 'https://github.com/soulsteads/soulsteads-agent-messaging/blob/';
   for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md']) {
     assert.ok(card.includes(`${repo}main/docs/${path}`), `Website Start here needs ${path}`);
-    assert.ok(markdown.includes(`${repo}v0.4.0/docs/${path}`), `README Start here needs ${path}`);
+    assert.ok(markdown.includes(`${repo}v0.5.0/docs/${path}`), `README Start here needs the released ${path}`);
   }
   const options = [
     ['Telegram', 'Guided setup on Linux for Claude Code or Codex.'],
