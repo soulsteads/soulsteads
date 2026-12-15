@@ -65,10 +65,10 @@ test('the site does not advertise specific tagged releases', () => {
   const html = read('docs/index.html');
   const readme = read('README.md');
   for (const journey of catalog.journeys.filter(({ source }) => source === 'tagged')) {
-    const { published } = catalog.products.find(({ slug }) => slug === journey.product);
+    const { published, taggedSetup } = catalog.products.find(({ slug }) => slug === journey.product);
     for (const { path, websitePath = path } of journey.guides ?? [journey.guide]) {
       const repo = `${catalog.organization}/${published.repo}`;
-      assert.ok(html.includes(`${repo}/blob/${published.ref}/${websitePath}`), `${journey.id} website guide`);
+      assert.ok(html.includes(`${repo}/blob/${taggedSetup.pinWebsiteGuides ? published.commit : published.ref}/${websitePath}`), `${journey.id} website guide`);
       assert.ok(readme.includes(`${repo}/blob/${published.releaseTag}/${path}`), `${journey.id} README release guide`);
     }
   }

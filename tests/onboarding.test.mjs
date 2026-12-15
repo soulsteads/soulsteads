@@ -180,14 +180,16 @@ test('the README keeps release tags in guide links, not in visible journey label
   }
 });
 
-test('Start here offers current website chat guides and version-matched README guides', () => {
+test('Start here offers release-matched chat guides on the website and README', () => {
   const section = html.match(/<section\b[^>]*id="start-here"[\s\S]*?<\/section>/)[0];
   const card = section.match(/<article\b[^>]*data-journey="messaging-[^"]+"[\s\S]*?<\/article>/)[0];
   const markdown = readme.split('<!-- readme-start-here -->')[1].split('<!-- end-readme-start-here -->')[0];
+  const messaging = catalog.products.find(({ slug }) => slug === 'agent-messaging');
+  const { commit, releaseTag } = messaging.published;
   const repo = 'https://github.com/soulsteads/soulsteads-agent-messaging/blob/';
   for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md']) {
-    assert.ok(card.includes(`${repo}main/docs/${path}`), `Website Start here needs ${path}`);
-    assert.ok(markdown.includes(`${repo}v0.5.0/docs/${path}`), `README Start here needs the released ${path}`);
+    assert.ok(card.includes(`${repo}${commit}/docs/${path}`), `Website Start here needs ${path}`);
+    assert.ok(markdown.includes(`${repo}${releaseTag}/docs/${path}`), `README Start here needs the released ${path}`);
   }
   const options = [
     ['Telegram', 'Guided setup on Linux for Claude Code or Codex.'],

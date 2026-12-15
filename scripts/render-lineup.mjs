@@ -13,10 +13,28 @@ const state = (p) => p.maturity === 'early' ? 'available' : p.maturity;
 const publicProducts = (data) => data.products.filter((p) => p.published.implementation);
 const productSummary = (p) => p.published.releaseTag ? p.taggedSetup.summary : p.purpose;
 
+const websiteSetupRef = (p) => p.taggedSetup?.pinWebsiteGuides ? p.published.commit : p.published.ref;
+function websiteGuide(data, p, entry) {
+  if (entry.releasePath === undefined) return entry;
+  if (!p.published.releaseTag || !/^[a-f0-9]{40}$/.test(p.published.commit)) {
+    throw Error(`Missing released commit for ${p.name}`);
+  }
+  return { ...entry, href: `${data.organization}/${p.published.repo}/blob/${p.published.commit}/${entry.releasePath}` };
+}
+function renderMessagingConnectors(data) {
+  const messaging = data.products.find((p) => p.slug === 'agent-messaging');
+  const connectors = messaging?.connectors ?? [];
+  if (!connectors.length) throw Error('Missing Agent Messaging connector guides');
+  return connectors.map((connector) => {
+    const { href, name, mode } = websiteGuide(data, messaging, connector);
+    return `<a href="${escape(href)}">${escape(name)} <span>${escape(mode.toUpperCase())}</span></a>`;
+  }).join('\n');
+}
+
 function journeyContext(data, journey, { website = false } = {}) {
   const product = data.products.find((p) => p.slug === journey.product);
   if (!product?.published?.repo) throw Error(`Journey ${journey.id} references an unknown published product`);
-  const ref = journey.source === 'tagged' ? (website ? product.published.ref : product.published.releaseTag)
+  const ref = journey.source === 'tagged' ? (website ? websiteSetupRef(product) : product.published.releaseTag)
     : journey.source === 'preview' ? product.published.commit : null;
   if (!ref) throw Error(`Journey ${journey.id} has no reviewed source reference`);
   if (!Array.isArray(journey.guides) || !journey.guides.length || journey.guides.some((guide) => !guide?.path || !guide?.label)) {
@@ -86,12 +104,12 @@ function block(text, name, content, marker = (label) => `<!-- ${label} -->`) {
 function card(data, p) {
   const releaseGuide = p.published.releaseTag ? {
     label: p.maturity === 'preview' ? 'Build from source' : `Set up ${p.name}`,
-    href: `${data.organization}/${p.published.repo}/blob/${p.published.ref}/${p.taggedSetup.guide}`,
+    href: `${data.organization}/${p.published.repo}/blob/${websiteSetupRef(p)}/${p.taggedSetup.guide}`,
   } : p.journey?.guides[0];
   const setup = p.journey && `
     <h4>${escape(p.journey.title)}</h4>
 ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${prose(s.note)}</p>` : ''}<pre tabindex="0" role="region" aria-label="${escape(s.title)}"><code>${escape(s.code)}</code></pre>`).join('\n')}
-    <p>${prose(p.journey.after)}</p><h4>Guides for this example</h4>${links(p.journey.guides)}`;
+    <p>${prose(p.journey.after)}</p><h4>Guides for this example</h4>${links(p.journey.guides.map((guide) => websiteGuide(data, p, guide)))}`;
   const sections = [
     ['Before you start', p.prerequisites],
     [p.does ? 'Published capabilities' : 'Proposed direction', p.does || p.direction],
@@ -121,7 +139,8 @@ export function renderLineup(data, html) {
   html = block(html, 'product-filters', buttons.join('\n'));
 
   html = block(html, 'optional-combination', `<div class="optional-combination"><h3>${escape(data.composition.title)}</h3><p>${escape(data.composition.intro)}</p>${list(data.composition.steps.map((s) => `${s.role}: ${s.connection}`))}${[...data.composition.notes, ...data.composition.limits].map((text) => `<p>${prose(text)}</p>`).join('')}</div>`);
-  html = block(html, 'setup-links', `<ul class="setup-choices">${available.map((p) => `<li><div><strong>${escape(p.name)}</strong>${p.maturity === 'preview' ? ' <span class="badge">SOURCE PREVIEW</span>' : ''}<p>${escape(p.need)}</p></div><div>${link(p.journey.guides[0])}<a href="#${escape(p.slug)}">${escape(p.name)} details</a></div></li>`).join('\n')}</ul>`);
+  html = block(html, 'messaging-connectors', renderMessagingConnectors(data));
+  html = block(html, 'setup-links', `<ul class="setup-choices">${available.map((p) => `<li><div><strong>${escape(p.name)}</strong>${p.maturity === 'preview' ? ' <span class="badge">SOURCE PREVIEW</span>' : ''}<p>${escape(p.need)}</p></div><div>${link(websiteGuide(data, p, p.journey.guides[0]))}<a href="#${escape(p.slug)}">${escape(p.name)} details</a></div></li>`).join('\n')}</ul>`);
   const names = (products) => products.map((p) => p.name).join(', ');
   const tagged = available.filter((p) => p.published.releaseTag);
   const untagged = available.filter((p) => !p.published.releaseTag);
