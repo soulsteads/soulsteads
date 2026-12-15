@@ -103,3 +103,24 @@ test('the separate catalog gives each tagged tool a purpose and matching links',
   assert.doesNotMatch(previewText, /^## Agent Skillstore$/m);
   assert.match(previewText, /## Public source preview\n\n- \*\*\[Agent Skillstore\][^\n]*No tagged release/);
 });
+
+test('Messaging connector, card and quickstart guides follow the Bash release commit', () => {
+  const changed = structuredClone(data);
+  const messaging = changed.products.find(p => p.slug === 'agent-messaging');
+  const old = messaging.published.commit;
+  messaging.published.commit = 'c'.repeat(40);
+  messaging.published.releaseTag = 'v9.8.7';
+  const rendered = renderLineup(changed, html);
+  const segment = rendered.split('<!-- messaging-connectors -->')[1].split('<!-- end-messaging-connectors -->')[0];
+  const range = name => rendered.split(`<!-- ${name} -->`)[1].split(`<!-- end-${name} -->`)[0];
+  const card = rendered.match(/<article\b[^>]*id="agent-messaging"[\s\S]*?<\/article>/)[0];
+  const expected = `${changed.organization}/${messaging.published.repo}/blob/${messaging.published.commit}/`;
+  assert.equal((segment.match(/<a href=/g) || []).length, messaging.connectors.length);
+  for (const entry of messaging.connectors) assert.ok(segment.includes(expected + entry.releasePath), entry.name);
+  for (const part of [segment, card, range('setup-links'), range('start-here')]) {
+    assert.ok(part.includes(expected), part);
+    assert.ok(!part.includes(`/${messaging.published.repo}/blob/${old}/`));
+    assert.ok(!part.includes(`/${messaging.published.repo}/blob/main/docs/SETUP.md`));
+  }
+  assert.ok(!rendered.includes('v9.8.7'), 'the website still links by commit rather than advertising a version');
+});

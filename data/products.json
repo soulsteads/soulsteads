@@ -198,6 +198,7 @@
       },
       "purpose": "Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.",
       "taggedSetup": {
+        "pinWebsiteGuides": true,
         "summary": "Talk to your existing coding agent from a supported chat app or your browser.",
         "requirements": "A supported, authenticated coding agent and connector credentials. Guided Telegram setup on Linux needs Git, Rust/Cargo, Python 3.11+, and a systemd user session. Set a nonempty sender allowlist before enabling a remote connector.",
         "guide": "docs/SETUP.md#before-you-start"
@@ -233,38 +234,38 @@
       "connectors": [
         {
           "name": "Telegram",
-          "mode": "Guided on Linux",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#telegram"
+          "mode": "Guided*",
+          "releasePath": "docs/SETUP.md#telegram"
         },
         {
           "name": "Matrix",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATRIX.md"
+          "releasePath": "docs/MATRIX.md"
         },
         {
           "name": "Mattermost",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATTERMOST.md"
+          "releasePath": "docs/MATTERMOST.md"
         },
         {
           "name": "Slack",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#slack"
+          "releasePath": "docs/SETUP.md#slack"
         },
         {
           "name": "Discord",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#discord"
+          "releasePath": "docs/SETUP.md#discord"
         },
         {
           "name": "WhatsApp",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#whatsapp"
+          "releasePath": "docs/SETUP.md#whatsapp"
         },
         {
           "name": "Web interface",
           "mode": "Built in",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#web-interface"
+          "releasePath": "docs/SETUP.md#web-interface"
         }
       ],
       "journey": {
@@ -274,11 +275,11 @@
         "guides": [
           {
             "label": "Messaging setup guide",
-            "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md"
+            "releasePath": "docs/SETUP.md"
           },
           {
             "label": "Know before you connect",
-            "href": "https://github.com/soulsteads/soulsteads-agent-messaging#know-before-you-connect"
+            "releasePath": "README.md#know-before-you-connect"
           }
         ]
       },
