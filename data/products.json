@@ -18,9 +18,9 @@
       "title": "Chat with your agent",
       "product": "agent-messaging",
       "source": "tagged",
-      "summary": "Keep your existing agent harness. Choose a Linux setup guide:",
+      "summary": "Keep your existing agent harness. Choose a setup guide:",
       "guides": [
-        { "path": "docs/SETUP.md#telegram", "label": "Telegram setup", "note": "Guided setup on Linux for Claude Code or Codex." },
+        { "path": "docs/SETUP.md#telegram", "label": "Telegram setup", "note": "Guided setup on Linux or macOS for Claude Code or Codex." },
         { "path": "docs/MATTERMOST.md", "label": "Mattermost setup", "note": "Manual Linux setup with a dedicated bot." },
         { "path": "docs/MATRIX.md", "label": "Matrix setup", "note": "Manual Linux setup in an unencrypted room." }
       ]
@@ -171,14 +171,14 @@
       "tagline": "Your agent in your chat.",
       "need": "Talk to my coding agent from chat",
       "maturity": "early",
-      "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
+      "maturityDetail": "Linux x86-64 archive and amd64 Debian package available; source builds are also supported.",
       "published": {
         "repo": "soulsteads-agent-messaging",
         "repoExists": true,
         "implementation": true,
         "ref": "main",
-        "commit": "ba1a68ab34381b41f37bee6d68f5a200af659c61",
-        "version": "0.5.0",
+        "commit": "ecb58f2fb4f4317d19323af957aa8820930b9e9c",
+        "version": "0.6.0",
         "license": "Apache-2.0",
         "otherRefs": [
           {
@@ -187,11 +187,17 @@
             "version": "0.1.0"
           }
         ],
-        "releaseTag": "v0.5.0",
-        "assets": ["SHA256SUMS", "soulsteads-agent-messaging-linux-x86_64.tar.gz"],
+        "releaseTag": "v0.6.0",
+        "assets": [
+          "SHA256SUMS",
+          "soulsteads-agent-messaging-v0.6.0-linux-x86_64.tar.gz",
+          "soulsteads-agent-messaging-v0.6.0-linux-x86_64.tar.gz.sha256",
+          "soulsteads-agent-messaging_0.6.0-1_amd64.deb",
+          "soulsteads-agent-messaging_0.6.0-1_amd64.deb.sha256"
+        ],
         "installer": {
-          "asset": "soulsteads-agent-messaging-linux-x86_64.tar.gz",
-          "sha256": "4880e6d4c70c4f073b082f4d0a7398f8c126282bf1b610f1453113cdbecc582e",
+          "asset": "soulsteads-agent-messaging-v0.6.0-linux-x86_64.tar.gz",
+          "sha256": "5d44d578e8a7e9d7df444749c94c2f3786ec3d930b4858b56baf719a671edf2d",
           "commands": ["soulsteads-messaging"],
           "glibc": "2.39"
         }
@@ -200,14 +206,14 @@
       "taggedSetup": {
         "pinWebsiteGuides": true,
         "summary": "Talk to your existing coding agent from a supported chat app or your browser.",
-        "requirements": "A supported, authenticated coding agent and connector credentials. Guided Telegram setup on Linux needs Git, Rust/Cargo, Python 3.11+, and a systemd user session. Set a nonempty sender allowlist before enabling a remote connector.",
+        "requirements": "A supported, authenticated coding agent and connector credentials. Guided Telegram setup needs Git, Rust/Cargo, Python 3.11+, and a Linux systemd user session or a logged-in macOS GUI session. Set a nonempty sender allowlist before enabling a remote connector.",
         "guide": "docs/SETUP.md#before-you-start"
       },
       "does": [
         "Runs on your machine and relays messages between your own chat account and the coding agent you already have signed in.",
         "Includes connectors for Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, and a built-in web interface. Connectors are included, not preconfigured.",
         "Works with Claude Code, OpenAI Codex, OpenCode, and Pi, or another compatible ACP server through a custom command. GitHub Copilot CLI is supported through native ACP.",
-        "Guided setup covers one path: Telegram with Claude Code or Codex on Linux. Every other combination is configured by hand."
+        "Guided setup covers Telegram with Claude Code or Codex on Linux and macOS. Every other combination is configured by hand."
       ],
       "owns": [
         "Connector admission and access rules",
@@ -223,7 +229,7 @@
         "A coding agent (harness) that is already installed and signed in",
         "A chat account and that connector's credentials, such as a Telegram bot token, kept in a private file",
         "Rust/Cargo and Git to build the bridge from source",
-        "For the guided Telegram helper: Linux, Python 3.11+, and a systemd user session"
+        "For the guided Telegram helper: Python 3.11+ and a Linux systemd user session or a logged-in macOS GUI session"
       ],
       "limits": [
         "`/cancel` is not a kill switch. In the known Codex cancellation case a shell process can keep running, and unattended remote command execution is not qualified.",
@@ -271,7 +277,7 @@
       "journey": {
         "title": "Connect an existing agent",
         "steps": [],
-        "after": "Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code and Codex on Linux; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.",
+        "after": "Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code or Codex on Linux and macOS; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.",
         "guides": [
           {
             "label": "Messaging setup guide",

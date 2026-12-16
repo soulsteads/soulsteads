@@ -40,9 +40,9 @@ Keep your agent’s identity, instructions, skills, and configuration in files y
 
 Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.
 
-[Agent Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.5.0/docs/SETUP.md#before-you-start) · [Release v0.5.0](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.5.0) · Linux x86-64 archive
+[Agent Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.0/docs/SETUP.md#before-you-start) · [Release v0.6.0](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.6.0) · Linux x86-64 archive
 
-**Before you start:** A supported, authenticated coding agent and connector credentials. Guided Telegram setup on Linux needs Git, Rust/Cargo, Python 3.11+, and a systemd user session. Set a nonempty sender allowlist before enabling a remote connector.
+**Before you start:** A supported, authenticated coding agent and connector credentials. Guided Telegram setup needs Git, Rust/Cargo, Python 3.11+, and a Linux systemd user session or a logged-in macOS GUI session. Set a nonempty sender allowlist before enabling a remote connector.
 
 ## Agent Workboard
 

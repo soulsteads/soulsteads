@@ -192,7 +192,7 @@ test('Start here offers release-matched chat guides on the website and README', 
     assert.ok(markdown.includes(`${repo}${releaseTag}/docs/${path}`), `README Start here needs the released ${path}`);
   }
   const options = [
-    ['Telegram', 'Guided setup on Linux for Claude Code or Codex.'],
+    ['Telegram', 'Guided setup on Linux or macOS for Claude Code or Codex.'],
     ['Mattermost', 'Manual Linux setup with a dedicated bot.'],
     ['Matrix', 'Manual Linux setup in an unencrypted room.'],
   ];

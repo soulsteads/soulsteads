@@ -226,7 +226,7 @@ export function renderInstaller(data, script) {
     // These tokens are emitted into a single-quoted Bash block with pipe separators.
     const name = /^[a-z0-9][a-z0-9-]*$/;
     const wheel = matches(asset, /^[a-z0-9][a-z0-9_]*-[a-z0-9_.-]+\.whl$/);
-    const archive = asset === `${repo}-linux-x86_64.tar.gz`;
+    const archive = asset === `${repo}-linux-x86_64.tar.gz` || asset === `${repo}-${releaseTag}-linux-x86_64.tar.gz`;
     if (!matches(slug, name) || !matches(selector, name) || !matches(repo, name) || !matches(releaseTag, /^v\d+\.\d+\.\d+$/) ||
         (!wheel && !archive) || !assets.includes(asset) || !matches(sha256, /^[0-9a-f]{64}$/) ||
         (archive ? !matches(glibc, /^[1-9][0-9]?\.[0-9]{1,3}$/) : glibc !== undefined) ||
