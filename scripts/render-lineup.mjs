@@ -268,14 +268,23 @@ export function renderDiagramMarks(name, svg) {
     const href = 'data:image/png;base64,' + readFileSync(new URL(`docs/assets/product-marks/${slug}.png`, root))
       .toString('base64');
     // Keep the 7px-in-40px inset. Use the same stronger ink as website cards
-    // on light surfaces only; Harness and Forge in the wide diagram are dark.
-    const darkCard = name === 'agent-connections' && (id === 'harness' || id === 'forge');
-    const filter = darkCard ? '' : ' style="filter:brightness(.64)"';
+    // on light surfaces only; the Harness card in the wide diagram is dark.
+    const darkCard = name === 'agent-connections' && id === 'harness';
+    const finalInk = id === 'home' || id === 'router';
+    const filter = (darkCard || finalInk) ? '' : ' style="filter:brightness(.64)"';
     svg = svg.replace(pattern, (_, open, close) => [
       open,
       `      <image x="8.4" y="8.4" width="31.2" height="31.2" href="${href}"${filter}/>`,
       '    ' + close,
     ].join('\n'));
+  }
+  if (name === 'agent-connections') {
+    // The diagram logo is an RGBA, 144×164 Lanczos downsample of the canonical
+    // soulsteads-logo.png. Embed it so the GitHub IMG mode needs no other files.
+    const logo = readFileSync(new URL('docs/assets/soulsteads-diagram-logo.png', root)).toString('base64');
+    const pattern = /(<image id="suite-logo"[^>]* href="data:image\/png;base64,)[^"]*(")/g;
+    if ([...svg.matchAll(pattern)].length !== 1) throw Error('Missing or duplicate suite logo');
+    svg = svg.replace(pattern, (_, open, close) => open + logo + close);
   }
   return svg;
 }
