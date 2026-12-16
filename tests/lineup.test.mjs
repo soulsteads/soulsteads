@@ -18,18 +18,26 @@ test("committed lineup exactly reflects public source data",()=>{
   assert.doesNotMatch(html,/undefined/);
 });
 test("diagram tiles embed the current product glyphs without changing suite or runtime marks", () => {
+  const css = readFileSync(new URL("../docs/assets/style.css", import.meta.url), "utf8");
+  const siteMark = /\.product-mark\s*{([^}]+)}/.exec(css)[1];
+  assert.match(siteMark, /background: transparent; filter: brightness\(\.64\)/);
   for (const name of ["agent-connections", "agent-connections-compact", "lineup-map"]) {
     const svg = readFileSync(new URL(`../docs/assets/${name}.svg`, import.meta.url), "utf8");
     assert.equal(renderDiagramMarks(name, svg), svg, `${name} product tiles are current`);
     const messaging = /<symbol id="glyph-messaging"[^>]*>([\s\S]*?)<\/symbol>/.exec(svg)[1];
     const siteGlyph = readFileSync(new URL("../docs/assets/product-marks/agent-messaging.png", import.meta.url));
-    assert.match(messaging, /fill="#111827"/);
+    assert.doesNotMatch(messaging, /<rect|fill="#111827"/);
+    assert.match(messaging, /style="filter:brightness\(\.64\)"/);
     const embeddedGlyph = /href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(messaging)[1];
     assert.deepEqual(Buffer.from(embeddedGlyph, "base64"), siteGlyph);
     assert.doesNotMatch(svg, /<image[^>]*href="(?!data:image\/png;base64,)/);
   }
   const wide = readFileSync(new URL("../docs/assets/agent-connections.svg", import.meta.url), "utf8");
   const compact = readFileSync(new URL("../docs/assets/agent-connections-compact.svg", import.meta.url), "utf8");
+  for (const id of ["harness", "forge", "gateway"]) {
+    const symbol = new RegExp(`<symbol id="glyph-${id}"[^>]*>([\\s\\S]*?)<\\/symbol>`).exec(wide)[1];
+    assert.doesNotMatch(symbol, /<rect|filter:brightness/);
+  }
   assert.doesNotMatch(/<symbol id="glyph-runtime"[^>]*>([\s\S]*?)<\/symbol>/.exec(wide)[1], /<image/);
   assert.doesNotMatch(/<symbol id="glyph-harness"[^>]*>([\s\S]*?)<\/symbol>/.exec(compact)[1], /<image/);
 });

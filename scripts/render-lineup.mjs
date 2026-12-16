@@ -267,11 +267,13 @@ export function renderDiagramMarks(name, svg) {
     if ([...svg.matchAll(pattern)].length !== 1) throw Error(`Missing or duplicate ${id} symbol in ${name}`);
     const href = 'data:image/png;base64,' + readFileSync(new URL(`docs/assets/product-marks/${slug}.png`, root))
       .toString('base64');
-    // Match the website's 40px tile: 9px radius, 7px padding, contain fit.
+    // Keep the 7px-in-40px inset. Use the same stronger ink as website cards
+    // on light surfaces only; Harness and Forge in the wide diagram are dark.
+    const darkCard = name === 'agent-connections' && (id === 'harness' || id === 'forge');
+    const filter = darkCard ? '' : ' style="filter:brightness(.64)"';
     svg = svg.replace(pattern, (_, open, close) => [
       open,
-      '      <rect width="48" height="48" rx="10.8" fill="#111827"/>',
-      `      <image x="8.4" y="8.4" width="31.2" height="31.2" href="${href}"/>`,
+      `      <image x="8.4" y="8.4" width="31.2" height="31.2" href="${href}"${filter}/>`,
       '    ' + close,
     ].join('\n'));
   }
