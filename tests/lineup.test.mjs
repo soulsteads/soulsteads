@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { renderLineup, renderReadme, renderReleases, renderSetupSkill } from "../scripts/render-lineup.mjs";
+import { renderDiagramMarks, renderLineup, renderReadme, renderReleases, renderSetupSkill } from "../scripts/render-lineup.mjs";
 const data=JSON.parse(readFileSync(new URL("../data/products.json",import.meta.url),"utf8"));
 const html=readFileSync(new URL("../docs/index.html",import.meta.url),"utf8");
 const readme=readFileSync(new URL("../README.md",import.meta.url),"utf8");
@@ -16,6 +16,47 @@ test("committed lineup exactly reflects public source data",()=>{
   for(const product of data.products.filter(p=>p.published.implementation))assert.ok(html.includes(`id="${product.slug}"`));
   for(const item of data.faq)assert.ok(html.includes(item.q));
   assert.doesNotMatch(html,/undefined/);
+});
+test("diagram tiles embed the current product glyphs without changing suite or runtime marks", () => {
+  const css = readFileSync(new URL("../docs/assets/style.css", import.meta.url), "utf8");
+  const siteMark = /\.product-mark\s*{([^}]+)}/.exec(css)[1];
+  assert.match(siteMark, /background: transparent; filter: brightness\(\.64\)/);
+  assert.match(css, /#agent-home \.product-mark, #model-router \.product-mark \{ filter: none; \}/);
+  for (const name of ["agent-connections", "agent-connections-compact", "lineup-map"]) {
+    const svg = readFileSync(new URL(`../docs/assets/${name}.svg`, import.meta.url), "utf8");
+    assert.equal(renderDiagramMarks(name, svg), svg, `${name} product tiles are current`);
+    const messaging = /<symbol id="glyph-messaging"[^>]*>([\s\S]*?)<\/symbol>/.exec(svg)[1];
+    const siteGlyph = readFileSync(new URL("../docs/assets/product-marks/agent-messaging.png", import.meta.url));
+    assert.doesNotMatch(messaging, /<rect|fill="#111827"/);
+    assert.match(messaging, /style="filter:brightness\(\.64\)"/);
+    const embeddedGlyph = /href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(messaging)[1];
+    assert.deepEqual(Buffer.from(embeddedGlyph, "base64"), siteGlyph);
+    for (const [id, slug] of [["home", "agent-home"], ["router", "model-router"]]) {
+      const symbol = new RegExp(`<symbol id="glyph-${id}"[^>]*>([\\s\\S]*?)<\\/symbol>`).exec(svg)[1];
+      assert.doesNotMatch(symbol, /<rect|filter:brightness/);
+      const embedded = /href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(symbol)[1];
+      const glyph = readFileSync(new URL(`../docs/assets/product-marks/${slug}.png`, import.meta.url));
+      assert.deepEqual(Buffer.from(embedded, "base64"), glyph);
+    }
+    assert.doesNotMatch(svg, /<image[^>]*href="(?!data:image\/png;base64,)/);
+  }
+  const wide = readFileSync(new URL("../docs/assets/agent-connections.svg", import.meta.url), "utf8");
+  const compact = readFileSync(new URL("../docs/assets/agent-connections-compact.svg", import.meta.url), "utf8");
+  const logo = /<image id="suite-logo"[^>]*aria-hidden="true" href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(wide)[1];
+  const logoAsset = readFileSync(new URL("../docs/assets/soulsteads-diagram-logo.png", import.meta.url));
+  assert.deepEqual(Buffer.from(logo, "base64"), logoAsset);
+  assert.equal(logoAsset.readUInt32BE(16), 144);
+  assert.equal(logoAsset.readUInt32BE(20), 164);
+  assert.doesNotMatch(compact, /id="suite-logo"/);
+  const forgePanel = /<g id="standalone-forge">([\s\S]*?)<\/g>/.exec(wide)[1];
+  assert.match(forgePanel, /fill="#fff7ed" stroke="#efd9bc"/);
+  assert.match(forgePanel, /fill="#8b4b12">AUTOMATE SEPARATELY/);
+  for (const id of ["harness", "gateway"]) {
+    const symbol = new RegExp(`<symbol id="glyph-${id}"[^>]*>([\\s\\S]*?)<\\/symbol>`).exec(wide)[1];
+    assert.doesNotMatch(symbol, /<rect|filter:brightness/);
+  }
+  assert.doesNotMatch(/<symbol id="glyph-runtime"[^>]*>([\s\S]*?)<\/symbol>/.exec(wide)[1], /<image/);
+  assert.doesNotMatch(/<symbol id="glyph-harness"[^>]*>([\s\S]*?)<\/symbol>/.exec(compact)[1], /<image/);
 });
 test("regeneration updates counts and FAQ without publishing the catalog review date",()=>{
   const changed=structuredClone(data);

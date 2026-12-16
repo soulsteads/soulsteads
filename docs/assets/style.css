@@ -1958,7 +1958,9 @@ footer {
 #agent-harness { --product-accent: #cbd5e1; }
 .product-card .card-top { justify-content: flex-start; align-items: center; gap: 12px; margin-bottom: 14px; }
 .card-top h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 650; letter-spacing: -0.025em; }
-.product-mark { flex: 0 0 40px; width: 40px; height: 40px; padding: 7px; object-fit: contain; border-radius: 9px; background: #111827; }
+.product-mark { flex: 0 0 40px; width: 40px; height: 40px; padding: 7px; object-fit: contain; background: transparent; filter: brightness(.64); }
+/* These two glyphs already use their final ink colors on light surfaces. */
+#agent-home .product-mark, #model-router .product-mark { filter: none; }
 .product-card .card-description { font-size: 1.0625rem; line-height: 1.5; color: var(--text); margin-bottom: 14px; text-wrap: pretty; }
 .product-status { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 0 8px; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
 .product-status .badge { font: 650 0.75rem/1.3 system-ui, sans-serif; letter-spacing: 0.025em; }

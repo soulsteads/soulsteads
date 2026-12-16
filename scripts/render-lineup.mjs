@@ -243,6 +243,52 @@ export function renderInstaller(data, script) {
   return block(script, 'installer-releases', rows.join('\n'), label => `# ${label}`);
 }
 
+// Diagram images get the exact website glyph bytes but no external subresources:
+// browsers render these SVGs inside <img>, including on GitHub and offline.
+const diagramMarks = {
+  'agent-connections': {
+    home: 'agent-home', skillstore: 'agent-skillstore', harness: 'agent-harness',
+    messaging: 'agent-messaging', workboard: 'agent-workboard', router: 'model-router',
+    forge: 'agent-forge',
+  },
+  'agent-connections-compact': {
+    home: 'agent-home', messaging: 'agent-messaging', workboard: 'agent-workboard',
+    router: 'model-router', forge: 'agent-forge',
+  },
+  'lineup-map': {
+    home: 'agent-home', messaging: 'agent-messaging', workboard: 'agent-workboard',
+    router: 'model-router', forge: 'agent-forge',
+  },
+};
+
+export function renderDiagramMarks(name, svg) {
+  for (const [id, slug] of Object.entries(diagramMarks[name])) {
+    const pattern = new RegExp(`(<symbol id="glyph-${id}" viewBox="0 0 48 48">)[\\s\\S]*?(</symbol>)`, 'g');
+    if ([...svg.matchAll(pattern)].length !== 1) throw Error(`Missing or duplicate ${id} symbol in ${name}`);
+    const href = 'data:image/png;base64,' + readFileSync(new URL(`docs/assets/product-marks/${slug}.png`, root))
+      .toString('base64');
+    // Keep the 7px-in-40px inset. Use the same stronger ink as website cards
+    // on light surfaces only; the Harness card in the wide diagram is dark.
+    const darkCard = name === 'agent-connections' && id === 'harness';
+    const finalInk = id === 'home' || id === 'router';
+    const filter = (darkCard || finalInk) ? '' : ' style="filter:brightness(.64)"';
+    svg = svg.replace(pattern, (_, open, close) => [
+      open,
+      `      <image x="8.4" y="8.4" width="31.2" height="31.2" href="${href}"${filter}/>`,
+      '    ' + close,
+    ].join('\n'));
+  }
+  if (name === 'agent-connections') {
+    // The diagram logo is an RGBA, 144×164 Lanczos downsample of the canonical
+    // soulsteads-logo.png. Embed it so the GitHub IMG mode needs no other files.
+    const logo = readFileSync(new URL('docs/assets/soulsteads-diagram-logo.png', root)).toString('base64');
+    const pattern = /(<image id="suite-logo"[^>]* href="data:image\/png;base64,)[^"]*(")/g;
+    if ([...svg.matchAll(pattern)].length !== 1) throw Error('Missing or duplicate suite logo');
+    svg = svg.replace(pattern, (_, open, close) => open + logo + close);
+  }
+  return svg;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const data = JSON.parse(readFileSync(new URL('data/products.json', root), 'utf8'));
   for (const [path, render] of [
@@ -250,6 +296,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ['RELEASES.md', renderReleases],
     ['.agents/skills/soulsteads-setup/SKILL.md', renderSetupSkill],
     ['install.sh', renderInstaller],
+    ...Object.keys(diagramMarks).map(name => [
+      `docs/assets/${name}.svg`, (_data, svg) => renderDiagramMarks(name, svg),
+    ]),
   ]) {
     const file = new URL(path, root);
     const current = readFileSync(file, 'utf8');
