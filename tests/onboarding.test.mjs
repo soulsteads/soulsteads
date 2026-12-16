@@ -101,7 +101,9 @@ test('the shared overview gives each tool a distinct inline pictogram', () => {
     assert.match(svg, new RegExp(`<symbol id="glyph-${name}"[^>]*>[\\s\\S]+?<\\/symbol>`), `${name} has its own glyph`);
     assert.match(svg, new RegExp(`<use id="icon-${name}" href="#glyph-${name}"[^>]*aria-hidden="true"`), `${name} has a decorative icon in the diagram`);
   }
-  assert.doesNotMatch(svg, /<(?:image|foreignObject)\b/);
+  // Embedded product PNGs remain self-contained in GitHub’s SVG image context.
+  assert.doesNotMatch(svg, /<foreignObject\b/);
+  assert.doesNotMatch(svg, /<image\b[^>]*href="(?!data:image\/png;base64,)/);
 });
 
 test('the shared overview covers the optional tool roles and keeps Forge separate', () => {

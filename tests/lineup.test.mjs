@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { renderLineup, renderReadme, renderReleases, renderSetupSkill } from "../scripts/render-lineup.mjs";
+import { renderDiagramMarks, renderLineup, renderReadme, renderReleases, renderSetupSkill } from "../scripts/render-lineup.mjs";
 const data=JSON.parse(readFileSync(new URL("../data/products.json",import.meta.url),"utf8"));
 const html=readFileSync(new URL("../docs/index.html",import.meta.url),"utf8");
 const readme=readFileSync(new URL("../README.md",import.meta.url),"utf8");
@@ -16,6 +16,22 @@ test("committed lineup exactly reflects public source data",()=>{
   for(const product of data.products.filter(p=>p.published.implementation))assert.ok(html.includes(`id="${product.slug}"`));
   for(const item of data.faq)assert.ok(html.includes(item.q));
   assert.doesNotMatch(html,/undefined/);
+});
+test("diagram tiles embed the current product glyphs without changing suite or runtime marks", () => {
+  for (const name of ["agent-connections", "agent-connections-compact", "lineup-map"]) {
+    const svg = readFileSync(new URL(`../docs/assets/${name}.svg`, import.meta.url), "utf8");
+    assert.equal(renderDiagramMarks(name, svg), svg, `${name} product tiles are current`);
+    const messaging = /<symbol id="glyph-messaging"[^>]*>([\s\S]*?)<\/symbol>/.exec(svg)[1];
+    const siteGlyph = readFileSync(new URL("../docs/assets/product-marks/agent-messaging.png", import.meta.url));
+    assert.match(messaging, /fill="#111827"/);
+    const embeddedGlyph = /href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(messaging)[1];
+    assert.deepEqual(Buffer.from(embeddedGlyph, "base64"), siteGlyph);
+    assert.doesNotMatch(svg, /<image[^>]*href="(?!data:image\/png;base64,)/);
+  }
+  const wide = readFileSync(new URL("../docs/assets/agent-connections.svg", import.meta.url), "utf8");
+  const compact = readFileSync(new URL("../docs/assets/agent-connections-compact.svg", import.meta.url), "utf8");
+  assert.doesNotMatch(/<symbol id="glyph-runtime"[^>]*>([\s\S]*?)<\/symbol>/.exec(wide)[1], /<image/);
+  assert.doesNotMatch(/<symbol id="glyph-harness"[^>]*>([\s\S]*?)<\/symbol>/.exec(compact)[1], /<image/);
 });
 test("regeneration updates counts and FAQ without publishing the catalog review date",()=>{
   const changed=structuredClone(data);
