@@ -201,7 +201,19 @@
           "asset": "soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz",
           "sha256": "ee54acf9512fbf46400cc91298c2758d0261b94429e549a4b714811895f0ece8",
           "commands": ["soulsteads-messaging"],
-          "glibc": "2.39"
+          "glibc": "2.39",
+          "variants": [
+            {
+              "platform": "macos-arm64",
+              "asset": "soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz",
+              "sha256": "e872ae254dfd24931f3187ce4427070300bdd5352bf9b6b082f80228c685a5f7"
+            },
+            {
+              "platform": "macos-x86_64",
+              "asset": "soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz",
+              "sha256": "d1db0ea89060ec8362bcd220a2f331537b4e49085788e712a519451c7e303aba"
+            }
+          ]
         }
       },
       "purpose": "Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.",
@@ -535,7 +547,15 @@
           "asset": "soulsteads-agent-forge-linux-x86_64.tar.gz",
           "sha256": "3670f3f203f9f269f19b26af14a4e0b755b04988878bb3fecc2df2c38530e42f",
           "commands": ["soulsteads-forge"],
-          "glibc": "2.39"
+          "glibc": "2.39",
+          "variants": [
+            {
+              "platform": "linux-aarch64",
+              "asset": "soulsteads-agent-forge-linux-aarch64.tar.gz",
+              "sha256": "421455ba8802a3957e8d520f136c32b6f17ebce411066c598ee583a49f25e1c9",
+              "glibc": "2.39"
+            }
+          ]
         }
       },
       "purpose": "Run one-off or recurring workflows, inspect step results, and recover carefully after an interruption.",

@@ -8,21 +8,25 @@ The [offline setup planner](README.md#print-a-setup-plan) can print the requirem
 
 ## Bash installer
 
-Clone this repository, then run the installer as your normal user. Choose one product from `--list`:
+Run the installer as your normal user. To install Workboard without cloning the repository:
 
 ```bash
-git clone https://github.com/soulsteads/soulsteads.git
-cd soulsteads
-bash install.sh --list
-bash install.sh --dry-run workboard
-bash install.sh workboard
+curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard
+```
+
+To inspect the script, list the products, or preview the install first:
+
+```bash
+curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh
+bash soulsteads-install.sh --list
+bash soulsteads-install.sh --dry-run workboard
 ```
 
 The installer lists short names such as `home` and `workboard`. Older names such as `agent-home` and `agent-workboard` still work.
 
-- **Requirements:** Bash, `curl`, `stat`, and `sha256sum` or `shasum`. Messaging, Workboard, Model Router, and Forge use prebuilt Linux x86-64 binaries and need `tar`. `--list` shows the minimum glibc version for each. On other platforms or older systems, check the tagged guide for supported source builds. Home and Skillstore use release wheels and need `uv` and an installed Python 3.11 or newer; `uv` may fetch wheel dependencies. Skillstore is tested on Linux.
+- **Requirements:** Bash, `curl`, `stat`, and `sha256sum` or `shasum`. Native packages need `tar`. Messaging has Linux x86-64, Apple Silicon, and Intel Mac archives. Forge has Linux x86-64 and ARM64 archives. Workboard and Model Router have Linux x86-64 archives. `--list` shows the available packages and minimum Linux glibc versions; `--dry-run PRODUCT` shows the archive selected for your machine. On other platforms or older systems, check the tagged guide for supported source builds. Home and Skillstore use release wheels and need `uv` and an installed Python 3.11 or newer; `uv` may fetch wheel dependencies. Skillstore is tested on Linux.
 - **Install location:** Commands go in `~/.local/bin` by default. Set `SOULSTEADS_BIN_DIR` to another absolute directory you own if needed. Install paths (including the wheel and `uv` tool directories) must not pass through symlinks or group/world-writable directories. Add the bin directory to `PATH` yourself if it isn't already there. The installer verifies the release asset against the SHA-256 pinned in the catalog. It doesn't invoke `sudo`, edit your shell startup files, provision databases or credentials, or start services.
-- **Native updates:** Preview the new pin with `bash install.sh --dry-run PRODUCT` from an updated checkout. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Verify the installed version with `--version` before resuming the service. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
+- **Native updates:** Download a fresh copy of the installer and preview the new pin with `bash soulsteads-install.sh --dry-run PRODUCT`. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Verify the installed version with `--version` before resuming the service. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
 - **Removal:** For native tools, remove the corresponding executable from the printed bin directory. For Python tools, use `uv tool uninstall soulsteads` or `uv tool uninstall soulsteads-agent-skillstore`. Keep the verified wheel in `${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels` while its tool is installed; `uv` records that path. Neither step removes product data or configuration.
 
 Once installed, follow the matching guide below for any configuration, dependencies, and first run.
@@ -40,7 +44,7 @@ Keep your agent’s identity, instructions, skills, and configuration in files y
 
 Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.
 
-[Agent Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#before-you-start) · [Release v0.6.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.6.1) · Linux x86-64 archive
+[Agent Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#before-you-start) · [Release v0.6.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.6.1) · Linux x86-64, macOS Apple Silicon, macOS Intel archives
 
 **Before you start:** A supported, authenticated coding agent and connector credentials. Guided Telegram setup needs Git, Rust/Cargo, Python 3.11+, and a Linux systemd user session or a logged-in macOS GUI session. Set a nonempty sender allowlist before enabling a remote connector.
 
@@ -64,7 +68,7 @@ Route compatible requests to existing model servers through stable aliases, per-
 
 Run one-off or recurring workflows, inspect step results, and recover carefully after an interruption.
 
-[Agent Forge setup](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.3.0) · Linux x86-64 archive
+[Agent Forge setup](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.3.0) · Linux x86-64, Linux ARM64 archives
 
 **Before you start:** Linux, a dedicated PostgreSQL database, and `jq` for the quickstart. Building from source also needs Rust 1.97+ and a C compiler.
 

@@ -180,8 +180,13 @@ export function renderReleases(data, markdown) {
     const repo = repoUrl(p);
     const tag = p.published.releaseTag;
     const { requirements, guide } = p.taggedSetup;
+    const platforms = [
+      ['linux-x86_64', 'Linux x86-64'], ['linux-aarch64', 'Linux ARM64'],
+      ['macos-arm64', 'macOS Apple Silicon'], ['macos-x86_64', 'macOS Intel'],
+    ].filter(([suffix]) => p.published.assets.some(name => name.endsWith(`-${suffix}.tar.gz`)));
     const format = p.published.assets.some(name => name.endsWith('.whl')) ? 'Python packages'
-      : p.published.assets.length ? 'Linux x86-64 archive' : 'Source only';
+      : platforms.length ? `${platforms.map(([, label]) => label).join(', ')} ${platforms.length === 1 ? 'archive' : 'archives'}`
+        : p.published.assets.length ? 'Release downloads' : 'Source only';
     return [
       `## ${p.name}`,
       p.purpose,
@@ -219,7 +224,7 @@ export function renderInstaller(data, script) {
   const rows = data.lineup.flatMap((slug) => {
     const p = publicProducts(data).find(p => p.slug === slug);
     if (!p?.published.installer) return [];
-    const { repo, releaseTag, assets, installer: { asset, sha256, commands, glibc } } = p.published;
+    const { repo, releaseTag, assets, installer: { asset, sha256, commands, glibc, variants = [] } } = p.published;
     const guide = p.taggedSetup?.guide;
     const matches = (value, pattern) => typeof value === 'string' && pattern.test(value);
     const selector = slug.replace(/^(?:agent|model)-/, '');
@@ -238,7 +243,22 @@ export function renderInstaller(data, script) {
       if (names.has(key)) throw Error(`Duplicate installer selector: ${key}`);
       names.add(key);
     }
-    return [[selector, slug, repo, releaseTag, asset, sha256, commands.join(' '), guide, glibc ?? '-'].join('|')];
+    if (!Array.isArray(variants) || (wheel && variants.length)) throw Error(`Invalid installer variants for ${slug}`);
+    const platforms = new Set(['linux-x86_64']);
+    const additional = variants.map(variant => {
+      const platform = variant?.platform;
+      const isLinux = platform === 'linux-aarch64';
+      if ((!isLinux && !['macos-arm64', 'macos-x86_64'].includes(platform)) || platforms.has(platform) ||
+          ![`${repo}-${platform}.tar.gz`, `${repo}-${releaseTag}-${platform}.tar.gz`].includes(variant.asset) ||
+          !assets.includes(variant.asset) || !matches(variant.sha256, /^[0-9a-f]{64}$/) ||
+          (isLinux ? !matches(variant.glibc, /^[1-9][0-9]?\.[0-9]{1,3}$/) : variant.glibc !== undefined)) {
+        throw Error(`Invalid installer variants for ${slug}`);
+      }
+      platforms.add(platform);
+      return variant;
+    });
+    return [{ platform: wheel ? 'wheel' : 'linux-x86_64', asset, sha256, glibc }, ...additional].map(row =>
+      [selector, slug, repo, releaseTag, row.asset, row.sha256, commands.join(' '), guide, row.glibc ?? '-', row.platform].join('|'));
   });
   return block(script, 'installer-releases', rows.join('\n'), label => `# ${label}`);
 }
