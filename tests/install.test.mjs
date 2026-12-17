@@ -243,6 +243,34 @@ test('refuses an unrelated command in the Python bin directory before tool insta
   assert.equal(readFileSync(dest, 'utf8'), 'keep this command');
 });
 
+test('installer generation rejects duplicate and mismatched platform variants', () => {
+  const source = readFileSync(script, 'utf8');
+  for (const change of [
+    variants => variants.push({ ...variants[0] }),
+    variants => { variants[0].asset = variants[1].asset; },
+    variants => { variants[0].glibc = '2.39'; },
+  ]) {
+    const changed = structuredClone(catalog);
+    change(changed.products.find(p => p.slug === 'agent-messaging').published.installer.variants);
+    assert.throws(() => renderInstaller(changed, source), /Invalid installer variants for agent-messaging/);
+  }
+});
+
+test('selects the published native artifact for the current OS and architecture', (t) => {
+  const { env, stub } = fixture(t);
+  for (const [kernel, arch, selector, asset] of [
+    ['Darwin', 'arm64', 'messaging', 'soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz'],
+    ['Darwin', 'x86_64', 'messaging', 'soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz'],
+    ['Linux', 'aarch64', 'forge', 'soulsteads-agent-forge-linux-aarch64.tar.gz'],
+  ]) {
+    stub('uname', `case "$1" in -s) printf '%s\\n' '${kernel}';; -m) printf '%s\\n' '${arch}';; *) exit 2;; esac`);
+    const preview = run(script, ['--dry-run', selector], env);
+    assert.equal(preview.status, 0, preview.stderr);
+    assert.ok(preview.stdout.includes(`/${asset}\n`), preview.stdout);
+  }
+  assert.equal(existsSync(env.LOG), false);
+});
+
 test('rejects an unsupported native platform before contacting GitHub', (t) => {
   const { env, copy, slug, stub } = fixture(t);
   stub('uname', 'case "$1" in -s) printf "Linux\\n";; -m) printf "aarch64\\n";; esac');
