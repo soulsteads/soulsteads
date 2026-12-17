@@ -171,14 +171,14 @@
       "tagline": "Your agent in your chat.",
       "need": "Talk to my coding agent from chat",
       "maturity": "early",
-      "maturityDetail": "Linux x86-64 archive and amd64 Debian package available; source builds are also supported.",
+      "maturityDetail": "Linux x86-64 and macOS archives and an amd64 Debian package are available; source builds are also supported.",
       "published": {
         "repo": "soulsteads-agent-messaging",
         "repoExists": true,
         "implementation": true,
         "ref": "main",
-        "commit": "ecb58f2fb4f4317d19323af957aa8820930b9e9c",
-        "version": "0.6.0",
+        "commit": "a05754f5755c85fedaed43fa6aabd1667922d696",
+        "version": "0.6.1",
         "license": "Apache-2.0",
         "otherRefs": [
           {
@@ -187,17 +187,19 @@
             "version": "0.1.0"
           }
         ],
-        "releaseTag": "v0.6.0",
+        "releaseTag": "v0.6.1",
         "assets": [
           "SHA256SUMS",
-          "soulsteads-agent-messaging-v0.6.0-linux-x86_64.tar.gz",
-          "soulsteads-agent-messaging-v0.6.0-linux-x86_64.tar.gz.sha256",
-          "soulsteads-agent-messaging_0.6.0-1_amd64.deb",
-          "soulsteads-agent-messaging_0.6.0-1_amd64.deb.sha256"
+          "SHA256SUMS-macos-arm64",
+          "SHA256SUMS-macos-x86_64",
+          "soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz",
+          "soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz",
+          "soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz",
+          "soulsteads-agent-messaging_0.6.1-1_amd64.deb"
         ],
         "installer": {
-          "asset": "soulsteads-agent-messaging-v0.6.0-linux-x86_64.tar.gz",
-          "sha256": "5d44d578e8a7e9d7df444749c94c2f3786ec3d930b4858b56baf719a671edf2d",
+          "asset": "soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz",
+          "sha256": "ee54acf9512fbf46400cc91298c2758d0261b94429e549a4b714811895f0ece8",
           "commands": ["soulsteads-messaging"],
           "glibc": "2.39"
         }
