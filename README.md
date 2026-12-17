@@ -54,6 +54,18 @@ bash soulsteads-install.sh --dry-run workboard
 
 When you're ready, follow the [installer requirements and removal instructions](RELEASES.md#bash-installer) and use the setup guide for your chosen tool. Not every product is distributed through this installer.
 
+## Homebrew
+
+Install the supported Homebrew formulas from the custom tap. Agent Messaging remains `soulsteads-agent-messaging`; Agent Home is `soulsteads-agent-home`.
+
+```sh
+brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
+brew install --formula soulsteads/tools/soulsteads-agent-messaging
+brew install --formula soulsteads/tools/soulsteads-agent-home
+```
+
+See the [Homebrew install guide](docs/HOMEBREW.md) for platform limits, optional Agent Home extras, and removal commands. The tap currently packages two products; other lineup products are not available through Homebrew yet. Agent Skillstore is deferred: its tagged package declares unbounded `PyYAML>=6.0` and `hatchling>=1.27.0` build requirements and has no checked-in lockfile, so a reproducible, offline formula needs a separate dependency audit.
+
 ## Guides
 
 <a name="released-on-github"></a>

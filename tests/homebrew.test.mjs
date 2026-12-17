@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const root = new URL('../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+
+test('Homebrew tap keeps the established Messaging formula and adds Agent Home', () => {
+  const messaging = read('Formula/soulsteads-agent-messaging.rb');
+  const home = read('Formula/soulsteads-agent-home.rb');
+  assert.match(messaging, /class SoulsteadsAgentMessaging < Formula/);
+  assert.match(messaging, /v0\.6\.1/);
+  assert.match(messaging, /soulsteads-messaging/);
+  assert.match(home, /class SoulsteadsAgentHome < Formula/);
+  assert.match(home, /v0\.3\.0/);
+  assert.match(home, /soulsteads-0\.3\.0-py3-none-any\.whl/);
+  assert.match(home, /6561dcc75b637e4b995ccadd49d9e88997e8753c5ed66416e04f8d446f0c5546/);
+  assert.match(home, /LICENSE/);
+  assert.match(home, /NOTICE/);
+  assert.match(home, /create.*--runtime.*opencode/s);
+  assert.match(home, /verify/);
+});
+
+test('Homebrew CI tests the exact candidate tap on native platform runners', () => {
+  const workflow = read('.github/workflows/homebrew.yml');
+  assert.match(workflow, /fetch-depth: 0/);
+  assert.match(workflow, /macos-15-intel/);
+  assert.match(workflow, /macos-15/);
+  assert.match(workflow, /ubuntu-24\.04/);
+  assert.match(workflow, /brew tap soulsteads\/tools/);
+  assert.match(workflow, /brew install --formula soulsteads\/tools\/soulsteads-agent-messaging/);
+  assert.match(workflow, /brew install --formula soulsteads\/tools\/soulsteads-agent-home/);
+  assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-messaging/);
+  assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-home/);
+  assert.match(workflow, /contents: read/);
+  assert.match(workflow, /git init --bare/);
+  assert.match(workflow, /\$CANDIDATE_SHA:refs\/heads\/main/);
+  assert.match(workflow, /file:\/\//);
+  assert.doesNotMatch(workflow, /upload-artifact|upload-url|brew services|gh release|curl /i);
+  assert.doesNotMatch(workflow, /brew install (?!.*--formula)/s);
+});
+
+test('installation guide uses custom-tap and fully-qualified install commands', () => {
+  const guide = read('docs/HOMEBREW.md');
+  assert.match(guide, /brew tap soulsteads\/tools https:\/\/github\.com\/soulsteads\/soulsteads\.git/);
+  assert.match(guide, /brew install --formula soulsteads\/tools\/soulsteads-agent-messaging/);
+  assert.match(guide, /brew install --formula soulsteads\/tools\/soulsteads-agent-home/);
+  assert.match(guide, /2\.39/);
+  assert.match(guide, /hermes.*settings.*vault/s);
+});

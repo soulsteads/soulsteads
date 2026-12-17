@@ -1,0 +1,77 @@
+name: Homebrew tap qualification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  homebrew:
+    name: Homebrew (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15-intel
+            expected_arch: x86_64
+          - runner: macos-15
+            expected_arch: arm64
+          - runner: ubuntu-24.04
+            expected_arch: x86_64
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check native runner inventory
+        env:
+          EXPECTED_ARCH: ${{ matrix.expected_arch }}
+        run: |
+          set -euo pipefail
+          actual_arch="$(uname -m)"
+          case "$actual_arch" in
+            aarch64) actual_arch=arm64 ;;
+            x86_64) actual_arch=x86_64 ;;
+          esac
+          test "$actual_arch" = "$EXPECTED_ARCH"
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            brew_bin=/home/linuxbrew/.linuxbrew/bin
+            test -x "$brew_bin/brew"
+            export PATH="$brew_bin:$PATH"
+            printf '%s\n' "$brew_bin" >> "$GITHUB_PATH"
+          fi
+          brew --version
+          printf 'Runner: %s / %s\n' "$RUNNER_OS" "$actual_arch"
+          brew config
+
+      - name: Build candidate tap in scratch bare repository
+        env:
+          CANDIDATE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          tap="$RUNNER_TEMP/soulsteads-candidate.git"
+          git init --bare "$tap"
+          git --git-dir="$tap" symbolic-ref HEAD refs/heads/main
+          git -C "$GITHUB_WORKSPACE" push "$tap" "$CANDIDATE_SHA:refs/heads/main"
+          test "$(git --git-dir="$tap" rev-parse refs/heads/main)" = "$CANDIDATE_SHA"
+          echo "SOULSTEADS_CANDIDATE_TAP=file://$tap" >> "$GITHUB_ENV"
+
+      - name: Install and test both formulas from the candidate tap
+        run: |
+          set -euo pipefail
+          brew tap soulsteads/tools "$SOULSTEADS_CANDIDATE_TAP"
+          tap_dir=$(brew --repository soulsteads/tools)
+          test "$(git -C "$tap_dir" rev-parse HEAD)" = "$(git rev-parse HEAD)"
+          brew install --formula soulsteads/tools/soulsteads-agent-messaging
+          brew install --formula soulsteads/tools/soulsteads-agent-home
+          brew test soulsteads/tools/soulsteads-agent-messaging
+          brew test soulsteads/tools/soulsteads-agent-home
+          brew list --versions soulsteads-agent-messaging soulsteads-agent-home
