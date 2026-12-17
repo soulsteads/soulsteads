@@ -81,9 +81,9 @@ Track issues locally with SQLite. No model or database server needed.
 
 Keep your existing agent harness. Choose a setup guide:
 
-- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.0/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
-- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
-- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
+- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
+- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
+- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
 
 ### Run your first Forge workflow
 

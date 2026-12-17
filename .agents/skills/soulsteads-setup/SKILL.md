@@ -26,7 +26,7 @@ These are reviewed public source pins for this skill, not claims that the pinned
 | Product | Public repository / release tag | Reviewed commit | Read first |
 | --- | --- | --- | --- |
 | Agent Home | `https://github.com/soulsteads/soulsteads-agent-home.git` / `v0.3.0` | `2873e7d7b5d863a3463c452d8103331d3d1dedd7` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/README.md#get-started) |
-| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.6.0` | `ecb58f2fb4f4317d19323af957aa8820930b9e9c` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.0/docs/SETUP.md#before-you-start) |
+| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.6.1` | `a05754f5755c85fedaed43fa6aabd1667922d696` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#before-you-start) |
 | Agent Workboard | `https://github.com/soulsteads/soulsteads-agent-workboard.git` / `v0.4.0` | `d0b704491f5221150fe7670659ab28a71c13b746` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart) |
 | Model Router | `https://github.com/soulsteads/soulsteads-model-router.git` / `v0.3.0` | `2fe51ad7bbb8be4e01e7db072896dead812366cb` | [Setup guide](https://github.com/soulsteads/soulsteads-model-router/blob/v0.3.0/docs/SETUP.md#prerequisites) |
 | Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.3.0` | `79c64a1c8597953e41d5a5cdf2c3c041f1414070` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start) |

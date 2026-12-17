@@ -18,7 +18,7 @@ release_rows() {
   local rows='
 # installer-releases
 home|agent-home|soulsteads-agent-home|v0.3.0|soulsteads-0.3.0-py3-none-any.whl|6561dcc75b637e4b995ccadd49d9e88997e8753c5ed66416e04f8d446f0c5546|soulsteads|README.md#get-started|-
-messaging|agent-messaging|soulsteads-agent-messaging|v0.6.0|soulsteads-agent-messaging-v0.6.0-linux-x86_64.tar.gz|5d44d578e8a7e9d7df444749c94c2f3786ec3d930b4858b56baf719a671edf2d|soulsteads-messaging|docs/SETUP.md#before-you-start|2.39
+messaging|agent-messaging|soulsteads-agent-messaging|v0.6.1|soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz|ee54acf9512fbf46400cc91298c2758d0261b94429e549a4b714811895f0ece8|soulsteads-messaging|docs/SETUP.md#before-you-start|2.39
 workboard|agent-workboard|soulsteads-agent-workboard|v0.4.0|soulsteads-agent-workboard-linux-x86_64.tar.gz|11ad6b5d20bab68dd1f85ad1dba4a89c2d376a16102b830deaa69f59e1ad02f4|soulsteads-workboard|README.md#quickstart|2.34
 router|model-router|soulsteads-model-router|v0.3.0|soulsteads-model-router-linux-x86_64.tar.gz|0c37339d2f4cb595f04bce535100bb7ec5e1c8a43395eb4e141996d8a6e30a38|soulsteads-router|docs/SETUP.md#prerequisites|2.34
 forge|agent-forge|soulsteads-agent-forge|v0.3.0|soulsteads-agent-forge-linux-x86_64.tar.gz|3670f3f203f9f269f19b26af14a4e0b755b04988878bb3fecc2df2c38530e42f|soulsteads-forge|README.md#quick-start|2.39
