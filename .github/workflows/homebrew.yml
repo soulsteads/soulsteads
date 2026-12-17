@@ -75,3 +75,15 @@ jobs:
           brew test soulsteads/tools/soulsteads-agent-messaging
           brew test soulsteads/tools/soulsteads-agent-home
           brew list --versions soulsteads-agent-messaging soulsteads-agent-home
+
+      - name: Create and verify a disposable home using the installed CLI
+        run: |
+          set -euo pipefail
+          cli="$(brew --prefix soulsteads/tools/soulsteads-agent-home)/bin/soulsteads"
+          proof=$(mktemp -d "$RUNNER_TEMP/agent-home-smoke.XXXXXXXX")
+          mkdir -m 700 "$proof/home"
+          export HOME="$proof/home" XDG_CONFIG_HOME="$proof/config"
+          homes="$proof/homes"
+          "$cli" --agents-dir "$homes" create brew-smoke --runtime opencode
+          "$cli" --agents-dir "$homes" verify brew-smoke
+          test -f "$homes/brew-smoke/soulsteads.json"

@@ -17,8 +17,8 @@ test('Homebrew tap keeps the established Messaging formula and adds Agent Home',
   assert.match(home, /6561dcc75b637e4b995ccadd49d9e88997e8753c5ed66416e04f8d446f0c5546/);
   assert.match(home, /LICENSE/);
   assert.match(home, /NOTICE/);
-  assert.match(home, /create.*--runtime.*opencode/s);
-  assert.match(home, /verify/);
+  assert.match(home, /system bin\/"soulsteads", "--help"/);
+  assert.doesNotMatch(home, /"create"|"verify"/);
 });
 
 test('Homebrew CI tests the exact candidate tap on native platform runners', () => {
@@ -32,6 +32,10 @@ test('Homebrew CI tests the exact candidate tap on native platform runners', () 
   assert.match(workflow, /brew install --formula soulsteads\/tools\/soulsteads-agent-home/);
   assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-messaging/);
   assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-home/);
+  assert.match(workflow, /brew --prefix soulsteads\/tools\/soulsteads-agent-home/);
+  assert.match(workflow, /"\$cli" --agents-dir "\$homes" create brew-smoke --runtime opencode/);
+  assert.match(workflow, /"\$cli" --agents-dir "\$homes" verify brew-smoke/);
+  assert.doesNotMatch(workflow, /HOMEBREW_NO_SANDBOX/);
   assert.match(workflow, /contents: read/);
   assert.match(workflow, /git init --bare/);
   assert.match(workflow, /\$CANDIDATE_SHA:refs\/heads\/main/);
