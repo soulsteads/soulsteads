@@ -35,7 +35,7 @@ try {
     if (!r.url().startsWith(new URL(base).origin)) remoteRequests.push(r.url());
   });
   await page.goto(base);
-  const canvas = "rgb(245, 247, 251)";
+  const canvas = "rgb(243, 245, 247)";
   const white = "rgb(255, 255, 255)";
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "Homepage canvas stays bright in dark OS mode");
   assert.equal(await page.locator(".product-card").first().evaluate(el => getComputedStyle(el).backgroundColor), white, "Raised product surface");
@@ -44,14 +44,14 @@ try {
     const styles = cards.map(card => getComputedStyle(card));
     return [styles.every(style => parseFloat(style.borderBlockStartWidth) >= 3), new Set(styles.map(style => style.borderBlockStartColor)).size];
   }), [true, 7], "Each product has a distinct color accent");
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#f5f7fb");
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#f3f5f7");
   await page.getByRole("link", { name: "The lineup", exact: true }).focus();
   assert.deepEqual(
     await page.evaluate(() => {
       const style = getComputedStyle(document.activeElement);
       return [style.outlineWidth, style.outlineStyle, style.outlineColor, style.outlineOffset];
     }),
-    ["3px", "solid", "rgb(67, 56, 202)", "3px"],
+    ["3px", "solid", "rgb(20, 98, 84)", "3px"],
     "Keyboard focus ring",
   );
   for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg", "social.svg"]) {
@@ -77,7 +77,7 @@ try {
   const missingResponse = await missing.goto(new URL("missing-from-browser-coverage/", base).href);
   assert.equal(missingResponse?.status(), 404, "Unknown project-subpath URL returns Pages 404");
   assert.equal(await missing.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "404 canvas");
-  assert.equal(await missing.locator('meta[name="theme-color"]').getAttribute("content"), "#f5f7fb");
+  assert.equal(await missing.locator('meta[name="theme-color"]').getAttribute("content"), "#f3f5f7");
   assert.equal(await missing.getByRole("heading", { name: /left the page/i }).isVisible(), true);
   assert.equal(await missing.getByRole("link", { name: /Back to Soulsteads/ }).getAttribute("href"), "/soulsteads/");
   await missing.close();
@@ -93,6 +93,12 @@ try {
   assert.match(await page.locator("#agent-harness").innerText(), /No prebuilt packages/);
   await page.locator('[data-filter="all"]').click();
   assert.equal(await page.locator("#agent-skillstore").isVisible(), true);
+  const shortcut = page.locator('.hero-paths a[href="#agent-home"]');
+  await shortcut.click();
+  await page.getByRole('button', { name: /Source previews/ }).click();
+  assert.equal(await page.locator('#agent-home').isVisible(), false);
+  await shortcut.click();
+  assert.equal(await page.locator('#agent-home').isVisible(), true, 'Repeat shortcut reveals the filtered destination');
   await page.locator('[data-filter="available"]').click();
   assert.equal(await page.locator(".preview-card:visible").count(), 0);
   assert.equal(await page.locator("#model-router").isVisible(), true);
@@ -270,6 +276,13 @@ try {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   );
+  assert.equal(await fallback.locator('.connection-list:visible').count(), 1, 'Readable phone alternative to the wide diagram');
+  const paths = fallback.locator('.hero-paths a');
+  assert.equal(await paths.count(), 3);
+  for (const link of await paths.all()) {
+    const target = await link.getAttribute('href');
+    assert.equal(await fallback.locator(target).count(), 1, `Missing destination ${target}`);
+  }
   await nojs.close();
   results.push(
     "Product filters and setup links, clipboard success/fallback, keyboard FAQ, mobile menu/Escape, reduced motion, no-JS setup and diagrams, no external requests, zero WCAG AA axe violations",

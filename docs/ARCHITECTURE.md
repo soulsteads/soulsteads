@@ -1,5 +1,7 @@
 # Soulsteads architecture
 
+**[Soulsteads](../README.md)**  /  [Start here](../README.md#start-here)  /  [Product lineup](../README.md#what-you-can-do)
+
 Soulsteads is a family of tools you can install separately. Keep your existing
 agent harness, or try the experimental Soulsteads Agent Harness. Add only the
 pieces you need: a portable agent definition, a chat bridge, a skills registry,
