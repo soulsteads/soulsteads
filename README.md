@@ -1,11 +1,13 @@
 # Soulsteads
 
+![Soulsteads — Pick the tools you need.](assets/masthead.svg)
+
+**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
+
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
 **Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
-
-[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides)
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 

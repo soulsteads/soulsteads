@@ -20,15 +20,23 @@ test("committed lineup exactly reflects public source data",()=>{
 test("diagram tiles embed the current product glyphs without changing suite or runtime marks", () => {
   const css = readFileSync(new URL("../docs/assets/style.css", import.meta.url), "utf8");
   const siteMark = /\.product-mark\s*{([^}]+)}/.exec(css)[1];
-  assert.match(siteMark, /background: transparent; filter: brightness\(\.64\)/);
-  assert.match(css, /#agent-home \.product-mark, #model-router \.product-mark \{ filter: none; \}/);
+  assert.doesNotMatch(siteMark, /filter:/);
+  const paths = new Set();
+  for (const {slug} of data.products.filter(p => p.published.implementation)) {
+    const source = readFileSync(new URL(`../docs/assets/product-marks/${slug}.svg`, import.meta.url), 'utf8');
+    assert.ok(html.includes(`src="assets/product-marks/${slug}.png"`), slug);
+    assert.doesNotMatch(source, /<script|href=|<foreignObject/);
+    const drawing = [...source.matchAll(/<path d="([^"]+)"/g)].map(match => match[1]).join(' ');
+    assert.ok(drawing && !paths.has(drawing), `distinct icon for ${slug}`);
+    paths.add(drawing);
+  }
   for (const name of ["agent-connections", "agent-connections-compact", "lineup-map"]) {
     const svg = readFileSync(new URL(`../docs/assets/${name}.svg`, import.meta.url), "utf8");
     assert.equal(renderDiagramMarks(name, svg), svg, `${name} product tiles are current`);
     const messaging = /<symbol id="glyph-messaging"[^>]*>([\s\S]*?)<\/symbol>/.exec(svg)[1];
     const siteGlyph = readFileSync(new URL("../docs/assets/product-marks/agent-messaging.png", import.meta.url));
     assert.doesNotMatch(messaging, /<rect|fill="#111827"/);
-    assert.match(messaging, /style="filter:brightness\(\.64\)"/);
+    assert.doesNotMatch(messaging, /filter:/);
     const embeddedGlyph = /href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(messaging)[1];
     assert.deepEqual(Buffer.from(embeddedGlyph, "base64"), siteGlyph);
     for (const [id, slug] of [["home", "agent-home"], ["router", "model-router"]]) {
@@ -54,6 +62,8 @@ test("diagram tiles embed the current product glyphs without changing suite or r
   for (const id of ["harness", "gateway"]) {
     const symbol = new RegExp(`<symbol id="glyph-${id}"[^>]*>([\\s\\S]*?)<\\/symbol>`).exec(wide)[1];
     assert.doesNotMatch(symbol, /<rect|filter:brightness/);
+    const bytes = /href="data:image\/png;base64,([A-Za-z0-9+/=]+)"/.exec(symbol)[1];
+    assert.deepEqual(Buffer.from(bytes, 'base64'), readFileSync(new URL(`../docs/assets/product-marks/agent-${id}.png`, import.meta.url)));
   }
   assert.doesNotMatch(/<symbol id="glyph-runtime"[^>]*>([\s\S]*?)<\/symbol>/.exec(wide)[1], /<image/);
   assert.doesNotMatch(/<symbol id="glyph-harness"[^>]*>([\s\S]*?)<\/symbol>/.exec(compact)[1], /<image/);

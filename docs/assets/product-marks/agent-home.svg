@@ -1,3 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0f8575" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M3 11l9-7 9 7M5.5 10v10h13V10M10 20v-6h4v6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <title>Agent Home</title>
+  <rect x=".5" y=".5" width="31" height="31" rx="8" fill="#132131" stroke="#384e62"/>
+  <g transform="translate(4 4)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 11 12 2.8 22 11M5 9.2V21H19V9.2" stroke="#65e3bc"/>
+    <path d="M10 21v-7h4v7" stroke="#ffffff"/>
+  </g>
 </svg>

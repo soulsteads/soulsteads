@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <title>Agent Gateway</title>
+  <rect x=".5" y=".5" width="31" height="31" rx="8" fill="#132131" stroke="#384e62"/>
+  <g transform="translate(4 4)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 21V10A8 8 0 0 1 20 10V21" stroke="#74e6dd"/>
+    <path d="M8 14H16M12.5 10.5 16 14 12.5 17.5" stroke="#ffffff"/>
+  </g>
+</svg>

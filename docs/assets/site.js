@@ -56,7 +56,7 @@ function revealCard(hash) {
   filterCards("all");
   return card;
 }
-for (const link of document.querySelectorAll('.setup-choices a[href^="#"]')) {
+for (const link of document.querySelectorAll('.setup-choices a[href^="#"], .hero-paths a[href^="#"]')) {
   // Reveal before native fragment navigation, even if the hash is unchanged.
   link.addEventListener("click", () => revealCard(link.hash));
 }

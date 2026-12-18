@@ -263,13 +263,13 @@ export function renderInstaller(data, script) {
   return block(script, 'installer-releases', rows.join('\n'), label => `# ${label}`);
 }
 
-// Diagram images get the exact website glyph bytes but no external subresources:
+// Embed locally rasterized copies of the website SVGs without external subresources:
 // browsers render these SVGs inside <img>, including on GitHub and offline.
 const diagramMarks = {
   'agent-connections': {
     home: 'agent-home', skillstore: 'agent-skillstore', harness: 'agent-harness',
     messaging: 'agent-messaging', workboard: 'agent-workboard', router: 'model-router',
-    forge: 'agent-forge',
+    forge: 'agent-forge', gateway: 'agent-gateway',
   },
   'agent-connections-compact': {
     home: 'agent-home', messaging: 'agent-messaging', workboard: 'agent-workboard',
@@ -287,14 +287,9 @@ export function renderDiagramMarks(name, svg) {
     if ([...svg.matchAll(pattern)].length !== 1) throw Error(`Missing or duplicate ${id} symbol in ${name}`);
     const href = 'data:image/png;base64,' + readFileSync(new URL(`docs/assets/product-marks/${slug}.png`, root))
       .toString('base64');
-    // Keep the 7px-in-40px inset. Use the same stronger ink as website cards
-    // on light surfaces only; the Harness card in the wide diagram is dark.
-    const darkCard = name === 'agent-connections' && id === 'harness';
-    const finalInk = id === 'home' || id === 'router';
-    const filter = (darkCard || finalInk) ? '' : ' style="filter:brightness(.64)"';
     svg = svg.replace(pattern, (_, open, close) => [
       open,
-      `      <image x="8.4" y="8.4" width="31.2" height="31.2" href="${href}"${filter}/>`,
+      `      <image x="4" y="4" width="40" height="40" href="${href}"/>`,
       '    ' + close,
     ].join('\n'));
   }
