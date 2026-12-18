@@ -58,6 +58,8 @@ When you're ready, follow the [installer requirements and removal instructions](
 
 ## Guides
 
+[![The Soulsteads website with tool shortcuts, release filters, and setup guides](assets/website-desktop.png)](https://soulsteads.github.io/soulsteads/)
+
 <a name="released-on-github"></a>
 <a name="maintain-this-lineup"></a>
 - [Follow a first-run walkthrough for Workboard or Forge](https://soulsteads.github.io/soulsteads/#start-here).
