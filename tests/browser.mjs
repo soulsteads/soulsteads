@@ -187,6 +187,32 @@ try {
     assert.equal(await page.locator("#agent-setup-prompt").isVisible(), true);
     results.push(`Responsive layout, including setup: ${width}px`);
   }
+  const diagram = page.getByRole("region", { name: "Agent connections diagram" });
+  const fullDiagram = page.getByRole("link", { name: "Open full-size diagram" });
+  const compactDiagram = page.getByRole("link", { name: "Compact diagram" });
+  await fullDiagram.focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await diagram.evaluate(el => document.activeElement === el), false, "No dead desktop tab stop");
+  assert.equal(await diagram.getAttribute("tabindex"), null);
+
+  for (const width of [959, 960]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await page.locator(".connection-list").isVisible(), width < 960, "Complementary diagram breakpoint");
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => document.querySelector(".diagram-window").getAttribute("tabindex") === "0");
+  const compactBounds = await compactDiagram.boundingBox();
+  const wideBounds = await diagram.boundingBox();
+  assert.ok(compactBounds.y + compactBounds.height <= wideBounds.y, "Compact link appears before the wide diagram");
+  await fullDiagram.focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await diagram.evaluate(el => document.activeElement === el), true, "Scrollable diagram is in the mobile tab order");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() => document.querySelector(".diagram-window").scrollLeft > 0);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.waitForFunction(() => !document.querySelector(".diagram-window").hasAttribute("tabindex"));
+  assert.equal(await page.getByRole("link", { name: "Chat with my agent Agent Messaging", exact: true }).count(), 1, "Decorative arrows are excluded from shortcut names");
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: `${output}/mobile.png`, fullPage: true });
@@ -277,6 +303,9 @@ try {
     ),
   );
   assert.equal(await fallback.locator('.connection-list:visible').count(), 1, 'Readable phone alternative to the wide diagram');
+  const compactFallback = await fallback.getByRole("link", { name: "Compact diagram" }).boundingBox();
+  const wideFallback = await fallback.getByRole("region", { name: "Agent connections diagram" }).boundingBox();
+  assert.ok(compactFallback.y + compactFallback.height <= wideFallback.y, "Compact link is first even without JavaScript");
   const paths = fallback.locator('.hero-paths a');
   assert.equal(await paths.count(), 3);
   for (const link of await paths.all()) {
