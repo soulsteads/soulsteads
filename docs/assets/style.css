@@ -1988,22 +1988,23 @@ footer {
   line-height: 1.4;
   text-decoration: none;
 }
-.hero-paths a::after { content: '→'; grid-area: 1 / 2 / 3; align-self: center; color: #a7f3df; font-size: 1.4rem; }
+.hero-paths .shortcut-arrow { grid-area: 1 / 2 / 3; align-self: center; color: #a7f3df; font-size: 1.4rem; }
 .hero-paths a:hover { background: #244740; border-color: #a7f3df; }
 .hero-paths a:focus-visible { outline: 3px solid #a7f3df; outline-offset: 2px; }
-.hero-paths span { font-size: 1.0625rem; font-weight: 650; }
+.hero-paths a > span:not(.shortcut-arrow) { font-size: 1.0625rem; font-weight: 650; }
 .hero-paths small { font-size: .875rem; color: #b6dcd6; }
 .hero-copy { min-width: 0; }
 .connection-list { display: none; }
+#stack .marketing-figure figcaption { margin-block: 0 .75rem; }
 @media (min-width: 60rem) {
   .hero { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(17rem, 1fr); gap: 5%; align-items: center; }
   .hero h1 { font-size: clamp(2.7rem, 4.6vw, 4rem); }
   .hero-paths { margin: 0; }
 }
-@media (max-width: 59.99rem) {
+@media (width < 60rem) {
   .hero-paths a { padding: .55rem .85rem; }
   .hero-paths small { display: none; }
-  .hero-paths a::after { grid-row: 1; line-height: 1; }
+  .hero-paths .shortcut-arrow { grid-row: 1; line-height: 1; }
   .diagram-window { overflow-x: auto; overscroll-behavior-inline: contain; }
   #stack .diagram-window img { width: 1080px; max-width: none; height: auto; }
   .connection-list { display: block; margin: 1rem 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
