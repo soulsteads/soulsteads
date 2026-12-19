@@ -1,0 +1,4 @@
+{"version": 2, "width": 106, "height": 16, "timestamp": 1796174889, "idle_time_limit": 2.0, "env": {"TERM": "xterm-256color"}, "title": "Soulsteads harness demo"}
+[0.133678, "o", "Release notes belong in docs/ (notes.txt).\r\n"]
+[0.134328, "o", "The real runtime read the file and wrote a local journal. The model endpoint was scripted.\r\n"]
+[0.655394, "o", "\r\nDemo finished.\r\n"]
