@@ -741,7 +741,16 @@
       ],
       "journey": {
         "title": "Install the CLI and inspect available commands",
-        "steps": [],
+        "steps": [
+          {
+            "title": "Install Agent Manager with Bash",
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh manager"
+          },
+          {
+            "title": "Check the installed version and commands",
+            "code": "\"$HOME/.local/bin/soulsteads-agent-manager\" --version\n\"$HOME/.local/bin/soulsteads-agent-manager\" --help"
+          }
+        ],
         "after": "Review the tagged service and enrollment steps before connecting any machines.",
         "guides": [
           {
