@@ -194,8 +194,13 @@ try {
   );
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: `${output}/desktop.png`, fullPage: true });
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of [320, 390, 540, 541, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    // Wait for the resize listener to apply the menu state for this width.
+    await page.waitForFunction(
+      (hidden) => document.querySelector(".menu-toggle").hidden === hidden,
+      width > 540,
+    );
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
