@@ -27,6 +27,13 @@ test("complete lineup has truthful public availability", () => {
   assert.doesNotMatch(html, /Forge is an early preview/);
 });
 
+test("the tool chooser links to Gateway's separate setup without changing the release filters", () => {
+  const chooser = html.match(/id="products"[\s\S]*?<!-- product-filters -->/)?.[0];
+  assert.ok(chooser, "tool chooser before the release filters");
+  assert.match(chooser, /href="https:\/\/github\.com\/soulsteads\/soulsteads-agent-gateway#try-it">Agent Gateway setup<\/a>/);
+  assert.match(chooser, /separate from the release catalog/);
+});
+
 test("Harness is discoverable as a source preview, not a Bash installer target", () => {
   const card = html.match(/<article\b[^>]*id="agent-harness"[\s\S]*?<\/article>/)?.[0];
   assert.ok(card, "Harness has a public product card");
@@ -76,18 +83,18 @@ test("setup and safety information survive without JavaScript", () => {
   assert.match(html, /do not sandbox/);
 });
 
-test("site ships the bright indigo visual system without remote fonts", () => {
+test("site uses the Gateway palette without remote fonts", () => {
   const css = readFileSync(resolve(root, "docs/assets/style.css"), "utf8");
   for (const token of [
-    ["--ss-canvas", "#f5f7fb"],
+    ["--ss-canvas", "#f3f5f7"],
     ["--ss-surface", "#ffffff"],
-    ["--ss-ink", "#14213a"],
-    ["--ss-muted", "#4c5c75"],
-    ["--ss-border", "#dbe4f0"],
-    ["--ss-control-border", "#7889a3"],
-    ["--ss-action", "#4338ca"],
-    ["--ss-action-hover", "#3730a3"],
-    ["--ss-selected", "#eeedff"],
+    ["--ss-ink", "#152333"],
+    ["--ss-muted", "#526274"],
+    ["--ss-border", "#d8e0e8"],
+    ["--ss-control-border", "#8695a5"],
+    ["--ss-action", "#146254"],
+    ["--ss-action-hover", "#0d5146"],
+    ["--ss-selected", "#e8f3ef"],
   ]) {
     assert.match(css, new RegExp(`${token[0]}:\\s*${token[1]}`, "i"), token[0]);
   }

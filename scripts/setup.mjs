@@ -17,6 +17,9 @@ if (args.length === 0 || (args.length === 1 && slug === '--help')) {
     const { published, taggedSetup } = product;
     const { releaseTag, commit, assets } = published;
     const repo = `${catalog.organization}/${published.repo}`;
+    const checksumHint = assets.some(name => name.endsWith('.sha256'))
+      ? 'verify the exact filename in SHA256SUMS or its matching .sha256 file before installing'
+      : 'verify SHA256SUMS before installing';
     console.log([
       `${product.name} ${releaseTag}`,
       taggedSetup.summary,
@@ -25,7 +28,7 @@ if (args.length === 0 || (args.length === 1 && slug === '--help')) {
       `Release: ${repo}/releases/tag/${releaseTag}`,
       `Setup guide: ${repo}/blob/${releaseTag}/${taggedSetup.guide}`,
       `Reviewed commit: ${commit}`,
-      ...(assets.length ? ['Downloads (verify SHA256SUMS before installing):',
+      ...(assets.length ? [`Downloads (${checksumHint}):`,
         ...assets.map(name => `  ${repo}/releases/download/${releaseTag}/${name}`)] : ['Install from the tagged source; no binary or package asset is published.']),
       'No commands were run. Follow the selected product’s guide to install, configure, and verify it.',
     ].join('\n'));

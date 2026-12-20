@@ -1,54 +1,74 @@
-<img src="docs/assets/soulsteads-logo.png" alt="Soulsteads logo" width="64" />
-
 # Soulsteads
 
-**Open-source tools for running AI agents on your own infrastructure.**
+![Soulsteads — Pick the tools you need.](assets/masthead.svg)
 
-Keep the coding agent you already use. Take its settings with you, reach it from chat, or give several agents one board to coordinate their work. Each tool installs separately; start with what you need.
+**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
 
-**[Tools](#tools-at-a-glance)** · [How the tools fit together](#how-the-tools-fit-together) · [Architecture](docs/ARCHITECTURE.md) · [Install](#install-a-tool) · [Start here](#start-here) · [Releases and setup](RELEASES.md) · [Set up with an agent](#set-up-with-an-agent)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
+[![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
-Just exploring? [Create a local Workboard](#create-a-local-workboard) without a model or a database server.
+**Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
 
-## Tools at a glance
+https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
+
+## What you can do
+
+<a name="tools-at-a-glance"></a>
 
 <!-- readme-lineup -->
-- **[Agent Home](https://github.com/soulsteads/soulsteads-agent-home)** — Keep one agent’s instructions, skills, and configuration in a portable, Git-tracked home.
-- **[Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging)** — Talk to an existing coding agent from chat or the built-in web interface.
-- **[Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard)** — Coordinate issues, dependencies, and agent claims on a shared board.
-- **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Route compatible requests to existing inference servers through one endpoint.
-- **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Run and schedule workflows, then inspect their step results.
-- **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and recover versioned agent skills.
-- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Run and resume a local agent session against a model endpoint you configure.
+- **[Agent Home](https://github.com/soulsteads/soulsteads-agent-home)** — Keep your agent’s instructions, skills, and settings in files you control.
+- **[Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging)** — Talk to your existing coding agent from a supported chat app or your browser.
+- **[Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard)** — Give your agents one board to claim tasks and track progress.
+- **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Give compatible apps one address for the model servers you already run.
+- **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Schedule workflows and see what happened at each step.
+- **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and roll back versions of agent skills.
+- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Connect a model, choose its tools, and resume sessions from a local log.
 <!-- end-readme-lineup -->
 
-<a name="released-on-github"></a>
-
-**[See releases and setup guides](RELEASES.md)** for downloads, checksums, and prerequisites.
+- **[Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)** — Let isolated agents use approved external operations without holding provider credentials.
 
 ## How the tools fit together
 
-[![The agent can connect to Home, Messaging, Workboard, and Model Router. Forge runs workflows separately.](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
+[![Keep your agent runtime or try Agent Harness. Add Home and Skillstore for setup, Messaging and Workboard for day-to-day work, or Model Router and Gateway for model requests and external actions. Forge can run workflows separately.](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
 
-[Compact diagram](docs/assets/agent-connections-compact.svg) · [Lineup diagram](docs/assets/lineup-map.svg) · [Browse the website](https://soulsteads.github.io/soulsteads/)
+- **Talk to an agent or run one?** Messaging brings a supported agent you already run into chat. Harness runs sessions itself: it connects a model to selected tools and records the session so you can resume it.
+- **Keep one agent's setup or share skills?** Home keeps an agent's instructions, skills and settings in files you control. Skillstore reviews and publishes specific skill versions so other agents can discover and install them.
+- **Track work or run it automatically?** Workboard holds tasks, claims and progress. Forge executes the steps of a repeatable workflow and records the result of each run.
+- **Route model requests or control outside actions?** Model Router forwards inference requests to configured model servers; it does not run those models. Gateway controls which external service operations an isolated agent can call, without giving the agent the service credentials.
 
-For example, you can talk to a supported coding agent through **Messaging** while that agent uses **Workboard** to claim and update issues. Workboard tracks the work; the agent does it. The agent still owns its sessions and permissions, and neither tool requires the other.
+For example, keep your existing coding agent and connect it to Messaging first. Add Workboard only when you need to coordinate tasks across agents, and Forge when there's a repeatable process worth automating.
 
-**Home** prepares the agent’s configuration, and **Model Router** gives compatible clients one endpoint for model servers you already run. **Skillstore** can manage skills without Home. **Forge** runs workflows separately; its quickstart needs no agent or model.
+When connecting Messaging to an agent, pointing it at an existing workspace sets the working directory, not an Agent Home import or a migration of chat history.
 
-Messaging’s `acp.agentHome` sets a working directory, not an Agent Home import. See the [connection guide](.agents/skills/soulsteads-connect/SKILL.md) for supported combinations.
+[Lineup diagram](docs/assets/lineup-map.svg) · [Compact diagram](docs/assets/agent-connections-compact.svg) · [Read the architecture guide](docs/ARCHITECTURE.md)
 
-## Install a tool
+## Try it
 
-From a checkout of this repository, choose one product:
+### Install a tool
 
-```bash
-bash install.sh --list
-bash install.sh --dry-run workboard
-bash install.sh workboard
+Download the installer, list the available products, and preview what would be installed for Workboard. The dry run doesn't install anything or start a service.
+
+```sh
+curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh
+bash soulsteads-install.sh --list
+bash soulsteads-install.sh --dry-run workboard
 ```
 
-The script verifies the pinned release asset and installs the CLI for your user. It doesn't configure or start anything. See the [installer requirements and removal instructions](RELEASES.md#bash-installer), then follow the setup guide for your tool.
+When you're ready, follow the [installer requirements and removal instructions](RELEASES.md#bash-installer) and use the setup guide for your chosen tool. Not every product is distributed through this installer.
+
+## Guides
+
+[![The Soulsteads website with tool shortcuts, release filters, and setup guides](assets/website-desktop.png)](https://soulsteads.github.io/soulsteads/)
+
+<a name="released-on-github"></a>
+<a name="maintain-this-lineup"></a>
+- [Follow a first-run walkthrough for Workboard or Forge](https://soulsteads.github.io/soulsteads/#start-here).
+- [See release status, install requirements and removal instructions](RELEASES.md).
+- [Maintain this site and the public product catalog](MAINTAIN.md).
+
+<a name="start-here"></a>
+
+### Release setup guides
 
 <!-- readme-start-here -->
 ## Start here
@@ -59,21 +79,21 @@ Try one of these tasks with a guide for the matching release.
 
 Track issues locally with SQLite. No model or database server needed.
 
-- [Workboard quickstart](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#quickstart)
+- [Workboard quickstart](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart)
 
 ### Chat with your agent
 
-Keep your existing agent harness. Choose a Linux setup guide:
+Keep your existing agent harness. Choose a setup guide:
 
-- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/SETUP.md#telegram) — Guided setup on Linux for Claude Code or Codex.
-- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
-- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
+- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
+- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
+- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
 
 ### Run your first Forge workflow
 
 Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.
 
-- [Forge quickstart](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.2.0/README.md#quick-start)
+- [Forge quickstart](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start)
 
 ### Preview a Hermes import
 
@@ -83,32 +103,10 @@ Use Agent Home to inspect a Hermes import in read-only mode. No files in the sou
 
 <!-- end-readme-start-here -->
 
-## Print a setup plan
+### Print a setup plan
 
-Use Node.js 24 or later to print a plan for one tool. No Node.js? Follow the [tagged setup guides](RELEASES.md).
+From a checkout of this repository, run `node scripts/setup.mjs agent-workboard` to print a setup plan. It doesn't install or start anything.
 
-```sh
-git clone https://github.com/soulsteads/soulsteads.git
-cd soulsteads
-node scripts/setup.mjs
-node scripts/setup.mjs agent-workboard
-```
+### Set up with an agent
 
-With no argument, the script lists the tools. With a tool name, it prints requirements, release downloads, and the matching guide. It works offline and does not install anything, write configuration, or start services. Verify the checksum before installing a download.
-
-## Set up with an agent
-
-| Skill | Use it to |
-| --- | --- |
-| [**soulsteads-setup**](.agents/skills/soulsteads-setup/SKILL.md) | Select one public tool, check the reviewed source and prerequisites, prepare it, and distinguish local checks from live success. |
-| [**soulsteads-connect**](.agents/skills/soulsteads-connect/SKILL.md) | Connect tools that already work independently, using their documented interfaces and keeping each change reversible. |
-
-Both skills live in `.agents/skills/`. In a Git checkout with symlinks enabled, `.claude` and `.codex` point to `.agents`, so the aliases use the same files. Review the skill first, then ask your agent to read it from the checkout or copy it to your agent’s documented skills location.
-
-> Help me set up one Soulsteads tool. Read `.agents/skills/soulsteads-setup/SKILL.md` from `soulsteads/soulsteads` and ask which tool I want. Show me the plan before making changes. Keep credentials out of chat and Git. Ask before starting services or making live requests, and report what was actually verified.
-
-The tools do not share a database. Connecting tools does not create an agent network. Home and Messaging do not sandbox an agent. Keep credentials out of tracked files, and review each tool’s access limits before connecting it to a network or chat account.
-
-<a name="maintain-this-lineup"></a>
-
-[Maintain this lineup](MAINTAIN.md)
+Use the [setup skill](.agents/skills/soulsteads-setup/SKILL.md) to choose and prepare one tool, or the [connection skill](.agents/skills/soulsteads-connect/SKILL.md) to check how two tools can work together. Ask the agent to show its plan first, keep credentials out of chat and Git, and get approval before starting services or making live requests.

@@ -46,9 +46,12 @@ test('both public surfaces explain the lineup and share the diagrams', () => {
   assert.match(readme, /\]\(\.agents\/skills\/soulsteads-connect\/SKILL\.md\)/);
 });
 
-test('the README opens with the lineup followed by the connection diagram and explanation', () => {
-  const sections = readme.split(/^## /m).slice(1);
-  assert.match(sections[0] ?? '', /^Tools at a glance\n/);
+test('the README opens with the embedded video, then the lineup and connection diagram', () => {
+  const [intro, ...sections] = readme.split(/^## /m);
+  assert.match(intro, /\n\nhttps:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]+\n\n$/);
+  assert.doesNotMatch(readme, /watch the demo|#watch-the-demo|follow a Telegram request|from Telegram to Done/i);
+  assert.match(sections[0] ?? '', /^What you can do\n/);
+  assert.match(sections[0] ?? '', /<a name="tools-at-a-glance"><\/a>/);
   assert.match(sections[1] ?? '', /^How the tools fit together\n\n\[!\[[^\]]+\]\(docs\/assets\/agent-connections\.svg\)/);
 });
 
@@ -81,8 +84,8 @@ test('both connection diagrams have an opaque white canvas', () => {
   }
 });
 
-test('both diagram versions show a distinct icon for each labeled tool and the harness', () => {
-  for (const name of ['agent-connections', 'agent-connections-compact']) {
+test('the compact diagram shows a distinct icon for each labeled tool and the harness', () => {
+  for (const name of ['agent-connections-compact']) {
     const svg = read(`docs/assets/${name}.svg`);
     for (const node of ['harness', 'home', 'messaging', 'workboard', 'router', 'forge']) {
       assert.match(svg, new RegExp(`<symbol id="glyph-${node}"(?:\\s|>)`), `${name}: ${node} icon artwork`);
@@ -91,18 +94,33 @@ test('both diagram versions show a distinct icon for each labeled tool and the h
   }
 });
 
-test('the diagram shows four optional connections to a chosen harness and no connection to Forge', () => {
+test('the shared overview gives each tool a distinct inline pictogram', () => {
   const svg = read('docs/assets/agent-connections.svg');
-  assert.match(svg, /<text\b[^>]*>User’s chosen agent<\/text>\s*<text\b[^>]*>\/ harness<\/text>/);
-  assert.match(svg, /Works on its own\. Connections stay optional\./);
-  assert.match(svg, /No direct dependencies between capabilities\. Your agent remains the center of the system\.<\/text>\s*<g\b[^>]*id="standalone-forge"/);
-  assert.equal([...svg.matchAll(/<text\b[^>]*>OPTIONAL CONNECTION<\/text>/g)].length, 4);
-  const connections = svg.match(/<g\b[^>]*id="harness-connections"[^>]*>([\s\S]*?)<\/g>/)?.[1];
-  assert.ok(connections, 'The harness needs an explicit group of optional connections');
-  assert.equal([...connections.matchAll(/<path\b/g)].length, 4);
-  const forge = svg.match(/<g\b[^>]*id="standalone-forge"[^>]*>([\s\S]*?)<\/g>/)?.[1];
-  assert.match(forge ?? '', /No agent needed to start/);
+  const marks = ['home', 'skillstore', 'runtime', 'harness', 'messaging', 'workboard', 'router', 'gateway', 'forge'];
+  for (const name of marks) {
+    assert.match(svg, new RegExp(`<symbol id="glyph-${name}"[^>]*>[\\s\\S]+?<\\/symbol>`), `${name} has its own glyph`);
+    assert.match(svg, new RegExp(`<use id="icon-${name}" href="#glyph-${name}"[^>]*aria-hidden="true"`), `${name} has a decorative icon in the diagram`);
+  }
+  // Embedded product PNGs remain self-contained in GitHub’s SVG image context.
+  assert.doesNotMatch(svg, /<foreignObject\b/);
+  assert.doesNotMatch(svg, /<image\b[^>]*href="(?!data:image\/png;base64,)/);
+});
+
+test('the shared overview covers the optional tool roles and keeps Forge separate', () => {
+  const svg = read('docs/assets/agent-connections.svg');
+  for (const name of [...catalog.products.map(p => p.name), 'Agent Gateway']) {
+    assert.ok(svg.includes(`>${name}</text>`), `overview labels ${name}`);
+  }
+  assert.match(svg, /aria-labelledby="title desc"/);
+  assert.match(svg, /One agent, optional connections\. Start with the tool you need\./);
+  assert.match(svg, /MODEL REQUESTS<\/text>[\s\S]*>Model Router<\/text>/);
+  assert.match(svg, /EXTERNAL ACTIONS<\/text>[\s\S]*>Agent Gateway<\/text>/);
+  const forge = svg.match(/<g id="standalone-forge">([\s\S]*?)<\/g>/)?.[1];
+  assert.ok(forge, 'Forge has a separate visual lane');
+  assert.match(forge, /Forge can run without an agent harness\./);
   assert.doesNotMatch(forge, /<path\b/);
+  const [, width, height] = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+  assert.match(html, new RegExp(`src="assets/agent-connections.svg" width="${width}" height="${height}"`));
 });
 
 test('setup skill covers exactly the published implementations at the reviewed pins', () => {
@@ -131,7 +149,7 @@ test('Start here stories render from shared metadata on the README and website',
     'workboard-sqlite', 'messaging-chat', 'forge-postgres', 'home-hermes-import',
   ]);
   assert.deepEqual(journeys.map(({ source }) => source), ['tagged', 'tagged', 'tagged', 'tagged']);
-  assert.ok(html.indexOf('id="start-here"') < html.indexOf('id="lineup-title"'));
+  assert.ok(html.indexOf('id="lineup-title"') < html.indexOf('id="start-here"'));
   const sectionStart = html.indexOf('id="start-here"');
   const sectionClose = html.indexOf('</section>', sectionStart);
   const journeySection = sectionStart < 0 || sectionClose < 0 ? '' : html.slice(sectionStart, sectionClose + '</section>'.length);
@@ -164,17 +182,19 @@ test('the README keeps release tags in guide links, not in visible journey label
   }
 });
 
-test('Start here offers current website chat guides and version-matched README guides', () => {
+test('Start here offers release-matched chat guides on the website and README', () => {
   const section = html.match(/<section\b[^>]*id="start-here"[\s\S]*?<\/section>/)[0];
   const card = section.match(/<article\b[^>]*data-journey="messaging-[^"]+"[\s\S]*?<\/article>/)[0];
   const markdown = readme.split('<!-- readme-start-here -->')[1].split('<!-- end-readme-start-here -->')[0];
+  const messaging = catalog.products.find(({ slug }) => slug === 'agent-messaging');
+  const { commit, releaseTag } = messaging.published;
   const repo = 'https://github.com/soulsteads/soulsteads-agent-messaging/blob/';
   for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md']) {
-    assert.ok(card.includes(`${repo}main/docs/${path}`), `Website Start here needs ${path}`);
-    assert.ok(markdown.includes(`${repo}v0.4.0/docs/${path}`), `README Start here needs ${path}`);
+    assert.ok(card.includes(`${repo}${commit}/docs/${path}`), `Website Start here needs ${path}`);
+    assert.ok(markdown.includes(`${repo}${releaseTag}/docs/${path}`), `README Start here needs the released ${path}`);
   }
   const options = [
-    ['Telegram', 'Guided setup on Linux for Claude Code or Codex.'],
+    ['Telegram', 'Guided setup on Linux or macOS for Claude Code or Codex.'],
     ['Mattermost', 'Manual Linux setup with a dedicated bot.'],
     ['Matrix', 'Manual Linux setup in an unencrypted room.'],
   ];

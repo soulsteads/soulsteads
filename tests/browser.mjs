@@ -15,7 +15,7 @@ const output = process.env.SITE_QA_OUTPUT || "/tmp/soulsteads-site-evidence";
 await mkdir(output, { recursive: true });
 // Mount docs/ at /soulsteads/ to match the GitHub Pages project site.
 const base = process.env.SITE_URL || "http://127.0.0.1:8096/soulsteads/";
-const browser = await chromium.launch({ headless: true, executablePath: process.env.SITE_QA_BROWSER || undefined });
+const browser = await chromium.launch({ headless: true, chromiumSandbox: true, executablePath: process.env.SITE_QA_BROWSER || undefined });
 const results = [];
 try {
   const context = await browser.newContext({
@@ -35,21 +35,26 @@ try {
     if (!r.url().startsWith(new URL(base).origin)) remoteRequests.push(r.url());
   });
   await page.goto(base);
-  const canvas = "rgb(245, 247, 251)";
+  const canvas = "rgb(243, 245, 247)";
   const white = "rgb(255, 255, 255)";
   assert.equal(await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "Homepage canvas stays bright in dark OS mode");
   assert.equal(await page.locator(".product-card").first().evaluate(el => getComputedStyle(el).backgroundColor), white, "Raised product surface");
-  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#f5f7fb");
+  assert.equal(await page.locator(".hero").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(16, 24, 50)", "A dark hero creates a clear focal point without changing the catalog canvas");
+  assert.deepEqual(await page.locator(".product-card").evaluateAll(cards => {
+    const styles = cards.map(card => getComputedStyle(card));
+    return [styles.every(style => parseFloat(style.borderBlockStartWidth) >= 3), new Set(styles.map(style => style.borderBlockStartColor)).size];
+  }), [true, 7], "Each product has a distinct color accent");
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#f3f5f7");
   await page.getByRole("link", { name: "The lineup", exact: true }).focus();
   assert.deepEqual(
     await page.evaluate(() => {
       const style = getComputedStyle(document.activeElement);
       return [style.outlineWidth, style.outlineStyle, style.outlineColor, style.outlineOffset];
     }),
-    ["3px", "solid", "rgb(67, 56, 202)", "3px"],
+    ["3px", "solid", "rgb(20, 98, 84)", "3px"],
     "Keyboard focus ring",
   );
-  for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg", "social.svg", "social.png"]) {
+  for (const asset of ["lineup-map.svg", "agent-connections.svg", "agent-connections-compact.svg", "social.svg"]) {
     const pixel = await page.evaluate(async (asset) => {
       const image = new Image();
       image.src = new URL(`assets/${asset}`, document.baseURI);
@@ -62,11 +67,17 @@ try {
     }, asset);
     assert.deepEqual(pixel, [255, 255, 255, 255], `${asset} canvas`);
   }
+  assert.deepEqual(await page.evaluate(async () => {
+    const image = new Image();
+    image.src = new URL("assets/social.png", document.baseURI);
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight];
+  }), [1280, 640], "The current website share image loads at GitHub preview size");
   const missing = await context.newPage();
   const missingResponse = await missing.goto(new URL("missing-from-browser-coverage/", base).href);
   assert.equal(missingResponse?.status(), 404, "Unknown project-subpath URL returns Pages 404");
   assert.equal(await missing.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "404 canvas");
-  assert.equal(await missing.locator('meta[name="theme-color"]').getAttribute("content"), "#f5f7fb");
+  assert.equal(await missing.locator('meta[name="theme-color"]').getAttribute("content"), "#f3f5f7");
   assert.equal(await missing.getByRole("heading", { name: /left the page/i }).isVisible(), true);
   assert.equal(await missing.getByRole("link", { name: /Back to Soulsteads/ }).getAttribute("href"), "/soulsteads/");
   await missing.close();
@@ -102,12 +113,22 @@ try {
   }
   await page.locator(".filter-row").waitFor();
   assert.equal(await page.locator(".product-card:visible").count(), 7);
+  for (const card of await page.locator(".product-card").all()) {
+    await card.locator(".product-mark").evaluate(img => img.decode());
+    assert.ok(await card.locator(".card-description").evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 16));
+  }
   await page.getByRole('button', { name: /Source previews/ }).click();
   assert.equal(await page.locator(".product-card:visible").count(), 1);
   assert.equal(await page.locator("#agent-harness").isVisible(), true);
   assert.match(await page.locator("#agent-harness").innerText(), /No prebuilt packages/);
   await page.locator('[data-filter="all"]').click();
   assert.equal(await page.locator("#agent-skillstore").isVisible(), true);
+  const shortcut = page.locator('.hero-paths a[href="#agent-home"]');
+  await shortcut.click();
+  await page.getByRole('button', { name: /Source previews/ }).click();
+  assert.equal(await page.locator('#agent-home').isVisible(), false);
+  await shortcut.click();
+  assert.equal(await page.locator('#agent-home').isVisible(), true, 'Repeat shortcut reveals the filtered destination');
   await page.locator('[data-filter="available"]').click();
   assert.equal(await page.locator(".preview-card:visible").count(), 0);
   assert.equal(await page.locator("#model-router").isVisible(), true);
@@ -151,9 +172,9 @@ try {
   await page.keyboard.press("Enter");
   assert.equal(
     await page
-      .locator(".orbit-two")
-      .evaluate((el) => getComputedStyle(el).animationName),
-    "none",
+      .locator(".product-card").first()
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+    "0s",
   );
   const axe = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -192,13 +213,8 @@ try {
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
       await menu.click();
       await page.getByRole("link", { name: "By task", exact: true }).click();
+      assert.equal(new URL(page.url()).hash, "#browser-capabilities");
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
-      const chatFilter = discovery.getByRole("button", { name: "Chat", exact: true });
-      await chatFilter.focus();
-      await chatFilter.press("Enter");
-      assert.equal(await chatFilter.getAttribute("aria-pressed"), "true");
-      assert.equal(await discovery.locator(".capability-card:visible").count(), 1);
-      await discovery.getByRole("button", { name: "All tasks", exact: true }).press("Enter");
     }
     await page.locator('#start').scrollIntoViewIfNeeded();
     assert.ok(
@@ -208,6 +224,32 @@ try {
     assert.equal(await page.locator("#agent-setup-prompt").isVisible(), true);
     results.push(`Responsive layout, including setup: ${width}px`);
   }
+  const diagram = page.getByRole("region", { name: "Agent connections diagram" });
+  const fullDiagram = page.getByRole("link", { name: "Open full-size diagram" });
+  const compactDiagram = page.getByRole("link", { name: "Compact diagram" });
+  await fullDiagram.focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await diagram.evaluate(el => document.activeElement === el), false, "No dead desktop tab stop");
+  assert.equal(await diagram.getAttribute("tabindex"), null);
+
+  for (const width of [959, 960]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await page.locator(".connection-list").isVisible(), width < 960, "Complementary diagram breakpoint");
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => document.querySelector(".diagram-window").getAttribute("tabindex") === "0");
+  const compactBounds = await compactDiagram.boundingBox();
+  const wideBounds = await diagram.boundingBox();
+  assert.ok(compactBounds.y + compactBounds.height <= wideBounds.y, "Compact link appears before the wide diagram");
+  await fullDiagram.focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await diagram.evaluate(el => document.activeElement === el), true, "Scrollable diagram is in the mobile tab order");
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() => document.querySelector(".diagram-window").scrollLeft > 0);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.waitForFunction(() => !document.querySelector(".diagram-window").hasAttribute("tabindex"));
+  assert.equal(await page.getByRole("link", { name: "Chat with my agent Agent Messaging", exact: true }).count(), 1, "Decorative arrows are excluded from shortcut names");
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: `${output}/mobile.png`, fullPage: true });
@@ -229,6 +271,71 @@ try {
   assert.deepEqual(errors, []);
   assert.deepEqual(remoteRequests, [], "No runtime third-party requests");
   await context.close();
+  const short = await browser.newContext({
+    viewport: { width: 390, height: 600 },
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  try {
+    const copyPage = await short.newPage();
+    await copyPage.goto(new URL("#start", base).href);
+    const button = copyPage.getByRole("button", { name: "Copy prompt" });
+    const status = copyPage.locator("#copy-status");
+    assert.equal(await status.getAttribute("role"), "status");
+    await button.evaluate(async (el) => {
+      await document.fonts.ready;
+      window.scrollBy({ top: el.getBoundingClientRect().top - 348, behavior: "instant" });
+      el.focus({ preventScroll: true });
+    });
+    const buttonBounds = await button.boundingBox();
+    assert.ok(buttonBounds.y >= 0 && buttonBounds.y + buttonBounds.height <= 600);
+    // Finish the initial fragment movement before measuring copy feedback.
+    const settledCoordinates = () => button.evaluate(async (el) => {
+      let previous;
+      let settled = 0;
+      const deadline = performance.now() + 3000;
+      while (settled < 5) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        if (performance.now() > deadline) throw new Error("Copy geometry did not settle");
+        const current = [scrollY, el.getBoundingClientRect().top];
+        if (previous && current.every((value, index) => value === previous[index])) {
+          settled += 1;
+        } else {
+          settled = 0;
+        }
+        previous = current;
+      }
+      return previous;
+    });
+    const coordinates = await settledCoordinates();
+    const assertFeedback = async (text) => {
+      await copyPage.waitForFunction((prefix) =>
+        document.querySelector("#copy-status").textContent.startsWith(prefix), text);
+      const bounds = await status.boundingBox();
+      assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 600,
+        `${text} feedback must be within the 390 × 600 viewport: ${JSON.stringify(bounds)}`);
+      assert.deepEqual(await settledCoordinates(), coordinates, "Copy must keep the page and button in place");
+    };
+    assert.equal(await button.evaluate(el => el === document.activeElement), true);
+    await copyPage.keyboard.press("Enter");
+    await assertFeedback("Copied.");
+    assert.equal(await copyPage.evaluate(() => navigator.clipboard.readText()),
+      await copyPage.locator("#agent-setup-prompt").textContent());
+    await copyPage.evaluate(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: () => Promise.reject(new Error("denied")) },
+      });
+    });
+    await copyPage.keyboard.press("Enter");
+    await assertFeedback("Clipboard unavailable.");
+    assert.equal(await copyPage.evaluate(() => window.getSelection().toString()),
+      await copyPage.locator("#agent-setup-prompt").textContent());
+    assert.equal(await copyPage.evaluate(() => document.activeElement?.getAttribute("data-copy")),
+      "agent-setup-prompt");
+  } finally {
+    await short.close();
+  }
+
   const nojs = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
@@ -254,9 +361,19 @@ try {
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   );
+  assert.equal(await fallback.locator('.connection-list:visible').count(), 1, 'Readable phone alternative to the wide diagram');
+  const compactFallback = await fallback.getByRole("link", { name: "Compact diagram" }).boundingBox();
+  const wideFallback = await fallback.getByRole("region", { name: "Agent connections diagram" }).boundingBox();
+  assert.ok(compactFallback.y + compactFallback.height <= wideFallback.y, "Compact link is first even without JavaScript");
+  const paths = fallback.locator('.hero-paths a');
+  assert.equal(await paths.count(), 3);
+  for (const link of await paths.all()) {
+    const target = await link.getAttribute('href');
+    assert.equal(await fallback.locator(target).count(), 1, `Missing destination ${target}`);
+  }
   await nojs.close();
   results.push(
-    "Task-filtered browser capabilities with public guides and view/manage/CLI boundaries, product filters and setup links, clipboard success/fallback, keyboard FAQ, mobile menu/Escape, reduced motion, no-JS setup and diagrams, no external requests, zero WCAG AA axe violations",
+    "Product filters and setup links, clipboard success/fallback, keyboard FAQ, mobile menu/Escape, reduced motion, no-JS setup and diagrams, no external requests, zero WCAG AA axe violations",
   );
   await writeFile(
     `${output}/results.json`,

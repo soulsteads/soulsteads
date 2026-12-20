@@ -1,5 +1,7 @@
 # Soulsteads architecture
 
+**[Soulsteads](../README.md)**  /  [Start here](../README.md#start-here)  /  [Product lineup](../README.md#what-you-can-do)
+
 Soulsteads is a family of tools you can install separately. Keep your existing
 agent harness, or try the experimental Soulsteads Agent Harness. Add only the
 pieces you need: a portable agent definition, a chat bridge, a skills registry,
@@ -88,6 +90,38 @@ or state to another product. Start with each tool's own setup guide, then use
 the [connection guide](../.agents/skills/soulsteads-connect/SKILL.md) for the
 specific interfaces and version requirements. A documented connection is not
 proof that every combination or version has been tested together.
+
+## MCP compatibility across products
+
+A dated MCP protocol revision and support for a particular capability are
+separate. Check the setup guides for the exact server and client versions you
+plan to use. An MCP tool connection, for example, does not prove a client can
+activate remote skills, resume a background task, ask a human for input, or
+upload a file.
+
+The lineup has distinct roles for these integrations. The following are targets
+for interoperability testing, not claims about current releases:
+
+- **Skills over MCP:** Skillstore serves reviewed skill versions; Harness
+  discovers and reads them from explicitly enabled servers. Remote instructions
+  stay distinct from local skills. A remote skill does not grant access to local
+  files or tools, and reading it does not install or run its scripts.
+- **Tasks:** Forge owns workflow execution and durable run state. An MCP Tasks
+  adapter would let Harness follow an authorized Forge run across reconnects
+  without starting it again. A Workboard issue or a Harness task list is not an
+  MCP Task.
+- **Elicitation:** Harness owns the prompt shown to the human and the reply it
+  returns to the requesting server. Start with a bounded form in an interactive
+  run; unattended runs must not invent consent or collect secrets in a form.
+- **File uploads:** A Workboard attachment is a candidate for an opt-in pilot
+  with explicit file selection, bounded sizes, and issue-scoped access. The
+  [MCP upload extension](https://github.com/modelcontextprotocol/experimental-ext-file-uploads)
+  is experimental. Reading Skillstore resources or selecting a local file is
+  not upload support.
+
+These integrations do not require a new shared listener or a change to how Home,
+Messaging, or Router owns its state. Promote each capability separately in the
+catalog only after testing an installed client and server together.
 
 ## How this repository works
 

@@ -1,0 +1,82 @@
+name: Native Bash installer
+
+on:
+  pull_request:
+    paths:
+      - 'install.sh'
+      - 'data/products.json'
+      - 'scripts/render-lineup.mjs'
+      - '.github/workflows/installer.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Bash install (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-15
+            kernel: Darwin
+            arch: arm64
+            product: messaging
+            command: soulsteads-messaging
+            version_name: soulsteads-agent-messaging
+          - platform: macos-x86_64
+            runner: macos-15-intel
+            kernel: Darwin
+            arch: x86_64
+            product: messaging
+            command: soulsteads-messaging
+            version_name: soulsteads-agent-messaging
+          - platform: linux-x86_64
+            runner: ubuntu-24.04
+            kernel: Linux
+            arch: x86_64
+            product: messaging
+            command: soulsteads-messaging
+            version_name: soulsteads-agent-messaging
+          - platform: linux-aarch64
+            runner: ubuntu-24.04-arm
+            kernel: Linux
+            arch: aarch64
+            product: forge
+            command: soulsteads-forge
+            version_name: soulsteads-forge
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install and run the release executable
+        shell: bash
+        env:
+          EXPECTED_KERNEL: ${{ matrix.kernel }}
+          EXPECTED_ARCH: ${{ matrix.arch }}
+          PLATFORM: ${{ matrix.platform }}
+          PRODUCT: ${{ matrix.product }}
+          COMMAND: ${{ matrix.command }}
+          VERSION_NAME: ${{ matrix.version_name }}
+        run: |
+          set -euo pipefail
+          test "$(uname -s)" = "$EXPECTED_KERNEL"
+          test "$(uname -m)" = "$EXPECTED_ARCH"
+          scratch=$(mktemp -d "$HOME/soulsteads-install-ci.XXXXXXXX")
+          trap 'rm -rf -- "$scratch"' EXIT
+          mkdir -m 700 "$scratch/home" "$scratch/temp"
+          export HOME="$scratch/home" TMPDIR="$scratch/temp"
+          unset SOULSTEADS_BIN_DIR XDG_DATA_HOME
+          installer="$GITHUB_WORKSPACE/install.sh"
+          cd "$scratch"
+          preview=$(bash "$installer" --dry-run "$PRODUCT")
+          printf '%s\n' "$preview" | grep -E "^Download: https://github\.com/soulsteads/.+-$PLATFORM\.tar\.gz$"
+          IFS=' ' read -r selector version <<< "$preview"
+          test "$selector" = "$PRODUCT"
+          [[ $version =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test ! -e "$HOME/.local/bin/$COMMAND"
+          bash "$installer" "$PRODUCT"
+          test "$("$HOME/.local/bin/$COMMAND" --version)" = "$VERSION_NAME ${version#v}"

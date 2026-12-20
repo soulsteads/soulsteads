@@ -26,10 +26,10 @@ These are reviewed public source pins for this skill, not claims that the pinned
 | Product | Public repository / release tag | Reviewed commit | Read first |
 | --- | --- | --- | --- |
 | Agent Home | `https://github.com/soulsteads/soulsteads-agent-home.git` / `v0.3.0` | `2873e7d7b5d863a3463c452d8103331d3d1dedd7` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/README.md#get-started) |
-| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.4.0` | `32660af4a43b8b9bbf261a24e8584c9616bc51c3` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/SETUP.md#before-you-start) |
-| Agent Workboard | `https://github.com/soulsteads/soulsteads-agent-workboard.git` / `v0.3.0` | `ae7bd0f343a7ae64bdc3c553d6aefe81de4a849f` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.3.0/README.md#quickstart) |
+| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.6.1` | `a05754f5755c85fedaed43fa6aabd1667922d696` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#before-you-start) |
+| Agent Workboard | `https://github.com/soulsteads/soulsteads-agent-workboard.git` / `v0.4.0` | `d0b704491f5221150fe7670659ab28a71c13b746` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart) |
 | Model Router | `https://github.com/soulsteads/soulsteads-model-router.git` / `v0.3.0` | `2fe51ad7bbb8be4e01e7db072896dead812366cb` | [Setup guide](https://github.com/soulsteads/soulsteads-model-router/blob/v0.3.0/docs/SETUP.md#prerequisites) |
-| Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.2.0` | `04d78410d41ce9f239a6c17d39fc331e6702ab06` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.2.0/README.md#quick-start) |
+| Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.3.0` | `79c64a1c8597953e41d5a5cdf2c3c041f1414070` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start) |
 | Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.2.0` | `9dbe5d3eb2bb9337a4a07ddde456fe3311c433c7` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.2.0/README.md#quickstart) |
 | Agent Harness | `https://github.com/soulsteads/soulsteads-agent-harness.git` / `v0.1.0` | `85905b2d9c934559db624a6d250f1ad32cb35da6` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.1.0/README.md#install-from-source) |
 <!-- end-setup-pins -->
@@ -179,10 +179,10 @@ After the approved scope is clear, follow only the selected release's installati
 
 ### Agent Messaging
 
-- Prerequisites: an already installed/authenticated supported coding agent, Rust/Cargo and Git; the guided Telegram path additionally needs Linux, Python 3.11+, a systemd user session, a dedicated bot, an allowed numeric user ID, and a private token file outside the checkout.
+- Prerequisites: an already installed and authenticated supported coding agent. The guided Telegram path for Claude Code or Codex needs Git, Rust/Cargo, Python 3.11+, a Linux systemd user session or a logged-in macOS GUI session, a dedicated bot, an allowed numeric user ID, and a private token file outside the checkout.
 - Build only the documented feature set for the selected connector. Read `docs/SETUP.md` for its exact build command and manual configuration. Put connector secrets in the documented environment file and reference them as `{env:NAME}` in configuration.
 - Set an explicit admission policy. Enabled remote connectors require a nonempty `allowedUsers` list unless the human deliberately chooses the documented `allowAllUsers` opt-in.
-- `scripts/setup_gateway.py prepare` prepares a new Telegram installation but does not prove token, agent login, or chat connectivity. `install-service --start` installs/enables/starts a systemd user service and is a separately approved effect.
+- `scripts/setup_gateway.py prepare` prepares a new Telegram installation but does not prove token, agent login, or chat connectivity. Follow the tagged Telegram guide for Linux systemd or macOS LaunchAgent setup. Starting the service with `install-service --start` requires separate approval.
 
 ### Agent Workboard
 

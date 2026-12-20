@@ -18,9 +18,9 @@
       "title": "Chat with your agent",
       "product": "agent-messaging",
       "source": "tagged",
-      "summary": "Keep your existing agent harness. Choose a Linux setup guide:",
+      "summary": "Keep your existing agent harness. Choose a setup guide:",
       "guides": [
-        { "path": "docs/SETUP.md#telegram", "label": "Telegram setup", "note": "Guided setup on Linux for Claude Code or Codex." },
+        { "path": "docs/SETUP.md#telegram", "label": "Telegram setup", "note": "Guided setup on Linux or macOS for Claude Code or Codex." },
         { "path": "docs/MATTERMOST.md", "label": "Mattermost setup", "note": "Manual Linux setup with a dedicated bot." },
         { "path": "docs/MATRIX.md", "label": "Matrix setup", "note": "Manual Linux setup in an unencrypted room." }
       ]
@@ -97,7 +97,7 @@
       },
       "purpose": "Keep your agent\u2019s identity, instructions, skills, and configuration in files you control, with local Git history.",
       "taggedSetup": {
-        "summary": "Keep one agent’s instructions, skills, and configuration in a portable, Git-tracked home.",
+        "summary": "Keep your agent’s instructions, skills, and settings in files you control.",
         "requirements": "Python 3.11+, Git, and a supported agent runtime to launch it.",
         "guide": "README.md#get-started"
       },
@@ -171,14 +171,14 @@
       "tagline": "Your agent in your chat.",
       "need": "Talk to my coding agent from chat",
       "maturity": "early",
-      "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
+      "maturityDetail": "Linux x86-64 and macOS archives and an amd64 Debian package are available; source builds are also supported.",
       "published": {
         "repo": "soulsteads-agent-messaging",
         "repoExists": true,
         "implementation": true,
         "ref": "main",
-        "commit": "32660af4a43b8b9bbf261a24e8584c9616bc51c3",
-        "version": "0.4.0",
+        "commit": "a05754f5755c85fedaed43fa6aabd1667922d696",
+        "version": "0.6.1",
         "license": "Apache-2.0",
         "otherRefs": [
           {
@@ -187,26 +187,47 @@
             "version": "0.1.0"
           }
         ],
-        "releaseTag": "v0.4.0",
-        "assets": ["SHA256SUMS", "soulsteads-agent-messaging-linux-x86_64.tar.gz"],
+        "releaseTag": "v0.6.1",
+        "assets": [
+          "SHA256SUMS",
+          "SHA256SUMS-macos-arm64",
+          "SHA256SUMS-macos-x86_64",
+          "soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz",
+          "soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz",
+          "soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz",
+          "soulsteads-agent-messaging_0.6.1-1_amd64.deb"
+        ],
         "installer": {
-          "asset": "soulsteads-agent-messaging-linux-x86_64.tar.gz",
-          "sha256": "bfb0aff6004a37da492ab2de64c6da58eed944bb189d9713027c8d791a8d557a",
+          "asset": "soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz",
+          "sha256": "ee54acf9512fbf46400cc91298c2758d0261b94429e549a4b714811895f0ece8",
           "commands": ["soulsteads-messaging"],
-          "glibc": "2.39"
+          "glibc": "2.39",
+          "variants": [
+            {
+              "platform": "macos-arm64",
+              "asset": "soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz",
+              "sha256": "e872ae254dfd24931f3187ce4427070300bdd5352bf9b6b082f80228c685a5f7"
+            },
+            {
+              "platform": "macos-x86_64",
+              "asset": "soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz",
+              "sha256": "d1db0ea89060ec8362bcd220a2f331537b4e49085788e712a519451c7e303aba"
+            }
+          ]
         }
       },
       "purpose": "Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.",
       "taggedSetup": {
-        "summary": "Talk to an existing coding agent from chat or the built-in web interface.",
-        "requirements": "A supported, authenticated coding agent and connector credentials. Guided Telegram setup on Linux needs Git, Rust/Cargo, Python 3.11+, and a systemd user session. Set a nonempty sender allowlist before enabling a remote connector.",
+        "pinWebsiteGuides": true,
+        "summary": "Talk to your existing coding agent from a supported chat app or your browser.",
+        "requirements": "A supported, authenticated coding agent and connector credentials. Guided Telegram setup needs Git, Rust/Cargo, Python 3.11+, and a Linux systemd user session or a logged-in macOS GUI session. Set a nonempty sender allowlist before enabling a remote connector.",
         "guide": "docs/SETUP.md#before-you-start"
       },
       "does": [
         "Runs on your machine and relays messages between your own chat account and the coding agent you already have signed in.",
         "Includes connectors for Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, and a built-in web interface. Connectors are included, not preconfigured.",
         "Works with Claude Code, OpenAI Codex, OpenCode, and Pi, or another compatible ACP server through a custom command. GitHub Copilot CLI is supported through native ACP.",
-        "Guided setup covers one path: Telegram with Claude Code or Codex on Linux. Every other combination is configured by hand."
+        "Guided setup covers Telegram with Claude Code or Codex on Linux and macOS. Every other combination is configured by hand."
       ],
       "owns": [
         "Connector admission and access rules",
@@ -222,7 +243,7 @@
         "A coding agent (harness) that is already installed and signed in",
         "A chat account and that connector's credentials, such as a Telegram bot token, kept in a private file",
         "Rust/Cargo and Git to build the bridge from source",
-        "For the guided Telegram helper: Linux, Python 3.11+, and a systemd user session"
+        "For the guided Telegram helper: Python 3.11+ and a Linux systemd user session or a logged-in macOS GUI session"
       ],
       "limits": [
         "`/cancel` is not a kill switch. In the known Codex cancellation case a shell process can keep running, and unattended remote command execution is not qualified.",
@@ -233,57 +254,61 @@
       "connectors": [
         {
           "name": "Telegram",
-          "mode": "Guided on Linux",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#telegram"
+          "mode": "Guided*",
+          "releasePath": "docs/SETUP.md#telegram"
         },
         {
           "name": "Matrix",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATRIX.md"
+          "releasePath": "docs/MATRIX.md"
         },
         {
           "name": "Mattermost",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATTERMOST.md"
+          "releasePath": "docs/MATTERMOST.md"
         },
         {
           "name": "Slack",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#slack"
+          "releasePath": "docs/SETUP.md#slack"
         },
         {
           "name": "Discord",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#discord"
+          "releasePath": "docs/SETUP.md#discord"
         },
         {
           "name": "WhatsApp",
           "mode": "Manual",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#whatsapp"
+          "releasePath": "docs/SETUP.md#whatsapp"
         },
         {
           "name": "Web interface",
           "mode": "Built in",
-          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md#web-interface"
+          "releasePath": "docs/SETUP.md#web-interface"
         }
       ],
       "journey": {
         "title": "Connect an existing agent",
         "steps": [],
-        "after": "Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code and Codex on Linux; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.",
+        "after": "Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code or Codex on Linux and macOS; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.",
         "guides": [
           {
             "label": "Messaging setup guide",
-            "href": "https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/SETUP.md"
+            "releasePath": "docs/SETUP.md"
           },
           {
             "label": "Know before you connect",
-            "href": "https://github.com/soulsteads/soulsteads-agent-messaging#know-before-you-connect"
+            "releasePath": "README.md#know-before-you-connect"
           }
         ]
       },
       "notPublished": null,
       "links": [
+        {
+          "label": "Latest Agent Messaging release",
+          "href": "https://github.com/soulsteads/soulsteads-agent-messaging/releases/latest"
+        },
         {
           "label": "Agent Messaging on GitHub",
           "href": "https://github.com/soulsteads/soulsteads-agent-messaging"
@@ -306,22 +331,22 @@
         "repoExists": true,
         "implementation": true,
         "ref": "main",
-        "commit": "ae7bd0f343a7ae64bdc3c553d6aefe81de4a849f",
-        "version": "0.3.0",
+        "commit": "d0b704491f5221150fe7670659ab28a71c13b746",
+        "version": "0.4.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.3.0",
-        "assets": ["SHA256SUMS", "soulsteads-agent-workboard-linux-x86_64.tar.gz"],
+        "releaseTag": "v0.4.0",
+        "assets": ["SHA256SUMS", "soulsteads-agent-workboard-linux-x86_64.tar.gz", "soulsteads-agent-workboard_0.4.0-1_amd64.deb", "soulsteads-agent-workboard_0.4.0-1_amd64.deb.sha256"],
         "installer": {
           "asset": "soulsteads-agent-workboard-linux-x86_64.tar.gz",
-          "sha256": "232f42b00205bdcb731dd924bf25ae5459d96e4028a0877b88b3a7b2f93cb6df",
+          "sha256": "11ad6b5d20bab68dd1f85ad1dba4a89c2d376a16102b830deaa69f59e1ad02f4",
           "commands": ["soulsteads-workboard"],
           "glibc": "2.34"
         }
       },
       "purpose": "Give agents a shared issue board with dependencies, one active claim per issue, and a dashboard people can follow.",
       "taggedSetup": {
-        "summary": "Coordinate issues, dependencies, and agent claims on a shared board.",
+        "summary": "Give your agents one board to claim tasks and track progress.",
         "requirements": "SQLite is bundled; no database server needed. A source build needs stable Rust and a C compiler.",
         "guide": "README.md#quickstart"
       },
@@ -441,7 +466,7 @@
       },
       "purpose": "Route compatible requests to existing model servers through stable aliases, per-client access rules, and shared capacity limits.",
       "taggedSetup": {
-        "summary": "Route compatible requests to existing inference servers through one endpoint.",
+        "summary": "Give compatible apps one address for the model servers you already run.",
         "requirements": "An inference server and either Tailnet IPv4 or explicit loopback mode. A source build needs Rust/Cargo and a C toolchain.",
         "guide": "docs/SETUP.md#prerequisites"
       },
@@ -512,22 +537,30 @@
         "repoExists": true,
         "implementation": true,
         "ref": "main",
-        "commit": "04d78410d41ce9f239a6c17d39fc331e6702ab06",
-        "version": "0.2.0",
+        "commit": "79c64a1c8597953e41d5a5cdf2c3c041f1414070",
+        "version": "0.3.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.2.0",
-        "assets": ["SHA256SUMS", "soulsteads-agent-forge-linux-x86_64.tar.gz"],
+        "releaseTag": "v0.3.0",
+        "assets": ["SHA256SUMS", "soulsteads-agent-forge-linux-aarch64.tar.gz", "soulsteads-agent-forge-linux-x86_64.tar.gz", "soulsteads-agent-forge_0.3.0-1_amd64.deb", "soulsteads-agent-forge_0.3.0-1_arm64.deb"],
         "installer": {
           "asset": "soulsteads-agent-forge-linux-x86_64.tar.gz",
-          "sha256": "6c09784d4c29c0f7561817dea6977e3ad7159f5fcf8909f44da56476d658e0ee",
+          "sha256": "3670f3f203f9f269f19b26af14a4e0b755b04988878bb3fecc2df2c38530e42f",
           "commands": ["soulsteads-forge"],
-          "glibc": "2.39"
+          "glibc": "2.39",
+          "variants": [
+            {
+              "platform": "linux-aarch64",
+              "asset": "soulsteads-agent-forge-linux-aarch64.tar.gz",
+              "sha256": "421455ba8802a3957e8d520f136c32b6f17ebce411066c598ee583a49f25e1c9",
+              "glibc": "2.39"
+            }
+          ]
         }
       },
       "purpose": "Run one-off or recurring workflows, inspect step results, and recover carefully after an interruption.",
       "taggedSetup": {
-        "summary": "Run and schedule workflows, then inspect their step results.",
+        "summary": "Schedule workflows and see what happened at each step.",
         "requirements": "Linux, a dedicated PostgreSQL database, and `jq` for the quickstart. Building from source also needs Rust 1.97+ and a C compiler.",
         "guide": "README.md#quick-start"
       },
@@ -586,7 +619,7 @@
       "tagline": "Share skills without losing control.",
       "need": "Review, install, and recover agent skills",
       "maturity": "early",
-      "maturityDetail": "Python wheel and source distribution are available. Linux tested; macOS qualification pending.",
+      "maturityDetail": "Python wheel and source packages. Tested on Linux; not yet verified on macOS.",
       "published": {
         "repo": "soulsteads-agent-skillstore",
         "repoExists": true,
@@ -606,7 +639,7 @@
       },
       "purpose": "Share reviewed, versioned Agent Skills across projects and harnesses. Preview an update before installing it and recover previous versions offline.",
       "taggedSetup": {
-        "summary": "Review, install, and recover versioned agent skills.",
+        "summary": "Review, install, and roll back versions of agent skills.",
         "requirements": "Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.",
         "guide": "README.md#quickstart"
       },
@@ -675,7 +708,7 @@
       },
       "purpose": "Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.",
       "taggedSetup": {
-        "summary": "Run and resume a local agent session against a model endpoint you configure.",
+        "summary": "Connect a model, choose its tools, and resume sessions from a local log.",
         "requirements": "Linux x86-64, stable Rust/Cargo, a C compiler and linker, and a model endpoint for the first task.",
         "guide": "README.md#install-from-source"
       },
