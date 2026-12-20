@@ -13,10 +13,28 @@ const state = (p) => p.maturity === 'early' ? 'available' : p.maturity;
 const publicProducts = (data) => data.products.filter((p) => p.published.implementation);
 const productSummary = (p) => p.published.releaseTag ? p.taggedSetup.summary : p.purpose;
 
+const websiteSetupRef = (p) => p.taggedSetup?.pinWebsiteGuides ? p.published.commit : p.published.ref;
+function websiteGuide(data, p, entry) {
+  if (entry.releasePath === undefined) return entry;
+  if (!p.published.releaseTag || !/^[a-f0-9]{40}$/.test(p.published.commit)) {
+    throw Error(`Missing released commit for ${p.name}`);
+  }
+  return { ...entry, href: `${data.organization}/${p.published.repo}/blob/${p.published.commit}/${entry.releasePath}` };
+}
+function renderMessagingConnectors(data) {
+  const messaging = data.products.find((p) => p.slug === 'agent-messaging');
+  const connectors = messaging?.connectors ?? [];
+  if (!connectors.length) throw Error('Missing Agent Messaging connector guides');
+  return connectors.map((connector) => {
+    const { href, name, mode } = websiteGuide(data, messaging, connector);
+    return `<a href="${escape(href)}">${escape(name)} <span>${escape(mode.toUpperCase())}</span></a>`;
+  }).join('\n');
+}
+
 function journeyContext(data, journey, { website = false } = {}) {
   const product = data.products.find((p) => p.slug === journey.product);
   if (!product?.published?.repo) throw Error(`Journey ${journey.id} references an unknown published product`);
-  const ref = journey.source === 'tagged' ? (website ? product.published.ref : product.published.releaseTag)
+  const ref = journey.source === 'tagged' ? (website ? websiteSetupRef(product) : product.published.releaseTag)
     : journey.source === 'preview' ? product.published.commit : null;
   if (!ref) throw Error(`Journey ${journey.id} has no reviewed source reference`);
   if (!Array.isArray(journey.guides) || !journey.guides.length || journey.guides.some((guide) => !guide?.path || !guide?.label)) {
@@ -86,12 +104,12 @@ function block(text, name, content, marker = (label) => `<!-- ${label} -->`) {
 function card(data, p) {
   const releaseGuide = p.published.releaseTag ? {
     label: p.maturity === 'preview' ? 'Build from source' : `Set up ${p.name}`,
-    href: `${data.organization}/${p.published.repo}/blob/${p.published.ref}/${p.taggedSetup.guide}`,
+    href: `${data.organization}/${p.published.repo}/blob/${websiteSetupRef(p)}/${p.taggedSetup.guide}`,
   } : p.journey?.guides[0];
   const setup = p.journey && `
     <h4>${escape(p.journey.title)}</h4>
 ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${prose(s.note)}</p>` : ''}<pre tabindex="0" role="region" aria-label="${escape(s.title)}"><code>${escape(s.code)}</code></pre>`).join('\n')}
-    <p>${prose(p.journey.after)}</p><h4>Guides for this example</h4>${links(p.journey.guides)}`;
+    <p>${prose(p.journey.after)}</p><h4>Guides for this example</h4>${links(p.journey.guides.map((guide) => websiteGuide(data, p, guide)))}`;
   const sections = [
     ['Before you start', p.prerequisites],
     [p.does ? 'Published capabilities' : 'Proposed direction', p.does || p.direction],
@@ -121,7 +139,8 @@ export function renderLineup(data, html) {
   html = block(html, 'product-filters', buttons.join('\n'));
 
   html = block(html, 'optional-combination', `<div class="optional-combination"><h3>${escape(data.composition.title)}</h3><p>${escape(data.composition.intro)}</p>${list(data.composition.steps.map((s) => `${s.role}: ${s.connection}`))}${[...data.composition.notes, ...data.composition.limits].map((text) => `<p>${prose(text)}</p>`).join('')}</div>`);
-  html = block(html, 'setup-links', `<ul class="setup-choices">${available.map((p) => `<li><div><strong>${escape(p.name)}</strong>${p.maturity === 'preview' ? ' <span class="badge">SOURCE PREVIEW</span>' : ''}<p>${escape(p.need)}</p></div><div>${link(p.journey.guides[0])}<a href="#${escape(p.slug)}">${escape(p.name)} details</a></div></li>`).join('\n')}</ul>`);
+  html = block(html, 'messaging-connectors', renderMessagingConnectors(data));
+  html = block(html, 'setup-links', `<ul class="setup-choices">${available.map((p) => `<li><div><strong>${escape(p.name)}</strong>${p.maturity === 'preview' ? ' <span class="badge">SOURCE PREVIEW</span>' : ''}<p>${escape(p.need)}</p></div><div>${link(websiteGuide(data, p, p.journey.guides[0]))}<a href="#${escape(p.slug)}">${escape(p.name)} details</a></div></li>`).join('\n')}</ul>`);
   const names = (products) => products.map((p) => p.name).join(', ');
   const tagged = available.filter((p) => p.published.releaseTag);
   const untagged = available.filter((p) => !p.published.releaseTag);
@@ -161,8 +180,13 @@ export function renderReleases(data, markdown) {
     const repo = repoUrl(p);
     const tag = p.published.releaseTag;
     const { requirements, guide } = p.taggedSetup;
+    const platforms = [
+      ['linux-x86_64', 'Linux x86-64'], ['linux-aarch64', 'Linux ARM64'],
+      ['macos-arm64', 'macOS Apple Silicon'], ['macos-x86_64', 'macOS Intel'],
+    ].filter(([suffix]) => p.published.assets.some(name => name.endsWith(`-${suffix}.tar.gz`)));
     const format = p.published.assets.some(name => name.endsWith('.whl')) ? 'Python packages'
-      : p.published.assets.length ? 'Linux x86-64 archive' : 'Source only';
+      : platforms.length ? `${platforms.map(([, label]) => label).join(', ')} ${platforms.length === 1 ? 'archive' : 'archives'}`
+        : p.published.assets.length ? 'Release downloads' : 'Source only';
     return [
       `## ${p.name}`,
       p.purpose,
@@ -200,14 +224,14 @@ export function renderInstaller(data, script) {
   const rows = data.lineup.flatMap((slug) => {
     const p = publicProducts(data).find(p => p.slug === slug);
     if (!p?.published.installer) return [];
-    const { repo, releaseTag, assets, installer: { asset, sha256, commands, glibc } } = p.published;
+    const { repo, releaseTag, assets, installer: { asset, sha256, commands, glibc, variants = [] } } = p.published;
     const guide = p.taggedSetup?.guide;
     const matches = (value, pattern) => typeof value === 'string' && pattern.test(value);
     const selector = slug.replace(/^(?:agent|model)-/, '');
     // These tokens are emitted into a single-quoted Bash block with pipe separators.
     const name = /^[a-z0-9][a-z0-9-]*$/;
     const wheel = matches(asset, /^[a-z0-9][a-z0-9_]*-[a-z0-9_.-]+\.whl$/);
-    const archive = asset === `${repo}-linux-x86_64.tar.gz`;
+    const archive = asset === `${repo}-linux-x86_64.tar.gz` || asset === `${repo}-${releaseTag}-linux-x86_64.tar.gz`;
     if (!matches(slug, name) || !matches(selector, name) || !matches(repo, name) || !matches(releaseTag, /^v\d+\.\d+\.\d+$/) ||
         (!wheel && !archive) || !assets.includes(asset) || !matches(sha256, /^[0-9a-f]{64}$/) ||
         (archive ? !matches(glibc, /^[1-9][0-9]?\.[0-9]{1,3}$/) : glibc !== undefined) ||
@@ -219,9 +243,65 @@ export function renderInstaller(data, script) {
       if (names.has(key)) throw Error(`Duplicate installer selector: ${key}`);
       names.add(key);
     }
-    return [[selector, slug, repo, releaseTag, asset, sha256, commands.join(' '), guide, glibc ?? '-'].join('|')];
+    if (!Array.isArray(variants) || (wheel && variants.length)) throw Error(`Invalid installer variants for ${slug}`);
+    const platforms = new Set(['linux-x86_64']);
+    const additional = variants.map(variant => {
+      const platform = variant?.platform;
+      const isLinux = platform === 'linux-aarch64';
+      if ((!isLinux && !['macos-arm64', 'macos-x86_64'].includes(platform)) || platforms.has(platform) ||
+          ![`${repo}-${platform}.tar.gz`, `${repo}-${releaseTag}-${platform}.tar.gz`].includes(variant.asset) ||
+          !assets.includes(variant.asset) || !matches(variant.sha256, /^[0-9a-f]{64}$/) ||
+          (isLinux ? !matches(variant.glibc, /^[1-9][0-9]?\.[0-9]{1,3}$/) : variant.glibc !== undefined)) {
+        throw Error(`Invalid installer variants for ${slug}`);
+      }
+      platforms.add(platform);
+      return variant;
+    });
+    return [{ platform: wheel ? 'wheel' : 'linux-x86_64', asset, sha256, glibc }, ...additional].map(row =>
+      [selector, slug, repo, releaseTag, row.asset, row.sha256, commands.join(' '), guide, row.glibc ?? '-', row.platform].join('|'));
   });
   return block(script, 'installer-releases', rows.join('\n'), label => `# ${label}`);
+}
+
+// Embed locally rasterized copies of the website SVGs without external subresources:
+// browsers render these SVGs inside <img>, including on GitHub and offline.
+const diagramMarks = {
+  'agent-connections': {
+    home: 'agent-home', skillstore: 'agent-skillstore', harness: 'agent-harness',
+    messaging: 'agent-messaging', workboard: 'agent-workboard', router: 'model-router',
+    forge: 'agent-forge', gateway: 'agent-gateway',
+  },
+  'agent-connections-compact': {
+    home: 'agent-home', messaging: 'agent-messaging', workboard: 'agent-workboard',
+    router: 'model-router', forge: 'agent-forge',
+  },
+  'lineup-map': {
+    home: 'agent-home', messaging: 'agent-messaging', workboard: 'agent-workboard',
+    router: 'model-router', forge: 'agent-forge',
+  },
+};
+
+export function renderDiagramMarks(name, svg) {
+  for (const [id, slug] of Object.entries(diagramMarks[name])) {
+    const pattern = new RegExp(`(<symbol id="glyph-${id}" viewBox="0 0 48 48">)[\\s\\S]*?(</symbol>)`, 'g');
+    if ([...svg.matchAll(pattern)].length !== 1) throw Error(`Missing or duplicate ${id} symbol in ${name}`);
+    const href = 'data:image/png;base64,' + readFileSync(new URL(`docs/assets/product-marks/${slug}.png`, root))
+      .toString('base64');
+    svg = svg.replace(pattern, (_, open, close) => [
+      open,
+      `      <image x="4" y="4" width="40" height="40" href="${href}"/>`,
+      '    ' + close,
+    ].join('\n'));
+  }
+  if (name === 'agent-connections') {
+    // The diagram logo is an RGBA, 144×164 Lanczos downsample of the canonical
+    // soulsteads-logo.png. Embed it so the GitHub IMG mode needs no other files.
+    const logo = readFileSync(new URL('docs/assets/soulsteads-diagram-logo.png', root)).toString('base64');
+    const pattern = /(<image id="suite-logo"[^>]* href="data:image\/png;base64,)[^"]*(")/g;
+    if ([...svg.matchAll(pattern)].length !== 1) throw Error('Missing or duplicate suite logo');
+    svg = svg.replace(pattern, (_, open, close) => open + logo + close);
+  }
+  return svg;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -231,6 +311,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ['RELEASES.md', renderReleases],
     ['.agents/skills/soulsteads-setup/SKILL.md', renderSetupSkill],
     ['install.sh', renderInstaller],
+    ...Object.keys(diagramMarks).map(name => [
+      `docs/assets/${name}.svg`, (_data, svg) => renderDiagramMarks(name, svg),
+    ]),
   ]) {
     const file = new URL(path, root);
     const current = readFileSync(file, 'utf8');

@@ -16,7 +16,7 @@ Use this skill only after each selected tool works independently. A connection i
 | Product | Release tag | Reviewed commit | Interface documentation |
 | --- | --- | --- | --- |
 | Agent Home | `v0.3.0` | `2873e7d7b5d863a3463c452d8103331d3d1dedd7` | `README.md`, `docs/runtimes.md` |
-| Agent Messaging | `v0.4.0` | `32660af4a43b8b9bbf261a24e8584c9616bc51c3` | `README.md`, `docs/SETUP.md` |
+| Agent Messaging | `v0.6.1` | `a05754f5755c85fedaed43fa6aabd1667922d696` | `README.md`, `docs/SETUP.md` |
 | Agent Workboard | `v0.3.0` | `ae7bd0f343a7ae64bdc3c553d6aefe81de4a849f` | `README.md`, `docs/operations.md` |
 | Agent Forge | `v0.2.0` | `04d78410d41ce9f239a6c17d39fc331e6702ab06` | `README.md`, `docs/operations.md` |
 | Model Router | `v0.3.0` | `2fe51ad7bbb8be4e01e7db072896dead812366cb` | `README.md`, `docs/SETUP.md`, `docs/COMPATIBILITY.md` |

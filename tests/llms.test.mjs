@@ -8,13 +8,14 @@ const catalog = JSON.parse(read('data/products.json'));
 test('the published llms.txt points to current setup guides', () => {
   const index = read('docs/llms.txt');
   assert.match(index, /^# Soulsteads\n\n> \S/);
-  const urls = new Set([...index.matchAll(/^- \[[^\]]+\]\((https:\/\/[^)]+)\)/gm)].map(([, url]) => url));
+  const urls = new Set([...index.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(([, url]) => url));
   assert.ok(urls.has(`${catalog.siteUrl}#start-here`));
 
   for (const product of catalog.products) {
-    const { implementation, repo, releaseTag, ref } = product.published;
+    const { implementation, repo, releaseTag, ref, commit } = product.published;
     if (!implementation || !releaseTag) continue;
-    const guideBase = `${catalog.organization}/${repo}/blob/${ref}/${product.taggedSetup.guide.split('#')[0]}`;
+    const guideRef = product.slug === 'agent-messaging' ? commit : ref;
+    const guideBase = `${catalog.organization}/${repo}/blob/${guideRef}/${product.taggedSetup.guide.split('#')[0]}`;
     assert.ok([...urls].some(url => url.split('#')[0] === guideBase),
       `${product.name} needs its current setup guide`);
   }
@@ -65,10 +66,10 @@ test('the site does not advertise specific tagged releases', () => {
   const html = read('docs/index.html');
   const readme = read('README.md');
   for (const journey of catalog.journeys.filter(({ source }) => source === 'tagged')) {
-    const { published } = catalog.products.find(({ slug }) => slug === journey.product);
+    const { published, taggedSetup } = catalog.products.find(({ slug }) => slug === journey.product);
     for (const { path, websitePath = path } of journey.guides ?? [journey.guide]) {
       const repo = `${catalog.organization}/${published.repo}`;
-      assert.ok(html.includes(`${repo}/blob/${published.ref}/${websitePath}`), `${journey.id} website guide`);
+      assert.ok(html.includes(`${repo}/blob/${taggedSetup.pinWebsiteGuides ? published.commit : published.ref}/${websitePath}`), `${journey.id} website guide`);
       assert.ok(readme.includes(`${repo}/blob/${published.releaseTag}/${path}`), `${journey.id} README release guide`);
     }
   }

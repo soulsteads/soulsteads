@@ -1,19 +1,15 @@
 # Soulsteads
 
+![Soulsteads — Pick the tools you need.](assets/masthead.svg)
+
+**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
+
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
 **Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
 
-[Watch the demo](#watch-the-demo) · [Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides)
-
-## Watch the demo
-
-Follow a Telegram request from chat to a completed Workboard task. See where each Soulsteads tool fits and which pieces you can use on their own.
-
-**Soulsteads: From Telegram to Done** (1:31, captioned)
-
-https://github.com/user-attachments/assets/6a8856f7-9dc5-4406-9418-3ed93d17b004
+https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 ## What you can do
 
@@ -62,6 +58,8 @@ When you're ready, follow the [installer requirements and removal instructions](
 
 ## Guides
 
+[![The Soulsteads website with tool shortcuts, release filters, and setup guides](assets/website-desktop.png)](https://soulsteads.github.io/soulsteads/)
+
 <a name="released-on-github"></a>
 <a name="maintain-this-lineup"></a>
 - [Follow a first-run walkthrough for Workboard or Forge](https://soulsteads.github.io/soulsteads/#start-here).
@@ -85,11 +83,11 @@ Track issues locally with SQLite. No model or database server needed.
 
 ### Chat with your agent
 
-Keep your existing agent harness. Choose a Linux setup guide:
+Keep your existing agent harness. Choose a setup guide:
 
-- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/SETUP.md#telegram) — Guided setup on Linux for Claude Code or Codex.
-- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
-- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.4.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
+- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
+- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
+- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
 
 ### Run your first Forge workflow
 

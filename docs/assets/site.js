@@ -31,6 +31,26 @@ function syncMenu() {
 mobile.addEventListener("change", syncMenu);
 syncMenu();
 
+// Only make the diagram a tab stop when keyboard scrolling can move it.
+const diagramWindow = document.querySelector(".diagram-window");
+if (diagramWindow) {
+  const syncDiagramFocus = () => {
+    if (diagramWindow.scrollWidth > diagramWindow.clientWidth) {
+      diagramWindow.setAttribute("tabindex", "0");
+    } else {
+      diagramWindow.removeAttribute("tabindex");
+    }
+  };
+  if (typeof ResizeObserver !== "undefined") {
+    const diagramObserver = new ResizeObserver(syncDiagramFocus);
+    diagramObserver.observe(diagramWindow);
+    diagramObserver.observe(diagramWindow.querySelector("img"));
+  } else {
+    window.addEventListener("resize", syncDiagramFocus);
+  }
+  syncDiagramFocus();
+}
+
 const filters = [...document.querySelectorAll("[data-filter]")];
 const cards = [...document.querySelectorAll(".product-card")];
 document.querySelector(".filter-row").hidden = false;
@@ -56,7 +76,7 @@ function revealCard(hash) {
   filterCards("all");
   return card;
 }
-for (const link of document.querySelectorAll('.setup-choices a[href^="#"]')) {
+for (const link of document.querySelectorAll('.setup-choices a[href^="#"], .hero-paths a[href^="#"]')) {
   // Reveal before native fragment navigation, even if the hash is unchanged.
   link.addEventListener("click", () => revealCard(link.hash));
 }

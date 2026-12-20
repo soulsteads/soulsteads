@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <title>Agent Forge</title>
+  <rect x=".5" y=".5" width="31" height="31" rx="8" fill="#132131" stroke="#384e62"/>
+  <g transform="translate(4 4)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6.5 10V14Q6.5 17.5 10 17.5H14M12 6.5H18M15 3.5 18 6.5 15 9.5" stroke="#ffb47d"/>
+    <path d="M3 3H10V10H3ZM14 14H21V21H14Z" stroke="#ffffff"/>
+  </g>
+</svg>

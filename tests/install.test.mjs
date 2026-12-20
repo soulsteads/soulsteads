@@ -86,7 +86,7 @@ test('installer generation rejects ambiguous short and legacy product selectors'
   assert.throws(() => renderInstaller(changed, source), /Duplicate installer selector: home/);
 });
 
-function fixture(t, wheel = false) {
+function fixture(t, wheel = false, versioned = false) {
   const dir = scratch(t, realpathSync(process.env.RUNNER_TEMP || process.env.TMPDIR || homedir()));
   const env = { HOME: join(dir, 'home with spaces'), TMPDIR: join(dir, 'temp'), LOG: join(dir, 'calls') };
   const stubs = join(dir, 'stubs');
@@ -95,7 +95,9 @@ function fixture(t, wheel = false) {
   const legacy = wheel ? 'agent-home' : 'agent-workboard';
   const slug = selectors[legacy];
   const product = catalog.products.find(p => p.slug === legacy);
-  const asset = product.published.assets.find(a => a !== 'SHA256SUMS');
+  const { repo, releaseTag, installer } = product.published;
+  const archiveDir = `${repo}-linux-x86_64`;
+  const asset = versioned ? `${repo}-${releaseTag}-linux-x86_64.tar.gz` : installer.asset;
   const executable = wheel ? 'soulsteads' : 'soulsteads-workboard';
   const bin = join(env.HOME, '.local', 'bin');
   env.PAYLOAD = join(dir, asset);
@@ -103,7 +105,7 @@ function fixture(t, wheel = false) {
   if (wheel) {
     writeFileSync(env.PAYLOAD, 'wheel fixture');
   } else {
-    const archiveDir = asset.slice(0, -7);
+
     mkdirSync(join(dir, archiveDir));
     writeFileSync(join(dir, archiveDir, executable), scriptBytes);
     const tar = spawnSync('tar', ['-czf', env.PAYLOAD, '-C', dir, archiveDir], { encoding: 'utf8' });
@@ -114,7 +116,7 @@ function fixture(t, wheel = false) {
   // Bind a synthetic asset without adding a production URL or checksum override.
   const source = readFileSync(script, 'utf8');
   assert.match(source, new RegExp(`^${slug}\\|.*\\|[0-9a-f]{64}\\|`, 'm'));
-  writeFileSync(copy, source.replace(new RegExp(`^${slug}\\|.*$`, 'm'), row => row.replace(/[0-9a-f]{64}/, digest)));
+  writeFileSync(copy, source.replace(new RegExp(`^${slug}\\|.*$`, 'm'), row => row.replace(installer.asset, asset).replace(/[0-9a-f]{64}/, digest)));
   const stub = (name, content) => writeFileSync(join(stubs, name), `#!/bin/sh\nset -eu\n${content}\n`, { mode: 0o755 });
   stub('curl', `out=\nfor arg do\n  if [ "\${prev:-}" = --output ]; then out=$arg; fi\n  prev=$arg\ndone\nprintf 'curl %s\\n' "$prev" >> "$LOG"\ncp "$PAYLOAD" "$out"`);
   stub('uname', 'case "$1" in -s) printf "Linux\\n";; -m) printf "x86_64\\n";; *) exit 2;; esac');
@@ -133,6 +135,26 @@ if [ ! -x "$tool" ]; then
 fi`);
   return { dir, env, copy, slug, bin, dest: join(bin, executable), asset, scriptBytes, stub };
 }
+
+test('installs from a versioned archive with an unversioned bundle directory', (t) => {
+  const { copy, slug, env, dest, asset, scriptBytes } = fixture(t, false, true);
+  const result = run(copy, [slug], env);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(readFileSync(dest, 'utf8'), scriptBytes);
+  assert.ok(readFileSync(env.LOG, 'utf8').trim().endsWith(`/${asset}`));
+});
+
+test('installer generation binds a versioned archive filename to its exact tag', () => {
+  const source = readFileSync(script, 'utf8');
+  const changed = structuredClone(catalog);
+  const { published } = changed.products.find(p => p.slug === 'agent-workboard');
+  const name = `${published.repo}-${published.releaseTag}-linux-x86_64.tar.gz`;
+  published.assets.push(name);
+  published.installer.asset = name;
+  assert.ok(renderInstaller(changed, source).includes(`|${name}|`));
+  published.releaseTag = 'v9.8.7';
+  assert.throws(() => renderInstaller(changed, source), /Invalid installer metadata for agent-workboard/);
+});
 
 test('accepts a trailing slash on the native binary destination', (t) => {
   const { copy, slug, env } = fixture(t);
@@ -219,6 +241,34 @@ test('refuses an unrelated command in the Python bin directory before tool insta
   assert.match(result.stderr, /Refusing to overwrite/);
   assert.doesNotMatch(readFileSync(env.LOG, 'utf8'), /^uv tool install/m);
   assert.equal(readFileSync(dest, 'utf8'), 'keep this command');
+});
+
+test('installer generation rejects duplicate and mismatched platform variants', () => {
+  const source = readFileSync(script, 'utf8');
+  for (const change of [
+    variants => variants.push({ ...variants[0] }),
+    variants => { variants[0].asset = variants[1].asset; },
+    variants => { variants[0].glibc = '2.39'; },
+  ]) {
+    const changed = structuredClone(catalog);
+    change(changed.products.find(p => p.slug === 'agent-messaging').published.installer.variants);
+    assert.throws(() => renderInstaller(changed, source), /Invalid installer variants for agent-messaging/);
+  }
+});
+
+test('selects the published native artifact for the current OS and architecture', (t) => {
+  const { env, stub } = fixture(t);
+  for (const [kernel, arch, selector, asset] of [
+    ['Darwin', 'arm64', 'messaging', 'soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz'],
+    ['Darwin', 'x86_64', 'messaging', 'soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz'],
+    ['Linux', 'aarch64', 'forge', 'soulsteads-agent-forge-linux-aarch64.tar.gz'],
+  ]) {
+    stub('uname', `case "$1" in -s) printf '%s\\n' '${kernel}';; -m) printf '%s\\n' '${arch}';; *) exit 2;; esac`);
+    const preview = run(script, ['--dry-run', selector], env);
+    assert.equal(preview.status, 0, preview.stderr);
+    assert.ok(preview.stdout.includes(`/${asset}\n`), preview.stdout);
+  }
+  assert.equal(existsSync(env.LOG), false);
 });
 
 test('rejects an unsupported native platform before contacting GitHub', (t) => {

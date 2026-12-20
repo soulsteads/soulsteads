@@ -41,7 +41,11 @@ test('each product plan identifies its own verified installation path', () => {
     }
     if (published.assets.length) {
       assert.ok(published.assets.includes('SHA256SUMS'), slug);
-      assert.match(plan.stdout, /verify SHA256SUMS before installing/);
+      if (published.assets.some(asset => asset.endsWith('.sha256'))) {
+        assert.match(plan.stdout, /verify the exact filename in SHA256SUMS or its matching \.sha256 file/);
+      } else {
+        assert.match(plan.stdout, /verify SHA256SUMS before installing/);
+      }
     } else {
       assert.doesNotMatch(plan.stdout, /\/releases\/download\//);
       assert.match(plan.stdout, /Install from the tagged source/);

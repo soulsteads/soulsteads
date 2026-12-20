@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <title>Model Router</title>
+  <rect x=".5" y=".5" width="31" height="31" rx="8" fill="#132131" stroke="#384e62"/>
+  <g transform="translate(4 4)" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 12H10Q13 12 13 9V8Q13 5 16 5H17M10 12Q13 12 13 15V16Q13 19 16 19H17" stroke="#ffcf72"/>
+    <path d="M7 12A2.25 2.25 0 1 1 2.5 12A2.25 2.25 0 1 1 7 12ZM21.5 5A2.25 2.25 0 1 1 17 5A2.25 2.25 0 1 1 21.5 5ZM21.5 19A2.25 2.25 0 1 1 17 19A2.25 2.25 0 1 1 21.5 19Z" stroke="#ffffff"/>
+  </g>
+</svg>

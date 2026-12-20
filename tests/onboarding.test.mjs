@@ -46,13 +46,13 @@ test('both public surfaces explain the lineup and share the diagrams', () => {
   assert.match(readme, /\]\(\.agents\/skills\/soulsteads-connect\/SKILL\.md\)/);
 });
 
-test('the README opens with the inline demo, then the lineup and connection diagram', () => {
-  const sections = readme.split(/^## /m).slice(1);
-  assert.match(sections[0] ?? '', /^Watch the demo\n/);
-  assert.match(sections[0] ?? '', /\n\nhttps:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]+\n\n/);
-  assert.match(sections[1] ?? '', /^What you can do\n/);
-  assert.match(sections[1] ?? '', /<a name="tools-at-a-glance"><\/a>/);
-  assert.match(sections[2] ?? '', /^How the tools fit together\n\n\[!\[[^\]]+\]\(docs\/assets\/agent-connections\.svg\)/);
+test('the README opens with the embedded video, then the lineup and connection diagram', () => {
+  const [intro, ...sections] = readme.split(/^## /m);
+  assert.match(intro, /\n\nhttps:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]+\n\n$/);
+  assert.doesNotMatch(readme, /watch the demo|#watch-the-demo|follow a Telegram request|from Telegram to Done/i);
+  assert.match(sections[0] ?? '', /^What you can do\n/);
+  assert.match(sections[0] ?? '', /<a name="tools-at-a-glance"><\/a>/);
+  assert.match(sections[1] ?? '', /^How the tools fit together\n\n\[!\[[^\]]+\]\(docs\/assets\/agent-connections\.svg\)/);
 });
 
 test('the connection diagrams show that Forge can run standalone', () => {
@@ -101,7 +101,9 @@ test('the shared overview gives each tool a distinct inline pictogram', () => {
     assert.match(svg, new RegExp(`<symbol id="glyph-${name}"[^>]*>[\\s\\S]+?<\\/symbol>`), `${name} has its own glyph`);
     assert.match(svg, new RegExp(`<use id="icon-${name}" href="#glyph-${name}"[^>]*aria-hidden="true"`), `${name} has a decorative icon in the diagram`);
   }
-  assert.doesNotMatch(svg, /<(?:image|foreignObject)\b/);
+  // Embedded product PNGs remain self-contained in GitHub’s SVG image context.
+  assert.doesNotMatch(svg, /<foreignObject\b/);
+  assert.doesNotMatch(svg, /<image\b[^>]*href="(?!data:image\/png;base64,)/);
 });
 
 test('the shared overview covers the optional tool roles and keeps Forge separate', () => {
@@ -180,17 +182,19 @@ test('the README keeps release tags in guide links, not in visible journey label
   }
 });
 
-test('Start here offers current website chat guides and version-matched README guides', () => {
+test('Start here offers release-matched chat guides on the website and README', () => {
   const section = html.match(/<section\b[^>]*id="start-here"[\s\S]*?<\/section>/)[0];
   const card = section.match(/<article\b[^>]*data-journey="messaging-[^"]+"[\s\S]*?<\/article>/)[0];
   const markdown = readme.split('<!-- readme-start-here -->')[1].split('<!-- end-readme-start-here -->')[0];
+  const messaging = catalog.products.find(({ slug }) => slug === 'agent-messaging');
+  const { commit, releaseTag } = messaging.published;
   const repo = 'https://github.com/soulsteads/soulsteads-agent-messaging/blob/';
   for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md']) {
-    assert.ok(card.includes(`${repo}main/docs/${path}`), `Website Start here needs ${path}`);
-    assert.ok(markdown.includes(`${repo}v0.4.0/docs/${path}`), `README Start here needs ${path}`);
+    assert.ok(card.includes(`${repo}${commit}/docs/${path}`), `Website Start here needs ${path}`);
+    assert.ok(markdown.includes(`${repo}${releaseTag}/docs/${path}`), `README Start here needs the released ${path}`);
   }
   const options = [
-    ['Telegram', 'Guided setup on Linux for Claude Code or Codex.'],
+    ['Telegram', 'Guided setup on Linux or macOS for Claude Code or Codex.'],
     ['Mattermost', 'Manual Linux setup with a dedicated bot.'],
     ['Matrix', 'Manual Linux setup in an unencrypted room.'],
   ];
