@@ -30,7 +30,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 - **[Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer)** (developer preview) — Give an agent a workspace that keeps its files between runs, with a local browser handoff preview.
 - **[Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager)** — See where your agents run and which ones share a gateway before restarting it.
 
-**Building your own app?** Use [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) to drive an existing coding agent from Rust, or [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) to handle messages across chat providers through one Rust API (private repository).
+**Building your own app?** Use [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) to drive an existing coding agent from Rust, or [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) to handle messages across chat providers through one Rust API.
 
 ## How the tools fit together
 
