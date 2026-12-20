@@ -1,0 +1,18 @@
+{
+  "channels": {
+    "acp": {"repo": "soulsteads-acp"},
+    "computer": {"repo": "soulsteads-agent-computer"},
+    "forge": {"repo": "soulsteads-agent-forge"},
+    "gateway": {"repo": "soulsteads-agent-gateway"},
+    "harness": {"repo": "soulsteads-agent-harness"},
+    "home": {"repo": "soulsteads-agent-home"},
+    "manager": {"repo": "soulsteads-agent-manager"},
+    "messaging": {"repo": "soulsteads-agent-messaging"},
+    "router": {"repo": "soulsteads-model-router"},
+    "skillstore": {"repo": "soulsteads-agent-skillstore"},
+    "skillstore-rust": {"repo": "soulsteads-agent-skillstore", "preview": true},
+    "workboard": {"repo": "soulsteads-agent-workboard"},
+    "chat-connector": {"repo": "soulsteads-chat-connector"}
+  },
+  "releases": []
+}

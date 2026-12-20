@@ -1,0 +1,57 @@
+name: Shared Bash release installations
+
+on:
+  pull_request:
+    paths:
+      - install.sh
+      - data/products.json
+      - data/install-channels.json
+      - scripts/install-catalog.mjs
+      - scripts/smoke-shared-installers.mjs
+      - .github/workflows/shared-installers.yml
+  push:
+    branches: [main]
+    paths:
+      - install.sh
+      - data/products.json
+      - data/install-channels.json
+      - scripts/smoke-shared-installers.mjs
+      - .github/workflows/shared-installers.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-bash:
+    name: Pinned public CLI install (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, platform: linux-x86_64}
+          - {runner: ubuntu-24.04-arm, platform: linux-aarch64}
+          - {runner: macos-15-intel, platform: macos-x86_64}
+          - {runner: macos-15, platform: macos-arm64}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@6b9c6063abd6010835644d4c2e1bef4cf5cd0fca # v6.0.1
+        with:
+          enable-cache: false
+      - name: Install each supported public package with a fresh HOME
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/render-lineup.mjs --check
+          node scripts/smoke-shared-installers.mjs bash "$PLATFORM"

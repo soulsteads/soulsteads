@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { catalogEntries, formatFormula, renderAdditionalRows } from './install-catalog.mjs';
 
 const root = new URL('../', import.meta.url);
 const escape = (x) => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -219,8 +220,9 @@ export function renderSetupSkill(data, markdown) {
   ].join('\n'));
 }
 
-export function renderInstaller(data, script) {
-  const names = new Set();
+export function renderInstaller(data, script, catalog = {channels: {}, releases: []}) {
+  const names = new Set(), activeCommands = new Set();
+  const qualified = new Map(catalogEntries(catalog).map(row => [row.selector, row]));
   const rows = data.lineup.flatMap((slug) => {
     const p = publicProducts(data).find(p => p.slug === slug);
     if (!p?.published.installer) return [];
@@ -228,6 +230,12 @@ export function renderInstaller(data, script) {
     const guide = p.taggedSetup?.guide;
     const matches = (value, pattern) => typeof value === 'string' && pattern.test(value);
     const selector = slug.replace(/^(?:agent|model)-/, '');
+    if (qualified.has(selector)) {
+      if (slug !== selector && !qualified.get(selector).aliases.includes(slug)) {
+        throw Error(`Invalid install catalog: retain the ${slug} alias for ${selector}`);
+      }
+      return [];
+    }
     // These tokens are emitted into a single-quoted Bash block with pipe separators.
     const name = /^[a-z0-9][a-z0-9-]*$/;
     const wheel = matches(asset, /^[a-z0-9][a-z0-9_]*-[a-z0-9_.-]+\.whl$/);
@@ -242,6 +250,10 @@ export function renderInstaller(data, script) {
     for (const key of new Set([selector, slug])) {
       if (names.has(key)) throw Error(`Duplicate installer selector: ${key}`);
       names.add(key);
+    }
+    for (const command of commands) {
+      if (activeCommands.has(command)) throw Error(`Duplicate installer command: ${command}`);
+      activeCommands.add(command);
     }
     if (!Array.isArray(variants) || (wheel && variants.length)) throw Error(`Invalid installer variants for ${slug}`);
     const platforms = new Set(['linux-x86_64']);
@@ -260,7 +272,18 @@ export function renderInstaller(data, script) {
     return [{ platform: wheel ? 'wheel' : 'linux-x86_64', asset, sha256, glibc }, ...additional].map(row =>
       [selector, slug, repo, releaseTag, row.asset, row.sha256, commands.join(' '), guide, row.glibc ?? '-', row.platform].join('|'));
   });
-  return block(script, 'installer-releases', rows.join('\n'), label => `# ${label}`);
+  for (const {selector, aliases, installedCommands} of qualified.values()) {
+    for (const key of [selector, ...aliases]) {
+      if (names.has(key)) throw Error(`Duplicate installer selector: ${key}`);
+      names.add(key);
+    }
+    for (const command of installedCommands) {
+      if (activeCommands.has(command)) throw Error(`Duplicate installer command: ${command}`);
+      activeCommands.add(command);
+    }
+  }
+  const extraRows = renderAdditionalRows(catalog);
+  return block(script, 'installer-releases', [...rows, ...extraRows].join('\n'), label => `# ${label}`);
 }
 
 // Embed locally rasterized copies of the website SVGs without external subresources:
@@ -306,17 +329,25 @@ export function renderDiagramMarks(name, svg) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const data = JSON.parse(readFileSync(new URL('data/products.json', root), 'utf8'));
+  const catalog = JSON.parse(readFileSync(new URL('data/install-channels.json', root), 'utf8'));
   for (const [path, render] of [
     ['docs/index.html', renderLineup], ['README.md', renderReadme],
     ['RELEASES.md', renderReleases],
     ['.agents/skills/soulsteads-setup/SKILL.md', renderSetupSkill],
-    ['install.sh', renderInstaller],
+    ['install.sh', (site, script) => renderInstaller(site, script, catalog)],
+    ...catalogEntries(catalog).filter(entry => entry.formula).map(entry => [
+      `Formula/${entry.formula}.rb`, () => formatFormula(entry),
+    ]),
     ...Object.keys(diagramMarks).map(name => [
       `docs/assets/${name}.svg`, (_data, svg) => renderDiagramMarks(name, svg),
     ]),
   ]) {
     const file = new URL(path, root);
-    const current = readFileSync(file, 'utf8');
+    let current;
+    try { current = readFileSync(file, 'utf8'); } catch (error) {
+      if (error.code !== 'ENOENT' || !path.startsWith('Formula/')) throw error;
+      current = '';
+    }
     const updated = render(data, current);
     if (process.argv.includes('--check')) {
       if (updated !== current) {

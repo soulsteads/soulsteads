@@ -56,6 +56,17 @@ bash soulsteads-install.sh --dry-run workboard
 
 When you're ready, follow the [installer requirements and removal instructions](RELEASES.md#bash-installer) and use the setup guide for your chosen tool. Not every product is distributed through this installer.
 
+## Homebrew
+
+Use the shared tap for published Homebrew packages.
+
+```sh
+brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
+brew install --formula soulsteads/tools/soulsteads-agent-messaging
+```
+
+See the [Homebrew install guide](docs/HOMEBREW.md) for Agent Home, platform limits, and safe upgrades. Package installation installs CLI commands. Follow the product's release guide to configure or start its service or registry.
+
 ## Guides
 
 [![The Soulsteads website with tool shortcuts, release filters, and setup guides](assets/website-desktop.png)](https://soulsteads.github.io/soulsteads/)

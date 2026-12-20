@@ -1,0 +1,136 @@
+// Maintainer-only generation. Public installers consume only committed, verified pins.
+const identifier = /^[a-z0-9][a-z0-9-]*$/;
+const sha256 = /^[0-9a-f]{64}$/;
+const gitOid = /^[0-9a-f]{40}$/;
+const semver = /^v[0-9]+\.[0-9]+\.[0-9]+$/;
+const previewTag = /^rust-v[0-9]+\.[0-9]+\.[0-9]+-beta\.[1-9][0-9]*$/;
+const matches = (value, pattern) => typeof value === 'string' && pattern.test(value);
+const platforms = new Map([
+  ['linux-x86_64', ['on_linux', 'on_intel']],
+  ['linux-aarch64', ['on_linux', 'on_arm']],
+  ['macos-x86_64', ['on_macos', 'on_intel']],
+  ['macos-arm64', ['on_macos', 'on_arm']],
+]);
+
+function requireValid(ok, field) {
+  if (!ok) throw Error(`Invalid install catalog: ${field}`);
+}
+
+function safeMember(value) {
+  return typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/.test(value)
+    && value.split('/').every(part => part && part !== '.' && part !== '..');
+}
+
+export function catalogEntries(catalog) {
+  requireValid(catalog?.channels && Array.isArray(catalog.releases), 'shape');
+  const selectors = new Set(), commands = new Set();
+  return catalog.releases.map(release => {
+    const {selector, tag, commit, guide, command, assets, wheel, formula, aliases = [], extraCommands = []} = release;
+    const definition = Object.hasOwn(catalog.channels, selector) && catalog.channels[selector];
+    requireValid(definition && matches(selector, identifier) && matches(definition.repo, identifier), 'registered selector');
+    const {repo, preview = false} = definition;
+    requireValid(matches(tag, preview ? previewTag : semver) && matches(commit, gitOid), `${selector} tag and commit`);
+    requireValid(typeof guide === 'string' && safeMember(guide.split('#')[0]) && /^[a-zA-Z0-9._/#-]+$/.test(guide)
+      && guide.split('#').length <= 2 && matches(command, identifier), `${selector} guide and command`);
+    requireValid(Array.isArray(extraCommands) && (wheel || extraCommands.length === 0)
+      && extraCommands.every(name => matches(name, identifier)), `${selector} command aliases`);
+    const installedCommands = [command, ...extraCommands];
+    requireValid(!selectors.has(selector) && installedCommands.every(name => !commands.has(name))
+      && new Set(installedCommands).size === installedCommands.length, `${selector} selector or command collision`);
+    requireValid(Array.isArray(aliases) && aliases.length <= 1
+      && aliases.every(alias => matches(alias, identifier) && !selectors.has(alias) && alias !== selector), `${selector} aliases`);
+    selectors.add(selector);
+    aliases.forEach(alias => selectors.add(alias));
+    installedCommands.forEach(name => commands.add(name));
+    if (preview) {
+      requireValid(selector === 'skillstore-rust' && repo === 'soulsteads-agent-skillstore'
+        && command === 'soulsteads-skillstore-rust', 'Skillstore preview is a separate command');
+    }
+    if (wheel) {
+      requireValid(!preview && assets === undefined && formula === undefined
+        && /^[a-z0-9][a-z0-9_]*-[a-z0-9_.-]+\.whl$/.test(wheel.file)
+        && matches(wheel.digest, sha256), `${selector} Python wheel pin`);
+      return {...release, aliases, installedCommands, repo, preview};
+    }
+    requireValid(Array.isArray(assets) && assets.length > 0, `${selector} assets`);
+    const seen = new Set();
+    for (const asset of assets) {
+      const {platform, file, digest, member, glibc} = asset;
+      requireValid(platforms.has(platform) && !seen.has(platform), `${selector} platform`);
+      seen.add(platform);
+      const platformLabel = platform === 'linux-x86_64' ? 'linux-amd64'
+        : platform === 'linux-aarch64' ? 'linux-arm64' : platform;
+      const packageName = repo + (preview ? '-rust' : '');
+      const version = tag.replace(/^(?:rust-)?v/, '');
+      const legalNames = [platform, platformLabel].flatMap(label => [
+        `${packageName}-v${version}-${label}.tar.gz`,
+        `${packageName}-${version}-${label}.tar.gz`,
+        ...(!preview ? [`${packageName}-${label}.tar.gz`] : []),
+      ]);
+      requireValid(legalNames.includes(file)
+        && matches(digest, sha256) && safeMember(member) && member.split('/').at(-1) === command,
+      `${selector} archive pin and executable member`);
+      requireValid(platform.startsWith('linux-') ? /^[1-9][0-9]?\.[0-9]{1,3}$/.test(glibc) : glibc === undefined,
+        `${selector} ABI`);
+    }
+    if (formula !== undefined) {
+      requireValid(formula === repo + (preview ? '-rust' : ''), `${selector} formula name`);
+    }
+    return {...release, aliases, installedCommands, repo, preview};
+  });
+}
+
+export function renderAdditionalRows(catalog) {
+  return catalogEntries(catalog).flatMap(({selector, aliases, repo, tag, guide, installedCommands, assets, wheel}) => {
+    const choices = wheel ? [{...wheel, platform: 'wheel'}] : assets;
+    return choices.map(asset => [
+      selector, aliases[0] ?? selector, repo, tag, asset.file, asset.digest, installedCommands.join(' '),
+      guide, asset.glibc ?? '-', asset.platform, asset.member ?? '-',
+    ].join('|'));
+  });
+}
+
+export function formatFormula(entry) {
+  const {formula, repo, tag, command, assets, noticeFiles = ['LICENSE', 'NOTICE']} = entry;
+  requireValid(formula, 'formula name required');
+  requireValid(Array.isArray(noticeFiles) && noticeFiles.length && noticeFiles.every(safeMember), 'formula notice paths');
+  const klass = formula.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
+  const presets = assets.map(({platform, file, digest, member, glibc}) => {
+    const [os, cpu] = platforms.get(platform);
+    // Homebrew removes the archive's sole top-level directory before install.
+    const path = member.split('/').slice(1).join('/');
+    requireValid(safeMember(path) && member.includes('/'), 'formula archive member');
+    return {os, cpu, platform, path, glibc, file, digest};
+  });
+  const blocks = presets.map(({os, cpu, file, digest}) => [
+    `  ${os} do`, `    ${cpu} do`,
+    `      url "https://github.com/soulsteads/${repo}/releases/download/${tag}/${file}"`,
+    `      sha256 "${digest}"`, '    end', '  end',
+  ].join('\n'));
+  const selection = presets.flatMap(({platform, path, glibc}, index) => [
+    `    ${index ? 'elsif' : 'if'} platform == "${platform}"`,
+    ...(glibc ? [
+      '      actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\\Aglibc (\\d+\\.\\d+)\\s*\\z/, 1]',
+      `      odie "Requires system glibc ${glibc} or newer." unless actual && Version.new(actual) >= Version.new("${glibc}")`,
+    ] : []),
+    `      bin.install "${path}"`,
+  ]);
+  const mac = presets.some(({os}) => os === 'on_macos');
+  const linux = presets.some(({os}) => os === 'on_linux');
+  const guards = [];
+  if (!mac) guards.push('  depends_on :linux');
+  if (!linux) guards.push('  depends_on :macos');
+  if (presets.every(({cpu}) => cpu === 'on_intel')) guards.push('  depends_on arch: :x86_64');
+  if (presets.every(({cpu}) => cpu === 'on_arm')) guards.push('  depends_on arch: :arm64');
+  return [
+    `class ${klass} < Formula`, `  desc "Install the Soulsteads ${entry.selector} CLI"`,
+    `  homepage "https://github.com/soulsteads/${repo}"`, `  version "${tag.replace(/^(?:rust-)?v/, '')}"`,
+    ...guards, '', ...blocks, '', '  def install',
+    '    kernel = OS.linux? ? "linux" : "macos"',
+    '    cpu = Hardware::CPU.arm? ? (OS.linux? ? "aarch64" : "arm64") : "x86_64"',
+    '    platform = "#{kernel}-#{cpu}"',
+    ...selection, '    else', '      odie "No prebuilt package for #{platform}."', '    end',
+    `    pkgshare.install ${noticeFiles.map(file => `"${file}"`).join(', ')}`,
+    '  end', '', '  test do', `    system bin/"${command}", "--help"`, '  end', 'end', '',
+  ].join('\n');
+}

@@ -6,6 +6,14 @@ These are early releases. Open a release for available downloads and checksums. 
 
 The [offline setup planner](README.md#print-a-setup-plan) can print the requirements, downloads, and matching guide for a single tool.
 
+## Bash and Homebrew installation
+
+The [shared Homebrew tap](docs/HOMEBREW.md) lists the formulas you can install
+today. Bash `--list` reports the current pinned downloads and their supported
+platforms. Use an exact tagged source guide for a tool without a download for
+your host. See the [installer support guide](docs/INSTALLERS.md) for safe
+upgrades, rollback and the current installer catalog scope.
+
 ## Bash installer
 
 Run the installer as your normal user. To install Workboard without cloning the repository:

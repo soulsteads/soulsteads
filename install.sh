@@ -46,7 +46,7 @@ platform_label() {
 
 if [[ $# == 1 && $1 == --list ]]; then
   previous= previous_tag= labels=
-  while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform; do
+  while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member; do
     [[ -n $repo ]] || continue
     if [[ $selector != "$previous" ]]; then
       if [[ -n $previous ]]; then printf '%-12s %-8s %s\n' "$previous" "$previous_tag" "$labels"; fi
@@ -78,7 +78,7 @@ case "$os:$arch" in
   *) host=unknown;;
 esac
 found=0 supported= setup=
-while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform; do
+while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member; do
   [[ -n $repo && ( $product == "$selector" || $product == "$legacy" ) ]] || continue
   setup="https://github.com/soulsteads/$repo/blob/$tag/$guide"
   if [[ $platform != wheel && $platform != "$host" ]]; then
@@ -258,7 +258,7 @@ if [[ $asset == *.whl ]]; then
   install_directory "$tool_root/$package/bin"
   TMPDIR="$work" UV_TOOL_BIN_DIR="$bin_dir" uv tool install --no-config --no-cache --no-build \
     --no-python-downloads --python '>=3.11' "$wheel_dir/$asset" \
-    || die "uv could not install $product. Setup guide: $setup"
+    || die "uv could not install $product. Check that Python 3.11 or newer is available to uv. Setup guide: $setup"
   [[ $(install_directory "$bin_dir" existing) == "$bin_identity" ]] || die "Install directory changed: $bin_dir"
   install_directory "$tool_root/$package/bin" existing >/dev/null
   for name in "${commands[@]}"; do
@@ -269,7 +269,7 @@ if [[ $asset == *.whl ]]; then
   done
 else
   # Read only the expected binary member; do not unpack into the home directory.
-  (unset TAR_OPTIONS; tar -xOzf "$work/$asset" -- "$repo-$platform/$executables") > "$work/$executables" \
+  (unset TAR_OPTIONS; tar -xOzf "$work/$asset" -- "${member:-$repo-$platform/$executables}") > "$work/$executables" \
     || die "Could not extract $executables from $asset."
   [[ -s $work/$executables ]] || die "Missing executable in $asset."
   publish_file "$work/$executables" "$bin_dir" 0755
