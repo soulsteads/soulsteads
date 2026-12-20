@@ -58,6 +58,10 @@ When you're ready, follow the [installer requirements and removal instructions](
 
 ## Guides
 
+[![Soulsteads website filtered to the Operate task, showing Workboard, Forge, Model Router, and Harness](assets/website-operate-desktop.webp)](https://soulsteads.github.io/soulsteads/#browser-capabilities)
+
+Use **Choose by task** on the website to find the tool that fits what you want to do.
+
 [![The Soulsteads website with tool shortcuts, release filters, and setup guides](assets/website-desktop.png)](https://soulsteads.github.io/soulsteads/)
 
 <a name="released-on-github"></a>
