@@ -33,11 +33,13 @@ while IFS= read -r dependency; do
       brew install --skip-link "$dependency" </dev/null || exit 1
   fi
 done <<< "$dependencies"
-brew install --skip-link python@3.11
+brew install --skip-link --skip-post-install python@3.11
 )
 ```
 
-Agent Home uses Brew's private Python opt path. An Intel runner may need to
+The Python 3.11 post-install step also writes global commands. Skipping it keeps
+those links intact. Agent Home uses Brew's opt interpreter to create its own
+virtual environment and installs the verified wheel with private pip. An Intel runner may need to
 build Python from source when a compatible bottle is unavailable.
 
 Use Homebrew's normal `brew uninstall` command to remove a formula. Removing Homebrew packages does not delete agent homes or configuration that you created separately.

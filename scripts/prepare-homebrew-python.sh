@@ -16,5 +16,7 @@ while IFS= read -r dependency; do
   # An installed but outdated keg can also trigger a conflicting upgrade.
   brew install --skip-link "$dependency" </dev/null
 done <<< "$dependencies"
-brew install --skip-link "$python" </dev/null
+# Python 3.11's Homebrew post-install bootstraps tools in the shared bin
+# directory even with --skip-link. The formula brings its own private pip.
+brew install --skip-link --skip-post-install "$python" </dev/null
 test -x "$(brew --prefix "$python")/bin/python3.11"
