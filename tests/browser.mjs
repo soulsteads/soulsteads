@@ -15,7 +15,7 @@ const output = process.env.SITE_QA_OUTPUT || "/tmp/soulsteads-site-evidence";
 await mkdir(output, { recursive: true });
 // Mount docs/ at /soulsteads/ to match the GitHub Pages project site.
 const base = process.env.SITE_URL || "http://127.0.0.1:8096/soulsteads/";
-const browser = await chromium.launch({ headless: true, executablePath: process.env.SITE_QA_BROWSER || undefined });
+const browser = await chromium.launch({ headless: true, chromiumSandbox: true, executablePath: process.env.SITE_QA_BROWSER || undefined });
 const results = [];
 try {
   const context = await browser.newContext({
@@ -81,6 +81,36 @@ try {
   assert.equal(await missing.getByRole("heading", { name: /left the page/i }).isVisible(), true);
   assert.equal(await missing.getByRole("link", { name: /Back to Soulsteads/ }).getAttribute("href"), "/soulsteads/");
   await missing.close();
+  const discovery = page.locator("#browser-capabilities");
+  await discovery.scrollIntoViewIfNeeded();
+  assert.equal(await discovery.getByRole("heading", { name: "Choose by task" }).isVisible(), true);
+  assert.equal(await discovery.getByRole("group", { name: "Filter projects by task" }).isVisible(), true);
+  assert.equal(await page.locator(".capability-card:visible").count(), 7);
+  const expectCapabilityFilter = async (key, ids) => {
+    const button = page.locator(`[data-capability-filter="${key}"]`);
+    await button.click();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator(".capability-card:visible").count(), ids.length);
+    for (const id of ids) assert.equal(await page.locator(`#capability-${id}`).isVisible(), true);
+  };
+  await expectCapabilityFilter("chat", ["agent-messaging"]);
+  await expectCapabilityFilter("operate", ["agent-workboard", "agent-forge", "model-router", "agent-harness"]);
+  await expectCapabilityFilter("audit", ["agent-forge", "agent-harness"]);
+  await expectCapabilityFilter("skills-work", ["agent-home", "agent-workboard", "agent-skillstore"]);
+  await expectCapabilityFilter("all", ["agent-home", "agent-messaging", "agent-workboard", "model-router", "agent-forge", "agent-skillstore", "agent-harness"]);
+  assert.match(await page.locator("#capability-agent-messaging").innerText(), /browser.*interactive chat/i);
+  assert.match(await page.locator("#capability-agent-workboard").innerText(), /read-only board view/i);
+  assert.match(await page.locator("#capability-agent-workboard").innerText(), /follow.*MCP.*JSON CLI.*authenticated HTTP/i);
+  assert.match(await page.locator("#capability-agent-forge").innerText(), /Browser.*workflow operations/i);
+  assert.match(await page.locator("#capability-agent-forge").innerText(), /build and validate workflows.*manage schedules.*inspect runs/i);
+  assert.match(await page.locator("#capability-model-router").innerText(), /Browser.*read-only dashboard/i);
+  assert.match(await page.locator("#capability-model-router").innerText(), /policy and key changes.*host/i);
+  assert.match(await page.locator("#capability-agent-home").innerText(), /CLI \/ local files.*management/i);
+  assert.match(await page.locator("#capability-agent-skillstore").innerText(), /Browser.*catalog and reviews/i);
+  assert.match(await page.locator("#capability-agent-skillstore").innerText(), /reviewers.*permissions.*install.*local CLI/i);
+  for (const link of await page.locator(".capability-card .public-guide").all()) {
+    assert.match(await link.getAttribute("href"), /^https:\/\/github\.com\/soulsteads\//);
+  }
   await page.locator(".filter-row").waitFor();
   assert.equal(await page.locator(".product-card:visible").count(), 7);
   for (const card of await page.locator(".product-card").all()) {
@@ -106,6 +136,12 @@ try {
   assert.equal(await page.locator('[data-filter="planned"]').count(), 0);
   assert.equal(await page.locator('.setup-choices li').count(), 7);
   await page.getByRole('link', { name: 'Agent Forge details' }).click();
+  assert.equal(new URL(page.url()).hash, '#agent-forge');
+  assert.equal(await page.locator('#agent-forge').isVisible(), true);
+  // The fragment can stay unchanged when the lineup filter hides its target.
+  await page.getByRole('button', { name: /Source previews/ }).click();
+  assert.equal(await page.locator('#agent-forge').isVisible(), false);
+  await discovery.locator('#capability-agent-forge').getByRole('link', { name: 'Product details' }).click();
   assert.equal(new URL(page.url()).hash, '#agent-forge');
   assert.equal(await page.locator('#agent-forge').isVisible(), true);
   await page.locator('[data-filter="all"]').click();
@@ -158,8 +194,13 @@ try {
   );
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: `${output}/desktop.png`, fullPage: true });
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of [320, 390, 540, 541, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
+    // Wait for the resize listener to apply the menu state for this width.
+    await page.waitForFunction(
+      (hidden) => document.querySelector(".menu-toggle").hidden === hidden,
+      width > 540,
+    );
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -176,7 +217,8 @@ try {
       await page.keyboard.press("Escape");
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
       await menu.click();
-      await page.locator('#navigation a[href="#products"]').click();
+      await page.getByRole("link", { name: "By task", exact: true }).click();
+      assert.equal(new URL(page.url()).hash, "#browser-capabilities");
       assert.equal(await menu.getAttribute("aria-expanded"), "false");
     }
     await page.locator('#start').scrollIntoViewIfNeeded();
@@ -247,19 +289,39 @@ try {
     await button.evaluate(async (el) => {
       await document.fonts.ready;
       window.scrollBy({ top: el.getBoundingClientRect().top - 348, behavior: "instant" });
+      el.focus({ preventScroll: true });
     });
     const buttonBounds = await button.boundingBox();
     assert.ok(buttonBounds.y >= 0 && buttonBounds.y + buttonBounds.height <= 600);
-    const scrollTop = await copyPage.evaluate(() => scrollY);
+    // Finish the initial fragment movement before measuring copy feedback.
+    const settledCoordinates = () => button.evaluate(async (el) => {
+      let previous;
+      let settled = 0;
+      const deadline = performance.now() + 3000;
+      while (settled < 5) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        if (performance.now() > deadline) throw new Error("Copy geometry did not settle");
+        const current = [scrollY, el.getBoundingClientRect().top];
+        if (previous && current.every((value, index) => value === previous[index])) {
+          settled += 1;
+        } else {
+          settled = 0;
+        }
+        previous = current;
+      }
+      return previous;
+    });
+    const coordinates = await settledCoordinates();
     const assertFeedback = async (text) => {
       await copyPage.waitForFunction((prefix) =>
         document.querySelector("#copy-status").textContent.startsWith(prefix), text);
       const bounds = await status.boundingBox();
       assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= 600,
         `${text} feedback must be within the 390 × 600 viewport: ${JSON.stringify(bounds)}`);
-      assert.equal(await copyPage.evaluate(() => scrollY), scrollTop, "Copy must not scroll the page");
+      assert.deepEqual(await settledCoordinates(), coordinates, "Copy must keep the page and button in place");
     };
-    await button.click();
+    assert.equal(await button.evaluate(el => el === document.activeElement), true);
+    await copyPage.keyboard.press("Enter");
     await assertFeedback("Copied.");
     assert.equal(await copyPage.evaluate(() => navigator.clipboard.readText()),
       await copyPage.locator("#agent-setup-prompt").textContent());
@@ -269,7 +331,7 @@ try {
         value: { writeText: () => Promise.reject(new Error("denied")) },
       });
     });
-    await button.press("Enter");
+    await copyPage.keyboard.press("Enter");
     await assertFeedback("Clipboard unavailable.");
     assert.equal(await copyPage.evaluate(() => window.getSelection().toString()),
       await copyPage.locator("#agent-setup-prompt").textContent());
@@ -288,6 +350,8 @@ try {
   await fallback.goto(base);
   assert.equal(await fallback.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "No-JS canvas stays light in dark OS mode");
   assert.equal(await fallback.locator(".product-card:visible").count(), 7);
+  assert.equal(await fallback.locator(".capability-card:visible").count(), 7);
+  assert.equal(await fallback.locator(".capability-filter-row").isVisible(), false);
   assert.equal(await fallback.locator('.setup-choices li:visible').count(), 7);
   assert.equal(await fallback.getByRole('link', { name: 'Agent Harness details' }).isVisible(), true);
   assert.equal(await fallback.getByRole('link', { name: 'Agent Skillstore details' }).isVisible(), true);
