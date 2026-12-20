@@ -10,6 +10,7 @@ The tools install separately and do not share a database or credential store. Us
 - Prepare and run: Agent Home keeps an agent’s instructions, skills, and settings in files you control. Agent Skillstore lets you find and install reviewed skill versions. Keep your current runtime, or try Agent Harness, a source preview for local model sessions with explicitly granted tools.
 - Work with an agent: Agent Messaging connects chat or a browser to an existing supported runtime. Agent Workboard tracks shared tasks, claims, and progress.
 - Connect when needed: Model Router forwards inference to configured model servers. Agent Gateway controls which external service actions an isolated agent can take without giving it the provider’s credentials. They solve different problems and are not a required chain.
+- Manage enrolled agents: Agent Manager shows which profiles share a gateway and lets each machine choose which operations to expose.
 - Automate separately: Agent Forge can run workflows without an agent harness. Use it to schedule repeatable work and inspect each run; use Agent Workboard when you need to track who owns a task.
 
 ## Getting started
@@ -31,6 +32,7 @@ The tools install separately and do not share a database or credential store. Us
 - [Agent Forge quick start](https://github.com/soulsteads/soulsteads-agent-forge/blob/main/README.md#quick-start): Run a two-step workflow, inspect its result, and optionally schedule it. The example uses a dedicated PostgreSQL database, but no model or agent harness.
 - [Agent Home: preview a Hermes import](https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/hermes-import.md): Use the reviewed release guide to inspect a profile without changing it or creating a new home. Applying an import is separate.
 - [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart): Review, install, and recover versioned skills. Try the local quickstart without a harness or model account, or use tracking-only mode for private backups.
+- [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/packaged-install.md): Install the release for your platform. Set up the console or enroll machines separately.
 - [Agent Harness source preview](https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source): Build a Linux CLI for running and resuming local sessions with a model endpoint you configure. No prebuilt package is available for the preview.
 
 - [Agent Gateway operator guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/main/docs/operator-console.md): Configure and review what an agent may do with an external service.

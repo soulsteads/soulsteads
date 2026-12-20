@@ -10,6 +10,7 @@ import { renderInstaller } from '../scripts/render-lineup.mjs';
 
 const script = fileURLToPath(new URL('../install.sh', import.meta.url));
 const catalog = JSON.parse(readFileSync(new URL('../data/products.json', import.meta.url), 'utf8'));
+const channels = JSON.parse(readFileSync(new URL('../data/install-channels.json', import.meta.url), 'utf8'));
 const selectors = {
   'agent-home': 'home',
   'agent-messaging': 'messaging',
@@ -17,6 +18,7 @@ const selectors = {
   'model-router': 'router',
   'agent-forge': 'forge',
   'agent-skillstore': 'skillstore',
+  'agent-manager': 'manager',
 };
 
 function scratch(t, parent = tmpdir()) {
@@ -68,7 +70,7 @@ test('rejects invalid selections before trying an install', (t) => {
 
 test('installer pins are generated and reject unsafe or unpublished assets', () => {
   const source = readFileSync(script, 'utf8');
-  assert.equal(renderInstaller(catalog, source), source);
+  assert.equal(renderInstaller(catalog, source, channels), source);
   const changed = structuredClone(catalog);
   const [p] = changed.products;
   p.published.installer.asset = 'not-a-release-asset.whl';
@@ -278,6 +280,33 @@ test('rejects an unsupported native platform before contacting GitHub', (t) => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Linux x86-64/);
   assert.match(result.stderr, /Setup guide:/);
+  assert.equal(existsSync(env.LOG), false);
+});
+
+test('Manager selects all four verified native pins and refuses older Linux before download', (t) => {
+  const { env, stub } = fixture(t);
+  const manager = channels.releases.find(entry => entry.selector === 'manager');
+  assert.equal(manager.assets.length, 4);
+  for (const [system, cpu, platform] of [
+    ['Linux', 'x86_64', 'linux-x86_64'],
+    ['Linux', 'aarch64', 'linux-aarch64'],
+    ['Darwin', 'arm64', 'macos-arm64'],
+    ['Darwin', 'x86_64', 'macos-x86_64'],
+  ]) {
+    stub('uname', `case "$1" in -s) echo ${system};; -m) echo ${cpu};; *) exit 2;; esac`);
+    const expected = manager.assets.find(asset => asset.platform === platform);
+    const result = run(script, ['--dry-run', 'agent-manager'], env);
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(result.stdout.includes(expected.file), platform);
+    assert.ok(result.stdout.includes(expected.digest), platform);
+  }
+  stub('uname', 'case "$1" in -s) echo Linux;; -m) echo aarch64;; *) exit 2;; esac');
+  stub('getconf', 'test "$1" = GNU_LIBC_VERSION; echo "glibc 2.38"');
+  const old = run(script, ['manager'], env);
+  assert.notEqual(old.status, 0);
+  assert.match(old.stderr, /glibc 2\.39 or newer/);
+  stub('uname', 'case "$1" in -s) echo Linux;; -m) echo riscv64;; *) exit 2;; esac');
+  assert.notEqual(run(script, ['manager'], env).status, 0);
   assert.equal(existsSync(env.LOG), false);
 });
 

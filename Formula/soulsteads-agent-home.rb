@@ -11,7 +11,8 @@ class SoulsteadsAgentHome < Formula
   depends_on "python@3.11"
 
   def install
-    virtualenv = virtualenv_create(libexec, "python3.11")
+    python = Formula["python@3.11"].opt_bin/"python3.11"
+    virtualenv = virtualenv_create(libexec, python)
     wheel = buildpath/"soulsteads-0.3.0-py3-none-any.whl"
     cp cached_download, wheel
     virtualenv.pip_install_and_link wheel, build_isolation: false

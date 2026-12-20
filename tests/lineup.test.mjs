@@ -75,7 +75,7 @@ test("regeneration updates counts and FAQ without publishing the catalog review 
   changed.faq[0]={q:"Updated fixture question?",a:"Updated fixture answer."};
   const rendered=renderLineup(changed,html);
   assert.ok(!rendered.includes(changed.factsCheckedOn), 'review date must not appear on the website');
-  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>05<\/span>/);
+  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>06<\/span>/);
   assert.match(rendered,/data-filter="preview"[^>]*>[^<]*<span>02<\/span>/);
   assert.ok(rendered.includes("Updated fixture answer."));
   assert.equal(renderLineup(changed,rendered),rendered);

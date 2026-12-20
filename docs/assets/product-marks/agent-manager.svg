@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
+  <title>Agent Manager</title>
+  <rect x=".5" y=".5" width="31" height="31" rx="8" fill="#132131" stroke="#384e62"/>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 10Q6 8 8 8H24Q26 8 26 10V20Q26 22 24 22H8Q6 22 6 20Z" stroke="#8bddcc"/>
+    <path d="M12 25H20M16 22V25M10 15H13M16 12V18M19 15H22" stroke="#fff"/>
+  </g>
+</svg>

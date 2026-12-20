@@ -39,7 +39,11 @@ const qualifyBash = () => {
       for (const command of commands.split(' ')) {
         const args = selector === 'router' && tag === 'v0.3.0'
           ? ['service', 'install', '--user', '--dry-run'] : ['--help'];
-        run(join(home, '.local/bin', command), args, {env});
+        const installed = join(home, '.local/bin', command);
+        run(installed, args, {env});
+        if (selector === 'manager' && run(installed, ['--version'], {env}).trim() !== `${command} ${tag.slice(1)}`) {
+          throw Error(`Wrong installed version for ${selector}`);
+        }
       }
       console.log(`PASS ${selector} ${tag} (${host}) from its pinned public URL`);
     }
@@ -54,6 +58,12 @@ const qualifyAdditionalBrew = () => {
     const formula = `soulsteads/tools/${entry.formula}`;
     run('brew', ['install', '--formula', formula]);
     run('brew', ['test', formula]);
+    if (entry.selector === 'manager') {
+      const prefix = run('brew', ['--prefix', formula]).trim();
+      if (run(join(prefix, 'bin', entry.command), ['--version']).trim() !== `${entry.command} ${entry.tag.slice(1)}`) {
+        throw Error(`Wrong installed version for ${formula}`);
+      }
+    }
     console.log(`PASS ${formula} ${entry.tag} (${host}) from the pinned tap`);
   }
 };

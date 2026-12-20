@@ -131,6 +131,8 @@ export function formatFormula(entry) {
     '    platform = "#{kernel}-#{cpu}"',
     ...selection, '    else', '      odie "No prebuilt package for #{platform}."', '    end',
     `    pkgshare.install ${noticeFiles.map(file => `"${file}"`).join(', ')}`,
-    '  end', '', '  test do', `    system bin/"${command}", "--help"`, '  end', 'end', '',
+    '  end', '', '  test do', `    system bin/"${command}", "--help"`,
+    ...noticeFiles.map(file => `    assert_path_exists pkgshare/"${file}"`),
+    '  end', 'end', '',
   ].join('\n');
 }

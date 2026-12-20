@@ -12,7 +12,7 @@ jobs:
   homebrew:
     name: Homebrew (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 20
+    timeout-minutes: 50
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
     strategy:
@@ -74,6 +74,11 @@ jobs:
           test "$(git --git-dir="$tap" rev-parse refs/heads/main)" = "$CANDIDATE_SHA"
           echo "SOULSTEADS_CANDIDATE_TAP=file://$tap" >> "$GITHUB_ENV"
 
+      - name: Prepare Agent Home's Intel Python dependencies without global links
+        if: matrix.platform == 'macos-x86_64'
+        timeout-minutes: 35
+        run: bash scripts/prepare-homebrew-python.sh
+
       - name: Install and test published formulas from the candidate tap
         env:
           PLATFORM: ${{ matrix.platform }}
@@ -96,7 +101,8 @@ jobs:
         run: |
           set -euo pipefail
           cli="$(brew --prefix soulsteads/tools/soulsteads-agent-home)/bin/soulsteads"
-          proof=$(mktemp -d "$RUNNER_TEMP/agent-home-smoke.XXXXXXXX")
+          temp_root=$(cd -- "$RUNNER_TEMP" && pwd -P)
+          proof=$(mktemp -d "$temp_root/agent-home-smoke.XXXXXXXX")
           mkdir -m 700 "$proof/home"
           export HOME="$proof/home" XDG_CONFIG_HOME="$proof/config"
           homes="$proof/homes"

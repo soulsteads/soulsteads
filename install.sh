@@ -26,6 +26,10 @@ router|model-router|soulsteads-model-router|v0.3.0|soulsteads-model-router-linux
 forge|agent-forge|soulsteads-agent-forge|v0.3.0|soulsteads-agent-forge-linux-x86_64.tar.gz|3670f3f203f9f269f19b26af14a4e0b755b04988878bb3fecc2df2c38530e42f|soulsteads-forge|README.md#quick-start|2.39|linux-x86_64
 forge|agent-forge|soulsteads-agent-forge|v0.3.0|soulsteads-agent-forge-linux-aarch64.tar.gz|421455ba8802a3957e8d520f136c32b6f17ebce411066c598ee583a49f25e1c9|soulsteads-forge|README.md#quick-start|2.39|linux-aarch64
 skillstore|agent-skillstore|soulsteads-agent-skillstore|v0.2.0|soulsteads_agent_skillstore-0.2.0-py3-none-any.whl|b59bcdb402f39108e3a83d6ca9dfaf4763b3a448b1762f1762a7ac1e168159b9|skillstore soulsteads-skillstore|README.md#quickstart|-|wheel
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-linux-x86_64.tar.gz|ed6a8909dd91202e614bde276e9f262c8b04ba536f5a14aa838315c5ee4ec511|soulsteads-agent-manager|docs/packaged-install.md|2.39|linux-x86_64|soulsteads-agent-manager-v0.2.0-linux-x86_64/bin/soulsteads-agent-manager
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-linux-aarch64.tar.gz|52b5c415b0681326f94d2474ae7510d6c6db7727a0e8ad0b68e8d1b47de960f8|soulsteads-agent-manager|docs/packaged-install.md|2.39|linux-aarch64|soulsteads-agent-manager-v0.2.0-linux-aarch64/bin/soulsteads-agent-manager
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-macos-arm64.tar.gz|d1d8066027a811296483696d458a0c98e1b42fdd6aea14ab670b647f0307bce3|soulsteads-agent-manager|docs/packaged-install.md|-|macos-arm64|soulsteads-agent-manager-v0.2.0-macos-arm64/bin/soulsteads-agent-manager
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-macos-x86_64.tar.gz|c5e6e61624dcd4f1ba2a1e711589e8701d6014ec689e936d7a6ee12a1e1a28d6|soulsteads-agent-manager|docs/packaged-install.md|-|macos-x86_64|soulsteads-agent-manager-v0.2.0-macos-x86_64/bin/soulsteads-agent-manager
 # end-installer-releases
 '
   printf '%s\n' "$rows"

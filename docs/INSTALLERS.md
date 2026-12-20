@@ -33,6 +33,16 @@ Use [the Homebrew guide](HOMEBREW.md) to select a published formula. Available
 platforms depend on that release's exact assets. The shared installer catalog
 tracks native Linux x86-64 and ARM64 and macOS Intel and Apple Silicon.
 
+## Agent Manager 0.2.0
+
+Use `bash soulsteads-install.sh manager` after downloading the shared installer,
+or run `brew install --formula soulsteads/tools/soulsteads-agent-manager` after
+tapping. Both install the CLI on macOS Intel and Apple Silicon and on Linux
+x86-64 and ARM64 with glibc 2.39 or newer. Debian users can also download the
+published package for their architecture and verify it against the release
+manifest. See the [packaged installation guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md)
+and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0).
+
 ## Upgrades and rollback
 
 Check your installed command's version, save the old executable and private

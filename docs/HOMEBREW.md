@@ -8,14 +8,37 @@ The first tap candidate intentionally defers Agent Skillstore: the tagged v0.2.0
 brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
 brew install --formula soulsteads/tools/soulsteads-agent-messaging
 brew install --formula soulsteads/tools/soulsteads-agent-home
+brew install --formula soulsteads/tools/soulsteads-agent-manager
 ```
 
-Install either product independently by running only its qualified `brew install --formula` command after tapping. Qualified names avoid ambiguity and preserve the installed formula names used by existing Messaging users.
+Install each product independently by running only its qualified `brew install --formula` command after tapping. Qualified names avoid ambiguity and preserve the installed formula names used by existing Messaging users.
 
 ## Supported platforms
 
 - **Agent Messaging 0.6.1:** macOS ARM64 and Intel; Linux x86_64 with glibc 2.39 or newer. Linux ARM is not supported by this formula. The formula preserves the release `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index under Homebrew's package share directory.
 - **Agent Home 0.3.0:** Homebrew-supported macOS and Linux systems with Homebrew's `python@3.11`. The wheel is platform-independent and requires Python 3.11 or newer. The Homebrew formula installs the dependency-free base package only. Formula install/test CI runs natively on macOS Intel (`macos-15-intel`), macOS ARM (`macos-15`), and Ubuntu 24.04 x86_64; this CI inventory is not a qualification of every Homebrew platform or Python configuration. The installed package retains its `LICENSE` and `NOTICE` under package share.
+
+- **Agent Manager 0.2.0:** macOS Intel and Apple Silicon, and Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula installs the CLI and keeps its license, notice and dependency notices under package share. Use the tagged Manager guide to set up a service or enroll machines.
+
+On Intel macOS with existing Python.org or older OpenSSL command links,
+prepare Agent Home's Brew dependencies without linking them globally.
+This also covers installed dependencies that Brew needs to upgrade.
+Run in Bash before installing Agent Home:
+
+```bash
+(
+dependencies=$(brew deps --include-build python@3.11)
+while IFS= read -r dependency; do
+  if [[ "$dependency" =~ ^openssl(@[0-9]+(\.[0-9]+)*)?$ ]]; then
+      brew install --skip-link "$dependency" </dev/null || exit 1
+  fi
+done <<< "$dependencies"
+brew install --skip-link python@3.11
+)
+```
+
+Agent Home uses Brew's private Python opt path. An Intel runner may need to
+build Python from source when a compatible bottle is unavailable.
 
 Use Homebrew's normal `brew uninstall` command to remove a formula. Removing Homebrew packages does not delete agent homes or configuration that you created separately.
 

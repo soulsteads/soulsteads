@@ -292,11 +292,11 @@ const diagramMarks = {
   'agent-connections': {
     home: 'agent-home', skillstore: 'agent-skillstore', harness: 'agent-harness',
     messaging: 'agent-messaging', workboard: 'agent-workboard', router: 'model-router',
-    forge: 'agent-forge', gateway: 'agent-gateway',
+    forge: 'agent-forge', gateway: 'agent-gateway', manager: 'agent-manager',
   },
   'agent-connections-compact': {
     home: 'agent-home', messaging: 'agent-messaging', workboard: 'agent-workboard',
-    router: 'model-router', forge: 'agent-forge',
+    router: 'model-router', forge: 'agent-forge', manager: 'agent-manager',
   },
   'lineup-map': {
     home: 'agent-home', messaging: 'agent-messaging', workboard: 'agent-workboard',

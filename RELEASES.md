@@ -88,6 +88,14 @@ Share reviewed, versioned Agent Skills across projects and harnesses. Preview an
 
 **Before you start:** Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.
 
+## Agent Manager
+
+Manage enrolled Hermes, OpenClaw, and Soulsteads agents across machines through a private web console.
+
+[Agent Manager setup](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives
+
+**Before you start:** macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer.
+
 ## Agent Harness
 
 Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.
