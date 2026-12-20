@@ -1,0 +1,63 @@
+{
+  "channels": {
+    "acp": {"repo": "soulsteads-acp"},
+    "computer": {"repo": "soulsteads-agent-computer"},
+    "forge": {"repo": "soulsteads-agent-forge"},
+    "gateway": {"repo": "soulsteads-agent-gateway"},
+    "harness": {"repo": "soulsteads-agent-harness"},
+    "home": {"repo": "soulsteads-agent-home"},
+    "manager": {"repo": "soulsteads-agent-manager"},
+    "messaging": {"repo": "soulsteads-agent-messaging"},
+    "router": {"repo": "soulsteads-model-router"},
+    "skillstore": {"repo": "soulsteads-agent-skillstore"},
+    "skillstore-rust": {"repo": "soulsteads-agent-skillstore", "preview": true},
+    "workboard": {"repo": "soulsteads-agent-workboard"},
+    "chat-connector": {"repo": "soulsteads-chat-connector"}
+  },
+  "releases": [
+    {
+      "selector": "manager",
+      "aliases": [
+        "agent-manager"
+      ],
+      "tag": "v0.2.0",
+      "commit": "db227114cf811850c6fab4c31192de4901bdf235",
+      "guide": "docs/packaged-install.md",
+      "command": "soulsteads-agent-manager",
+      "formula": "soulsteads-agent-manager",
+      "noticeFiles": [
+        "LICENSE",
+        "NOTICE",
+        "dependency-notices"
+      ],
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "soulsteads-agent-manager-v0.2.0-linux-x86_64.tar.gz",
+          "digest": "ed6a8909dd91202e614bde276e9f262c8b04ba536f5a14aa838315c5ee4ec511",
+          "member": "soulsteads-agent-manager-v0.2.0-linux-x86_64/bin/soulsteads-agent-manager",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "linux-aarch64",
+          "file": "soulsteads-agent-manager-v0.2.0-linux-aarch64.tar.gz",
+          "digest": "52b5c415b0681326f94d2474ae7510d6c6db7727a0e8ad0b68e8d1b47de960f8",
+          "member": "soulsteads-agent-manager-v0.2.0-linux-aarch64/bin/soulsteads-agent-manager",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "macos-arm64",
+          "file": "soulsteads-agent-manager-v0.2.0-macos-arm64.tar.gz",
+          "digest": "d1d8066027a811296483696d458a0c98e1b42fdd6aea14ab670b647f0307bce3",
+          "member": "soulsteads-agent-manager-v0.2.0-macos-arm64/bin/soulsteads-agent-manager"
+        },
+        {
+          "platform": "macos-x86_64",
+          "file": "soulsteads-agent-manager-v0.2.0-macos-x86_64.tar.gz",
+          "digest": "c5e6e61624dcd4f1ba2a1e711589e8701d6014ec689e936d7a6ee12a1e1a28d6",
+          "member": "soulsteads-agent-manager-v0.2.0-macos-x86_64/bin/soulsteads-agent-manager"
+        }
+      ]
+    }
+  ]
+}

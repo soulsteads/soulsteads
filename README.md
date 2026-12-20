@@ -22,6 +22,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 - **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Give compatible apps one address for the model servers you already run.
 - **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Schedule workflows and see what happened at each step.
 - **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and roll back versions of agent skills.
+- **[Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager)** — See where your agents run and manage enrolled profiles from a private console.
 - **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Connect a model, choose its tools, and resume sessions from a local log.
 <!-- end-readme-lineup -->
 
@@ -55,6 +56,17 @@ bash soulsteads-install.sh --dry-run workboard
 ```
 
 When you're ready, follow the [installer requirements and removal instructions](RELEASES.md#bash-installer) and use the setup guide for your chosen tool. Not every product is distributed through this installer.
+
+## Homebrew
+
+Use the shared tap for published Homebrew packages.
+
+```sh
+brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
+brew install --formula soulsteads/tools/soulsteads-agent-messaging
+```
+
+See the [Homebrew install guide](docs/HOMEBREW.md) for Agent Home, platform limits, and safe upgrades. Package installation installs CLI commands. Follow the product's release guide to configure or start its service or registry.
 
 ## Guides
 

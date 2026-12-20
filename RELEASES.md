@@ -6,6 +6,14 @@ These are early releases. Open a release for available downloads and checksums. 
 
 The [offline setup planner](README.md#print-a-setup-plan) can print the requirements, downloads, and matching guide for a single tool.
 
+## Bash and Homebrew installation
+
+The [shared Homebrew tap](docs/HOMEBREW.md) lists the formulas you can install
+today. Bash `--list` reports the current pinned downloads and their supported
+platforms. Use an exact tagged source guide for a tool without a download for
+your host. See the [installer support guide](docs/INSTALLERS.md) for safe
+upgrades, rollback and the current installer catalog scope.
+
 ## Bash installer
 
 Run the installer as your normal user. To install Workboard without cloning the repository:
@@ -79,6 +87,14 @@ Share reviewed, versioned Agent Skills across projects and harnesses. Preview an
 [Agent Skillstore setup](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.2.0/README.md#quickstart) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.2.0) · Python packages
 
 **Before you start:** Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.
+
+## Agent Manager
+
+Manage enrolled Hermes, OpenClaw, and Soulsteads agents across machines through a private web console.
+
+[Agent Manager setup](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives
+
+**Before you start:** macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer.
 
 ## Agent Harness
 

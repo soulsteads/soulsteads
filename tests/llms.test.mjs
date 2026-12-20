@@ -14,7 +14,7 @@ test('the published llms.txt points to current setup guides', () => {
   for (const product of catalog.products) {
     const { implementation, repo, releaseTag, ref, commit } = product.published;
     if (!implementation || !releaseTag) continue;
-    const guideRef = product.slug === 'agent-messaging' ? commit : ref;
+    const guideRef = product.taggedSetup.pinWebsiteGuides ? commit : ref;
     const guideBase = `${catalog.organization}/${repo}/blob/${guideRef}/${product.taggedSetup.guide.split('#')[0]}`;
     assert.ok([...urls].some(url => url.split('#')[0] === guideBase),
       `${product.name} needs its current setup guide`);

@@ -26,6 +26,10 @@ router|model-router|soulsteads-model-router|v0.3.0|soulsteads-model-router-linux
 forge|agent-forge|soulsteads-agent-forge|v0.3.0|soulsteads-agent-forge-linux-x86_64.tar.gz|3670f3f203f9f269f19b26af14a4e0b755b04988878bb3fecc2df2c38530e42f|soulsteads-forge|README.md#quick-start|2.39|linux-x86_64
 forge|agent-forge|soulsteads-agent-forge|v0.3.0|soulsteads-agent-forge-linux-aarch64.tar.gz|421455ba8802a3957e8d520f136c32b6f17ebce411066c598ee583a49f25e1c9|soulsteads-forge|README.md#quick-start|2.39|linux-aarch64
 skillstore|agent-skillstore|soulsteads-agent-skillstore|v0.2.0|soulsteads_agent_skillstore-0.2.0-py3-none-any.whl|b59bcdb402f39108e3a83d6ca9dfaf4763b3a448b1762f1762a7ac1e168159b9|skillstore soulsteads-skillstore|README.md#quickstart|-|wheel
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-linux-x86_64.tar.gz|ed6a8909dd91202e614bde276e9f262c8b04ba536f5a14aa838315c5ee4ec511|soulsteads-agent-manager|docs/packaged-install.md|2.39|linux-x86_64|soulsteads-agent-manager-v0.2.0-linux-x86_64/bin/soulsteads-agent-manager
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-linux-aarch64.tar.gz|52b5c415b0681326f94d2474ae7510d6c6db7727a0e8ad0b68e8d1b47de960f8|soulsteads-agent-manager|docs/packaged-install.md|2.39|linux-aarch64|soulsteads-agent-manager-v0.2.0-linux-aarch64/bin/soulsteads-agent-manager
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-macos-arm64.tar.gz|d1d8066027a811296483696d458a0c98e1b42fdd6aea14ab670b647f0307bce3|soulsteads-agent-manager|docs/packaged-install.md|-|macos-arm64|soulsteads-agent-manager-v0.2.0-macos-arm64/bin/soulsteads-agent-manager
+manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-macos-x86_64.tar.gz|c5e6e61624dcd4f1ba2a1e711589e8701d6014ec689e936d7a6ee12a1e1a28d6|soulsteads-agent-manager|docs/packaged-install.md|-|macos-x86_64|soulsteads-agent-manager-v0.2.0-macos-x86_64/bin/soulsteads-agent-manager
 # end-installer-releases
 '
   printf '%s\n' "$rows"
@@ -46,7 +50,7 @@ platform_label() {
 
 if [[ $# == 1 && $1 == --list ]]; then
   previous= previous_tag= labels=
-  while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform; do
+  while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member; do
     [[ -n $repo ]] || continue
     if [[ $selector != "$previous" ]]; then
       if [[ -n $previous ]]; then printf '%-12s %-8s %s\n' "$previous" "$previous_tag" "$labels"; fi
@@ -78,7 +82,7 @@ case "$os:$arch" in
   *) host=unknown;;
 esac
 found=0 supported= setup=
-while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform; do
+while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member; do
   [[ -n $repo && ( $product == "$selector" || $product == "$legacy" ) ]] || continue
   setup="https://github.com/soulsteads/$repo/blob/$tag/$guide"
   if [[ $platform != wheel && $platform != "$host" ]]; then
@@ -258,7 +262,7 @@ if [[ $asset == *.whl ]]; then
   install_directory "$tool_root/$package/bin"
   TMPDIR="$work" UV_TOOL_BIN_DIR="$bin_dir" uv tool install --no-config --no-cache --no-build \
     --no-python-downloads --python '>=3.11' "$wheel_dir/$asset" \
-    || die "uv could not install $product. Setup guide: $setup"
+    || die "uv could not install $product. Check that Python 3.11 or newer is available to uv. Setup guide: $setup"
   [[ $(install_directory "$bin_dir" existing) == "$bin_identity" ]] || die "Install directory changed: $bin_dir"
   install_directory "$tool_root/$package/bin" existing >/dev/null
   for name in "${commands[@]}"; do
@@ -269,7 +273,7 @@ if [[ $asset == *.whl ]]; then
   done
 else
   # Read only the expected binary member; do not unpack into the home directory.
-  (unset TAR_OPTIONS; tar -xOzf "$work/$asset" -- "$repo-$platform/$executables") > "$work/$executables" \
+  (unset TAR_OPTIONS; tar -xOzf "$work/$asset" -- "${member:-$repo-$platform/$executables}") > "$work/$executables" \
     || die "Could not extract $executables from $asset."
   [[ -s $work/$executables ]] || die "Missing executable in $asset."
   publish_file "$work/$executables" "$bin_dir" 0755
