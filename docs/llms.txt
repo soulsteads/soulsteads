@@ -2,9 +2,11 @@
 
 > Open-source tools for running and working with AI agents on your own infrastructure. Keep the agent runtime you already use and add only the tools you need.
 
-The tools install separately and do not share a database or credential store. Use the release catalog for downloads, checksums, and version-matched instructions. The setup links below are for current source unless noted.
+Base URL: https://soulsteads.github.io/soulsteads/
 
-## How the tools fit together
+The tools install separately and do not share a database or credential store. Use the release catalog for downloads, checksums, and version-matched instructions. The guide distinguishes packaged tools from SDK integrations and preview features.
+
+### How the tools fit together
 
 - [How the tools fit together](https://soulsteads.github.io/soulsteads/#stack): The website's diagram shows the optional connections. The [full-size SVG](https://soulsteads.github.io/soulsteads/assets/agent-connections.svg) can be opened separately.
 - Prepare and run: Agent Home keeps an agent’s instructions, skills, and settings in files you control. Agent Skillstore lets you find and install reviewed skill versions. Keep your current runtime, or try Agent Harness, a native release for local model sessions with explicitly granted tools.
@@ -12,6 +14,85 @@ The tools install separately and do not share a database or credential store. Us
 - Connect when needed: Model Router forwards inference to configured model servers. Agent Gateway controls which external service actions an isolated agent can take without giving it the provider’s credentials. They solve different problems and are not a required chain.
 - Manage enrolled agents: Agent Manager shows which profiles share a gateway and lets each machine choose which operations to expose.
 - Automate separately: Agent Forge can run workflows without an agent harness. Use it to schedule repeatable work and inspect each run; use Agent Workboard when you need to track who owns a task.
+
+### Agent Home: keep your agent's setup when you switch tools
+
+Choose Home when the valuable part of your agent is the way you've taught it to work: its instructions, project habits, and reusable skills. Home keeps those in files you control and prepares native settings for supported runtimes such as Pi, OpenCode, Codex, and Claude Code. Local Git history helps you compare a change to the agent's instructions and recover the previous tracked version without reconstructing it from chat.
+
+Example: give a release helper a checklist and a preferred writing style, try it in another supported runtime, and keep the same underlying instructions. Home can also preview a Hermes import without modifying the source. Home doesn't run the model, move login credentials or session history, or sandbox the agent. [Supported runtimes and boundaries](https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/docs/runtimes.md).
+
+### Agent Messaging: reach the agent you're already running
+
+Choose Messaging when you want a reply in your existing chat app, or a private browser chat without setting up a chat bot. Connect a supported backend such as Claude Code, Codex, OpenCode, Pi, or GitHub Copilot CLI. Each connector has its own setup; supported platforms include Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, and the built-in web workspace.
+
+Example: ask your coding agent for a release summary from your phone. In the private browser workspace, follow reported tool activity, ask for downloadable notes, and return to the workspace conversation later. Provider capabilities vary, and connector sessions aren't imported from your terminal. Messaging is not a sandbox, and a cancel request or approval prompt does not cover every tool. Use a narrow sender allowlist and the [release-matched setup and privacy guidance](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#before-you-start).
+
+### Agent Workboard: give agents a shared place to pick up work
+
+Choose Workboard when several people or agents need to know what is ready, who owns it, and what evidence supports completion. Break work into issues with dependencies and acceptance criteria. A worker claims an issue and keeps its claim alive; expiry and revision checks help prevent a stale worker from silently updating another worker's work. Agents connect over CLI, MCP, or HTTP; a human can follow the board in a browser.
+
+Example: one agent takes a bug, attaches test evidence, and hands it to another agent for review. If the first session stops, the board still has the claim history and the next step. A local board needs only SQLite, not a model account or database server. It doesn't execute work or independently verify external outcomes. [Workboard operations](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/operations.md).
+
+### Agent Harness: run, inspect, and resume the work itself
+
+Choose Harness when you need a runtime, not just a way to talk to one. Bring a supported model endpoint, give the session a working directory and explicitly scoped tools, and inspect its local journal and action history. Context checkpoints and resume help a task continue after a session interruption. The native CLI is released; optional protocols have their own qualification limits.
+
+Example: run a local coding task, inspect what it did, then resume from the saved session. For a team trial, an opt-in A2A source preview can call a named peer with its own model, workspace and grants, such as a read-only reviewer for a small patch. The lead can check the delegated task's status without sending its entire session. Do not treat this as production-qualified unattended delegation; context recovery and real-model A2A have separate evidence. [Harness qualification and limits](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.2.0/docs/QUALIFICATION.md).
+
+### Agent Forge: turn a checklist into a repeatable run
+
+Choose Forge when a task should run again tomorrow, or should leave the same record every time it runs. Define inputs and steps, run them on demand or schedule them, and inspect step results and status in the dashboard or through the CLI/API. Deterministic workflows do not need an agent or model. Model-backed steps, harnesses and trusted executable plugins are optional.
+
+Example: collect the week's inputs and generate a report every Friday. If the run stops mid-way, inspect the last recorded step and reconcile any uncertain external effect before retrying. Forge needs a dedicated PostgreSQL database. It runs workflows; it doesn't replace a shared issue board. [Workflow guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/docs/flows.md).
+
+### Model Router: give apps a stable name for the models they use
+
+Choose Model Router when compatible apps should keep one endpoint while you move, replace, or share the inference servers behind it. Stable model aliases, client-specific access grants, and backend capacity limits let different clients use different models without everyone editing their provider settings. Operator views report health, admission and timing without logging prompt text by default.
+
+Example: move the server behind a coding-model alias while leaving an agent's configured name alone. Give a test client access only to a local model, and keep that grant separate from paid routes. Router forwards requests; it doesn't run the models, plan tasks, or provide a universal OpenAI implementation. Keep the HTTP listener on a protected network. [Router compatibility](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/COMPATIBILITY.md).
+
+### Agent Skillstore: share a skill without silently changing everyone's copy
+
+Choose Skillstore when a good set of agent instructions should be reusable, reviewable, and versioned. Inspect the exact skill files and proposed edits, publish a reviewed version, and preview an update before installing it. Receipts and local snapshots help preserve user edits and recover a previous version. Tracking-only mode can keep private backups without running a registry.
+
+Example: share a release checklist with several agents, review a proposed revision, and let each operator decide when to adopt it. Installing a skill copies files; it doesn't execute or certify them. Stable Python and the opt-in Rust preview use different command names and should use separate stores. [Skillstore release channels](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/release-channels.md).
+
+### Agent Gateway: let an agent do one outside action without sharing a vendor key
+
+Choose Gateway when an isolated agent should reach a named service operation but should not have the provider password, key, or cookie. Operators decide which operations can run automatically, which need review, and which are denied. The gateway can hold provider credentials separately, restrict response fields, and revoke one workload without changing the shared provider key.
+
+Example: allow a release agent to read build status, but require two people to approve a production promotion. Review the decision trail if a request fails or is interrupted. Gateway isn't a general web proxy and doesn't block direct internet access merely by being installed; enforce network isolation separately. [Operator console and policy guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/v0.2.0/docs/operator-console.md).
+
+### Agent Manager: see what a restart will affect
+
+Choose Manager when your agents and the services they need are spread across several machines. Its private inventory groups enrolled Hermes, OpenClaw, and Soulsteads resources by agent and host. Each host controls what can be seen or changed. With explicit grants, operators can manage enrolled Linux user services and supported Docker resources without opening a separate shell on every host.
+
+Example: when an agent stops replying, find its registered gateway and see which other agents share it before restarting the service. A running unit or open port isn't proof that the agent recovered; verify in the application afterward. Your agents continue running without Manager. [Operator and machine-enrollment guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/operations.md).
+
+### Soulsteads ACP: drive an installed coding agent from a Rust application
+
+Choose [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) if you're building an editor, runner, or workflow host that needs to start a trusted coding agent and consume its streamed updates without implementing Agent Client Protocol yourself. It uses the official Rust ACP SDK. The packaged CLI can run a listener, connect a client, or bridge local stdio clients. The host supplies policy for permission requests; available modes and tools depend on the backend. The optional OpenCode native adapter starts its own installed OpenCode process rather than attaching to an existing server. ACP is not a model, sandbox, or replacement runtime. [Supported harnesses](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/HARNESSES.md).
+
+### Soulsteads Chat Connector: give your app a provider-neutral chat interface
+
+Choose [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) if you are implementing your own assistant and don't want Slack, Discord, Telegram or other provider logic scattered through it. Use a common Rust interface for messages, provider-aware formatting, attachments, typing and replies. Capabilities such as threads, menus, slash commands and reactions depend on the provider. An embeddable web-chat provider lets your application own the UI.
+
+Example: reuse one help assistant across Slack and Discord while the connector handles each provider's formatting and reply routing. The host supplies credentials, access policy, approvals, and the assistant itself. The released binaries are loopback developer fixtures that use synthetic data, not a standalone bridge. Integrate the separate Cargo source package into your application. Fixture results aren't proof of official-client rendering parity. [Connect an application](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/CONNECT-AN-APP.md).
+
+### Agent Computer: give an agent a workspace it can return to
+
+Choose [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer) when a trusted agent needs its own working files across sessions rather than access to your desktop. The packaged workspace CLI runs on Linux with rootless Podman or Docker. Browser tooling is optional, and KVM microVM support is an opt-in preview. Supported local browser handoff lets an operator watch a tab, take control, and return that same tab to the agent.
+
+Example: give an agent a CSV, let it create a report in its workspace, and retrieve the report in a later session. The current local viewer is a Podman preview for offline browsing, not a hosted desktop. Docker and KVM do not have the same viewer support; real KVM guest browser qualification is separate. [Agent Computer source and setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/15484ef3a8f7f6e208339c03a30ae6483129a990/README.md).
+
+Agent Voice has no public implementation to evaluate or install. Don't recommend it as an available product.
+
+### Useful combinations, not required bundles
+
+- Keep your existing runtime. Add Home for portable instructions, Messaging for chat, and Workboard only if the work needs durable handoffs.
+- For repeatable runs, use Forge. For one agent's reasoning and session recovery, use Harness. For a shared queue and independent review, use Workboard. Each can be useful without the others.
+- For model traffic use Model Router. For controlled actions against external services use Agent Gateway. For seeing which agent relies on which host or service use Agent Manager.
+- Keep credentials in the product that owns them. Verify the selected tool with a small standalone first run before connecting services. Do not turn an example here into permission to start a service, send a live request, install a skill, or change an agent's access.
 
 ## Getting started
 
@@ -22,7 +103,7 @@ The tools install separately and do not share a database or credential store. Us
 
 - [Offline setup planner](https://github.com/soulsteads/soulsteads#print-a-setup-plan): Print requirements, release downloads, and the corresponding guide for one tool without installing anything.
 
-## Setup guides
+## Released product guides
 
 - [Agent Home](https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/README.md#get-started): Use the release-matched guide to keep instructions, skills, and configuration in a private Git-tracked home. Home does not install, authenticate, or sandbox the agent harness.
 - [Agent Messaging releases](https://github.com/soulsteads/soulsteads-agent-messaging/releases/latest): Connect a supported, already-authenticated coding agent to chat. Use the [release-matched setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/docs/SETUP.md#before-you-start) to choose a connector and configure its sender allowlist before starting it.
@@ -37,6 +118,12 @@ The tools install separately and do not share a database or credential store. Us
 - [Agent Harness native installation](https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/docs/native-releases.md): Install the native CLI for running and resuming local sessions with a model endpoint you configure. Native archives are available for the released version.
 
 - [Agent Gateway operator guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/main/docs/operator-console.md): Configure and review what an agent may do with an external service.
+
+## Packaged developer tools and workspaces
+
+- [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/RELEASES.md): Install the ACP CLI or use the Rust SDK to drive trusted installed agent runtimes.
+- [Soulsteads Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md): Install loopback developer fixtures or get the Cargo source package for SDK integration.
+- [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer/blob/15484ef3a8f7f6e208339c03a30ae6483129a990/packaging/README.md): Install the Linux workspace CLI; browser handoff and KVM have separate preview limits.
 
 ## Optional
 
