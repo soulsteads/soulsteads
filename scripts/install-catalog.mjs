@@ -129,10 +129,12 @@ export function formatFormula(entry) {
   if (!linux) guards.push('  depends_on :macos');
   if (presets.every(({cpu}) => cpu === 'on_intel')) guards.push('  depends_on arch: :x86_64');
   if (presets.every(({cpu}) => cpu === 'on_arm')) guards.push('  depends_on arch: :arm64');
+  const messaging = entry.selector === 'messaging';
   const testArgument = entry.selector === 'gateway' ? '--version' : '--help';
   return [
     `class ${klass} < Formula`, `  desc "Install the Soulsteads ${entry.selector} CLI"`,
     `  homepage "https://github.com/soulsteads/${repo}"`, `  version "${tag.replace(/^(?:rust-)?v/, '')}"`,
+    ...(messaging ? ['  license "Apache-2.0"'] : []),
     ...guards, '', ...blocks, '', '  def install',
     '    kernel = OS.linux? ? "linux" : "macos"',
     '    cpu = Hardware::CPU.arm? ? (OS.linux? ? "aarch64" : "arm64") : "x86_64"',
@@ -140,7 +142,7 @@ export function formatFormula(entry) {
     ...selection, '    else', '      odie "No prebuilt package for #{platform}."', '    end',
     `    pkgshare.install ${noticeFiles.map(file => `"${file}"`).join(', ')}`,
     '  end', '', '  test do', `    system bin/"${command}", "${testArgument}"`,
-    ...noticeFiles.map(file => `    assert_path_exists pkgshare/"${file}"`),
+    ...noticeFiles.map(file => `    assert_path_exists pkgshare/"${messaging && file === "dependency-notices" ? "dependency-notices/INDEX.tsv" : file}"`),
     '  end', 'end', '',
   ].join('\n');
 }

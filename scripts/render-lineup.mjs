@@ -121,7 +121,7 @@ ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${pr
   return `<article class="product-card${p.maturity === 'preview' ? ' preview-card' : ''}" data-status="${state(p)}" id="${escape(p.slug)}">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/${escape(p.slug)}.png" width="40" height="40" alt="" /><h3>${escape(p.name)}</h3></div>
     <p class="card-description">${escape(productSummary(p))}</p>
-    <p class="product-status"><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span> <span>${prose(p.maturityDetail)}</span></p>
+    <p class="product-status"><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span> ${p.published.releaseTag ? link({label: p.published.releaseTag, href: `${data.organization}/${p.published.repo}/releases/tag/${p.published.releaseTag}`}) + ' · ' : ''}<span>${prose(p.maturityDetail)}</span></p>
 ${releaseGuide ? `    <p class="card-guide">${link(releaseGuide)}</p>` : ''}
     <details class="product-details"><summary>${p.journey ? 'Setup details and limits' : 'Direction and availability'}</summary>${details}</details>
 ${p.links.length ? `    <div class="card-bottom">${links(p.links)}</div>` : ''}
@@ -166,6 +166,15 @@ export function renderLineup(data, html) {
 
 export function renderReadme(data, markdown) {
   markdown = block(markdown, 'readme-start-here', renderStartHereReadme(data));
+  const versions = publicProducts(data).filter(p => p.published.releaseTag).map(p => {
+    const anchor = p.name.toLowerCase().replaceAll(' ', '-');
+    return `[${p.name} ${p.published.releaseTag}](RELEASES.md#${anchor})`;
+  });
+  markdown = block(markdown, 'readme-releases', [
+    versions.join(' · '),
+    '',
+    'See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.',
+  ].join('\n'));
   const entries = publicProducts(data).map(p => {
     const name = `**[${p.name}](${data.organization}/${p.published.repo})**`;
     const label = p.maturity === 'preview' || !p.published.releaseTag ? ' (source preview)' : '';
@@ -185,14 +194,18 @@ export function renderReleases(data, markdown) {
       [['linux-x86_64', 'linux-amd64'], 'Linux x86-64'], [['linux-aarch64', 'linux-arm64'], 'Linux ARM64'],
       [['macos-arm64'], 'macOS Apple Silicon'], [['macos-x86_64'], 'macOS Intel'],
     ].filter(([suffixes]) => p.published.assets.some(name => suffixes.some(suffix => name.endsWith(`-${suffix}.tar.gz`))));
-    const format = p.published.assets.some(name => name.endsWith('.whl')) ? 'Python packages'
-      : platforms.length ? `${platforms.map(([, label]) => label).join(', ')} ${platforms.length === 1 ? 'archive' : 'archives'}`
-        : p.published.assets.length ? 'Release downloads' : 'Source only';
+    const variants = [
+      ...(p.published.assets.some(name => name.endsWith('.whl')) ? ['Python packages'] : []),
+      ...(platforms.length ? [`${platforms.map(([, label]) => label).join(', ')} ${platforms.length === 1 ? 'archive' : 'archives'}`] : []),
+      ...(p.published.assets.some(name => name.endsWith('.deb')) ? ['Debian packages'] : []),
+    ];
+    const format = variants.join(' · ') || (p.published.assets.length ? 'Release downloads' : 'Source only');
     return [
       `## ${p.name}`,
       p.purpose,
       `[${p.name} setup](${repo}/blob/${tag}/${guide}) · [Release ${tag}](${repo}/releases/tag/${tag}) · ${format}`,
       `**Before you start:** ${requirements}`,
+      ...(p.published.previewRelease ? [`**Opt-in Rust preview:** [${p.published.previewRelease.tag}](${repo}/releases/tag/${p.published.previewRelease.tag}) · [Separate setup and data](${repo}/blob/${p.published.previewRelease.tag}/${p.published.previewRelease.guide}). Does not replace stable Python.`] : []),
     ].join('\n\n');
   });
   const previews = products.filter((p) => !p.published.releaseTag).map((p) => {

@@ -101,6 +101,17 @@ published package for their architecture and verify it against the release
 manifest. See the [packaged installation guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md)
 and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0).
 
+## Agent Skillstore: stable or Rust preview
+
+`bash soulsteads-install.sh skillstore` installs the stable v0.3.0 Python wheel
+and its existing command names. The Rust preview is a separate selection:
+`bash soulsteads-install.sh skillstore-rust`. It installs only the distinct
+`soulsteads-skillstore-rust` CLI from the verified beta archive. It does not
+change the stable command or configure a registry. Use a fresh preview store
+and follow the [tagged release-channel guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/rust-v0.2.0-beta.1/docs/release-channels.md).
+For the complete archive, bundled notices, or preview Homebrew formula, use
+the [published beta](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/rust-v0.2.0-beta.1).
+
 ## Upgrades and rollback
 
 Check your installed command's version, save the old executable and private

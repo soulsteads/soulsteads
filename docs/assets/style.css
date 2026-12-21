@@ -1963,6 +1963,7 @@ footer {
 #agent-forge { --product-accent: #fb923c; }
 #agent-skillstore { --product-accent: #f472b6; }
 #agent-harness { --product-accent: #cbd5e1; }
+#agent-gateway { --product-accent: #818cf8; }
 .product-card .card-top { justify-content: flex-start; align-items: center; gap: 12px; margin-bottom: 14px; }
 .card-top h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 650; letter-spacing: -0.025em; }
 .product-mark { flex: 0 0 40px; width: 40px; height: 40px; object-fit: contain; }

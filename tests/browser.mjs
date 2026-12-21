@@ -43,7 +43,7 @@ try {
   assert.deepEqual(await page.locator(".product-card").evaluateAll(cards => {
     const styles = cards.map(card => getComputedStyle(card));
     return [styles.every(style => parseFloat(style.borderBlockStartWidth) >= 3), new Set(styles.map(style => style.borderBlockStartColor)).size];
-  }), [true, 8], "Each product has a distinct color accent");
+  }), [true, 9], "Each product has a distinct color accent");
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute("content"), "#f3f5f7");
   await page.getByRole("link", { name: "The lineup", exact: true }).focus();
   assert.deepEqual(
@@ -112,7 +112,7 @@ try {
     assert.match(await link.getAttribute("href"), /^https:\/\/github\.com\/soulsteads\//);
   }
   await page.locator(".filter-row").waitFor();
-  assert.equal(await page.locator(".product-card:visible").count(), 8);
+  assert.equal(await page.locator(".product-card:visible").count(), 9);
   for (const card of await page.locator(".product-card").all()) {
     await card.locator(".product-mark").evaluate(img => img.decode());
     assert.ok(await card.locator(".card-description").evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 16));
@@ -127,9 +127,9 @@ try {
   await page.locator('[data-filter="available"]').click();
   assert.equal(await page.locator(".preview-card:visible").count(), 0);
   assert.equal(await page.locator("#model-router").isVisible(), true);
-  assert.equal(await page.locator(".product-card:visible").count(), 8);
+  assert.equal(await page.locator(".product-card:visible").count(), 9);
   assert.equal(await page.locator('[data-filter="planned"]').count(), 0);
-  assert.equal(await page.locator('.setup-choices li').count(), 8);
+  assert.equal(await page.locator('.setup-choices li').count(), 9);
   await page.getByRole('link', { name: 'Agent Forge details' }).click();
   assert.equal(new URL(page.url()).hash, '#agent-forge');
   assert.equal(await page.locator('#agent-forge').isVisible(), true);
@@ -341,10 +341,10 @@ try {
   const fallback = await nojs.newPage();
   await fallback.goto(base);
   assert.equal(await fallback.locator("body").evaluate(el => getComputedStyle(el).backgroundColor), canvas, "No-JS canvas stays light in dark OS mode");
-  assert.equal(await fallback.locator(".product-card:visible").count(), 8);
+  assert.equal(await fallback.locator(".product-card:visible").count(), 9);
   assert.equal(await fallback.locator(".capability-card:visible").count(), 7);
   assert.equal(await fallback.locator(".capability-filter-row").isVisible(), false);
-  assert.equal(await fallback.locator('.setup-choices li:visible').count(), 8);
+  assert.equal(await fallback.locator('.setup-choices li:visible').count(), 9);
   assert.equal(await fallback.getByRole('link', { name: 'Agent Harness details' }).isVisible(), true);
   assert.equal(await fallback.getByRole('link', { name: 'Agent Skillstore details' }).isVisible(), true);
   assert.equal(await fallback.locator('#agent-setup-prompt').isVisible(), true);

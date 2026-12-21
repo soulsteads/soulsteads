@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const html = readFileSync(resolve(root, "docs/index.html"), "utf8");
 
 test("complete lineup has truthful public availability", () => {
-  assert.equal((html.match(/data-status="available"/g) || []).length, 8);
+  assert.equal((html.match(/data-status="available"/g) || []).length, 9);
   assert.equal((html.match(/data-status="preview"/g) || []).length, 0);
   assert.doesNotMatch(html, /data-(?:status|filter)="planned"|id="agent-voice"|no public implementation to install/);
   for (const name of [
@@ -15,6 +15,7 @@ test("complete lineup has truthful public availability", () => {
     "agent-messaging",
     "agent-manager",
     "agent-forge",
+    "agent-gateway",
     "model-router",
     "agent-workboard",
     "agent-skillstore",
@@ -28,11 +29,12 @@ test("complete lineup has truthful public availability", () => {
   assert.doesNotMatch(html, /Forge is an early preview/);
 });
 
-test("the tool chooser links to Gateway's separate setup without changing the release filters", () => {
-  const chooser = html.match(/id="products"[\s\S]*?<!-- product-filters -->/)?.[0];
-  assert.ok(chooser, "tool chooser before the release filters");
-  assert.match(chooser, /href="https:\/\/github\.com\/soulsteads\/soulsteads-agent-gateway#try-it">Agent Gateway setup<\/a>/);
-  assert.match(chooser, /separate from the release catalog/);
+test("Gateway appears with current release and setup links", () => {
+  const card = html.match(/<article\b[^>]*id="agent-gateway"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card);
+  assert.match(card, /data-status="available"/);
+  assert.match(card, /soulsteads-agent-gateway\/releases\/tag\/v0\.2\.0/);
+  assert.match(card, /soulsteads-agent-gateway\/blob\/[a-f0-9]{40}\/docs\/native-releases\.md/);
 });
 
 test("Harness has released native installs and a matching product card", () => {
@@ -52,7 +54,7 @@ test("Skillstore is released with a setup guide and no model requirement", () =>
   assert.ok(card, "Skillstore has a product card");
   assert.match(card, /data-status="available"/);
   assert.match(card, /Python wheel/);
-  assert.match(card, /soulsteads-agent-skillstore\/blob\/main\/README\.md#install-from-source/);
+  assert.match(card, /soulsteads-agent-skillstore\/blob\/[a-f0-9]{40}\/docs\/quickstart\.md#quickstart/);
   assert.match(card, /no harness or model account/i);
 });
 test("local resources and anchor targets exist", () => {

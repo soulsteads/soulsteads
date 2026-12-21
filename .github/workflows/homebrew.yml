@@ -87,11 +87,6 @@ jobs:
           brew tap soulsteads/tools "$SOULSTEADS_CANDIDATE_TAP"
           tap_dir=$(brew --repository soulsteads/tools)
           test "$(git -C "$tap_dir" rev-parse HEAD)" = "$(git rev-parse HEAD)"
-          if [[ "$PLATFORM" != linux-aarch64 ]]; then
-            brew install --formula soulsteads/tools/soulsteads-agent-messaging
-            brew test soulsteads/tools/soulsteads-agent-messaging
-            brew list --versions soulsteads-agent-messaging
-          fi
           brew install --formula soulsteads/tools/soulsteads-agent-home
           brew test soulsteads/tools/soulsteads-agent-home
           brew list --versions soulsteads-agent-home

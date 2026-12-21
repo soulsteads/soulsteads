@@ -1,6 +1,6 @@
 # Homebrew installation
 
-The first tap candidate intentionally defers Agent Skillstore: the tagged v0.2.0 project has unbounded `PyYAML>=6.0` and `hatchling>=1.27.0` requirements and no checked-in lockfile, so its dependency pins and offline formula build need a separate audit.
+Agent Skillstore publishes release-specific formulas in its own repository. They are not part of this shared tap; use the [Skillstore release-channel guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/release-channels.md) to choose stable Python or the separate Rust preview.
 
 ## Install
 
@@ -18,7 +18,7 @@ Install each product independently by running only its qualified `brew install -
 
 ## Supported platforms
 
-- **Agent Messaging 0.6.1:** macOS ARM64 and Intel; Linux x86_64 with glibc 2.39 or newer. Linux ARM is not supported by this formula. The formula preserves the release `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index under Homebrew's package share directory.
+- **Agent Messaging 0.7.0:** macOS Apple Silicon and Intel; Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula preserves the release `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index under Homebrew's package share directory.
 - **Agent Home 0.4.0:** Homebrew-supported macOS and Linux systems with Homebrew's `python@3.11`. The wheel is platform-independent and requires Python 3.11 or newer. The Homebrew formula installs the dependency-free base package only. Formula install/test CI runs natively on macOS Intel (`macos-15-intel`), macOS ARM (`macos-15`), and Ubuntu 24.04 on x86-64 and ARM64. The installed package retains its `LICENSE` and `NOTICE` under package share.
 
 - **Agent Gateway 0.2.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.38 or newer. The formula installs `soulsteads-agent-gateway` and retains the release notices.

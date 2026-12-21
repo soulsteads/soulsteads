@@ -1,18 +1,45 @@
 {
   "channels": {
-    "acp": {"repo": "soulsteads-acp"},
-    "computer": {"repo": "soulsteads-agent-computer"},
-    "forge": {"repo": "soulsteads-agent-forge"},
-    "gateway": {"repo": "soulsteads-agent-gateway"},
-    "harness": {"repo": "soulsteads-agent-harness"},
-    "home": {"repo": "soulsteads-agent-home"},
-    "manager": {"repo": "soulsteads-agent-manager"},
-    "messaging": {"repo": "soulsteads-agent-messaging"},
-    "router": {"repo": "soulsteads-model-router"},
-    "skillstore": {"repo": "soulsteads-agent-skillstore"},
-    "skillstore-rust": {"repo": "soulsteads-agent-skillstore", "preview": true},
-    "workboard": {"repo": "soulsteads-agent-workboard"},
-    "chat-connector": {"repo": "soulsteads-chat-connector"}
+    "acp": {
+      "repo": "soulsteads-acp"
+    },
+    "computer": {
+      "repo": "soulsteads-agent-computer"
+    },
+    "forge": {
+      "repo": "soulsteads-agent-forge"
+    },
+    "gateway": {
+      "repo": "soulsteads-agent-gateway"
+    },
+    "harness": {
+      "repo": "soulsteads-agent-harness"
+    },
+    "home": {
+      "repo": "soulsteads-agent-home"
+    },
+    "manager": {
+      "repo": "soulsteads-agent-manager"
+    },
+    "messaging": {
+      "repo": "soulsteads-agent-messaging"
+    },
+    "router": {
+      "repo": "soulsteads-model-router"
+    },
+    "skillstore": {
+      "repo": "soulsteads-agent-skillstore"
+    },
+    "skillstore-rust": {
+      "repo": "soulsteads-agent-skillstore",
+      "preview": true
+    },
+    "workboard": {
+      "repo": "soulsteads-agent-workboard"
+    },
+    "chat-connector": {
+      "repo": "soulsteads-chat-connector"
+    }
   },
   "releases": [
     {
@@ -191,6 +218,124 @@
           "file": "soulsteads-agent-gateway-macos-arm64.tar.gz",
           "digest": "94a0610cd7b2ff3cb9dffdbfba39a00627be19cdc2c7024f91e10bcbbe924059",
           "member": "soulsteads-agent-gateway-macos-arm64/soulsteads-agent-gateway"
+        }
+      ]
+    },
+    {
+      "selector": "messaging",
+      "aliases": [
+        "agent-messaging"
+      ],
+      "tag": "v0.7.0",
+      "commit": "0bc73955341f8702fa385a3b9320f077fe4d006a",
+      "guide": "docs/SETUP.md#before-you-start",
+      "command": "soulsteads-messaging",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz",
+          "digest": "700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275",
+          "member": "soulsteads-agent-messaging-linux-x86_64/soulsteads-messaging",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "linux-aarch64",
+          "file": "soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz",
+          "digest": "0165108b622331833ca8f58ad2670880b4e03433f4ca31fcf4dd3bef1e89816f",
+          "member": "soulsteads-agent-messaging-linux-aarch64/soulsteads-messaging",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "macos-arm64",
+          "file": "soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz",
+          "digest": "fd0f6ba3b84f0f63273bda1ed6455c7b4becad8218099c8140ca7558eefe6317",
+          "member": "soulsteads-agent-messaging-macos-arm64/soulsteads-messaging"
+        },
+        {
+          "platform": "macos-x86_64",
+          "file": "soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz",
+          "digest": "694ca39b668aed1d73420b4dc3dec76a4aeec54d3c512250f348a6149b2d57dc",
+          "member": "soulsteads-agent-messaging-macos-x86_64/soulsteads-messaging"
+        }
+      ],
+      "formula": "soulsteads-agent-messaging",
+      "noticeFiles": [
+        "LICENSE",
+        "NOTICE",
+        "MPL-SOURCE.md",
+        "dependency-notices"
+      ]
+    },
+    {
+      "selector": "forge",
+      "aliases": [
+        "agent-forge"
+      ],
+      "tag": "v0.4.0",
+      "commit": "c11f3904dbe931bc77c5bb3ee0289dfb503ad27b",
+      "guide": "README.md#release-packages",
+      "command": "soulsteads-forge",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "soulsteads-agent-forge-linux-x86_64.tar.gz",
+          "digest": "9100dfbe1f1452fe43e4f156d0d1dc4954677692df93dd9eb91b008a48003e4c",
+          "member": "soulsteads-agent-forge-linux-x86_64/soulsteads-forge",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "linux-aarch64",
+          "file": "soulsteads-agent-forge-linux-aarch64.tar.gz",
+          "digest": "3d32aae534e6abc7557885da057e48ec5f651bbd0ffa0ddc4d7fbc28fbd1a5d4",
+          "member": "soulsteads-agent-forge-linux-aarch64/soulsteads-forge",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "macos-arm64",
+          "file": "soulsteads-agent-forge-macos-arm64.tar.gz",
+          "digest": "5fb79350fa8fd61444116bd10c01205e81cbe45f723603d304f6443bea74bd3b",
+          "member": "soulsteads-agent-forge-macos-arm64/soulsteads-forge"
+        },
+        {
+          "platform": "macos-x86_64",
+          "file": "soulsteads-agent-forge-macos-x86_64.tar.gz",
+          "digest": "26fbfb26d6711c551453335484f66f1f63a9cf43b0cae222b20a506a5a6a7073",
+          "member": "soulsteads-agent-forge-macos-x86_64/soulsteads-forge"
+        }
+      ]
+    },
+    {
+      "selector": "skillstore-rust",
+      "tag": "rust-v0.2.0-beta.1",
+      "commit": "76e5f0c764350fbe12910488490e79de1abababf",
+      "guide": "docs/release-channels.md",
+      "command": "soulsteads-skillstore-rust",
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-amd64.tar.gz",
+          "digest": "8be568e612720aa87f6e452a789c43a173db659e1bbbf3143fb178156758b9a2",
+          "member": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-amd64/bin/soulsteads-skillstore-rust",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "linux-aarch64",
+          "file": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-arm64.tar.gz",
+          "digest": "1d3f67018c1a7f2d5608105cf91b42591bd0f19618487283a4e16530d359e28c",
+          "member": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-arm64/bin/soulsteads-skillstore-rust",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "macos-arm64",
+          "file": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-arm64.tar.gz",
+          "digest": "b4a5e3f134a7c1260472890d9934e9289f25aa9f8fa8bb93dbf500d0c4eaa424",
+          "member": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-arm64/bin/soulsteads-skillstore-rust"
+        },
+        {
+          "platform": "macos-x86_64",
+          "file": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-x86_64.tar.gz",
+          "digest": "5fb765ab91c2b0aca8fe8a07b3af4016cb162b2833619a9481d845e9aff8841d",
+          "member": "soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-x86_64/bin/soulsteads-skillstore-rust"
         }
       ]
     }

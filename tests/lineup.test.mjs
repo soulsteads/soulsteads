@@ -75,7 +75,7 @@ test("regeneration updates counts and FAQ without publishing the catalog review 
   changed.faq[0]={q:"Updated fixture question?",a:"Updated fixture answer."};
   const rendered=renderLineup(changed,html);
   assert.ok(!rendered.includes(changed.factsCheckedOn), 'review date must not appear on the website');
-  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>07<\/span>/);
+  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>08<\/span>/);
   assert.match(rendered,/data-filter="preview"[^>]*>[^<]*<span>01<\/span>/);
   assert.ok(rendered.includes("Updated fixture answer."));
   assert.equal(renderLineup(changed,rendered),rendered);
@@ -173,7 +173,8 @@ test('Messaging connector, card and quickstart guides follow the Bash release co
     assert.ok(!part.includes(`/${messaging.published.repo}/blob/${old}/`));
     assert.ok(!part.includes(`/${messaging.published.repo}/blob/main/docs/SETUP.md`));
   }
-  assert.ok(!rendered.includes('v9.8.7'), 'the website still links by commit rather than advertising a version');
+  assert.ok(card.includes('/releases/tag/v9.8.7'), 'the release badge follows the generated version');
+  assert.ok(!card.includes(`/blob/v9.8.7/`), 'setup guides remain pinned to the resolved commit');
 });
 test("Agent Manager's portal links the shared installer and shows both CLI checks", () => {
   const card = html.match(/<article\b[^>]*id="agent-manager"[\s\S]*?<\/article>/)?.[0];

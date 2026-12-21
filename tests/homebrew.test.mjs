@@ -9,8 +9,10 @@ test('Homebrew tap keeps the established Messaging formula and pins the same Age
   const messaging = read('Formula/soulsteads-agent-messaging.rb');
   const home = read('Formula/soulsteads-agent-home.rb');
   assert.match(messaging, /class SoulsteadsAgentMessaging < Formula/);
-  assert.match(messaging, /v0\.6\.1/);
+  assert.match(messaging, /v0\.7\.0/);
   assert.match(messaging, /soulsteads-messaging/);
+  assert.ok(messaging.includes('license "Apache-2.0"'));
+  assert.ok(messaging.includes('assert_path_exists pkgshare/"dependency-notices/INDEX.tsv"'));
   assert.match(home, /class SoulsteadsAgentHome < Formula/);
   const {published} = JSON.parse(read('data/products.json')).products.find(product => product.slug === 'agent-home');
   const {repo, releaseTag: tag, installer: {asset, sha256}} = published;
@@ -30,9 +32,8 @@ test('Homebrew CI tests the exact candidate tap on native platform runners', () 
   assert.match(workflow, /macos-15/);
   assert.match(workflow, /ubuntu-24\.04/);
   assert.match(workflow, /brew tap soulsteads\/tools/);
-  assert.match(workflow, /brew install --formula soulsteads\/tools\/soulsteads-agent-messaging/);
   assert.match(workflow, /brew install --formula soulsteads\/tools\/soulsteads-agent-home/);
-  assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-messaging/);
+  assert.match(workflow, /node scripts\/smoke-shared-installers\.mjs brew-additional "\$PLATFORM"/);
   assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-home/);
   assert.match(workflow, /brew --prefix soulsteads\/tools\/soulsteads-agent-home/);
   assert.match(workflow, /"\$cli" --agents-dir "\$homes" create brew-smoke --runtime opencode/);
