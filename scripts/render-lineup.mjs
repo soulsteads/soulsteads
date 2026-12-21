@@ -182,9 +182,9 @@ export function renderReleases(data, markdown) {
     const tag = p.published.releaseTag;
     const { requirements, guide } = p.taggedSetup;
     const platforms = [
-      ['linux-x86_64', 'Linux x86-64'], ['linux-aarch64', 'Linux ARM64'],
-      ['macos-arm64', 'macOS Apple Silicon'], ['macos-x86_64', 'macOS Intel'],
-    ].filter(([suffix]) => p.published.assets.some(name => name.endsWith(`-${suffix}.tar.gz`)));
+      [['linux-x86_64', 'linux-amd64'], 'Linux x86-64'], [['linux-aarch64', 'linux-arm64'], 'Linux ARM64'],
+      [['macos-arm64'], 'macOS Apple Silicon'], [['macos-x86_64'], 'macOS Intel'],
+    ].filter(([suffixes]) => p.published.assets.some(name => suffixes.some(suffix => name.endsWith(`-${suffix}.tar.gz`))));
     const format = p.published.assets.some(name => name.endsWith('.whl')) ? 'Python packages'
       : platforms.length ? `${platforms.map(([, label]) => label).join(', ')} ${platforms.length === 1 ? 'archive' : 'archives'}`
         : p.published.assets.length ? 'Release downloads' : 'Source only';

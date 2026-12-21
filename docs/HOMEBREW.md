@@ -9,6 +9,9 @@ brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
 brew install --formula soulsteads/tools/soulsteads-agent-messaging
 brew install --formula soulsteads/tools/soulsteads-agent-home
 brew install --formula soulsteads/tools/soulsteads-agent-manager
+brew install --formula soulsteads/tools/soulsteads-model-router
+brew install --formula soulsteads/tools/soulsteads-agent-harness
+brew install --formula soulsteads/tools/soulsteads-agent-gateway
 ```
 
 Install each product independently by running only its qualified `brew install --formula` command after tapping. Qualified names avoid ambiguity and preserve the installed formula names used by existing Messaging users.
@@ -16,8 +19,11 @@ Install each product independently by running only its qualified `brew install -
 ## Supported platforms
 
 - **Agent Messaging 0.6.1:** macOS ARM64 and Intel; Linux x86_64 with glibc 2.39 or newer. Linux ARM is not supported by this formula. The formula preserves the release `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index under Homebrew's package share directory.
-- **Agent Home 0.3.0:** Homebrew-supported macOS and Linux systems with Homebrew's `python@3.11`. The wheel is platform-independent and requires Python 3.11 or newer. The Homebrew formula installs the dependency-free base package only. Formula install/test CI runs natively on macOS Intel (`macos-15-intel`), macOS ARM (`macos-15`), and Ubuntu 24.04 x86_64; this CI inventory is not a qualification of every Homebrew platform or Python configuration. The installed package retains its `LICENSE` and `NOTICE` under package share.
+- **Agent Home 0.4.0:** Homebrew-supported macOS and Linux systems with Homebrew's `python@3.11`. The wheel is platform-independent and requires Python 3.11 or newer. The Homebrew formula installs the dependency-free base package only. Formula install/test CI runs natively on macOS Intel (`macos-15-intel`), macOS ARM (`macos-15`), and Ubuntu 24.04 on x86-64 and ARM64. The installed package retains its `LICENSE` and `NOTICE` under package share.
 
+- **Agent Gateway 0.2.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.38 or newer. The formula installs `soulsteads-agent-gateway` and retains the release notices.
+- **Agent Harness 0.2.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula installs `soulsteads-harness` and retains the release notices.
+- **Model Router 0.4.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.34 or newer. Package share retains the project license, notice, LiteLLM license and dependency notices.
 - **Agent Manager 0.2.0:** macOS Intel and Apple Silicon, and Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula installs the CLI and keeps its license, notice and dependency notices under package share. Use the tagged Manager guide to set up a service or enroll machines.
 
 On Intel macOS with existing Python.org or older OpenSSL command links,
@@ -46,7 +52,7 @@ Use Homebrew's normal `brew uninstall` command to remove a formula. Removing Hom
 
 ## Agent Home optional extras
 
-The formula installs the tagged v0.3.0 wheel without optional extras. Ordinary Home commands do not need a Python runtime dependency beyond Python itself. Extras are opt-in and should be installed in a separate Python environment from the v0.3.0 source distribution, not injected into Homebrew's managed virtual environment:
+The formula installs the tagged v0.4.0 wheel without optional extras. Ordinary Home commands do not need a Python runtime dependency beyond Python itself. Extras are opt-in and should be installed in a separate Python environment from the v0.4.0 source distribution, not injected into Homebrew's managed virtual environment:
 
 - `hermes`: `PyYAML>=6.0.2,<7` for Hermes profile imports.
 - `settings`: `tomlkit>=0.12,<1` for format-preserving TOML editing.
@@ -55,11 +61,11 @@ The formula installs the tagged v0.3.0 wheel without optional extras. Ordinary H
 For example, download and extract the tagged source archive, then install only the extras you need in your own virtual environment:
 
 ```sh
-curl -fsSLO https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.3.0/soulsteads-0.3.0.tar.gz
-tar -xzf soulsteads-0.3.0.tar.gz
+curl -fsSLO https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.0/soulsteads-0.4.0.tar.gz
+tar -xzf soulsteads-0.4.0.tar.gz
 python3 -m venv .venv
 . .venv/bin/activate
-cd soulsteads-0.3.0
+cd soulsteads-0.4.0
 python -m pip install '.[hermes,settings]'
 ```
 
@@ -67,6 +73,6 @@ Add `vault` only on Linux if that feature is needed. The release's `SHA256SUMS` 
 
 ## Safe first use
 
-`brew test soulsteads/tools/soulsteads-agent-home` creates a disposable Home in Homebrew's test directory and runs its offline structural verifier. It does not launch a harness, start a service, or contact an external system. Agent Messaging's formula test runs the binary's help command and checks the installed license/notice files; it does not configure credentials or run a bot.
+`brew test soulsteads/tools/soulsteads-agent-home` checks the installed help and notice files. Homebrew qualification separately creates a disposable Home and runs its offline structural verifier. Agent Messaging's formula test runs the binary's help command and checks the installed license/notice files; it does not configure credentials or run a bot.
 
 For a personal Agent Home, choose an explicit path after installation and review the created files before connecting a runtime. Creating an Agent Home writes a local directory and initial Git commit; it does not install or launch the runtime.

@@ -32,7 +32,7 @@ bash soulsteads-install.sh --dry-run workboard
 
 The installer lists short names such as `home` and `workboard`. Older names such as `agent-home` and `agent-workboard` still work.
 
-- **Requirements:** Bash, `curl`, `stat`, and `sha256sum` or `shasum`. Native packages need `tar`. Messaging has Linux x86-64, Apple Silicon, and Intel Mac archives. Forge has Linux x86-64 and ARM64 archives. Workboard and Model Router have Linux x86-64 archives. `--list` shows the available packages and minimum Linux glibc versions; `--dry-run PRODUCT` shows the archive selected for your machine. On other platforms or older systems, check the tagged guide for supported source builds. Home and Skillstore use release wheels and need `uv` and an installed Python 3.11 or newer; `uv` may fetch wheel dependencies. Skillstore is tested on Linux.
+- **Requirements:** Bash, `curl`, `stat`, and `sha256sum` or `shasum`. Native packages need `tar`. Messaging has Linux x86-64, Apple Silicon, and Intel Mac archives. Forge has Linux x86-64 and ARM64 archives. Workboard has a Linux x86-64 archive. Model Router supports Linux x86-64 and ARM64 with glibc 2.34 or newer, and macOS Intel and Apple Silicon. `--list` shows the available packages and minimum Linux glibc versions; `--dry-run PRODUCT` shows the archive selected for your machine. On other platforms or older systems, check the tagged guide for supported source builds. Home and Skillstore use release wheels and need `uv` and an installed Python 3.11 or newer; `uv` may fetch wheel dependencies. Skillstore is tested on Linux.
 - **Install location:** Commands go in `~/.local/bin` by default. Set `SOULSTEADS_BIN_DIR` to another absolute directory you own if needed. Install paths (including the wheel and `uv` tool directories) must not pass through symlinks or group/world-writable directories. Add the bin directory to `PATH` yourself if it isn't already there. The installer verifies the release asset against the SHA-256 pinned in the catalog. It doesn't invoke `sudo`, edit your shell startup files, provision databases or credentials, or start services.
 - **Native updates:** Download a fresh copy of the installer and preview the new pin with `bash soulsteads-install.sh --dry-run PRODUCT`. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Before resuming the service, confirm the installer reports the expected version and bin directory. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
 - **Removal:** For native tools, remove the corresponding executable from the printed bin directory. For Python tools, use `uv tool uninstall soulsteads` or `uv tool uninstall soulsteads-agent-skillstore`. Keep the verified wheel in `${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels` while its tool is installed; `uv` records that path. Neither step removes product data or configuration.
@@ -44,7 +44,7 @@ Once installed, follow the matching guide below for any configuration, dependenc
 
 Keep your agent’s identity, instructions, skills, and configuration in files you control, with local Git history.
 
-[Agent Home setup](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/README.md#get-started) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.3.0) · Python packages
+[Agent Home setup](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/README.md#get-started) · [Release v0.4.0](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.0) · Python packages
 
 **Before you start:** Python 3.11+, Git, and a supported agent runtime to launch it.
 
@@ -68,7 +68,7 @@ Give agents a shared issue board with dependencies, one active claim per issue, 
 
 Route compatible requests to existing model servers through stable aliases, per-client access rules, and shared capacity limits.
 
-[Model Router setup](https://github.com/soulsteads/soulsteads-model-router/blob/v0.3.0/docs/SETUP.md#prerequisites) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.3.0) · Linux x86-64 archive
+[Model Router setup](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/SETUP.md#prerequisites) · [Release v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives
 
 **Before you start:** An inference server and either Tailnet IPv4 or explicit loopback mode. A source build needs Rust/Cargo and a C toolchain.
 
@@ -100,7 +100,7 @@ Manage enrolled Hermes, OpenClaw, and Soulsteads agents across machines through 
 
 Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.
 
-[Agent Harness setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.1.0/README.md#install-from-source) · [Release v0.1.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.1.0) · Source only
+[Agent Harness setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.2.0/docs/native-releases.md) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.2.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives
 
-**Before you start:** Linux x86-64, stable Rust/Cargo, a C compiler and linker, and a model endpoint for the first task.
+**Before you start:** macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer. A model endpoint is needed for the first task.
 <!-- end-release-catalog -->

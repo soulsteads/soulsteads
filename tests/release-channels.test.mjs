@@ -25,7 +25,8 @@ const artificial = {
     return {
       selector, command, tag, formula, aliases, commit: 'b'.repeat(40), guide: 'docs/install.md',
       assets: supported.map(platform => {
-        const root = `${formula}-${tag.replace(/^(?:rust-)?v/, '')}-${platform}`;
+        const packageName = selector === 'harness' ? command : formula;
+        const root = `${packageName}-${tag.replace(/^(?:rust-)?v/, '')}-${platform}`;
         return {platform, file: root + '.tar.gz', digest: hash, member: `${root}/bin/${command}`,
           ...(platform.startsWith('linux') ? {glibc: '2.39'} : {})};
       }),
@@ -37,13 +38,56 @@ test('all release channels have private four-host fixtures while public pins sta
   const entries = catalogEntries(artificial);
   assert.equal(entries.length, 13);
   assert.equal(new Set(entries.map(entry => entry.repo)).size, 12);
-  assert.deepEqual(pending.releases.map(entry => entry.selector), ['manager']);
+  assert.deepEqual(pending.releases.map(entry => entry.selector), ['manager', 'router', 'harness', 'gateway']);
   assert.equal(renderInstaller(products, installer, pending), installer);
   const fixture = renderInstaller(products, installer, artificial);
   for (const {selector, tag, assets} of entries) {
     for (const asset of assets) assert.match(fixture, new RegExp(`^${selector}\\|.*\\|${tag}\\|${asset.file}\\|`, 'm'));
   }
   assert.doesNotMatch(installer, /7\.1\.2|^skillstore-rust\|/m);
+});
+
+test('Router uses the published release on all four native installer paths', () => {
+  const {published} = products.products.find(product => product.slug === 'model-router');
+  const router = catalogEntries(pending).find(entry => entry.selector === 'router');
+  assert.equal(router.tag, published.releaseTag);
+  assert.equal(router.commit, published.commit);
+  assert.deepEqual(router.installedCommands, published.installer.commands);
+  assert.deepEqual(new Set(router.assets.map(asset => asset.platform)), new Set(supported));
+  const formula = load('../Formula/soulsteads-model-router.rb');
+  assert.equal(formula, formatFormula(router));
+  for (const asset of router.assets) {
+    assert.ok(published.assets.includes(asset.file));
+    assert.ok(installer.includes(`|${asset.file}|${asset.digest}|`));
+  }
+});
+
+test('Harness and Gateway share each exact archive pin with their generated formula', () => {
+  const entries = catalogEntries(pending);
+  for (const selector of ['harness', 'gateway']) {
+    const entry = entries.find(release => release.selector === selector);
+    assert.deepEqual(new Set(entry.assets.map(asset => asset.platform)), new Set(supported));
+    assert.equal(load(`../Formula/${entry.formula}.rb`), formatFormula(entry));
+    for (const asset of entry.assets) {
+      assert.ok(installer.includes(`|${asset.file}|${asset.digest}|`));
+      if (asset.platform.startsWith('linux-')) {
+        assert.equal(asset.glibc, selector === 'harness' ? '2.39' : '2.38');
+      }
+      assert.equal(asset.member, selector === 'harness'
+        ? entry.command : `${entry.repo}-${asset.platform}/${entry.command}`);
+    }
+  }
+});
+
+test('flat archive members are supported only for the published Harness command', () => {
+  const fixture = structuredClone(pending);
+  const gateway = fixture.releases.find(entry => entry.selector === 'gateway');
+  gateway.assets[0].member = gateway.command;
+  assert.throws(() => catalogEntries(fixture), /gateway archive pin and executable member/);
+  const harness = fixture.releases.find(entry => entry.selector === 'harness');
+  gateway.assets[0].member = pending.releases.find(entry => entry.selector === 'gateway').assets[0].member;
+  harness.assets[0].member = 'elsewhere';
+  assert.throws(() => catalogEntries(fixture), /harness archive pin and executable member/);
 });
 
 test('release metadata rejects synthetic or misleading selectors, paths, versions and command collisions', () => {
@@ -67,7 +111,8 @@ test('fixture native Homebrew formulas preserve the asset and notice contract', 
     const ruby = formatFormula({...entry, noticeFiles: ['LICENSE', 'NOTICE', 'dependency-notices']});
     for (const asset of entry.assets) assert.ok(ruby.includes(asset.file));
     assert.match(ruby, /pkgshare\.install "LICENSE", "NOTICE", "dependency-notices"/);
-    assert.ok(ruby.includes(`system bin/"${entry.command}", "--help"`));
+    const flag = entry.selector === 'gateway' ? '--version' : '--help';
+    assert.ok(ruby.includes(`system bin/"${entry.command}", "${flag}"`));
     const lint = spawnSync('ruby', ['-c'], {input: ruby, encoding: 'utf8'});
     if (lint.error?.code !== 'ENOENT') assert.equal(lint.status, 0, lint.stderr);
   }

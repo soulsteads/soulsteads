@@ -7,8 +7,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const html = readFileSync(resolve(root, "docs/index.html"), "utf8");
 
 test("complete lineup has truthful public availability", () => {
-  assert.equal((html.match(/data-status="available"/g) || []).length, 7);
-  assert.equal((html.match(/data-status="preview"/g) || []).length, 1);
+  assert.equal((html.match(/data-status="available"/g) || []).length, 8);
+  assert.equal((html.match(/data-status="preview"/g) || []).length, 0);
   assert.doesNotMatch(html, /data-(?:status|filter)="planned"|id="agent-voice"|no public implementation to install/);
   for (const name of [
     "agent-home",
@@ -35,20 +35,16 @@ test("the tool chooser links to Gateway's separate setup without changing the re
   assert.match(chooser, /separate from the release catalog/);
 });
 
-test("Harness is discoverable as a source preview, not a Bash installer target", () => {
+test("Harness has released native installs and a matching product card", () => {
   const card = html.match(/<article\b[^>]*id="agent-harness"[\s\S]*?<\/article>/)?.[0];
-  assert.ok(card, "Harness has a public product card");
-  assert.match(card, /data-status="preview"/);
-  assert.match(card, /SOURCE PREVIEW/);
-  assert.match(card, /No prebuilt packages/);
-  assert.match(card, /soulsteads-agent-harness\/blob\/[a-f0-9]{40}\/README\.md#install-from-source/);
-
-  const readme = readFileSync(resolve(root, "README.md"), "utf8");
+  assert.ok(card);
+  assert.match(card, /data-status="available"/);
+  assert.match(card, /native archives/);
+  assert.match(card, /soulsteads-agent-harness\/blob\/[a-f0-9]{40}\/docs\/native-releases\.md/);
   const releases = readFileSync(resolve(root, "RELEASES.md"), "utf8");
   const installer = readFileSync(resolve(root, "install.sh"), "utf8");
-  assert.match(readme, /\[Agent Harness\][^\n]*\(source preview\)/);
-  assert.match(releases, /## Agent Harness\n\n[^\n]+\n\n[^\n]+ · Source only/);
-  assert.doesNotMatch(installer, /^harness\|agent-harness\|/m);
+  assert.match(releases, /## Agent Harness\n\n[^\n]+\n\n[^\n]+v0\.2\.0[^\n]+Linux x86-64/);
+  assert.match(installer, /^harness\|agent-harness\|soulsteads-agent-harness\|v0\.2\.0\|/m);
 });
 
 test("Skillstore is released with a setup guide and no model requirement", () => {
@@ -114,8 +110,10 @@ test("Router is documented with setup links and release limitations", () => {
   assert.match(card, /EARLY RELEASE/);
   assert.match(card, /capacity/i);
   assert.doesNotMatch(card, /not yet published|ON THE HORIZON/);
+  const {published: {commit: routerRef}} = JSON.parse(readFileSync(new URL("../data/products.json", import.meta.url), "utf8"))
+    .products.find(product => product.slug === "model-router");
   for (const guide of ["SETUP", "COMPATIBILITY"]) {
-    assert.ok(html.includes(`soulsteads-model-router/blob/main/docs/${guide}.md`));
+    assert.ok(card.includes(`soulsteads-model-router/blob/${routerRef}/docs/${guide}.md`));
   }
   const copy = card.replace(/\s+/g, " ");
   for (const phrase of ["Tailnet IPv4", "explicit loopback", "HTTP", "4001", "does not host models"]) {

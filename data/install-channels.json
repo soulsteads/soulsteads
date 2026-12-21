@@ -58,6 +58,141 @@
           "member": "soulsteads-agent-manager-v0.2.0-macos-x86_64/bin/soulsteads-agent-manager"
         }
       ]
+    },
+    {
+      "selector": "router",
+      "aliases": [
+        "model-router"
+      ],
+      "tag": "v0.4.0",
+      "commit": "c4763cb5c7d020fcd781a54b7606cbc74414d723",
+      "guide": "docs/SETUP.md#prerequisites",
+      "command": "soulsteads-router",
+      "formula": "soulsteads-model-router",
+      "noticeFiles": [
+        "LICENSE",
+        "NOTICE",
+        "LiteLLM-LICENSE.txt",
+        "dependency-notices"
+      ],
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "soulsteads-model-router-linux-x86_64.tar.gz",
+          "digest": "4ae3759de6bf6fbe5d66047978ea5d9508adbf86e270042d8dc62b013d2aef4c",
+          "member": "soulsteads-model-router-linux-x86_64/soulsteads-router",
+          "glibc": "2.34"
+        },
+        {
+          "platform": "linux-aarch64",
+          "file": "soulsteads-model-router-linux-aarch64.tar.gz",
+          "digest": "129e8bc2813c964291686e69a2beb70d079284d90b8a148a7f6096b596545e07",
+          "member": "soulsteads-model-router-linux-aarch64/soulsteads-router",
+          "glibc": "2.34"
+        },
+        {
+          "platform": "macos-arm64",
+          "file": "soulsteads-model-router-v0.4.0-macos-arm64.tar.gz",
+          "digest": "9e9a6b4bb8ec0af9916a16dd50522efd1f71052d02aabd773bfd728431627cc0",
+          "member": "soulsteads-model-router-v0.4.0-macos-arm64/soulsteads-router"
+        },
+        {
+          "platform": "macos-x86_64",
+          "file": "soulsteads-model-router-v0.4.0-macos-x86_64.tar.gz",
+          "digest": "9d0f00b501187939585d8c5f8f18cce51ccb49548d87bb62404c174b849cb8c2",
+          "member": "soulsteads-model-router-v0.4.0-macos-x86_64/soulsteads-router"
+        }
+      ]
+    },
+    {
+      "selector": "harness",
+      "aliases": [
+        "agent-harness"
+      ],
+      "tag": "v0.2.0",
+      "commit": "726f4c2b5638e6c5c1953430af17d1c84e8aa1ca",
+      "guide": "docs/native-releases.md",
+      "command": "soulsteads-harness",
+      "formula": "soulsteads-agent-harness",
+      "noticeFiles": [
+        "LICENSE",
+        "NOTICE",
+        "THIRD-PARTY-NOTICES",
+        "THIRD-PARTY-NOTICES.sha256"
+      ],
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "soulsteads-harness-0.2.0-linux-amd64.tar.gz",
+          "digest": "7e5fc14a871b8119b8a6269049757813a1dd38e39c17e2439dea3700b6bb7e91",
+          "member": "soulsteads-harness",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "linux-aarch64",
+          "file": "soulsteads-harness-0.2.0-linux-arm64.tar.gz",
+          "digest": "ac4f7288a22f0f80e2e7c174249d0fc8f1c60d64c9afd223793825833cd96bc9",
+          "member": "soulsteads-harness",
+          "glibc": "2.39"
+        },
+        {
+          "platform": "macos-x86_64",
+          "file": "soulsteads-harness-0.2.0-macos-x86_64.tar.gz",
+          "digest": "ed513005423ec7e5148fb5a43bc9f3b8567dfded6f6233324c4caf0f6913bc3e",
+          "member": "soulsteads-harness"
+        },
+        {
+          "platform": "macos-arm64",
+          "file": "soulsteads-harness-0.2.0-macos-arm64.tar.gz",
+          "digest": "791676680ec776c64d68014ee8bde0e219a8cd26ea0ae7db2270fabbc59c77da",
+          "member": "soulsteads-harness"
+        }
+      ]
+    },
+    {
+      "selector": "gateway",
+      "aliases": [
+        "agent-gateway"
+      ],
+      "tag": "v0.2.0",
+      "commit": "40d2de1b687e02dfcfdade9d326dbd329b4b1ebb",
+      "guide": "README.md#try-it",
+      "command": "soulsteads-agent-gateway",
+      "formula": "soulsteads-agent-gateway",
+      "noticeFiles": [
+        "LICENSE",
+        "NOTICE",
+        "MPL-SOURCE.md",
+        "dependency-notices"
+      ],
+      "assets": [
+        {
+          "platform": "linux-x86_64",
+          "file": "soulsteads-agent-gateway-linux-x86_64.tar.gz",
+          "digest": "4dfe628f08166abbeeb8fb5f68215ff0eb6e481d32e3700d4f14a3013c59d4dd",
+          "member": "soulsteads-agent-gateway-linux-x86_64/soulsteads-agent-gateway",
+          "glibc": "2.38"
+        },
+        {
+          "platform": "linux-aarch64",
+          "file": "soulsteads-agent-gateway-linux-aarch64.tar.gz",
+          "digest": "32f12a6e0819f5f11a2a981655e8c5806429cbdff4efeb9a11946c9fcdcc5698",
+          "member": "soulsteads-agent-gateway-linux-aarch64/soulsteads-agent-gateway",
+          "glibc": "2.38"
+        },
+        {
+          "platform": "macos-x86_64",
+          "file": "soulsteads-agent-gateway-macos-x86_64.tar.gz",
+          "digest": "63284bac1ca7840071be7d3cb2bdbbd7d25486275f5be49ce5bf5715f09f932d",
+          "member": "soulsteads-agent-gateway-macos-x86_64/soulsteads-agent-gateway"
+        },
+        {
+          "platform": "macos-arm64",
+          "file": "soulsteads-agent-gateway-macos-arm64.tar.gz",
+          "digest": "94a0610cd7b2ff3cb9dffdbfba39a00627be19cdc2c7024f91e10bcbbe924059",
+          "member": "soulsteads-agent-gateway-macos-arm64/soulsteads-agent-gateway"
+        }
+      ]
     }
   ]
 }

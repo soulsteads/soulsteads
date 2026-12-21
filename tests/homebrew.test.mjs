@@ -5,16 +5,18 @@ import test from 'node:test';
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 
-test('Homebrew tap keeps the established Messaging formula and adds Agent Home', () => {
+test('Homebrew tap keeps the established Messaging formula and pins the same Agent Home wheel as Bash', () => {
   const messaging = read('Formula/soulsteads-agent-messaging.rb');
   const home = read('Formula/soulsteads-agent-home.rb');
   assert.match(messaging, /class SoulsteadsAgentMessaging < Formula/);
   assert.match(messaging, /v0\.6\.1/);
   assert.match(messaging, /soulsteads-messaging/);
   assert.match(home, /class SoulsteadsAgentHome < Formula/);
-  assert.match(home, /v0\.3\.0/);
-  assert.match(home, /soulsteads-0\.3\.0-py3-none-any\.whl/);
-  assert.match(home, /6561dcc75b637e4b995ccadd49d9e88997e8753c5ed66416e04f8d446f0c5546/);
+  const {published} = JSON.parse(read('data/products.json')).products.find(product => product.slug === 'agent-home');
+  const {repo, releaseTag: tag, installer: {asset, sha256}} = published;
+  assert.ok(home.includes(`url "https://github.com/soulsteads/${repo}/releases/download/${tag}/${asset}"`));
+  assert.ok(home.includes(`sha256 "${sha256}"`));
+  assert.ok(home.includes(`wheel = buildpath/"${asset}"`));
   assert.match(home, /LICENSE/);
   assert.match(home, /NOTICE/);
   assert.match(home, /system bin\/"soulsteads", "--help"/);
@@ -49,6 +51,7 @@ test('installation guide uses custom-tap and fully-qualified install commands', 
   assert.match(guide, /brew tap soulsteads\/tools https:\/\/github\.com\/soulsteads\/soulsteads\.git/);
   assert.match(guide, /brew install --formula soulsteads\/tools\/soulsteads-agent-messaging/);
   assert.match(guide, /brew install --formula soulsteads\/tools\/soulsteads-agent-home/);
+  assert.match(guide, /brew install --formula soulsteads\/tools\/soulsteads-model-router/);
   assert.match(guide, /2\.39/);
   assert.match(guide, /hermes.*settings.*vault/s);
 });

@@ -77,27 +77,36 @@
       "tagline": "Keep the agent yours.",
       "need": "Keep my agent\u2019s identity and instructions portable",
       "maturity": "early",
-      "maturityDetail": "Python wheel and source distribution are available.",
+      "maturityDetail": "Python wheel, source distribution, platform archives and Debian package are available.",
       "published": {
         "repo": "soulsteads-agent-home",
         "repoExists": true,
         "implementation": true,
-        "ref": "2873e7d7b5d863a3463c452d8103331d3d1dedd7",
-        "commit": "2873e7d7b5d863a3463c452d8103331d3d1dedd7",
-        "version": "0.3.0",
+        "ref": "36ad45449c0ef096eb62c15c255a26975dadd146",
+        "commit": "36ad45449c0ef096eb62c15c255a26975dadd146",
+        "version": "0.4.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.3.0",
-        "assets": ["SHA256SUMS", "soulsteads-0.3.0-py3-none-any.whl", "soulsteads-0.3.0.tar.gz"],
+        "releaseTag": "v0.4.0",
+        "assets": [
+          "SHA256SUMS",
+          "soulsteads-0.4.0-py3-none-any.whl",
+          "soulsteads-0.4.0.tar.gz",
+          "soulsteads-agent-home-0.4.0-linux-aarch64.tar.gz",
+          "soulsteads-agent-home-0.4.0-linux-x86_64.tar.gz",
+          "soulsteads-agent-home-0.4.0-macos-arm64.tar.gz",
+          "soulsteads-agent-home-0.4.0-macos-x86_64.tar.gz",
+          "soulsteads-agent-home_0.4.0_all.deb"
+        ],
         "installer": {
-          "asset": "soulsteads-0.3.0-py3-none-any.whl",
-          "sha256": "6561dcc75b637e4b995ccadd49d9e88997e8753c5ed66416e04f8d446f0c5546",
+          "asset": "soulsteads-0.4.0-py3-none-any.whl",
+          "sha256": "6074b83e402ce5f70984a3ecde6ce27cec0a7898c8a47e9dc719b6e457efb27e",
           "commands": ["soulsteads"]
         }
       },
       "purpose": "Keep your agent\u2019s identity, instructions, skills, and configuration in files you control, with local Git history.",
       "taggedSetup": {
-        "summary": "Keep your agent’s instructions, skills, and settings in files you control.",
+        "summary": "Keep your agent\u2019s instructions, skills, and settings in files you control.",
         "requirements": "Python 3.11+, Git, and a supported agent runtime to launch it.",
         "guide": "README.md#get-started"
       },
@@ -119,7 +128,7 @@
       ],
       "prerequisites": [
         "Python 3.11 or newer, and Git",
-        "`uv` for the source install shown below",
+        "`uv` for the Bash installer shown below",
         "One supported harness (OpenCode, pi, Claude Code, or Codex), installed and authenticated separately"
       ],
       "limits": [
@@ -135,7 +144,7 @@
             "kind": "commands",
             "lang": "sh",
             "note": null,
-            "code": "uv tool install git+https://github.com/soulsteads/soulsteads-agent-home.git@2873e7d7b5d863a3463c452d8103331d3d1dedd7\nsoulsteads create helper --runtime opencode --path \"$HOME/agent-home-example\"\nsoulsteads verify \"$HOME/agent-home-example\"\nsoulsteads run \"$HOME/agent-home-example\" --dry-run",
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh home\nsoulsteads create helper --runtime opencode --path \"$HOME/agent-home-example\"\nsoulsteads verify \"$HOME/agent-home-example\"\nsoulsteads run \"$HOME/agent-home-example\" --dry-run",
             "source": {
               "path": "README.md"
             }
@@ -145,11 +154,11 @@
         "guides": [
           {
             "label": "Create and verify a home",
-            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/README.md#get-started"
+            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/README.md#get-started"
           },
           {
             "label": "Harness adapters and limits",
-            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/runtimes.md"
+            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/docs/runtimes.md"
           }
         ]
       },
@@ -445,21 +454,29 @@
       "tagline": "Predictable access to suitable models.",
       "need": "Give compatible clients one endpoint for existing models",
       "maturity": "early",
-      "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
+      "maturityDetail": "Linux and macOS archives for x86-64 and ARM64, plus Debian packages.",
       "published": {
         "repo": "soulsteads-model-router",
         "repoExists": true,
         "implementation": true,
-        "ref": "main",
-        "commit": "2fe51ad7bbb8be4e01e7db072896dead812366cb",
-        "version": "0.3.0",
+        "ref": "c4763cb5c7d020fcd781a54b7606cbc74414d723",
+        "commit": "c4763cb5c7d020fcd781a54b7606cbc74414d723",
+        "version": "0.4.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.3.0",
-        "assets": ["SHA256SUMS", "soulsteads-model-router-linux-x86_64.tar.gz"],
+        "releaseTag": "v0.4.0",
+        "assets": [
+          "SHA256SUMS",
+          "soulsteads-model-router-linux-aarch64.tar.gz",
+          "soulsteads-model-router-linux-x86_64.tar.gz",
+          "soulsteads-model-router-v0.4.0-macos-arm64.tar.gz",
+          "soulsteads-model-router-v0.4.0-macos-x86_64.tar.gz",
+          "soulsteads-model-router_0.4.0-1_amd64.deb",
+          "soulsteads-model-router_0.4.0-1_arm64.deb"
+        ],
         "installer": {
           "asset": "soulsteads-model-router-linux-x86_64.tar.gz",
-          "sha256": "0c37339d2f4cb595f04bce535100bb7ec5e1c8a43395eb4e141996d8a6e30a38",
+          "sha256": "4ae3759de6bf6fbe5d66047978ea5d9508adbf86e270042d8dc62b013d2aef4c",
           "commands": ["soulsteads-router"],
           "glibc": "2.34"
         }
@@ -487,7 +504,7 @@
         "Provider subscriptions or cloud accounts"
       ],
       "prerequisites": [
-        "A Linux/Unix host with Rust/Cargo and a C toolchain",
+        "macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.34 or newer. Source builds need Rust/Cargo and a C toolchain.",
         "A running local OpenAI-compatible inference server whose exact model ID and tested limits you know",
         "An assigned Tailnet IPv4 address in default mode, or explicit loopback mode for same-host clients. LAN and wildcard binds are rejected; port `4001` is reserved.",
         "Python 3 for the setup guide's configuration and request examples"
@@ -500,16 +517,27 @@
       ],
       "journey": {
         "title": "Configure one model route",
-        "steps": [],
+        "steps": [
+          {
+            "title": "Install and check the CLI",
+            "kind": "commands",
+            "lang": "sh",
+            "note": null,
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh router\n\"$HOME/.local/bin/soulsteads-router\" --version",
+            "source": {
+              "path": "docs/SETUP.md"
+            }
+          }
+        ],
         "after": "Use an existing inference server with an exact model ID and verified limits. Validate the policy with `soulsteads-router --check-config` before starting. Configuration validation does not prove inference.",
         "guides": [
           {
             "label": "Router setup guide",
-            "href": "https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/SETUP.md"
+            "href": "https://github.com/soulsteads/soulsteads-model-router/blob/c4763cb5c7d020fcd781a54b7606cbc74414d723/docs/SETUP.md"
           },
           {
             "label": "Compatibility and limits",
-            "href": "https://github.com/soulsteads/soulsteads-model-router/blob/main/docs/COMPATIBILITY.md"
+            "href": "https://github.com/soulsteads/soulsteads-model-router/blob/c4763cb5c7d020fcd781a54b7606cbc74414d723/docs/COMPATIBILITY.md"
           }
         ]
       },
@@ -779,43 +807,80 @@
       "name": "Agent Harness",
       "icon": "⌘",
       "need": "Run a local agent session with your own model endpoint",
-      "maturity": "preview",
-      "maturityDetail": "Source-only prerelease for Linux x86-64. No prebuilt packages.",
+      "maturity": "early",
+      "maturityDetail": "Linux and macOS native archives for x86-64 and ARM64, plus Debian packages.",
       "published": {
         "repo": "soulsteads-agent-harness",
         "implementation": true,
-        "ref": "85905b2d9c934559db624a6d250f1ad32cb35da6",
-        "commit": "85905b2d9c934559db624a6d250f1ad32cb35da6",
-        "version": "0.1.0",
-        "releaseTag": "v0.1.0",
-        "assets": []
+        "ref": "726f4c2b5638e6c5c1953430af17d1c84e8aa1ca",
+        "commit": "726f4c2b5638e6c5c1953430af17d1c84e8aa1ca",
+        "version": "0.2.0",
+        "releaseTag": "v0.2.0",
+        "assets": [
+          "GLIBC-MINIMUM",
+          "SHA256SUMS",
+          "soulsteads-harness-0.2.0-linux-amd64.tar.gz",
+          "soulsteads-harness-0.2.0-linux-arm64.tar.gz",
+          "soulsteads-harness-0.2.0-macos-arm64.tar.gz",
+          "soulsteads-harness-0.2.0-macos-x86_64.tar.gz",
+          "soulsteads-harness_0.2.0_amd64.deb",
+          "soulsteads-harness_0.2.0_arm64.deb"
+        ],
+        "installer": {
+          "asset": "soulsteads-harness-0.2.0-linux-amd64.tar.gz",
+          "sha256": "7e5fc14a871b8119b8a6269049757813a1dd38e39c17e2439dea3700b6bb7e91",
+          "commands": [
+            "soulsteads-harness"
+          ],
+          "glibc": "2.39"
+        }
       },
       "purpose": "Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.",
       "taggedSetup": {
         "summary": "Connect a model, choose its tools, and resume sessions from a local log.",
-        "requirements": "Linux x86-64, stable Rust/Cargo, a C compiler and linker, and a model endpoint for the first task.",
-        "guide": "README.md#install-from-source"
+        "requirements": "macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer. A model endpoint is needed for the first task.",
+        "guide": "docs/native-releases.md"
       },
       "does": [
         "Runs local CLI tasks with explicitly granted tools and approval rules.",
         "Records the session in a local journal for inspection and recovery."
       ],
-      "owns": ["The agent turn loop and its local session journal"],
-      "doesNotOwn": ["The model endpoint or the other Soulsteads products"],
-      "prerequisites": ["Linux x86-64, stable Rust/Cargo, a C compiler and linker", "An operator-configured model endpoint"],
-      "limits": ["Optional protocols and integrations have separate setup and qualification limits."],
+      "owns": [
+        "The agent turn loop and its local session journal"
+      ],
+      "doesNotOwn": [
+        "The model endpoint or the other Soulsteads products"
+      ],
+      "prerequisites": [
+        "macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer.",
+        "An operator-configured model endpoint for the first task"
+      ],
+      "limits": [
+        "Optional protocols and integrations have separate setup and qualification limits."
+      ],
       "journey": {
-        "title": "Build and try the preview",
-        "steps": [],
-        "after": "Build from the reviewed source, then run a read-only task in a disposable workspace.",
+        "title": "Install and try Agent Harness",
+        "steps": [
+          {
+            "title": "Install and check the CLI",
+            "kind": "commands",
+            "lang": "sh",
+            "note": null,
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh harness\n\"$HOME/.local/bin/soulsteads-harness\" --version",
+            "source": {
+              "path": "docs/native-releases.md"
+            }
+          }
+        ],
+        "after": "Configure your model endpoint, then run a read-only task in a disposable workspace.",
         "guides": [
           {
-            "label": "Build Agent Harness from source",
-            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#install-from-source"
+            "label": "Install a native release",
+            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/docs/native-releases.md"
           },
           {
             "label": "Run a read-only task",
-            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/85905b2d9c934559db624a6d250f1ad32cb35da6/README.md#run-a-read-only-task"
+            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/README.md#run-a-read-only-task"
           }
         ]
       },
@@ -892,7 +957,7 @@
       "links": [
         {
           "label": "Read the import guide",
-          "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/2873e7d7b5d863a3463c452d8103331d3d1dedd7/docs/hermes-import.md"
+          "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/docs/hermes-import.md"
         }
       ]
     },

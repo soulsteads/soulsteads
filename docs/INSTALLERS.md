@@ -33,6 +33,57 @@ Use [the Homebrew guide](HOMEBREW.md) to select a published formula. Available
 platforms depend on that release's exact assets. The shared installer catalog
 tracks native Linux x86-64 and ARM64 and macOS Intel and Apple Silicon.
 
+## Agent Home and Model Router 0.4.0
+
+Use either selector with the downloaded Bash installer:
+
+```sh
+bash soulsteads-install.sh home
+"$HOME/.local/bin/soulsteads" --version
+bash soulsteads-install.sh router
+"$HOME/.local/bin/soulsteads-router" --version
+```
+
+After tapping, the matching formulas are `soulsteads/tools/soulsteads-agent-home`
+and `soulsteads/tools/soulsteads-model-router`. Agent Home uses
+the verified Python wheel and requires Python 3.11 or newer. Model Router
+supports Linux x86-64 and ARM64 with glibc 2.34 or newer and macOS Intel and
+Apple Silicon. The Router release also has
+[amd64](https://github.com/soulsteads/soulsteads-model-router/releases/download/v0.4.0/soulsteads-model-router_0.4.0-1_amd64.deb)
+and [arm64](https://github.com/soulsteads/soulsteads-model-router/releases/download/v0.4.0/soulsteads-model-router_0.4.0-1_arm64.deb)
+Debian packages. Agent Home's
+[Debian package](https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.0/soulsteads-agent-home_0.4.0_all.deb)
+supports either architecture. Check each download against its release's
+`SHA256SUMS` before installation.
+
+## Agent Harness 0.2.0
+
+```sh
+bash soulsteads-install.sh harness
+"$HOME/.local/bin/soulsteads-harness" --version
+```
+
+The matching formula is `soulsteads/tools/soulsteads-agent-harness`. The
+native archive supports macOS Intel and Apple Silicon and Linux x86-64 or
+ARM64 with glibc 2.39 or newer. Configure a model endpoint before the first
+task. The release guide covers Debian packages and macOS verification.
+
+[Agent Harness release guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/docs/native-releases.md)
+
+## Agent Gateway 0.2.0
+
+```sh
+bash soulsteads-install.sh gateway
+"$HOME/.local/bin/soulsteads-agent-gateway" --version
+```
+
+The matching formula is `soulsteads/tools/soulsteads-agent-gateway`. The
+native archive supports macOS Intel and Apple Silicon and Linux x86-64 or
+ARM64 with glibc 2.38 or newer. See the release notes for Debian packages and
+macOS signing information, then use the Gateway setup guide to configure it.
+
+[Agent Gateway v0.2.0 release](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.2.0) · [Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/40d2de1b687e02dfcfdade9d326dbd329b4b1ebb/README.md#try-it)
+
 ## Agent Manager 0.2.0
 
 Install with the shared Bash installer and inspect the CLI:

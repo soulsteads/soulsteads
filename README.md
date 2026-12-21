@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 - **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Schedule workflows and see what happened at each step.
 - **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and roll back versions of agent skills.
 - **[Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager)** — See where your agents run and manage enrolled profiles from a private console.
-- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Connect a model, choose its tools, and resume sessions from a local log.
+- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** — Connect a model, choose its tools, and resume sessions from a local log.
 <!-- end-readme-lineup -->
 
 - **[Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)** — Let isolated agents use approved external operations without holding provider credentials.
@@ -64,9 +64,13 @@ Use the shared tap for published Homebrew packages.
 ```sh
 brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
 brew install --formula soulsteads/tools/soulsteads-agent-messaging
+brew install --formula soulsteads/tools/soulsteads-agent-home
+brew install --formula soulsteads/tools/soulsteads-model-router
+brew install --formula soulsteads/tools/soulsteads-agent-harness
+brew install --formula soulsteads/tools/soulsteads-agent-gateway
 ```
 
-See the [Homebrew install guide](docs/HOMEBREW.md) for Agent Home, platform limits, and safe upgrades. Package installation installs CLI commands. Follow the product's release guide to configure or start its service or registry.
+See the [Homebrew install guide](docs/HOMEBREW.md) for platform requirements and safe upgrades. Package installation installs CLI commands. Follow the product's release guide to configure or start its service or registry.
 
 ## Guides
 
@@ -111,7 +115,7 @@ Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not pro
 
 Use Agent Home to inspect a Hermes import in read-only mode. No files in the source are changed.
 
-- [Hermes import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.3.0/docs/hermes-import.md)
+- [Hermes import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/docs/hermes-import.md)
 
 <!-- end-readme-start-here -->
 

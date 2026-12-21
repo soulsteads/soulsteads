@@ -37,11 +37,13 @@ const qualifyBash = () => {
       if (!preview.includes(url) || !preview.includes(digest)) throw Error(`Wrong release selected for ${selector}`);
       run('bash', ['install.sh', selector], {env});
       for (const command of commands.split(' ')) {
-        const args = selector === 'router' && tag === 'v0.3.0'
-          ? ['service', 'install', '--user', '--dry-run'] : ['--help'];
+        const args = selector === 'gateway' ? ['--version']
+          : selector === 'router' && tag === 'v0.3.0'
+            ? ['service', 'install', '--user', '--dry-run'] : ['--help'];
         const installed = join(home, '.local/bin', command);
         run(installed, args, {env});
-        if (selector === 'manager' && run(installed, ['--version'], {env}).trim() !== `${command} ${tag.slice(1)}`) {
+        if (['home', 'manager', 'router', 'harness', 'gateway'].includes(selector)
+          && run(installed, ['--version'], {env}).trim() !== `${command} ${tag.slice(1)}`) {
           throw Error(`Wrong installed version for ${selector}`);
         }
       }
@@ -58,7 +60,7 @@ const qualifyAdditionalBrew = () => {
     const formula = `soulsteads/tools/${entry.formula}`;
     run('brew', ['install', '--formula', formula]);
     run('brew', ['test', formula]);
-    if (entry.selector === 'manager') {
+    if (['manager', 'router', 'harness', 'gateway'].includes(entry.selector)) {
       const prefix = run('brew', ['--prefix', formula]).trim();
       if (run(join(prefix, 'bin', entry.command), ['--version']).trim() !== `${entry.command} ${entry.tag.slice(1)}`) {
         throw Error(`Wrong installed version for ${formula}`);
