@@ -11,6 +11,8 @@ test('Homebrew tap keeps the established Messaging formula and pins the same Age
   assert.match(messaging, /class SoulsteadsAgentMessaging < Formula/);
   assert.match(messaging, /v0\.7\.0/);
   assert.match(messaging, /soulsteads-messaging/);
+  assert.ok(messaging.includes('license "Apache-2.0"'));
+  assert.ok(messaging.includes('assert_path_exists pkgshare/"dependency-notices/INDEX.tsv"'));
   assert.match(home, /class SoulsteadsAgentHome < Formula/);
   const {published} = JSON.parse(read('data/products.json')).products.find(product => product.slug === 'agent-home');
   const {repo, releaseTag: tag, installer: {asset, sha256}} = published;

@@ -2,6 +2,7 @@ class SoulsteadsAgentMessaging < Formula
   desc "Install the Soulsteads messaging CLI"
   homepage "https://github.com/soulsteads/soulsteads-agent-messaging"
   version "0.7.0"
+  license "Apache-2.0"
 
   on_linux do
     on_intel do
@@ -55,6 +56,6 @@ class SoulsteadsAgentMessaging < Formula
     assert_path_exists pkgshare/"LICENSE"
     assert_path_exists pkgshare/"NOTICE"
     assert_path_exists pkgshare/"MPL-SOURCE.md"
-    assert_path_exists pkgshare/"dependency-notices"
+    assert_path_exists pkgshare/"dependency-notices/INDEX.tsv"
   end
 end

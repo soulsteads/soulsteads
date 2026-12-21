@@ -47,15 +47,15 @@
       "title": "Run your first Forge workflow",
       "product": "agent-forge",
       "source": "tagged",
-      "summary": "Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.",
+      "summary": "Choose a prebuilt native package or build from source to follow the sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.",
       "guides": [
         {
           "path": "README.md#release-packages",
-          "label": "Forge release downloads"
+          "label": "Install a prebuilt Forge package"
         },
         {
           "path": "README.md#manual-setup-from-source",
-          "label": "Forge setup and sample workflow"
+          "label": "Build Forge from source and run the sample workflow"
         }
       ]
     },
@@ -672,7 +672,8 @@
         "Automatic undo or proof that an external effect happened"
       ],
       "prerequisites": [
-        "Linux, Rust 1.97 or later, and a C compiler",
+        "Native packages: choose Linux or macOS for your architecture. Linux archives need glibc 2.39 or newer.",
+        "Source build only: Rust 1.97 or later and a C compiler.",
         "An empty, dedicated PostgreSQL database for DBOS",
         "`jq` for the upstream quick-start example"
       ],
@@ -684,14 +685,14 @@
       "journey": {
         "title": "Run a deterministic workflow",
         "steps": [],
-        "after": "Install the native release first, then follow the tagged guide to initialize a fresh Forge home and run the sample on a disposable PostgreSQL database.",
+        "after": "Choose one path: install a prebuilt package without Cargo, or follow the source-build walkthrough, which builds Forge before running the sample on a disposable PostgreSQL database.",
         "guides": [
           {
-            "label": "Install Forge 0.4.0",
+            "label": "Install a prebuilt Forge package",
             "releasePath": "README.md#release-packages"
           },
           {
-            "label": "Run the sample workflow",
+            "label": "Build from source and run the sample workflow",
             "releasePath": "README.md#manual-setup-from-source"
           }
         ]

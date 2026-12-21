@@ -116,10 +116,10 @@ Keep your existing agent harness. Choose a setup guide:
 
 ### Run your first Forge workflow
 
-Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.
+Choose a prebuilt native package or build from source to follow the sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.
 
-- [Forge release downloads](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
-- [Forge setup and sample workflow](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
+- [Install a prebuilt Forge package](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
+- [Build Forge from source and run the sample workflow](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
 
 ### Preview a Hermes import
 
