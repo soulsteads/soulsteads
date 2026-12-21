@@ -13,8 +13,8 @@
       "summary": "Track issues locally with SQLite. No model or database server needed.",
       "guides": [
         {
-          "path": "README.md#quickstart",
-          "label": "Workboard quickstart"
+          "path": "docs/native-releases.md",
+          "label": "Install Workboard from a native release"
         }
       ]
     },
@@ -371,43 +371,64 @@
     {
       "slug": "agent-workboard",
       "name": "Agent Workboard",
-      "icon": "\u25a4",
+      "icon": "▤",
       "tone": "teal",
       "kicker": "THE SHARED PLAN",
       "tagline": "Shared work without collisions.",
       "need": "Give multiple agents one shared issue board",
       "maturity": "early",
-      "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
+      "maturityDetail": "Native archives for Linux and macOS, plus Linux Debian packages.",
       "published": {
         "repo": "soulsteads-agent-workboard",
         "repoExists": true,
         "implementation": true,
-        "ref": "main",
-        "commit": "d0b704491f5221150fe7670659ab28a71c13b746",
-        "version": "0.4.0",
+        "ref": "0f531205e95c93ebf9b0315d888373fef56da2ba",
+        "commit": "0f531205e95c93ebf9b0315d888373fef56da2ba",
+        "version": "0.5.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.4.0",
+        "releaseTag": "v0.5.0",
         "assets": [
           "SHA256SUMS",
+          "soulsteads-agent-workboard-linux-aarch64.tar.gz",
           "soulsteads-agent-workboard-linux-x86_64.tar.gz",
-          "soulsteads-agent-workboard_0.4.0-1_amd64.deb",
-          "soulsteads-agent-workboard_0.4.0-1_amd64.deb.sha256"
+          "soulsteads-agent-workboard-macos-arm64.tar.gz",
+          "soulsteads-agent-workboard-macos-x86_64.tar.gz",
+          "soulsteads-agent-workboard_0.5.0-1_amd64.deb",
+          "soulsteads-agent-workboard_0.5.0-1_arm64.deb"
         ],
         "installer": {
           "asset": "soulsteads-agent-workboard-linux-x86_64.tar.gz",
-          "sha256": "11ad6b5d20bab68dd1f85ad1dba4a89c2d376a16102b830deaa69f59e1ad02f4",
+          "sha256": "24df7ab7f52292b6a3bcff2b7483242bde33898a4f176368b05e63d3fe688a01",
           "commands": [
             "soulsteads-workboard"
           ],
-          "glibc": "2.34"
+          "glibc": "2.39",
+          "variants": [
+            {
+              "platform": "linux-aarch64",
+              "asset": "soulsteads-agent-workboard-linux-aarch64.tar.gz",
+              "sha256": "37040782860d1331c3d303fac9b14ec9f10213a7c7238e887b7f23667b079f29",
+              "glibc": "2.39"
+            },
+            {
+              "platform": "macos-arm64",
+              "asset": "soulsteads-agent-workboard-macos-arm64.tar.gz",
+              "sha256": "14fba49a71b105f22e1d463729223a7c6268f66ba9bcb7230524f629b58aa475"
+            },
+            {
+              "platform": "macos-x86_64",
+              "asset": "soulsteads-agent-workboard-macos-x86_64.tar.gz",
+              "sha256": "e219faeae4957116049c04920d265d732bcc21bea8a58e272c4b59dd1a34ee1d"
+            }
+          ]
         }
       },
       "purpose": "Give agents a shared issue board with dependencies, one active claim per issue, and a dashboard people can follow.",
       "taggedSetup": {
         "summary": "Give your agents one board to claim tasks and track progress.",
-        "requirements": "SQLite is bundled; no database server needed. A source build needs stable Rust and a C compiler.",
-        "guide": "README.md#quickstart"
+        "requirements": "SQLite is bundled. Native archives support Ubuntu 24.04 or compatible Linux with glibc 2.39 or newer, and Intel and Apple Silicon Macs.",
+        "guide": "docs/native-releases.md"
       },
       "does": [
         "A Rust issue board for agents: projects, epics, stories, tasks, and bugs, with dependencies, priorities, and acceptance criteria.",
@@ -440,11 +461,11 @@
         "title": "Install it, create a board, open the dashboard",
         "steps": [
           {
-            "title": "Install from a checkout of the repository",
+            "title": "Install the verified Workboard CLI",
             "kind": "commands",
             "lang": "bash",
-            "note": "Use an absolute database path so every local process opens the same board. Its parent directory must already exist.",
-            "code": "cargo install --locked --path .\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\"\nexport WORKBOARD_ACTOR=\"coordinator\"",
+            "note": "Run the installer from the Soulsteads checkout or setup bundle. Use an absolute database path with an existing parent directory.",
+            "code": "bash ./install.sh workboard\nexport PATH=\"$HOME/.local/bin:$PATH\"\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\"\nexport WORKBOARD_ACTOR=\"coordinator\"",
             "source": {
               "path": "README.md"
             }
@@ -482,7 +503,7 @@
           },
           {
             "label": "Command and workflow reference",
-            "href": "https://github.com/soulsteads/soulsteads-agent-workboard/blob/main/docs/operations.md"
+            "href": "https://github.com/soulsteads/soulsteads-agent-workboard/blob/0f531205e95c93ebf9b0315d888373fef56da2ba/docs/operations.md"
           }
         ]
       },
@@ -769,7 +790,7 @@
       "purpose": "Share reviewed, versioned Agent Skills across projects and harnesses. Preview an update before installing it and recover previous versions offline.",
       "taggedSetup": {
         "summary": "Review, install, and roll back versions of agent skills.",
-        "requirements": "Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.",
+        "requirements": "The wheel requires Python 3.11 or newer. Native packages have been tested on Linux and macOS, on x86-64 and ARM64. The local quickstart needs no model account, agent harness, or Agent Home.",
         "guide": "docs/quickstart.md#quickstart"
       },
       "does": [

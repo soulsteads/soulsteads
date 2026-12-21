@@ -25,6 +25,10 @@ function safeMember(value) {
     && value.split('/').every(part => part && part !== '.' && part !== '..');
 }
 
+function isComputerRelease({selector, repo, command}) {
+  return selector === 'computer' && repo === 'soulsteads-agent-computer' && command === 'agent-computer';
+}
+
 export function catalogEntries(catalog) {
   requireValid(catalog?.channels && Array.isArray(catalog.releases), 'shape');
   const selectors = new Set(), commands = new Set();
@@ -36,7 +40,10 @@ export function catalogEntries(catalog) {
     requireValid(matches(tag, preview ? previewTag : semver) && matches(commit, gitOid), `${selector} tag and commit`);
     requireValid(typeof guide === 'string' && safeMember(guide.split('#')[0]) && /^[a-zA-Z0-9._/#-]+$/.test(guide)
       && guide.split('#').length <= 2 && matches(command, identifier), `${selector} guide and command`);
-    requireValid(Array.isArray(extraCommands) && (wheel || extraCommands.length === 0)
+    const fixturePair = selector === 'chat-connector' && repo === 'soulsteads-chat-connector'
+      && command === 'soulsteads-chat-web-fixture' && Array.isArray(extraCommands)
+      && extraCommands.length === 1 && extraCommands[0] === 'soulsteads-chat-approval-fixture';
+    requireValid(Array.isArray(extraCommands) && (wheel || extraCommands.length === 0 || fixturePair)
       && extraCommands.every(name => matches(name, identifier)), `${selector} command aliases`);
     const installedCommands = [command, ...extraCommands];
     requireValid(!selectors.has(selector) && installedCommands.every(name => !commands.has(name))
@@ -64,17 +71,28 @@ export function catalogEntries(catalog) {
       seen.add(platform);
       const platformLabel = platform === 'linux-x86_64' ? 'linux-amd64'
         : platform === 'linux-aarch64' ? 'linux-arm64' : platform;
-      const packageName = isHarnessRelease({selector, repo, command}) ? 'soulsteads-harness'
-        : repo + (preview ? '-rust' : '');
+      const identity = {selector, repo, command};
+      const computer = isComputerRelease(identity);
+      const packageName = isHarnessRelease(identity) ? 'soulsteads-harness'
+        : computer ? command : repo + (preview ? '-rust' : '');
       const version = tag.replace(/^(?:rust-)?v/, '');
       const legalNames = [platform, platformLabel].flatMap(label => [
         `${packageName}-v${version}-${label}.tar.gz`,
         `${packageName}-${version}-${label}.tar.gz`,
         ...(!preview ? [`${packageName}-${label}.tar.gz`] : []),
       ]);
+      if (computer) {
+        const rustTarget = ({
+          'linux-x86_64': 'x86_64-unknown-linux-gnu',
+          'linux-aarch64': 'aarch64-unknown-linux-gnu',
+          'macos-x86_64': 'x86_64-apple-darwin',
+          'macos-arm64': 'aarch64-apple-darwin',
+        })[platform];
+        legalNames.push(`agent-computer-v${version}-${rustTarget}.tar.gz`);
+      }
       const nested = safeMember(member) && member.includes('/') && member.split('/').at(-1) === command;
-      const flatHarness = isHarnessRelease({selector, repo, command}) && member === command;
-      requireValid(legalNames.includes(file) && matches(digest, sha256) && (nested || flatHarness),
+      const flatArchive = (isHarnessRelease(identity) || computer) && member === command;
+      requireValid(legalNames.includes(file) && matches(digest, sha256) && (nested || flatArchive),
       `${selector} archive pin and executable member`);
       requireValid(platform.startsWith('linux-') ? /^[1-9][0-9]?\.[0-9]{1,3}$/.test(glibc) : glibc === undefined,
         `${selector} ABI`);
@@ -97,16 +115,16 @@ export function renderAdditionalRows(catalog) {
 }
 
 export function formatFormula(entry) {
-  const {formula, repo, tag, command, assets, noticeFiles = ['LICENSE', 'NOTICE']} = entry;
+  const {formula, repo, tag, command, assets, extraCommands = [], noticeFiles = ['LICENSE', 'NOTICE']} = entry;
   requireValid(formula, 'formula name required');
   requireValid(Array.isArray(noticeFiles) && noticeFiles.length && noticeFiles.every(safeMember), 'formula notice paths');
   const klass = formula.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
   const presets = assets.map(({platform, file, digest, member, glibc}) => {
     const [os, cpu] = platforms.get(platform);
     // Homebrew removes a sole enclosing directory and keeps flat archives as-is.
-    const flatHarness = isHarnessRelease(entry) && member === command;
-    const path = flatHarness ? member : member.split('/').slice(1).join('/');
-    requireValid(safeMember(path) && (flatHarness || member.includes('/')), 'formula archive member');
+    const flatArchive = (isHarnessRelease(entry) || isComputerRelease(entry)) && member === command;
+    const path = flatArchive ? member : member.split('/').slice(1).join('/');
+    requireValid(safeMember(path) && (flatArchive || member.includes('/')), 'formula archive member');
     return {os, cpu, platform, path, glibc, file, digest};
   });
   const blocks = presets.map(({os, cpu, file, digest}) => [
@@ -120,7 +138,8 @@ export function formatFormula(entry) {
       '      actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\\Aglibc (\\d+\\.\\d+)\\s*\\z/, 1]',
       `      odie "Requires system glibc ${glibc} or newer." unless actual && Version.new(actual) >= Version.new("${glibc}")`,
     ] : []),
-    `      bin.install "${path}"`,
+    `      bin.install ${[path, ...extraCommands.map(name => path.replace(/[^/]+$/, name))]
+      .map(member => `"${member}"`).join(', ')}`,
   ]);
   const mac = presets.some(({os}) => os === 'on_macos');
   const linux = presets.some(({os}) => os === 'on_linux');
@@ -130,9 +149,12 @@ export function formatFormula(entry) {
   if (presets.every(({cpu}) => cpu === 'on_intel')) guards.push('  depends_on arch: :x86_64');
   if (presets.every(({cpu}) => cpu === 'on_arm')) guards.push('  depends_on arch: :arm64');
   const messaging = entry.selector === 'messaging';
+  const indexedNotices = messaging || entry.selector === 'workboard';
   const testArgument = entry.selector === 'gateway' ? '--version' : '--help';
+  const description = entry.selector === 'chat-connector' ? 'Soulsteads Chat Connector browser and approval fixtures'
+    : `Install the Soulsteads ${entry.selector} CLI`;
   return [
-    `class ${klass} < Formula`, `  desc "Install the Soulsteads ${entry.selector} CLI"`,
+    `class ${klass} < Formula`, `  desc "${description}"`,
     `  homepage "https://github.com/soulsteads/${repo}"`, `  version "${tag.replace(/^(?:rust-)?v/, '')}"`,
     ...(messaging ? ['  license "Apache-2.0"'] : []),
     ...guards, '', ...blocks, '', '  def install',
@@ -141,8 +163,9 @@ export function formatFormula(entry) {
     '    platform = "#{kernel}-#{cpu}"',
     ...selection, '    else', '      odie "No prebuilt package for #{platform}."', '    end',
     `    pkgshare.install ${noticeFiles.map(file => `"${file}"`).join(', ')}`,
-    '  end', '', '  test do', `    system bin/"${command}", "${testArgument}"`,
-    ...noticeFiles.map(file => `    assert_path_exists pkgshare/"${messaging && file === "dependency-notices" ? "dependency-notices/INDEX.tsv" : file}"`),
+    '  end', '', '  test do',
+    ...[command, ...extraCommands].map(name => `    system bin/"${name}", "${testArgument}"`),
+    ...noticeFiles.map(file => `    assert_path_exists pkgshare/"${indexedNotices && file === "dependency-notices" ? "dependency-notices/INDEX.tsv" : file}"`),
     '  end', 'end', '',
   ].join('\n');
 }

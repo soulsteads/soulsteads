@@ -18,7 +18,6 @@ release_rows() {
   local rows='
 # installer-releases
 home|agent-home|soulsteads-agent-home|v0.4.0|soulsteads-0.4.0-py3-none-any.whl|6074b83e402ce5f70984a3ecde6ce27cec0a7898c8a47e9dc719b6e457efb27e|soulsteads|README.md#get-started|-|wheel
-workboard|agent-workboard|soulsteads-agent-workboard|v0.4.0|soulsteads-agent-workboard-linux-x86_64.tar.gz|11ad6b5d20bab68dd1f85ad1dba4a89c2d376a16102b830deaa69f59e1ad02f4|soulsteads-workboard|README.md#quickstart|2.34|linux-x86_64
 skillstore|agent-skillstore|soulsteads-agent-skillstore|v0.3.0|soulsteads_agent_skillstore-0.3.0-py3-none-any.whl|70efbbc1ad1e16b1449aa57c8b2a346a86666d14230c26d616aeb3e4e1d83e82|skillstore soulsteads-skillstore|docs/quickstart.md#quickstart|-|wheel
 manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-linux-x86_64.tar.gz|ed6a8909dd91202e614bde276e9f262c8b04ba536f5a14aa838315c5ee4ec511|soulsteads-agent-manager|docs/packaged-install.md|2.39|linux-x86_64|soulsteads-agent-manager-v0.2.0-linux-x86_64/bin/soulsteads-agent-manager
 manager|agent-manager|soulsteads-agent-manager|v0.2.0|soulsteads-agent-manager-v0.2.0-linux-aarch64.tar.gz|52b5c415b0681326f94d2474ae7510d6c6db7727a0e8ad0b68e8d1b47de960f8|soulsteads-agent-manager|docs/packaged-install.md|2.39|linux-aarch64|soulsteads-agent-manager-v0.2.0-linux-aarch64/bin/soulsteads-agent-manager
@@ -48,6 +47,22 @@ skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|s
 skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-arm64.tar.gz|1d3f67018c1a7f2d5608105cf91b42591bd0f19618487283a4e16530d359e28c|soulsteads-skillstore-rust|docs/release-channels.md|2.39|linux-aarch64|soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-arm64/bin/soulsteads-skillstore-rust
 skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-arm64.tar.gz|b4a5e3f134a7c1260472890d9934e9289f25aa9f8fa8bb93dbf500d0c4eaa424|soulsteads-skillstore-rust|docs/release-channels.md|-|macos-arm64|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-arm64/bin/soulsteads-skillstore-rust
 skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-x86_64.tar.gz|5fb765ab91c2b0aca8fe8a07b3af4016cb162b2833619a9481d845e9aff8841d|soulsteads-skillstore-rust|docs/release-channels.md|-|macos-x86_64|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-x86_64/bin/soulsteads-skillstore-rust
+chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-linux-x86_64.tar.gz|c81477c3dbe2198bc929b7f30057a00e16955c35a24d4efa7f1b48b115685cfd|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|2.34|linux-x86_64|soulsteads-chat-connector-linux-x86_64/soulsteads-chat-web-fixture
+chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-linux-aarch64.tar.gz|228f5f09cac748862025dc4403484d87c41b92fd7b7840ae24e51b2eb3f704a2|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|2.34|linux-aarch64|soulsteads-chat-connector-linux-aarch64/soulsteads-chat-web-fixture
+chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-macos-arm64.tar.gz|1ccd9d71105943effd87932ea784d9911f4cf2fb8336f71e1dddbb77cfa8e1c2|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|-|macos-arm64|soulsteads-chat-connector-macos-arm64/soulsteads-chat-web-fixture
+chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-macos-x86_64.tar.gz|a89411c4831333832d55afc35c29bacde429a378d8ac8596150f4b5821ae68e5|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|-|macos-x86_64|soulsteads-chat-connector-macos-x86_64/soulsteads-chat-web-fixture
+computer|agent-computer|soulsteads-agent-computer|v0.2.0|agent-computer-v0.2.0-x86_64-unknown-linux-gnu.tar.gz|a501f4117998b9277d91cd9b36b9d16d1395931f4e0da7b5d940318b099909ce|agent-computer|packaging/README.md|2.39|linux-x86_64|agent-computer
+computer|agent-computer|soulsteads-agent-computer|v0.2.0|agent-computer-v0.2.0-aarch64-unknown-linux-gnu.tar.gz|53a4e5ce698c5e56669bc999e1fb81ff7a76bad009315c2e11710adc48731b9f|agent-computer|packaging/README.md|2.39|linux-aarch64|agent-computer
+computer|agent-computer|soulsteads-agent-computer|v0.2.0|agent-computer-v0.2.0-aarch64-apple-darwin.tar.gz|9ee10645223f2c06e8d1ce86b4a8dcbc903fe826a15324ae0bab90578dba45b8|agent-computer|packaging/README.md|-|macos-arm64|agent-computer
+computer|agent-computer|soulsteads-agent-computer|v0.2.0|agent-computer-v0.2.0-x86_64-apple-darwin.tar.gz|c2d331ef5503b60590da2d542b75bbdc1a8f403dd94a0a6e0246d8a9f0ee9a45|agent-computer|packaging/README.md|-|macos-x86_64|agent-computer
+acp|acp|soulsteads-acp|v0.2.0|soulsteads-acp-v0.2.0-linux-x86_64.tar.gz|eb35b54caa87f4a6de20dd4b98d76005c537c0892310abfba570696248dc92ed|soulsteads-acp|docs/RELEASES.md|2.39|linux-x86_64|soulsteads-acp-linux-x86_64/soulsteads-acp
+acp|acp|soulsteads-acp|v0.2.0|soulsteads-acp-v0.2.0-linux-aarch64.tar.gz|8286ad3ef84593d1940514c505c79eb45a021c265d29edccf02ab096a7883ab7|soulsteads-acp|docs/RELEASES.md|2.39|linux-aarch64|soulsteads-acp-linux-aarch64/soulsteads-acp
+acp|acp|soulsteads-acp|v0.2.0|soulsteads-acp-v0.2.0-macos-arm64.tar.gz|e7e8b63c589d4da0a14d6059b07d8de84a866b1cd8c4b3491fbfb85869ef4177|soulsteads-acp|docs/RELEASES.md|-|macos-arm64|soulsteads-acp-macos-arm64/soulsteads-acp
+acp|acp|soulsteads-acp|v0.2.0|soulsteads-acp-v0.2.0-macos-x86_64.tar.gz|018105f011d5cfc219d9717694f2a7056f8e32991cb109215d1c3468df73a174|soulsteads-acp|docs/RELEASES.md|-|macos-x86_64|soulsteads-acp-macos-x86_64/soulsteads-acp
+workboard|agent-workboard|soulsteads-agent-workboard|v0.5.0|soulsteads-agent-workboard-linux-x86_64.tar.gz|24df7ab7f52292b6a3bcff2b7483242bde33898a4f176368b05e63d3fe688a01|soulsteads-workboard|docs/native-releases.md|2.39|linux-x86_64|soulsteads-agent-workboard-linux-x86_64/soulsteads-workboard
+workboard|agent-workboard|soulsteads-agent-workboard|v0.5.0|soulsteads-agent-workboard-linux-aarch64.tar.gz|37040782860d1331c3d303fac9b14ec9f10213a7c7238e887b7f23667b079f29|soulsteads-workboard|docs/native-releases.md|2.39|linux-aarch64|soulsteads-agent-workboard-linux-aarch64/soulsteads-workboard
+workboard|agent-workboard|soulsteads-agent-workboard|v0.5.0|soulsteads-agent-workboard-macos-arm64.tar.gz|14fba49a71b105f22e1d463729223a7c6268f66ba9bcb7230524f629b58aa475|soulsteads-workboard|docs/native-releases.md|-|macos-arm64|soulsteads-agent-workboard-macos-arm64/soulsteads-workboard
+workboard|agent-workboard|soulsteads-agent-workboard|v0.5.0|soulsteads-agent-workboard-macos-x86_64.tar.gz|e219faeae4957116049c04920d265d732bcc21bea8a58e272c4b59dd1a34ee1d|soulsteads-workboard|docs/native-releases.md|-|macos-x86_64|soulsteads-agent-workboard-macos-x86_64/soulsteads-workboard
 # end-installer-releases
 '
   printf '%s\n' "$rows"
@@ -260,6 +275,46 @@ publish_file() (
   die "Could not publish $destination. Check the destination permissions and filesystem."
 )
 
+# Publish the two developer fixtures together. Keep previous identical entries usable
+# and remove only links created by this invocation if the second write fails.
+publish_fixture_pair() (
+  identity=$(install_directory "$bin_dir" create)
+  cd -P -- "$bin_dir"
+  [[ $(stat "${stat_args[@]}" .) == *" $identity" ]] || die "Install directory changed: $bin_dir"
+  stage=$(mktemp -d ./.soulsteads-install.XXXXXXXX)
+  published=()
+  committed=0
+  finish() {
+    if [[ $committed == 0 ]]; then
+      for name in "${published[@]}"; do
+        if [[ ! -L $name && $name -ef $stage/$name ]]; then rm -- "$name"; fi
+      done
+    fi
+    rm -rf -- "$stage"
+  }
+  trap finish EXIT
+  for name in "${commands[@]}"; do
+    if [[ -e $name || -L $name ]]; then
+      [[ -f $name && ! -L $name && -x $name ]] && cmp -s -- "$work/$name" "./$name" \
+        || die "Refusing to overwrite $bin_dir/$name. Move the existing entry aside and retry if you want this release."
+    else
+      install -m 0755 -- "$work/$name" "$stage/$name"
+    fi
+  done
+  for name in "${commands[@]}"; do
+    [[ $(install_directory "$bin_dir" existing) == "$identity" ]] || die "Install directory changed: $bin_dir"
+    if [[ -f $stage/$name ]]; then
+      ln -- "$stage/$name" . || die "Could not publish $bin_dir/$name."
+      published+=("$name")
+      [[ ! -L $name && $name -ef $stage/$name ]] || die "Could not verify publication: $bin_dir/$name"
+    else
+      [[ -f $name && ! -L $name && -x $name ]] && cmp -s -- "$work/$name" "./$name" \
+        || die "Install path changed: $bin_dir/$name"
+    fi
+  done
+  committed=1
+)
+
 if [[ $asset == *.whl ]]; then
   # Wheel distribution names use underscores in place of package-name hyphens.
   package=${asset%%-*}
@@ -290,11 +345,20 @@ if [[ $asset == *.whl ]]; then
     fi
   done
 else
-  # Read only the expected binary member; do not unpack into the home directory.
-  (unset TAR_OPTIONS; tar -xOzf "$work/$asset" -- "${member:-$repo-$platform/$executables}") > "$work/$executables" \
-    || die "Could not extract $executables from $asset."
-  [[ -s $work/$executables ]] || die "Missing executable in $asset."
-  publish_file "$work/$executables" "$bin_dir" 0755
+  # Read only the cataloged binary members, all in the same archive directory.
+  IFS=' ' read -r -a commands <<< "$executables"
+  member=${member:-$repo-$platform/${commands[0]}}
+  prefix=${member%"${commands[0]}"}
+  for name in "${commands[@]}"; do
+    (unset TAR_OPTIONS; tar -xOzf "$work/$asset" -- "$prefix$name") > "$work/$name" \
+      || die "Could not extract $name from $asset."
+    [[ -s $work/$name ]] || die "Missing executable $name in $asset."
+  done
+  if (( ${#commands[@]} == 1 )); then
+    publish_file "$work/${commands[0]}" "$bin_dir" 0755
+  else
+    publish_fixture_pair
+  fi
 fi
 
 printf 'Installed %s %s: %s\nBin directory: %s\nSetup guide: %s\n' "$product" "$tag" "$executables" "$bin_dir" "$setup"

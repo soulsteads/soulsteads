@@ -7,7 +7,8 @@ if [[ $(uname -s):$(uname -m) != Darwin:x86_64 ]]; then
   exit 0
 fi
 
-python=python@3.11
+python=${1:-python@3.11}
+case "$python" in python@3.11|python@3.12) ;; *) exit 2;; esac
 dependencies=$(brew deps --include-build "$python")
 while IFS= read -r dependency; do
   if [[ ! "$dependency" =~ ^openssl(@[0-9]+(.[0-9]+)*)?$ ]]; then
@@ -16,7 +17,7 @@ while IFS= read -r dependency; do
   # An installed but outdated keg can also trigger a conflicting upgrade.
   brew install --skip-link "$dependency" </dev/null
 done <<< "$dependencies"
-# Python 3.11's Homebrew post-install bootstraps tools in the shared bin
+# Homebrew Python's post-install bootstraps tools in the shared bin
 # directory even with --skip-link. The formula brings its own private pip.
 brew install --skip-link --skip-post-install "$python" </dev/null
-test -x "$(brew --prefix "$python")/bin/python3.11"
+test -x "$(brew --prefix "$python")/bin/${python/@/}"

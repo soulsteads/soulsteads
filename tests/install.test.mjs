@@ -40,7 +40,7 @@ test('lists the installer products and previews their pinned releases offline', 
   const env = { HOME: join(dir, 'not created'), PATH: `${dir}:${process.env.PATH}`, TMPDIR: dir };
   const available = run(script, ['--list'], env);
   assert.equal(available.status, 0, available.stderr);
-  assert.deepEqual(available.stdout.trim().split('\n').map(line => line.split(/\s+/)[0]).sort(), [...Object.values(selectors), 'gateway', 'skillstore-rust'].sort());
+  assert.deepEqual(available.stdout.trim().split('\n').map(line => line.split(/\s+/)[0]).sort(), [...Object.values(selectors), 'gateway', 'skillstore-rust', 'acp', 'computer', 'chat-connector'].sort());
   for (const p of catalog.products.filter(p => p.published.installer)) {
     const selector = selectors[p.slug];
     const preview = run(script, ['--dry-run', selector], env);
@@ -269,6 +269,12 @@ test('selects the published native artifact for the current OS and architecture'
     ['Linux', 'aarch64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz'],
     ['Darwin', 'arm64', 'forge', 'soulsteads-agent-forge-macos-arm64.tar.gz'],
     ['Linux', 'x86_64', 'skillstore-rust', 'soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-amd64.tar.gz'],
+    ['Linux', 'aarch64', 'computer', 'agent-computer-v0.2.0-aarch64-unknown-linux-gnu.tar.gz'],
+    ['Darwin', 'arm64', 'computer', 'agent-computer-v0.2.0-aarch64-apple-darwin.tar.gz'],
+    ['Linux', 'aarch64', 'chat-connector', 'soulsteads-chat-connector-v0.2.0-linux-aarch64.tar.gz'],
+    ['Darwin', 'x86_64', 'chat-connector', 'soulsteads-chat-connector-v0.2.0-macos-x86_64.tar.gz'],
+    ['Linux', 'aarch64', 'workboard', 'soulsteads-agent-workboard-linux-aarch64.tar.gz'],
+    ['Darwin', 'arm64', 'workboard', 'soulsteads-agent-workboard-macos-arm64.tar.gz'],
   ]) {
     stub('uname', `case "$1" in -s) printf '%s\\n' '${kernel}';; -m) printf '%s\\n' '${arch}';; *) exit 2;; esac`);
     const preview = run(script, ['--dry-run', selector], env);
@@ -280,7 +286,7 @@ test('selects the published native artifact for the current OS and architecture'
 
 test('rejects an unsupported native platform before contacting GitHub', (t) => {
   const { env, copy, slug, stub } = fixture(t);
-  stub('uname', 'case "$1" in -s) printf "Linux\\n";; -m) printf "aarch64\\n";; esac');
+  stub('uname', 'case "$1" in -s) printf "Linux\\n";; -m) printf "riscv64\\n";; esac');
   const result = run(copy, [slug], env);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Linux x86-64/);
@@ -317,10 +323,10 @@ test('Manager selects all four verified native pins and refuses older Linux befo
 
 test('rejects glibc older than the selected binary requires before downloading', (t) => {
   const { env, copy, slug, stub } = fixture(t);
-  stub('getconf', 'test "$1" = GNU_LIBC_VERSION; printf "glibc 2.33\\n"');
+  stub('getconf', 'test "$1" = GNU_LIBC_VERSION; printf "glibc 2.38\\n"');
   const result = run(copy, [slug], env);
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /glibc 2\.34 or newer/);
+  assert.match(result.stderr, /glibc 2\.39 or newer/);
   assert.match(result.stderr, /Setup guide:/);
   assert.equal(existsSync(env.LOG), false);
 });

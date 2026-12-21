@@ -74,10 +74,12 @@ jobs:
           test "$(git --git-dir="$tap" rev-parse refs/heads/main)" = "$CANDIDATE_SHA"
           echo "SOULSTEADS_CANDIDATE_TAP=file://$tap" >> "$GITHUB_ENV"
 
-      - name: Prepare Agent Home's Intel Python dependencies without global links
+      - name: Prepare Intel Python dependencies without global links
         if: matrix.platform == 'macos-x86_64'
         timeout-minutes: 35
-        run: bash scripts/prepare-homebrew-python.sh
+        run: |
+          bash scripts/prepare-homebrew-python.sh python@3.11
+          bash scripts/prepare-homebrew-python.sh python@3.12
 
       - name: Install and test published formulas from the candidate tap
         env:
@@ -87,9 +89,23 @@ jobs:
           brew tap soulsteads/tools "$SOULSTEADS_CANDIDATE_TAP"
           tap_dir=$(brew --repository soulsteads/tools)
           test "$(git -C "$tap_dir" rev-parse HEAD)" = "$(git rev-parse HEAD)"
+          brew install --formula soulsteads/tools/soulsteads-agent-messaging
+          brew test soulsteads/tools/soulsteads-agent-messaging
+          brew list --versions soulsteads-agent-messaging
+          messaging="$(brew --prefix soulsteads/tools/soulsteads-agent-messaging)"
+          test "$("$messaging/bin/soulsteads-messaging" --version)" = "soulsteads-agent-messaging 0.7.0"
+          test -s "$messaging/share/soulsteads-agent-messaging/dependency-notices/INDEX.tsv"
           brew install --formula soulsteads/tools/soulsteads-agent-home
           brew test soulsteads/tools/soulsteads-agent-home
           brew list --versions soulsteads-agent-home
+          brew install --formula soulsteads/tools/soulsteads-agent-skillstore
+          brew test soulsteads/tools/soulsteads-agent-skillstore
+          brew list --versions soulsteads-agent-skillstore
+          brew install --formula soulsteads/tools/soulsteads-agent-skillstore-rust
+          brew test soulsteads/tools/soulsteads-agent-skillstore-rust
+          brew list --versions soulsteads-agent-skillstore-rust
+          test -x "$(brew --prefix soulsteads/tools/soulsteads-agent-skillstore)/bin/skillstore"
+          test -x "$(brew --prefix soulsteads/tools/soulsteads-agent-skillstore-rust)/bin/soulsteads-skillstore-rust"
           node scripts/smoke-shared-installers.mjs brew-additional "$PLATFORM"
 
       - name: Create and verify a disposable home using the installed CLI

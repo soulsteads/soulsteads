@@ -1,8 +1,32 @@
 # Changelog
 
-## 0.1.1 (proposed)
+## 0.2.0
 
-Changes since [`v0.1.0`](https://github.com/soulsteads/soulsteads/releases/tag/v0.1.0).
+Changes since [v0.1.0](https://github.com/soulsteads/soulsteads/releases/tag/v0.1.0).
+
+### Improvements
+
+- Explore the lineup by capability and follow version-matched setup guides. The offline setup planner prints the requirements, asset links, and checksum steps for the tool you choose.
+- View how the tools fit together in the architecture guide and connection diagrams. The refreshed site includes desktop and mobile layouts, the Telegram demo, and paths for keeping your existing coding agent.
+- Use the shared Bash installer or the Soulsteads Homebrew tap. Release pins select checksum-verified packages for the tool and host you choose. The installer reports its selection with `--dry-run`.
+- Install Agent Home and Model Router v0.4.0, Agent Harness and Agent Gateway v0.2.0, Agent Forge v0.4.0, and Agent Messaging v0.7.0. Messaging packages now cover Linux ARM64 as well as Linux x86-64 and both Mac architectures.
+- Install Chat Connector developer fixtures v0.2.0 with the `chat-connector` Bash selector or the matching Homebrew formula.
+- Install Agent Computer v0.2.0 with the `computer` Bash selector or the matching Homebrew formula.
+- Install ACP CLI v0.2.0 with the `acp` Bash selector or the matching Homebrew formula.
+- Install Agent Workboard v0.5.0 with the `workboard` Bash selector or the matching Homebrew formula.
+- Install Skillstore stable v0.3.0 or opt in to the Rust preview with its own executable.
+- Find Gateway and native Harness setup in the product lineup. The installer refuses to overwrite conflicting commands and reports the installed release version.
+- Standardize the author and copyright attribution in `LICENSE` and `NOTICE`.
+
+### Bug fixes
+
+- Accept trailing slashes in configured installer directories and preserve Python and OpenSSL command links during Homebrew qualification.
+- Keep Messaging connector examples, release links, and the installer pin on matching versions.
+- Restore setup links when JavaScript is unavailable, improve keyboard navigation, and show copy feedback beside its control.
+
+## 0.1.1 (superseded proposal)
+
+The 0.2.0 release incorporates this proposal's changes since [v0.1.0](https://github.com/soulsteads/soulsteads/releases/tag/v0.1.0).
 
 ### Highlights
 

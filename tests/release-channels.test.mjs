@@ -38,7 +38,7 @@ test('all release channels have private four-host fixtures while public pins sta
   const entries = catalogEntries(artificial);
   assert.equal(entries.length, 13);
   assert.equal(new Set(entries.map(entry => entry.repo)).size, 12);
-  assert.deepEqual(pending.releases.map(entry => entry.selector), ['manager', 'router', 'harness', 'gateway', 'messaging', 'forge', 'skillstore-rust']);
+  assert.deepEqual(pending.releases.map(entry => entry.selector), ['manager', 'router', 'harness', 'gateway', 'messaging', 'forge', 'skillstore-rust', 'chat-connector', 'computer', 'acp', 'workboard']);
   assert.equal(renderInstaller(products, installer, pending), installer);
   const fixture = renderInstaller(products, installer, artificial);
   for (const {selector, tag, assets} of entries) {

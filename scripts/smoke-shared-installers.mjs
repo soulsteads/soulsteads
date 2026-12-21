@@ -12,6 +12,7 @@ const host = ({
   'darwin:arm64': 'macos-arm64',
 })[`${process.platform}:${process.arch}`];
 if (!host || host !== process.argv[3]) throw Error('Actual host does not match the expected native runner');
+const versioned = new Set(['home', 'manager', 'router', 'harness', 'gateway', 'forge', 'computer', 'chat-connector', 'acp', 'workboard']);
 const run = (command, args, options = {}) => {
   const result = spawnSync(command, args, {encoding: 'utf8', timeout: 360_000, ...options});
   if (result.status !== 0) throw Error(`${command} ${args.join(' ')}: ${result.error ?? result.stderr ?? result.stdout}`);
@@ -42,7 +43,11 @@ const qualifyBash = () => {
             ? ['service', 'install', '--user', '--dry-run'] : ['--help'];
         const installed = join(home, '.local/bin', command);
         run(installed, args, {env});
-        if (['home', 'manager', 'router', 'harness', 'gateway'].includes(selector)
+        if (selector === 'messaging'
+          && run(installed, ['--version'], {env}).trim() !== `soulsteads-agent-messaging ${tag.slice(1)}`) {
+          throw Error('Wrong installed version for Messaging');
+        }
+        if (versioned.has(selector)
           && run(installed, ['--version'], {env}).trim() !== `${command} ${tag.slice(1)}`) {
           throw Error(`Wrong installed version for ${selector}`);
         }
@@ -56,14 +61,16 @@ const qualifyBash = () => {
 const qualifyAdditionalBrew = () => {
   const catalog = JSON.parse(readFileSync('data/install-channels.json', 'utf8'));
   for (const entry of catalogEntries(catalog)) {
-    if (!entry.formula || !entry.assets.some(asset => asset.platform === host)) continue;
+    if (!entry.formula || entry.selector === 'messaging' || !entry.assets.some(asset => asset.platform === host)) continue;
     const formula = `soulsteads/tools/${entry.formula}`;
     run('brew', ['install', '--formula', formula]);
     run('brew', ['test', formula]);
-    if (['manager', 'router', 'harness', 'gateway'].includes(entry.selector)) {
+    if (versioned.has(entry.selector)) {
       const prefix = run('brew', ['--prefix', formula]).trim();
-      if (run(join(prefix, 'bin', entry.command), ['--version']).trim() !== `${entry.command} ${entry.tag.slice(1)}`) {
-        throw Error(`Wrong installed version for ${formula}`);
+      for (const command of entry.installedCommands) {
+        if (run(join(prefix, 'bin', command), ['--version']).trim() !== `${command} ${entry.tag.slice(1)}`) {
+          throw Error(`Wrong installed version for ${command} from ${formula}`);
+        }
       }
     }
     console.log(`PASS ${formula} ${entry.tag} (${host}) from the pinned tap`);

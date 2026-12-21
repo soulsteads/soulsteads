@@ -139,7 +139,7 @@ test('the separate catalog gives each tagged tool a purpose and matching links',
     assert.ok(links?.includes(`${repoUrl}/blob/${releaseTag}/${p.taggedSetup.guide}`), `${p.name} setup must match the release`);
     assert.ok(requirements?.includes(p.taggedSetup.requirements), `${p.name} keeps its prerequisites`);
   }
-  assert.match(releases, /Linux x86-64 archive/);
+  assert.match(releases, /Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives/);
   assert.match(releases, /Python packages/);
   const sourceOnly = structuredClone(data);
   sourceOnly.products.find(p => p.slug === 'agent-home').published.assets = [];

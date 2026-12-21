@@ -32,7 +32,7 @@ bash soulsteads-install.sh --dry-run workboard
 
 The installer lists short names such as `home` and `workboard`. Older names such as `agent-home` and `agent-workboard` still work.
 
-- **Requirements:** Bash, `curl`, `stat`, and `sha256sum` or `shasum`. Native packages need `tar`. Messaging and Forge have Linux x86-64 and ARM64, Apple Silicon, and Intel Mac archives. Workboard has a Linux x86-64 archive. Model Router supports Linux x86-64 and ARM64 with glibc 2.34 or newer, and macOS Intel and Apple Silicon. `--list` shows the available packages and minimum Linux glibc versions; `--dry-run PRODUCT` shows the archive selected for your machine. On other platforms or older systems, check the tagged guide for supported source builds. Home and Skillstore use release wheels and need `uv` and an installed Python 3.11 or newer; `uv` may fetch wheel dependencies. Skillstore is tested on Linux.
+- The Bash installer needs `curl`, `stat`, and either `sha256sum` or `shasum`. Native archives also need `tar`. Run `--list` for pinned platforms and minimum glibc versions, or `--dry-run PRODUCT` to see the package selected for this machine. The Home and stable Skillstore wheel paths require `uv` and Python 3.11 or newer. `uv` may download wheel dependencies. See the tagged guide for source-install options.
 - **Install location:** Commands go in `~/.local/bin` by default. Set `SOULSTEADS_BIN_DIR` to another absolute directory you own if needed. Install paths (including the wheel and `uv` tool directories) must not pass through symlinks or group/world-writable directories. Add the bin directory to `PATH` yourself if it isn't already there. The installer verifies the release asset against the SHA-256 pinned in the catalog. It doesn't invoke `sudo`, edit your shell startup files, provision databases or credentials, or start services.
 - **Native updates:** Download a fresh copy of the installer and preview the new pin with `bash soulsteads-install.sh --dry-run PRODUCT`. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Before resuming the service, confirm the installer reports the expected version and bin directory. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
 - **Removal:** For native tools, remove the corresponding executable from the printed bin directory. For Python tools, use `uv tool uninstall soulsteads` or `uv tool uninstall soulsteads-agent-skillstore`. Keep the verified wheel in `${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels` while its tool is installed; `uv` records that path. Neither step removes product data or configuration.
@@ -60,9 +60,9 @@ Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord
 
 Give agents a shared issue board with dependencies, one active claim per issue, and a dashboard people can follow.
 
-[Agent Workboard setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart) · [Release v0.4.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.4.0) · Linux x86-64 archive · Debian packages
+[Agent Workboard setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md) · [Release v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
-**Before you start:** SQLite is bundled; no database server needed. A source build needs stable Rust and a C compiler.
+**Before you start:** SQLite is bundled. Native archives support Ubuntu 24.04 or compatible Linux with glibc 2.39 or newer, and Intel and Apple Silicon Macs.
 
 ## Model Router
 
@@ -86,7 +86,7 @@ Share reviewed, versioned Agent Skills across projects and harnesses. Preview an
 
 [Agent Skillstore setup](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/quickstart.md#quickstart) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0) · Python packages · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
-**Before you start:** Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.
+**Before you start:** The wheel requires Python 3.11 or newer. Native packages have been tested on Linux and macOS, on x86-64 and ARM64. The local quickstart needs no model account, agent harness, or Agent Home.
 
 **Opt-in Rust preview:** [rust-v0.2.0-beta.1](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/rust-v0.2.0-beta.1) · [Separate setup and data](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/rust-v0.2.0-beta.1/docs/release-channels.md). Does not replace stable Python.
 
@@ -114,3 +114,11 @@ Let isolated agents call named external operations while provider credentials st
 
 **Before you start:** Linux x86-64 or ARM64 with glibc 2.38+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.
 <!-- end-release-catalog -->
+
+## Additional downloads
+
+The [shared installer guide](docs/INSTALLERS.md) covers these additional commands. Each release has native archives for Linux and macOS on x86-64 and ARM64, plus Debian packages for Linux.
+
+- **ACP CLI v0.2.0** provides commands for running a listener, connecting a client and bridging local stdio clients. Configure credentials and transport settings before starting a listener. [Release](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.0) · [Setup guide](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/RELEASES.md)
+- **Agent Computer v0.2.0** provides a CLI for persistent workspaces. Running a workspace requires Linux with rootless Podman or Docker. [Release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.2.0) · [Setup guide](https://github.com/soulsteads/soulsteads-agent-computer/blob/15484ef3a8f7f6e208339c03a30ae6483129a990/packaging/README.md)
+- **Chat Connector v0.2.0** provides two loopback developer fixtures that use synthetic data. Download the separate Cargo source package to integrate the SDK. [Release](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0) · [Setup and SDK guide](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md)
