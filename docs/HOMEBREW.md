@@ -1,7 +1,5 @@
 # Homebrew installation
 
-Agent Skillstore publishes release-specific formulas in its own repository. They are not part of this shared tap; use the [Skillstore release-channel guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/release-channels.md) to choose stable Python or the separate Rust preview.
-
 ## Install
 
 ```sh
@@ -12,15 +10,28 @@ brew install --formula soulsteads/tools/soulsteads-agent-manager
 brew install --formula soulsteads/tools/soulsteads-model-router
 brew install --formula soulsteads/tools/soulsteads-agent-harness
 brew install --formula soulsteads/tools/soulsteads-agent-gateway
+brew install --formula soulsteads/tools/soulsteads-agent-forge
+brew install --formula soulsteads/tools/soulsteads-agent-skillstore
+brew install --formula soulsteads/tools/soulsteads-agent-workboard
+brew install --formula soulsteads/tools/soulsteads-acp
+brew install --formula soulsteads/tools/soulsteads-agent-computer
+brew install --formula soulsteads/tools/soulsteads-chat-connector
 ```
 
 Install each product independently by running only its qualified `brew install --formula` command after tapping. Qualified names avoid ambiguity and preserve the installed formula names used by existing Messaging users.
 
 ## Supported platforms
 
-- **Agent Messaging 0.7.0:** macOS Apple Silicon and Intel; Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula preserves the release `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index under Homebrew's package share directory.
+- **Agent Messaging 0.7.0:** macOS Apple Silicon and Intel, and Linux x86-64 and ARM64 with glibc 2.39 or newer. The Homebrew workflow installs and tests Messaging on each native runner. The formula preserves the release `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index under Homebrew's package share directory.
 - **Agent Home 0.4.0:** Homebrew-supported macOS and Linux systems with Homebrew's `python@3.11`. The wheel is platform-independent and requires Python 3.11 or newer. The Homebrew formula installs the dependency-free base package only. Formula install/test CI runs natively on macOS Intel (`macos-15-intel`), macOS ARM (`macos-15`), and Ubuntu 24.04 on x86-64 and ARM64. The installed package retains its `LICENSE` and `NOTICE` under package share.
 
+- **Agent Skillstore 0.3.0** uses Homebrew's `python@3.12` and installs `soulsteads-skillstore` and `skillstore` from the verified archive and its packaged Python dependencies.
+- **Skillstore Rust preview 0.2.0-beta.1** is opt-in via `brew install --formula soulsteads/tools/soulsteads-agent-skillstore-rust`. It preserves the packaged plugins and integrations and exposes only `soulsteads-skillstore-rust`. The stable formula and its two commands stay separate.
+- **Chat Connector developer fixtures 0.2.0** has native packages for Linux x86-64 with glibc 2.34 or newer, Linux ARM64 with glibc 2.34 or newer, macOS Apple Silicon, macOS Intel. See the [release notes](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0) for setup and macOS signing details.
+- **Agent Computer 0.2.0** has native packages for Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39 or newer, macOS Apple Silicon, macOS Intel. See the [release notes](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.2.0) for setup and macOS signing details.
+- **ACP CLI 0.2.0** has native packages for Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39 or newer, macOS Apple Silicon, macOS Intel. See the [release notes](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.0) for setup and macOS signing details.
+- **Agent Workboard 0.5.0** has native packages for Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39 or newer, macOS Apple Silicon, macOS Intel. See the [release notes](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) for setup and macOS signing details.
+- **Agent Forge 0.4.0** runs on Linux x86-64 and ARM64 with glibc 2.39 or newer, macOS Intel, and Apple Silicon. Configure a dedicated PostgreSQL database before starting Forge.
 - **Agent Gateway 0.2.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.38 or newer. The formula installs `soulsteads-agent-gateway` and retains the release notices.
 - **Agent Harness 0.2.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula installs `soulsteads-harness` and retains the release notices.
 - **Model Router 0.4.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.34 or newer. Package share retains the project license, notice, LiteLLM license and dependency notices.
@@ -47,6 +58,8 @@ The Python 3.11 post-install step also writes global commands. Skipping it keeps
 those links intact. Agent Home uses Brew's opt interpreter to create its own
 virtual environment and installs the verified wheel with private pip. An Intel runner may need to
 build Python from source when a compatible bottle is unavailable.
+
+For the corresponding Python 3.12 procedure on Intel macOS, see the [stable Skillstore release guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/release-channels.md).
 
 Use Homebrew's normal `brew uninstall` command to remove a formula. Removing Homebrew packages does not delete agent homes or configuration that you created separately.
 

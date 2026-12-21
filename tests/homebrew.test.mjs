@@ -9,10 +9,11 @@ test('Homebrew tap keeps the established Messaging formula and pins the same Age
   const messaging = read('Formula/soulsteads-agent-messaging.rb');
   const home = read('Formula/soulsteads-agent-home.rb');
   assert.match(messaging, /class SoulsteadsAgentMessaging < Formula/);
-  assert.match(messaging, /v0\.7\.0/);
-  assert.match(messaging, /soulsteads-messaging/);
   assert.ok(messaging.includes('license "Apache-2.0"'));
   assert.ok(messaging.includes('assert_path_exists pkgshare/"dependency-notices/INDEX.tsv"'));
+  assert.match(messaging, /v0\.7\.0/);
+  assert.match(messaging, /on_linux do[\s\S]*?on_arm do[\s\S]*?-linux-aarch64\.tar\.gz/);
+  assert.match(messaging, /soulsteads-messaging/);
   assert.match(home, /class SoulsteadsAgentHome < Formula/);
   const {published} = JSON.parse(read('data/products.json')).products.find(product => product.slug === 'agent-home');
   const {repo, releaseTag: tag, installer: {asset, sha256}} = published;
@@ -32,8 +33,11 @@ test('Homebrew CI tests the exact candidate tap on native platform runners', () 
   assert.match(workflow, /macos-15/);
   assert.match(workflow, /ubuntu-24\.04/);
   assert.match(workflow, /brew tap soulsteads\/tools/);
+  assert.match(workflow, /brew install --formula soulsteads\/tools\/soulsteads-agent-messaging/);
   assert.match(workflow, /brew install --formula soulsteads\/tools\/soulsteads-agent-home/);
   assert.match(workflow, /node scripts\/smoke-shared-installers\.mjs brew-additional "\$PLATFORM"/);
+  assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-messaging/);
+  assert.doesNotMatch(workflow, /if \[\[ "\$PLATFORM" != linux-aarch64/);
   assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-home/);
   assert.match(workflow, /brew --prefix soulsteads\/tools\/soulsteads-agent-home/);
   assert.match(workflow, /"\$cli" --agents-dir "\$homes" create brew-smoke --runtime opencode/);
@@ -55,4 +59,17 @@ test('installation guide uses custom-tap and fully-qualified install commands', 
   assert.match(guide, /brew install --formula soulsteads\/tools\/soulsteads-model-router/);
   assert.match(guide, /2\.39/);
   assert.match(guide, /hermes.*settings.*vault/s);
+});
+
+test('Skillstore stable pins its four platforms and two stable commands', () => {
+  const formula = read('Formula/soulsteads-agent-skillstore.rb');
+  const workflow = read('.github/workflows/homebrew.yml');
+  assert.match(formula, /depends_on "python@3\.12"/);
+  for (const asset of ['linux-amd64', 'linux-arm64', 'macos-x86_64', 'macos-arm64']) {
+    assert.ok(formula.includes(`releases/download/v0.3.0/soulsteads-agent-skillstore-0.3.0-${asset}.tar.gz`));
+  }
+  for (const command of ['soulsteads-skillstore', 'skillstore']) {
+    assert.ok(formula.includes(`bin.install_symlink libexec/"stable/bin/${command}"`));
+  }
+  assert.match(workflow, /brew test soulsteads\/tools\/soulsteads-agent-skillstore/);
 });

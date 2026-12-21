@@ -27,7 +27,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 - **[Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)** — Let isolated agents use approved external operations without holding provider credentials.
 <!-- end-readme-lineup -->
 
-**Looking for a download?** See the [release catalog](RELEASES.md) for current versions, platforms, and matching guides. [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer), [ACP](https://github.com/soulsteads/soulsteads-acp), and [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) are available as source, without a GitHub release yet.
+See the [release catalog](RELEASES.md) for current versions, platforms, and matching guides. It includes the [ACP CLI, Agent Computer, and the Chat Connector developer fixtures](RELEASES.md#additional-downloads).
 
 ## How the tools fit together
 
@@ -47,7 +47,7 @@ When connecting Messaging to an agent, pointing it at an existing workspace sets
 ## Latest releases
 
 <!-- readme-releases -->
-[Agent Home v0.4.0](RELEASES.md#agent-home) · [Agent Messaging v0.7.0](RELEASES.md#agent-messaging) · [Agent Workboard v0.4.0](RELEASES.md#agent-workboard) · [Model Router v0.4.0](RELEASES.md#model-router) · [Agent Forge v0.4.0](RELEASES.md#agent-forge) · [Agent Skillstore v0.3.0](RELEASES.md#agent-skillstore) · [Agent Manager v0.2.0](RELEASES.md#agent-manager) · [Agent Harness v0.2.0](RELEASES.md#agent-harness) · [Agent Gateway v0.2.0](RELEASES.md#agent-gateway)
+[Agent Home v0.4.0](RELEASES.md#agent-home) · [Agent Messaging v0.7.0](RELEASES.md#agent-messaging) · [Agent Workboard v0.5.0](RELEASES.md#agent-workboard) · [Model Router v0.4.0](RELEASES.md#model-router) · [Agent Forge v0.4.0](RELEASES.md#agent-forge) · [Agent Skillstore v0.3.0](RELEASES.md#agent-skillstore) · [Agent Manager v0.2.0](RELEASES.md#agent-manager) · [Agent Harness v0.2.0](RELEASES.md#agent-harness) · [Agent Gateway v0.2.0](RELEASES.md#agent-gateway)
 
 See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.
 <!-- end-readme-releases -->
@@ -77,6 +77,12 @@ brew install --formula soulsteads/tools/soulsteads-agent-home
 brew install --formula soulsteads/tools/soulsteads-model-router
 brew install --formula soulsteads/tools/soulsteads-agent-harness
 brew install --formula soulsteads/tools/soulsteads-agent-gateway
+brew install --formula soulsteads/tools/soulsteads-agent-forge
+brew install --formula soulsteads/tools/soulsteads-agent-skillstore
+brew install --formula soulsteads/tools/soulsteads-agent-workboard
+brew install --formula soulsteads/tools/soulsteads-acp
+brew install --formula soulsteads/tools/soulsteads-agent-computer
+brew install --formula soulsteads/tools/soulsteads-chat-connector
 ```
 
 See the [Homebrew install guide](docs/HOMEBREW.md) for platform requirements and safe upgrades. Package installation installs CLI commands. Follow the product's release guide to configure or start its service or registry.
@@ -104,7 +110,7 @@ Try one of these tasks with a guide for the matching release.
 
 Track issues locally with SQLite. No model or database server needed.
 
-- [Workboard quickstart](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart)
+- [Install Workboard from a native release](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
 ### Chat with your agent
 
