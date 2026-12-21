@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const catalog = JSON.parse(read('data/products.json'));
@@ -57,14 +57,13 @@ test('Agent Home website guides use the same release commit as the catalog', () 
   }
 });
 
-test('the site does not advertise specific tagged releases', () => {
-  const pages = readdirSync(new URL('../docs/', import.meta.url), { recursive: true }).filter(path => path.endsWith('.html'));
-  const version = /(?<![\w.])v?\d+\.\d+\.\d+(?!\w|\.\d)/i;
-  for (const name of [...pages, 'llms.txt']) {
-    assert.equal(read(`docs/${name}`).match(version)?.[0], undefined, name);
-  }
+test('the site only advertises catalog releases and uses matching setup guides', () => {
   const html = read('docs/index.html');
   const readme = read('README.md');
+  const allowed = new Set(catalog.products.flatMap(({published}) => [published.releaseTag, published.previewRelease?.tag]
+    .filter(Boolean).map(tag => `${catalog.organization}/${published.repo}/releases/tag/${tag}`)));
+  const shown = new Set([...html.matchAll(/href="([^"]+\/releases\/tag\/[^"]+)"/g)].map(([, url]) => url));
+  assert.deepEqual(shown, allowed);
   for (const journey of catalog.journeys.filter(({ source }) => source === 'tagged')) {
     const { published, taggedSetup } = catalog.products.find(({ slug }) => slug === journey.product);
     for (const { path, websitePath = path } of journey.guides ?? [journey.guide]) {

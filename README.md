@@ -24,9 +24,10 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 - **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and roll back versions of agent skills.
 - **[Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager)** — See where your agents run and manage enrolled profiles from a private console.
 - **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** — Connect a model, choose its tools, and resume sessions from a local log.
+- **[Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)** — Let isolated agents use approved external operations without holding provider credentials.
 <!-- end-readme-lineup -->
 
-- **[Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)** — Let isolated agents use approved external operations without holding provider credentials.
+**Looking for a download?** See the [release catalog](RELEASES.md) for current versions, platforms, and matching guides. [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer), [ACP](https://github.com/soulsteads/soulsteads-acp), and [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) are available as source, without a GitHub release yet.
 
 ## How the tools fit together
 
@@ -42,6 +43,14 @@ For example, keep your existing coding agent and connect it to Messaging first. 
 When connecting Messaging to an agent, pointing it at an existing workspace sets the working directory, not an Agent Home import or a migration of chat history.
 
 [Lineup diagram](docs/assets/lineup-map.svg) · [Compact diagram](docs/assets/agent-connections-compact.svg) · [Read the architecture guide](docs/ARCHITECTURE.md)
+
+## Latest releases
+
+<!-- readme-releases -->
+[Agent Home v0.4.0](RELEASES.md#agent-home) · [Agent Messaging v0.7.0](RELEASES.md#agent-messaging) · [Agent Workboard v0.4.0](RELEASES.md#agent-workboard) · [Model Router v0.4.0](RELEASES.md#model-router) · [Agent Forge v0.4.0](RELEASES.md#agent-forge) · [Agent Skillstore v0.3.0](RELEASES.md#agent-skillstore) · [Agent Manager v0.2.0](RELEASES.md#agent-manager) · [Agent Harness v0.2.0](RELEASES.md#agent-harness) · [Agent Gateway v0.2.0](RELEASES.md#agent-gateway)
+
+See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.
+<!-- end-readme-releases -->
 
 ## Try it
 
@@ -101,15 +110,16 @@ Track issues locally with SQLite. No model or database server needed.
 
 Keep your existing agent harness. Choose a setup guide:
 
-- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
-- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
-- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
+- [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
+- [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
+- [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
 
 ### Run your first Forge workflow
 
 Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.
 
-- [Forge quickstart](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start)
+- [Forge release downloads](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
+- [Forge setup and sample workflow](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
 
 ### Preview a Hermes import
 

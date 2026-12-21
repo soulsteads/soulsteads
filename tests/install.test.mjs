@@ -40,7 +40,7 @@ test('lists the installer products and previews their pinned releases offline', 
   const env = { HOME: join(dir, 'not created'), PATH: `${dir}:${process.env.PATH}`, TMPDIR: dir };
   const available = run(script, ['--list'], env);
   assert.equal(available.status, 0, available.stderr);
-  assert.deepEqual(available.stdout.trim().split('\n').map(line => line.split(/\s+/)[0]).sort(), [...Object.values(selectors), 'gateway'].sort());
+  assert.deepEqual(available.stdout.trim().split('\n').map(line => line.split(/\s+/)[0]).sort(), [...Object.values(selectors), 'gateway', 'skillstore-rust'].sort());
   for (const p of catalog.products.filter(p => p.published.installer)) {
     const selector = selectors[p.slug];
     const preview = run(script, ['--dry-run', selector], env);
@@ -252,7 +252,7 @@ test('installer generation rejects duplicate and mismatched platform variants', 
   for (const change of [
     variants => variants.push({ ...variants[0] }),
     variants => { variants[0].asset = variants[1].asset; },
-    variants => { variants[0].glibc = '2.39'; },
+    variants => { variants.find(v => v.platform.startsWith('macos')).glibc = '2.39'; },
   ]) {
     const changed = structuredClone(catalog);
     change(changed.products.find(p => p.slug === 'agent-messaging').published.installer.variants);
@@ -263,9 +263,12 @@ test('installer generation rejects duplicate and mismatched platform variants', 
 test('selects the published native artifact for the current OS and architecture', (t) => {
   const { env, stub } = fixture(t);
   for (const [kernel, arch, selector, asset] of [
-    ['Darwin', 'arm64', 'messaging', 'soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz'],
-    ['Darwin', 'x86_64', 'messaging', 'soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz'],
+    ['Darwin', 'arm64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz'],
+    ['Darwin', 'x86_64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz'],
     ['Linux', 'aarch64', 'forge', 'soulsteads-agent-forge-linux-aarch64.tar.gz'],
+    ['Linux', 'aarch64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz'],
+    ['Darwin', 'arm64', 'forge', 'soulsteads-agent-forge-macos-arm64.tar.gz'],
+    ['Linux', 'x86_64', 'skillstore-rust', 'soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-amd64.tar.gz'],
   ]) {
     stub('uname', `case "$1" in -s) printf '%s\\n' '${kernel}';; -m) printf '%s\\n' '${arch}';; *) exit 2;; esac`);
     const preview = run(script, ['--dry-run', selector], env);

@@ -30,6 +30,10 @@ if (args.length === 0 || (args.length === 1 && slug === '--help')) {
       `Reviewed commit: ${commit}`,
       ...(assets.length ? [`Downloads (${checksumHint}):`,
         ...assets.map(name => `  ${repo}/releases/download/${releaseTag}/${name}`)] : ['Install from the tagged source; no binary or package asset is published.']),
+      ...(published.previewRelease ? [
+        `Optional preview (not the default): ${repo}/releases/tag/${published.previewRelease.tag}`,
+        `Preview setup and separate store: ${repo}/blob/${published.previewRelease.tag}/${published.previewRelease.guide}`,
+      ] : []),
       'No commands were run. Follow the selected product’s guide to install, configure, and verify it.',
     ].join('\n'));
   }

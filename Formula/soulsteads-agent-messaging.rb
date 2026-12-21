@@ -1,41 +1,60 @@
 class SoulsteadsAgentMessaging < Formula
-  desc "Connect coding agents to messaging platforms"
+  desc "Install the Soulsteads messaging CLI"
   homepage "https://github.com/soulsteads/soulsteads-agent-messaging"
-  license "Apache-2.0"
-
-  on_macos do
-    on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.6.1/soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz"
-      sha256 "e872ae254dfd24931f3187ce4427070300bdd5352bf9b6b082f80228c685a5f7"
-    end
-
-    on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.6.1/soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz"
-      sha256 "d1db0ea89060ec8362bcd220a2f331537b4e49085788e712a519451c7e303aba"
-    end
-  end
+  version "0.7.0"
 
   on_linux do
-    url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.6.1/soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz"
-    sha256 "ee54acf9512fbf46400cc91298c2758d0261b94429e549a4b714811895f0ece8"
-
-    depends_on arch: :x86_64
+    on_intel do
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz"
+      sha256 "700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275"
+    end
+  end
+  on_linux do
+    on_arm do
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz"
+      sha256 "0165108b622331833ca8f58ad2670880b4e03433f4ca31fcf4dd3bef1e89816f"
+    end
+  end
+  on_macos do
+    on_arm do
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz"
+      sha256 "fd0f6ba3b84f0f63273bda1ed6455c7b4becad8218099c8140ca7558eefe6317"
+    end
+  end
+  on_macos do
+    on_intel do
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz"
+      sha256 "694ca39b668aed1d73420b4dc3dec76a4aeec54d3c512250f348a6149b2d57dc"
+    end
   end
 
   def install
-    if OS.linux?
-      glibc = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\Aglibc (\d+\.\d+)\s*\z/, 1]
-      odie "Agent Messaging requires system glibc 2.39 or newer on Linux." unless glibc && Version.new(glibc) >= Version.new("2.39")
+    kernel = OS.linux? ? "linux" : "macos"
+    cpu = Hardware::CPU.arm? ? (OS.linux? ? "aarch64" : "arm64") : "x86_64"
+    platform = "#{kernel}-#{cpu}"
+    if platform == "linux-x86_64"
+      actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\Aglibc (\d+\.\d+)\s*\z/, 1]
+      odie "Requires system glibc 2.39 or newer." unless actual && Version.new(actual) >= Version.new("2.39")
+      bin.install "soulsteads-messaging"
+    elsif platform == "linux-aarch64"
+      actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\Aglibc (\d+\.\d+)\s*\z/, 1]
+      odie "Requires system glibc 2.39 or newer." unless actual && Version.new(actual) >= Version.new("2.39")
+      bin.install "soulsteads-messaging"
+    elsif platform == "macos-arm64"
+      bin.install "soulsteads-messaging"
+    elsif platform == "macos-x86_64"
+      bin.install "soulsteads-messaging"
+    else
+      odie "No prebuilt package for #{platform}."
     end
-
-    bin.install "soulsteads-messaging"
     pkgshare.install "LICENSE", "NOTICE", "MPL-SOURCE.md", "dependency-notices"
   end
 
   test do
-    assert_match "soulsteads-messaging", shell_output("#{bin}/soulsteads-messaging --help")
-    %w[LICENSE NOTICE MPL-SOURCE.md dependency-notices/INDEX.tsv].each do |entry|
-      assert_path_exists pkgshare/entry
-    end
+    system bin/"soulsteads-messaging", "--help"
+    assert_path_exists pkgshare/"LICENSE"
+    assert_path_exists pkgshare/"NOTICE"
+    assert_path_exists pkgshare/"MPL-SOURCE.md"
+    assert_path_exists pkgshare/"dependency-notices"
   end
 end

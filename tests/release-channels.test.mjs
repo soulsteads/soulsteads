@@ -38,13 +38,15 @@ test('all release channels have private four-host fixtures while public pins sta
   const entries = catalogEntries(artificial);
   assert.equal(entries.length, 13);
   assert.equal(new Set(entries.map(entry => entry.repo)).size, 12);
-  assert.deepEqual(pending.releases.map(entry => entry.selector), ['manager', 'router', 'harness', 'gateway']);
+  assert.deepEqual(pending.releases.map(entry => entry.selector), ['manager', 'router', 'harness', 'gateway', 'messaging', 'forge', 'skillstore-rust']);
   assert.equal(renderInstaller(products, installer, pending), installer);
   const fixture = renderInstaller(products, installer, artificial);
   for (const {selector, tag, assets} of entries) {
     for (const asset of assets) assert.match(fixture, new RegExp(`^${selector}\\|.*\\|${tag}\\|${asset.file}\\|`, 'm'));
   }
-  assert.doesNotMatch(installer, /7\.1\.2|^skillstore-rust\|/m);
+  assert.doesNotMatch(installer, /7\.1\.2/);
+  assert.match(installer, /^skillstore\|.*\|v0\.3\.0\|/m);
+  assert.match(installer, /^skillstore-rust\|skillstore-rust\|.*\|rust-v0\.2\.0-beta\.1\|/m);
 });
 
 test('Router uses the published release on all four native installer paths', () => {

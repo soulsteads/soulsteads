@@ -26,13 +26,14 @@ These are reviewed public source pins for this skill, not claims that the pinned
 | Product | Public repository / release tag | Reviewed commit | Read first |
 | --- | --- | --- | --- |
 | Agent Home | `https://github.com/soulsteads/soulsteads-agent-home.git` / `v0.4.0` | `36ad45449c0ef096eb62c15c255a26975dadd146` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/README.md#get-started) |
-| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.6.1` | `a05754f5755c85fedaed43fa6aabd1667922d696` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.6.1/docs/SETUP.md#before-you-start) |
+| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.7.0` | `0bc73955341f8702fa385a3b9320f077fe4d006a` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#before-you-start) |
 | Agent Workboard | `https://github.com/soulsteads/soulsteads-agent-workboard.git` / `v0.4.0` | `d0b704491f5221150fe7670659ab28a71c13b746` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.4.0/README.md#quickstart) |
 | Model Router | `https://github.com/soulsteads/soulsteads-model-router.git` / `v0.4.0` | `c4763cb5c7d020fcd781a54b7606cbc74414d723` | [Setup guide](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/SETUP.md#prerequisites) |
-| Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.3.0` | `79c64a1c8597953e41d5a5cdf2c3c041f1414070` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.3.0/README.md#quick-start) |
-| Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.2.0` | `9dbe5d3eb2bb9337a4a07ddde456fe3311c433c7` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.2.0/README.md#quickstart) |
+| Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.4.0` | `c11f3904dbe931bc77c5bb3ee0289dfb503ad27b` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages) |
+| Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.3.0` | `76e5f0c764350fbe12910488490e79de1abababf` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/quickstart.md#quickstart) |
 | Agent Manager | `https://github.com/soulsteads/soulsteads-agent-manager.git` / `v0.2.0` | `db227114cf811850c6fab4c31192de4901bdf235` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) |
 | Agent Harness | `https://github.com/soulsteads/soulsteads-agent-harness.git` / `v0.2.0` | `726f4c2b5638e6c5c1953430af17d1c84e8aa1ca` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.2.0/docs/native-releases.md) |
+| Agent Gateway | `https://github.com/soulsteads/soulsteads-agent-gateway.git` / `v0.2.0` | `40d2de1b687e02dfcfdade9d326dbd329b4b1ebb` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/v0.2.0/docs/native-releases.md) |
 <!-- end-setup-pins -->
 
 Do not treat an empty public repository or an unpublished name as installable source.
@@ -194,7 +195,7 @@ After the approved scope is clear, follow only the selected release's installati
 
 ### Agent Forge
 
-- This early release targets Linux and needs an empty dedicated PostgreSQL database for DBOS. Source builds need Rust 1.97+ and a C compiler. The Forge-home SQLite admission/effect store is not a replacement database.
+- The Linux and macOS releases need an empty dedicated PostgreSQL database for DBOS. Source builds need Rust 1.97+ and a C compiler. The Forge-home SQLite admission/effect store is not a replacement database.
 - From the verified checkout, follow its locked Cargo install/init instructions. Set `FORGE_HOME` to the explicitly chosen private location and set `FORGE_DATABASE_URL` privately; do not inspect or print the operator token in the generated config.
 - `soulsteads-forge serve` starts the loopback service. Registering workflows, running work, or scheduling recurring work creates durable/external effects and each needs explicit scope. A schedule is not verified until a due occurrence and its linked run are inspected.
 - Optional models, harnesses, and executable plugins are separate trust decisions. Do not enable them merely because the core service starts.
@@ -207,6 +208,8 @@ After the approved scope is clear, follow only the selected release's installati
 - `soulsteads-router --check-config <policy>` validates policy structure and key files but does not prove inference. Foreground listening, a service unit, and any client migration are separate effects. HTTP has no built-in TLS; do not expose it directly to the internet.
 
 ### Agent Skillstore
+
+- Default to stable Python. Use the [Rust preview guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/rust-v0.2.0-beta.1/docs/release-channels.md) only when requested; it uses a different CLI and a fresh, separate store.
 
 - Use Python 3.11+ and the release wheel or the tagged source install. Linux is tested; macOS qualification is pending.
 - Use the quickstart in a disposable directory to review, install, and recover a sample skill without a harness or model account. Its local actor labels are not authentication. Do not target a real harness or shared registry without separate approval.

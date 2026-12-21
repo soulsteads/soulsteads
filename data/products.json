@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "factsCheckedOn": "2026-11-24",
+  "factsCheckedOn": "2026-12-20",
   "organization": "https://github.com/soulsteads",
   "siteUrl": "https://soulsteads.github.io/soulsteads/",
   "journeyIntro": "Try one of these tasks with a guide for the matching release.",
@@ -11,7 +11,12 @@
       "product": "agent-workboard",
       "source": "tagged",
       "summary": "Track issues locally with SQLite. No model or database server needed.",
-      "guides": [{ "path": "README.md#quickstart", "label": "Workboard quickstart" }]
+      "guides": [
+        {
+          "path": "README.md#quickstart",
+          "label": "Workboard quickstart"
+        }
+      ]
     },
     {
       "id": "messaging-chat",
@@ -20,9 +25,21 @@
       "source": "tagged",
       "summary": "Keep your existing agent harness. Choose a setup guide:",
       "guides": [
-        { "path": "docs/SETUP.md#telegram", "label": "Telegram setup", "note": "Guided setup on Linux or macOS for Claude Code or Codex." },
-        { "path": "docs/MATTERMOST.md", "label": "Mattermost setup", "note": "Manual Linux setup with a dedicated bot." },
-        { "path": "docs/MATRIX.md", "label": "Matrix setup", "note": "Manual Linux setup in an unencrypted room." }
+        {
+          "path": "docs/SETUP.md#telegram",
+          "label": "Telegram setup",
+          "note": "Guided setup on Linux or macOS for Claude Code or Codex."
+        },
+        {
+          "path": "docs/MATTERMOST.md",
+          "label": "Mattermost setup",
+          "note": "Manual Linux setup with a dedicated bot."
+        },
+        {
+          "path": "docs/MATRIX.md",
+          "label": "Matrix setup",
+          "note": "Manual Linux setup in an unencrypted room."
+        }
       ]
     },
     {
@@ -31,16 +48,29 @@
       "product": "agent-forge",
       "source": "tagged",
       "summary": "Run and schedule a sample workflow. Use a dedicated PostgreSQL database, not production. No model or agent harness needed.",
-      "guides": [{ "path": "README.md#quick-start", "label": "Forge quickstart" }]
+      "guides": [
+        {
+          "path": "README.md#release-packages",
+          "label": "Forge release downloads"
+        },
+        {
+          "path": "README.md#manual-setup-from-source",
+          "label": "Forge setup and sample workflow"
+        }
+      ]
     },
     {
       "id": "home-hermes-import",
       "title": "Preview a Hermes import",
       "product": "agent-home",
       "source": "tagged",
-
       "summary": "Use Agent Home to inspect a Hermes import in read-only mode. No files in the source are changed.",
-      "guides": [{ "path": "docs/hermes-import.md", "label": "Hermes import guide" }]
+      "guides": [
+        {
+          "path": "docs/hermes-import.md",
+          "label": "Hermes import guide"
+        }
+      ]
     }
   ],
   "lineup": [
@@ -101,7 +131,9 @@
         "installer": {
           "asset": "soulsteads-0.4.0-py3-none-any.whl",
           "sha256": "6074b83e402ce5f70984a3ecde6ce27cec0a7898c8a47e9dc719b6e457efb27e",
-          "commands": ["soulsteads"]
+          "commands": [
+            "soulsteads"
+          ]
         }
       },
       "purpose": "Keep your agent\u2019s identity, instructions, skills, and configuration in files you control, with local Git history.",
@@ -180,14 +212,14 @@
       "tagline": "Your agent in your chat.",
       "need": "Talk to my coding agent from chat",
       "maturity": "early",
-      "maturityDetail": "Linux x86-64 and macOS archives and an amd64 Debian package are available; source builds are also supported.",
+      "maturityDetail": "Linux and macOS archives for x86-64 and ARM64, plus Debian packages for Linux amd64 and arm64.",
       "published": {
         "repo": "soulsteads-agent-messaging",
         "repoExists": true,
         "implementation": true,
-        "ref": "main",
-        "commit": "a05754f5755c85fedaed43fa6aabd1667922d696",
-        "version": "0.6.1",
+        "ref": "0bc73955341f8702fa385a3b9320f077fe4d006a",
+        "commit": "0bc73955341f8702fa385a3b9320f077fe4d006a",
+        "version": "0.7.0",
         "license": "Apache-2.0",
         "otherRefs": [
           {
@@ -196,31 +228,42 @@
             "version": "0.1.0"
           }
         ],
-        "releaseTag": "v0.6.1",
+        "releaseTag": "v0.7.0",
         "assets": [
+          "provenance.json",
           "SHA256SUMS",
           "SHA256SUMS-macos-arm64",
           "SHA256SUMS-macos-x86_64",
-          "soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz",
-          "soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz",
-          "soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz",
-          "soulsteads-agent-messaging_0.6.1-1_amd64.deb"
+          "soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz",
+          "soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz",
+          "soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz",
+          "soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz",
+          "soulsteads-agent-messaging_0.7.0-1_amd64.deb",
+          "soulsteads-agent-messaging_0.7.0-1_arm64.deb"
         ],
         "installer": {
-          "asset": "soulsteads-agent-messaging-v0.6.1-linux-x86_64.tar.gz",
-          "sha256": "ee54acf9512fbf46400cc91298c2758d0261b94429e549a4b714811895f0ece8",
-          "commands": ["soulsteads-messaging"],
+          "asset": "soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz",
+          "sha256": "700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275",
+          "commands": [
+            "soulsteads-messaging"
+          ],
           "glibc": "2.39",
           "variants": [
             {
+              "platform": "linux-aarch64",
+              "asset": "soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz",
+              "sha256": "0165108b622331833ca8f58ad2670880b4e03433f4ca31fcf4dd3bef1e89816f",
+              "glibc": "2.39"
+            },
+            {
               "platform": "macos-arm64",
-              "asset": "soulsteads-agent-messaging-v0.6.1-macos-arm64.tar.gz",
-              "sha256": "e872ae254dfd24931f3187ce4427070300bdd5352bf9b6b082f80228c685a5f7"
+              "asset": "soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz",
+              "sha256": "fd0f6ba3b84f0f63273bda1ed6455c7b4becad8218099c8140ca7558eefe6317"
             },
             {
               "platform": "macos-x86_64",
-              "asset": "soulsteads-agent-messaging-v0.6.1-macos-x86_64.tar.gz",
-              "sha256": "d1db0ea89060ec8362bcd220a2f331537b4e49085788e712a519451c7e303aba"
+              "asset": "soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz",
+              "sha256": "694ca39b668aed1d73420b4dc3dec76a4aeec54d3c512250f348a6149b2d57dc"
             }
           ]
         }
@@ -345,11 +388,18 @@
         "license": "Apache-2.0",
         "otherRefs": [],
         "releaseTag": "v0.4.0",
-        "assets": ["SHA256SUMS", "soulsteads-agent-workboard-linux-x86_64.tar.gz", "soulsteads-agent-workboard_0.4.0-1_amd64.deb", "soulsteads-agent-workboard_0.4.0-1_amd64.deb.sha256"],
+        "assets": [
+          "SHA256SUMS",
+          "soulsteads-agent-workboard-linux-x86_64.tar.gz",
+          "soulsteads-agent-workboard_0.4.0-1_amd64.deb",
+          "soulsteads-agent-workboard_0.4.0-1_amd64.deb.sha256"
+        ],
         "installer": {
           "asset": "soulsteads-agent-workboard-linux-x86_64.tar.gz",
           "sha256": "11ad6b5d20bab68dd1f85ad1dba4a89c2d376a16102b830deaa69f59e1ad02f4",
-          "commands": ["soulsteads-workboard"],
+          "commands": [
+            "soulsteads-workboard"
+          ],
           "glibc": "2.34"
         }
       },
@@ -477,7 +527,9 @@
         "installer": {
           "asset": "soulsteads-model-router-linux-x86_64.tar.gz",
           "sha256": "4ae3759de6bf6fbe5d66047978ea5d9508adbf86e270042d8dc62b013d2aef4c",
-          "commands": ["soulsteads-router"],
+          "commands": [
+            "soulsteads-router"
+          ],
           "glibc": "2.34"
         }
       },
@@ -559,29 +611,49 @@
       "tagline": "Schedule work. Inspect the result.",
       "need": "Run recurring workflows and inspect what happened",
       "maturity": "early",
-      "maturityDetail": "Linux x86-64 archive available; source builds are also supported.",
+      "maturityDetail": "Linux and macOS archives for x86-64 and ARM64, plus Debian packages for Linux amd64 and arm64.",
       "published": {
         "repo": "soulsteads-agent-forge",
         "repoExists": true,
         "implementation": true,
-        "ref": "main",
-        "commit": "79c64a1c8597953e41d5a5cdf2c3c041f1414070",
-        "version": "0.3.0",
+        "ref": "c11f3904dbe931bc77c5bb3ee0289dfb503ad27b",
+        "commit": "c11f3904dbe931bc77c5bb3ee0289dfb503ad27b",
+        "version": "0.4.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.3.0",
-        "assets": ["SHA256SUMS", "soulsteads-agent-forge-linux-aarch64.tar.gz", "soulsteads-agent-forge-linux-x86_64.tar.gz", "soulsteads-agent-forge_0.3.0-1_amd64.deb", "soulsteads-agent-forge_0.3.0-1_arm64.deb"],
+        "releaseTag": "v0.4.0",
+        "assets": [
+          "SHA256SUMS",
+          "soulsteads-agent-forge-linux-aarch64.tar.gz",
+          "soulsteads-agent-forge-linux-x86_64.tar.gz",
+          "soulsteads-agent-forge-macos-arm64.tar.gz",
+          "soulsteads-agent-forge-macos-x86_64.tar.gz",
+          "soulsteads-agent-forge_0.4.0-1_amd64.deb",
+          "soulsteads-agent-forge_0.4.0-1_arm64.deb"
+        ],
         "installer": {
           "asset": "soulsteads-agent-forge-linux-x86_64.tar.gz",
-          "sha256": "3670f3f203f9f269f19b26af14a4e0b755b04988878bb3fecc2df2c38530e42f",
-          "commands": ["soulsteads-forge"],
+          "sha256": "9100dfbe1f1452fe43e4f156d0d1dc4954677692df93dd9eb91b008a48003e4c",
+          "commands": [
+            "soulsteads-forge"
+          ],
           "glibc": "2.39",
           "variants": [
             {
               "platform": "linux-aarch64",
               "asset": "soulsteads-agent-forge-linux-aarch64.tar.gz",
-              "sha256": "421455ba8802a3957e8d520f136c32b6f17ebce411066c598ee583a49f25e1c9",
+              "sha256": "3d32aae534e6abc7557885da057e48ec5f651bbd0ffa0ddc4d7fbc28fbd1a5d4",
               "glibc": "2.39"
+            },
+            {
+              "platform": "macos-arm64",
+              "asset": "soulsteads-agent-forge-macos-arm64.tar.gz",
+              "sha256": "5fb79350fa8fd61444116bd10c01205e81cbe45f723603d304f6443bea74bd3b"
+            },
+            {
+              "platform": "macos-x86_64",
+              "asset": "soulsteads-agent-forge-macos-x86_64.tar.gz",
+              "sha256": "26fbfb26d6711c551453335484f66f1f63a9cf43b0cae222b20a506a5a6a7073"
             }
           ]
         }
@@ -589,8 +661,8 @@
       "purpose": "Run one-off or recurring workflows, inspect step results, and recover carefully after an interruption.",
       "taggedSetup": {
         "summary": "Schedule workflows and see what happened at each step.",
-        "requirements": "Linux, a dedicated PostgreSQL database, and `jq` for the quickstart. Building from source also needs Rust 1.97+ and a C compiler.",
-        "guide": "README.md#quick-start"
+        "requirements": "A dedicated PostgreSQL database and jq for the sample workflow. Linux archives need glibc 2.39 or newer.",
+        "guide": "README.md#release-packages"
       },
       "owns": [
         "Workflow and schedule definitions, run history, and effect admission and receipts"
@@ -612,15 +684,15 @@
       "journey": {
         "title": "Run a deterministic workflow",
         "steps": [],
-        "after": "Use the upstream quick start to initialize a fresh Forge home and run the sample workflow against a disposable PostgreSQL database. Check the output before adding a schedule, model, or plugin.",
+        "after": "Install the native release first, then follow the tagged guide to initialize a fresh Forge home and run the sample on a disposable PostgreSQL database.",
         "guides": [
           {
-            "label": "Run the first workflow",
-            "href": "https://github.com/soulsteads/soulsteads-agent-forge#quick-start"
+            "label": "Install Forge 0.4.0",
+            "releasePath": "README.md#release-packages"
           },
           {
-            "label": "Requirements and verification",
-            "href": "https://github.com/soulsteads/soulsteads-agent-forge/blob/main/docs/support.md"
+            "label": "Run the sample workflow",
+            "releasePath": "README.md#manual-setup-from-source"
           }
         ]
       },
@@ -647,29 +719,57 @@
       "tagline": "Share skills without losing control.",
       "need": "Review, install, and recover agent skills",
       "maturity": "early",
-      "maturityDetail": "Python wheel and source packages. Tested on Linux; not yet verified on macOS.",
+      "maturityDetail": "Stable Python wheel and source distribution, native bundles and a Debian package. The separate Rust beta is opt-in.",
       "published": {
         "repo": "soulsteads-agent-skillstore",
         "repoExists": true,
         "implementation": true,
-        "ref": "main",
-        "commit": "9dbe5d3eb2bb9337a4a07ddde456fe3311c433c7",
-        "version": "0.2.0",
+        "ref": "76e5f0c764350fbe12910488490e79de1abababf",
+        "commit": "76e5f0c764350fbe12910488490e79de1abababf",
+        "version": "0.3.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.2.0",
-        "assets": ["SHA256SUMS", "soulsteads_agent_skillstore-0.2.0-py3-none-any.whl", "soulsteads_agent_skillstore-0.2.0.tar.gz"],
+        "releaseTag": "v0.3.0",
+        "assets": [
+          "SHA256SUMS",
+          "soulsteads-agent-skillstore-0.3.0-linux-amd64.tar.gz",
+          "soulsteads-agent-skillstore-0.3.0-linux-arm64.tar.gz",
+          "soulsteads-agent-skillstore-0.3.0-macos-arm64.tar.gz",
+          "soulsteads-agent-skillstore-0.3.0-macos-x86_64.tar.gz",
+          "soulsteads-agent-skillstore.rb",
+          "soulsteads-agent-skillstore_0.3.0_all.deb",
+          "soulsteads_agent_skillstore-0.3.0-py3-none-any.whl",
+          "soulsteads_agent_skillstore-0.3.0.tar.gz"
+        ],
         "installer": {
-          "asset": "soulsteads_agent_skillstore-0.2.0-py3-none-any.whl",
-          "sha256": "b59bcdb402f39108e3a83d6ca9dfaf4763b3a448b1762f1762a7ac1e168159b9",
-          "commands": ["skillstore", "soulsteads-skillstore"]
+          "asset": "soulsteads_agent_skillstore-0.3.0-py3-none-any.whl",
+          "sha256": "70efbbc1ad1e16b1449aa57c8b2a346a86666d14230c26d616aeb3e4e1d83e82",
+          "commands": [
+            "skillstore",
+            "soulsteads-skillstore"
+          ]
+        },
+        "previewRelease": {
+          "tag": "rust-v0.2.0-beta.1",
+          "commit": "76e5f0c764350fbe12910488490e79de1abababf",
+          "guide": "docs/release-channels.md",
+          "assets": [
+            "SHA256SUMS",
+            "soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-amd64.tar.gz",
+            "soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-arm64.tar.gz",
+            "soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-arm64.tar.gz",
+            "soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-x86_64.tar.gz",
+            "soulsteads-agent-skillstore-rust.rb",
+            "soulsteads-agent-skillstore-rust_0.2.0.beta.1_amd64.deb",
+            "soulsteads-agent-skillstore-rust_0.2.0.beta.1_arm64.deb"
+          ]
         }
       },
       "purpose": "Share reviewed, versioned Agent Skills across projects and harnesses. Preview an update before installing it and recover previous versions offline.",
       "taggedSetup": {
         "summary": "Review, install, and roll back versions of agent skills.",
         "requirements": "Python 3.11+; tested on Linux. The local quickstart needs no model account, agent harness, or Agent Home.",
-        "guide": "README.md#quickstart"
+        "guide": "docs/quickstart.md#quickstart"
       },
       "does": [
         "Review an exact skill version and inspect the proposed file changes before installing.",
@@ -696,16 +796,16 @@
         "after": "Follow the disposable quickstart to review, install, and recover a sample skill without changing your harness configuration.",
         "guides": [
           {
-            "label": "Install Skillstore from source",
-            "href": "https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#install-from-source"
+            "label": "Try the stable local quickstart",
+            "releasePath": "docs/quickstart.md#quickstart"
           },
           {
-            "label": "Try the local quickstart",
-            "href": "https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/README.md#quickstart"
+            "label": "Choose stable Python or the Rust preview",
+            "releasePath": "docs/release-channels.md"
           },
           {
             "label": "Back up skills without a registry",
-            "href": "https://github.com/soulsteads/soulsteads-agent-skillstore/blob/main/docs/usage.md#tracking-only-mode"
+            "releasePath": "docs/usage.md#tracking-only-mode"
           }
         ]
       },
@@ -714,6 +814,10 @@
         {
           "label": "Agent Skillstore on GitHub",
           "href": "https://github.com/soulsteads/soulsteads-agent-skillstore"
+        },
+        {
+          "label": "Rust beta (opt-in)",
+          "href": "https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/rust-v0.2.0-beta.1"
         }
       ],
       "license": "Apache 2.0"
@@ -805,7 +909,7 @@
     {
       "slug": "agent-harness",
       "name": "Agent Harness",
-      "icon": "⌘",
+      "icon": "\u2318",
       "need": "Run a local agent session with your own model endpoint",
       "maturity": "early",
       "maturityDetail": "Linux and macOS native archives for x86-64 and ARM64, plus Debian packages.",
@@ -888,6 +992,84 @@
         {
           "label": "Agent Harness on GitHub",
           "href": "https://github.com/soulsteads/soulsteads-agent-harness"
+        }
+      ],
+      "license": "Apache 2.0"
+    },
+    {
+      "slug": "agent-gateway",
+      "name": "Agent Gateway",
+      "icon": "\u25c7",
+      "tone": "blue",
+      "kicker": "EXTERNAL ACTIONS",
+      "tagline": "Decide what gets through.",
+      "need": "Let an isolated agent use a service without giving it the service key",
+      "maturity": "early",
+      "maturityDetail": "Native Linux and macOS archives for x86-64 and ARM64, plus Debian packages.",
+      "published": {
+        "repo": "soulsteads-agent-gateway",
+        "repoExists": true,
+        "implementation": true,
+        "ref": "40d2de1b687e02dfcfdade9d326dbd329b4b1ebb",
+        "commit": "40d2de1b687e02dfcfdade9d326dbd329b4b1ebb",
+        "version": "0.2.0",
+        "license": "Apache-2.0",
+        "otherRefs": [],
+        "releaseTag": "v0.2.0",
+        "assets": [
+          "provenance.json",
+          "SHA256SUMS",
+          "soulsteads-agent-gateway-linux-aarch64.tar.gz",
+          "soulsteads-agent-gateway-linux-x86_64.tar.gz",
+          "soulsteads-agent-gateway-macos-arm64.tar.gz",
+          "soulsteads-agent-gateway-macos-x86_64.tar.gz",
+          "soulsteads-agent-gateway_0.2.0-1_amd64.deb",
+          "soulsteads-agent-gateway_0.2.0-1_arm64.deb"
+        ]
+      },
+      "purpose": "Let isolated agents call named external operations while provider credentials stay with the gateway.",
+      "taggedSetup": {
+        "summary": "Let isolated agents use approved external operations without holding provider credentials.",
+        "requirements": "Linux x86-64 or ARM64 with glibc 2.38+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.",
+        "guide": "docs/native-releases.md"
+      },
+      "does": [
+        "Allows, denies, or asks for approval for individually configured external operations.",
+        "Keeps service credentials out of agent environments and lets the operator revoke one workload independently."
+      ],
+      "owns": [
+        "Operation policy, scoped workload access, and audit records."
+      ],
+      "doesNotOwn": [
+        "The agent runtime, model hosting, or the workload network. Configure network isolation separately."
+      ],
+      "prerequisites": [
+        "A supported host and a private Gateway service.",
+        "An operator-approved external account and explicit grants before sending a live request."
+      ],
+      "limits": [
+        "Installing the CLI does not start a service or restrict what a workload can reach."
+      ],
+      "journey": {
+        "title": "Install the CLI before configuring access",
+        "steps": [],
+        "after": "Read the setup guide before enrolling a workload. Start with one scoped operation rather than granting a general web proxy.",
+        "guides": [
+          {
+            "label": "Native release guide",
+            "releasePath": "docs/native-releases.md"
+          },
+          {
+            "label": "Configure the service",
+            "releasePath": "docs/service.md"
+          }
+        ]
+      },
+      "notPublished": null,
+      "links": [
+        {
+          "label": "Agent Gateway on GitHub",
+          "href": "https://github.com/soulsteads/soulsteads-agent-gateway"
         }
       ],
       "license": "Apache 2.0"
