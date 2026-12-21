@@ -12,7 +12,7 @@ test("committed lineup exactly reflects public source data",()=>{
   assert.equal(renderReadme(data,readme),readme);
   assert.equal(renderReleases(data,releasesDoc),releasesDoc);
   assert.equal(renderSetupSkill(data,skill),skill);
-  assert.match(html, /data-filter="preview"[^>]*>Source previews/);
+  assert.doesNotMatch(html, /data-filter="preview"/);
   for(const product of data.products.filter(p=>p.published.implementation))assert.ok(html.includes(`id="${product.slug}"`));
   for(const item of data.faq)assert.ok(html.includes(item.q));
   assert.doesNotMatch(html,/undefined/);
@@ -75,8 +75,8 @@ test("regeneration updates counts and FAQ without publishing the catalog review 
   changed.faq[0]={q:"Updated fixture question?",a:"Updated fixture answer."};
   const rendered=renderLineup(changed,html);
   assert.ok(!rendered.includes(changed.factsCheckedOn), 'review date must not appear on the website');
-  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>06<\/span>/);
-  assert.match(rendered,/data-filter="preview"[^>]*>[^<]*<span>02<\/span>/);
+  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>07<\/span>/);
+  assert.match(rendered,/data-filter="preview"[^>]*>[^<]*<span>01<\/span>/);
   assert.ok(rendered.includes("Updated fixture answer."));
   assert.equal(renderLineup(changed,rendered),rendered);
   assert.ok(!renderReadme(changed,readme).includes(changed.factsCheckedOn), 'review date must not appear in the README');

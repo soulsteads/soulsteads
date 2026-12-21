@@ -16,6 +16,10 @@ function requireValid(ok, field) {
   if (!ok) throw Error(`Invalid install catalog: ${field}`);
 }
 
+function isHarnessRelease({selector, repo, command}) {
+  return selector === 'harness' && repo === 'soulsteads-agent-harness' && command === 'soulsteads-harness';
+}
+
 function safeMember(value) {
   return typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._/-]*$/.test(value)
     && value.split('/').every(part => part && part !== '.' && part !== '..');
@@ -60,15 +64,17 @@ export function catalogEntries(catalog) {
       seen.add(platform);
       const platformLabel = platform === 'linux-x86_64' ? 'linux-amd64'
         : platform === 'linux-aarch64' ? 'linux-arm64' : platform;
-      const packageName = repo + (preview ? '-rust' : '');
+      const packageName = isHarnessRelease({selector, repo, command}) ? 'soulsteads-harness'
+        : repo + (preview ? '-rust' : '');
       const version = tag.replace(/^(?:rust-)?v/, '');
       const legalNames = [platform, platformLabel].flatMap(label => [
         `${packageName}-v${version}-${label}.tar.gz`,
         `${packageName}-${version}-${label}.tar.gz`,
         ...(!preview ? [`${packageName}-${label}.tar.gz`] : []),
       ]);
-      requireValid(legalNames.includes(file)
-        && matches(digest, sha256) && safeMember(member) && member.split('/').at(-1) === command,
+      const nested = safeMember(member) && member.includes('/') && member.split('/').at(-1) === command;
+      const flatHarness = isHarnessRelease({selector, repo, command}) && member === command;
+      requireValid(legalNames.includes(file) && matches(digest, sha256) && (nested || flatHarness),
       `${selector} archive pin and executable member`);
       requireValid(platform.startsWith('linux-') ? /^[1-9][0-9]?\.[0-9]{1,3}$/.test(glibc) : glibc === undefined,
         `${selector} ABI`);
@@ -97,9 +103,10 @@ export function formatFormula(entry) {
   const klass = formula.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
   const presets = assets.map(({platform, file, digest, member, glibc}) => {
     const [os, cpu] = platforms.get(platform);
-    // Homebrew removes the archive's sole top-level directory before install.
-    const path = member.split('/').slice(1).join('/');
-    requireValid(safeMember(path) && member.includes('/'), 'formula archive member');
+    // Homebrew removes a sole enclosing directory and keeps flat archives as-is.
+    const flatHarness = isHarnessRelease(entry) && member === command;
+    const path = flatHarness ? member : member.split('/').slice(1).join('/');
+    requireValid(safeMember(path) && (flatHarness || member.includes('/')), 'formula archive member');
     return {os, cpu, platform, path, glibc, file, digest};
   });
   const blocks = presets.map(({os, cpu, file, digest}) => [
@@ -122,6 +129,7 @@ export function formatFormula(entry) {
   if (!linux) guards.push('  depends_on :macos');
   if (presets.every(({cpu}) => cpu === 'on_intel')) guards.push('  depends_on arch: :x86_64');
   if (presets.every(({cpu}) => cpu === 'on_arm')) guards.push('  depends_on arch: :arm64');
+  const testArgument = entry.selector === 'gateway' ? '--version' : '--help';
   return [
     `class ${klass} < Formula`, `  desc "Install the Soulsteads ${entry.selector} CLI"`,
     `  homepage "https://github.com/soulsteads/${repo}"`, `  version "${tag.replace(/^(?:rust-)?v/, '')}"`,
@@ -131,7 +139,7 @@ export function formatFormula(entry) {
     '    platform = "#{kernel}-#{cpu}"',
     ...selection, '    else', '      odie "No prebuilt package for #{platform}."', '    end',
     `    pkgshare.install ${noticeFiles.map(file => `"${file}"`).join(', ')}`,
-    '  end', '', '  test do', `    system bin/"${command}", "--help"`,
+    '  end', '', '  test do', `    system bin/"${command}", "${testArgument}"`,
     ...noticeFiles.map(file => `    assert_path_exists pkgshare/"${file}"`),
     '  end', 'end', '',
   ].join('\n');

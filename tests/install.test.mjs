@@ -19,6 +19,7 @@ const selectors = {
   'agent-forge': 'forge',
   'agent-skillstore': 'skillstore',
   'agent-manager': 'manager',
+  'agent-harness': 'harness',
 };
 
 function scratch(t, parent = tmpdir()) {
@@ -35,10 +36,11 @@ function run(path, args, env) {
 
 test('lists the installer products and previews their pinned releases offline', (t) => {
   const dir = scratch(t);
-  const env = { HOME: join(dir, 'not created'), PATH: process.env.PATH, TMPDIR: dir };
+  writeFileSync(join(dir, 'uname'), '#!/bin/sh\ncase "$1" in -s) printf Linux;; -m) printf x86_64;; *) exit 2;; esac\n', {mode: 0o700});
+  const env = { HOME: join(dir, 'not created'), PATH: `${dir}:${process.env.PATH}`, TMPDIR: dir };
   const available = run(script, ['--list'], env);
   assert.equal(available.status, 0, available.stderr);
-  assert.deepEqual(available.stdout.trim().split('\n').map(line => line.split(/\s+/)[0]), Object.values(selectors));
+  assert.deepEqual(available.stdout.trim().split('\n').map(line => line.split(/\s+/)[0]).sort(), [...Object.values(selectors), 'gateway'].sort());
   for (const p of catalog.products.filter(p => p.published.installer)) {
     const selector = selectors[p.slug];
     const preview = run(script, ['--dry-run', selector], env);
@@ -60,7 +62,7 @@ test('lists the installer products and previews their pinned releases offline', 
 test('rejects invalid selections before trying an install', (t) => {
   const dir = scratch(t);
   const env = { HOME: join(dir, 'not created'), PATH: process.env.PATH, TMPDIR: dir };
-  for (const args of [['all'], ['agent-router'], ['--dry-run', 'harness'], ['--dry-run', 'agent-harness'], ['home', 'workboard'], ['--force', 'home'], ['--dry-run']]) {
+  for (const args of [['all'], ['agent-router'], ['--dry-run', 'not-published'], ['home', 'workboard'], ['--force', 'home'], ['--dry-run']]) {
     const result = run(script, args, env);
     assert.notEqual(result.status, 0, args.join(' '));
     assert.match(result.stderr, /install\.sh:/);
