@@ -22,15 +22,25 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 - **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Give compatible apps one address for the model servers you already run.
 - **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Schedule workflows and see what happened at each step.
 - **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and roll back versions of agent skills.
+- **[Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager)** — See where your agents run and manage enrolled profiles from a private console.
 - **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** (source preview) — Connect a model, choose its tools, and resume sessions from a local log.
 <!-- end-readme-lineup -->
 
 - **[Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)** — Let isolated agents use approved external operations without holding provider credentials.
 
 - **[Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer)** (developer preview) — Give an agent a workspace that keeps its files between runs, with a local browser handoff preview.
-- **[Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager)** — See where your agents run and which ones share a gateway before restarting it.
 
 **Building your own app?** Use [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) to drive an existing coding agent from Rust, or [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) to handle messages across chat providers through one Rust API.
+
+## Pick a starting point
+
+**Get feedback on a change without leaving chat.** Connect the coding agent you already use to Agent Messaging. Ask it to check a failing test from Telegram or the browser, then read the result where you started. You don't need to move your files or switch agent runtimes.
+
+**Hand off work without losing the thread.** Give two agents separate tasks in Agent Workboard. One can claim a fix and attach its test results; another can pick up the review and record what still needs attention. The board keeps the handoff in one place. Your agents still do the work in their own tools.
+
+**Stop rerunning the same checklist by hand.** Use Agent Forge to run a weekly report on a schedule. If a step fails, open that run and see which step failed instead of guessing whether the report ran at all. A workflow doesn't have to use an AI model.
+
+Each tool stands on its own. Connect them only when it saves you work, keep them on separate machines if you like, and leave out anything you don't need.
 
 ## How the tools fit together
 
@@ -40,8 +50,6 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 - **Keep one agent's setup or share skills?** Home keeps an agent's instructions, skills and settings in files you control. Skillstore reviews and publishes specific skill versions so other agents can discover and install them.
 - **Track work or run it automatically?** Workboard holds tasks, claims and progress. Forge executes the steps of a repeatable workflow and records the result of each run.
 - **Route model requests or control outside actions?** Model Router forwards inference requests to configured model servers; it does not run those models. Gateway controls which external service operations an isolated agent can call, without giving the agent the service credentials.
-
-For example, keep your existing coding agent and connect it to Messaging first. Add Workboard only when you need to coordinate tasks across agents, and Forge when there's a repeatable process worth automating.
 
 When connecting Messaging to an agent, pointing it at an existing workspace sets the working directory, not an Agent Home import or a migration of chat history.
 
@@ -60,6 +68,17 @@ bash soulsteads-install.sh --dry-run workboard
 ```
 
 When you're ready, follow the [installer requirements and removal instructions](RELEASES.md#bash-installer) and use the setup guide for your chosen tool. Not every product is distributed through this installer.
+
+## Homebrew
+
+Use the shared tap for published Homebrew packages.
+
+```sh
+brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
+brew install --formula soulsteads/tools/soulsteads-agent-messaging
+```
+
+See the [Homebrew install guide](docs/HOMEBREW.md) for Agent Home, platform limits, and safe upgrades. Package installation installs CLI commands. Follow the product's release guide to configure or start its service or registry.
 
 ## Guides
 

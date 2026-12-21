@@ -7,12 +7,13 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const html = readFileSync(resolve(root, "docs/index.html"), "utf8");
 
 test("complete lineup has truthful public availability", () => {
-  assert.equal((html.match(/data-status="available"/g) || []).length, 6);
+  assert.equal((html.match(/data-status="available"/g) || []).length, 7);
   assert.equal((html.match(/data-status="preview"/g) || []).length, 1);
   assert.doesNotMatch(html, /data-(?:status|filter)="planned"|id="agent-voice"|no public implementation to install/);
   for (const name of [
     "agent-home",
     "agent-messaging",
+    "agent-manager",
     "agent-forge",
     "model-router",
     "agent-workboard",

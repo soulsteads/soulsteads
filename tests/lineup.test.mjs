@@ -75,7 +75,7 @@ test("regeneration updates counts and FAQ without publishing the catalog review 
   changed.faq[0]={q:"Updated fixture question?",a:"Updated fixture answer."};
   const rendered=renderLineup(changed,html);
   assert.ok(!rendered.includes(changed.factsCheckedOn), 'review date must not appear on the website');
-  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>05<\/span>/);
+  assert.match(rendered,/data-filter="available"[^>]*>[^<]*<span>06<\/span>/);
   assert.match(rendered,/data-filter="preview"[^>]*>[^<]*<span>02<\/span>/);
   assert.ok(rendered.includes("Updated fixture answer."));
   assert.equal(renderLineup(changed,rendered),rendered);
@@ -174,4 +174,21 @@ test('Messaging connector, card and quickstart guides follow the Bash release co
     assert.ok(!part.includes(`/${messaging.published.repo}/blob/main/docs/SETUP.md`));
   }
   assert.ok(!rendered.includes('v9.8.7'), 'the website still links by commit rather than advertising a version');
+});
+test("Agent Manager's portal links the shared installer and shows both CLI checks", () => {
+  const card = html.match(/<article\b[^>]*id="agent-manager"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card, "Manager needs a portal card");
+  const install = [
+    "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh",
+    "bash soulsteads-install.sh manager",
+  ];
+  assert.ok(card.includes(`${install[0]} &amp;&amp; ${install[1]}`), "Show the complete shared Bash install");
+  assert.ok(card.includes('<code>&quot;$HOME/.local/bin/soulsteads-agent-manager&quot; --version\n'
+    + '&quot;$HOME/.local/bin/soulsteads-agent-manager&quot; --help</code>'), "Show both CLI checks");
+  const guide = readFileSync(new URL("../docs/INSTALLERS.md", import.meta.url), "utf8");
+  assert.ok(guide.includes(install.join(" && ")), "The guide and portal use the same installer command");
+  const manager = data.products.find(product => product.slug === "agent-manager");
+  for (const link of manager.journey.guides) {
+    assert.ok(card.includes(`/blob/${manager.published.commit}/${link.releasePath}`));
+  }
 });

@@ -691,6 +691,90 @@
       "license": "Apache 2.0"
     },
     {
+      "slug": "agent-manager",
+      "name": "Agent Manager",
+      "icon": "\u25a6",
+      "tone": "teal",
+      "kicker": "THE FLEET CONSOLE",
+      "tagline": "See where your agents run.",
+      "need": "Inspect and manage explicitly enrolled agents across machines",
+      "maturity": "early",
+      "maturityDetail": "Native Linux and macOS archives and Linux Debian packages are available.",
+      "published": {
+        "repo": "soulsteads-agent-manager",
+        "repoExists": true,
+        "implementation": true,
+        "ref": "main",
+        "commit": "db227114cf811850c6fab4c31192de4901bdf235",
+        "version": "0.2.0",
+        "license": "Apache-2.0",
+        "otherRefs": [],
+        "releaseTag": "v0.2.0",
+        "assets": [
+          "GLIBC-MINIMUM",
+          "SHA256SUMS",
+          "soulsteads-agent-manager-v0.2.0-linux-aarch64.tar.gz",
+          "soulsteads-agent-manager-v0.2.0-linux-x86_64.tar.gz",
+          "soulsteads-agent-manager-v0.2.0-macos-arm64.tar.gz",
+          "soulsteads-agent-manager-v0.2.0-macos-x86_64.tar.gz",
+          "soulsteads-agent-manager_0.2.0_amd64.deb",
+          "soulsteads-agent-manager_0.2.0_arm64.deb"
+        ]
+      },
+      "purpose": "Manage enrolled Hermes, OpenClaw, and Soulsteads agents across machines through a private web console.",
+      "taggedSetup": {
+        "summary": "See where your agents run and manage enrolled profiles from a private console.",
+        "requirements": "macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer.",
+        "guide": "docs/packaged-install.md",
+        "pinWebsiteGuides": true
+      },
+      "does": [
+        "Lists enrolled profiles and the gateways they share.",
+        "Lets each machine define which profiles, services, and operations Manager may access."
+      ],
+      "prerequisites": [
+        "Use a matching published archive or Debian package. Linux needs glibc 2.39 or newer.",
+        "For remote management, follow the published SSH and enrollment guide."
+      ],
+      "limits": [
+        "Installing the CLI does not launch the service or enroll any machines."
+      ],
+      "journey": {
+        "title": "Install the CLI and inspect available commands",
+        "steps": [
+          {
+            "title": "Install Agent Manager with Bash",
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh manager"
+          },
+          {
+            "title": "Check the installed version and commands",
+            "code": "\"$HOME/.local/bin/soulsteads-agent-manager\" --version\n\"$HOME/.local/bin/soulsteads-agent-manager\" --help"
+          }
+        ],
+        "after": "Review the tagged service and enrollment steps before connecting any machines.",
+        "guides": [
+          {
+            "label": "Packaged installation",
+            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/packaged-install.md",
+            "releasePath": "docs/packaged-install.md"
+          },
+          {
+            "label": "Service setup",
+            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/service.md",
+            "releasePath": "docs/service.md"
+          }
+        ]
+      },
+      "notPublished": null,
+      "links": [
+        {
+          "label": "Agent Manager on GitHub",
+          "href": "https://github.com/soulsteads/soulsteads-agent-manager"
+        }
+      ],
+      "license": "Apache 2.0"
+    },
+    {
       "slug": "agent-harness",
       "name": "Agent Harness",
       "icon": "⌘",
