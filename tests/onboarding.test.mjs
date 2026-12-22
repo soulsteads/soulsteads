@@ -333,16 +333,17 @@ test('the released Workboard example starts in an empty directory', () => {
   assert.match(html, /bash soulsteads-install\.sh workboard &amp;&amp;/);
 });
 
-test('GitHub profile presents a one-product release install before examples', () => {
+test('GitHub profile offers Manager and Messaging before standalone software', () => {
   const intro = readme.split(/^## /m)[0];
-  assert.match(intro, /\[Install one product\]\(#try-it\)/);
-  assert.match(intro, /soulsteads-agent-messaging#get-started/);
-  assert.match(intro, /soulsteads-model-router\/blob\/v0\.4\.0\/docs\/SETUP\.md#quickstart-with-a-release-binary/);
+  assert.match(intro, /\[Install Agent Manager\]\(#install-agent-manager\)[\s\S]*\[Install Agent Messaging\]\(#install-agent-messaging\)/);
   const install = readme.split('## Try it\n')[1].split('## Guides\n')[0];
-  assert.match(install, /curl -fsSL [^\n]+ && bash soulsteads-install\.sh workboard/);
-  assert.deepEqual(install.match(/^brew install .*$/gm), [
-    'brew install --formula soulsteads/tools/soulsteads-agent-workboard',
-  ]);
-  assert.match(install, /soulsteads-agent-workboard#quickstart/);
-  assert.match(install, /\[release catalog\]\(RELEASES\.md\)/);
+  assert.match(install, /### Install Agent Manager[\s\S]*### Install Agent Messaging[\s\S]*### Install other products directly/);
+  assert.match(install, /soulsteads-agent-manager\/main\/install\.sh/);
+  assert.match(install, /soulsteads-agent-messaging\/main\/install\.sh/);
+  assert.match(install, /Manager can install a prepared native Skillstore build/);
+  const standalone = install.split('### Install other products directly\n')[1];
+  assert.match(standalone, /bash soulsteads-install\.sh --list/);
+  assert.match(standalone, /bash soulsteads-install\.sh workboard/);
+  assert.match(standalone, /\[release catalog\]\(RELEASES\.md\)/);
+  assert.doesNotMatch(install, /git clone|--dry-run/);
 });

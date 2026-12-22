@@ -2,20 +2,19 @@
 
 ![Soulsteads — Pick the tools you need.](assets/masthead.svg)
 
-**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Install one product](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
+**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Get started](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
 **Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
 
-**Start with the job you have:**
+**Start here. Pick one:**
 
-- **Track tasks for people or agents:** [Install Agent Workboard](#try-it). Start with a local board; no model or separate database server needed.
-- **Talk to a coding agent you already use:** [Set up Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging#get-started). Use your existing agent and choose a chat app or the web interface.
-- **Put one address in front of your model servers:** [Set up Model Router](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/SETUP.md#quickstart-with-a-release-binary). The current release needs a running inference endpoint.
+- **[Install Agent Manager](#install-agent-manager)** if you want one private web console to see where agents run and manage your machines and services. You can start with just this machine and enroll agents later.
+- **[Install Agent Messaging](#install-agent-messaging)** if you already have a coding agent and want to talk to it from your browser or chat app. You don't need Manager.
 
-[See all tools and what they need](#what-you-can-do).
+[Already know which tool you want? Install it directly.](#install-other-products-directly)
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
@@ -62,26 +61,40 @@ See the [release catalog](RELEASES.md) for downloads, checksums, and matching se
 
 ## Try it
 
-### Install one product
+### Install Agent Manager
 
-New to Soulsteads? Start with Workboard. Choose **one** of the install methods below; both install the released CLI. No checkout, model account, or separate database server is required.
+**Bash:** Run this from your own login session on [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install). It starts Manager as a user service.
 
-**Bash**
-
-```sh
-curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard
+```bash
+(installer=$(mktemp) && trap 'rm -f -- "$installer"' EXIT && curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o "$installer" && bash -s < "$installer")
 ```
 
-**Homebrew**
+Open the address it prints, follow the sign-in prompt, then open **Machines** and look for **local**. Under **Software**, choose a product to find its install guide or manage an existing registered service. Manager can install a prepared native Skillstore build on an enrolled Linux machine; use the direct installers below for products it can't install yet.
 
-```sh
-brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
-brew install --formula soulsteads/tools/soulsteads-agent-workboard
+[Install Manager with Homebrew](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#homebrew-macos-and-linux) · [Connect another machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/operations.md#additional-machines)
+
+### Install Agent Messaging
+
+**Bash:** On supported [x86-64 Linux](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), install and sign in to your coding agent first. The installer sets up a private browser workspace without a chat bot.
+
+```bash
+(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash)
 ```
 
-**Next:** [Start your actual Workboard](https://github.com/soulsteads/soulsteads-agent-workboard#quickstart). Follow the PATH line printed by the installer so setup finds your installed CLI. Open the local dashboard with the key issued during setup, then add your first task. Your board stays on disk. Use the [Linux user-service setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/operations.md#quickstart-options) if you want it running in the background.
+Open the address it prints, use the workspace key file it names, and send your agent a message. [Install Messaging with Homebrew](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#homebrew-macos-and-linux) · [Connect a chat app](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
 
-Installing a different tool? Use its setup guide in the [release catalog](RELEASES.md) or select its package from the [Homebrew guide](docs/HOMEBREW.md). The Bash installer supports `--list` and `--dry-run` if you want to inspect a choice before installing it.
+### Install other products directly
+
+Every product is standalone. Pick its command and follow its own setup guide; you don't need to install Manager or Messaging first.
+
+```sh
+curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh
+bash soulsteads-install.sh --list
+# For example, install Workboard:
+bash soulsteads-install.sh workboard
+```
+
+The shared Bash installer installs the selected release package. For example, after installing Workboard, [start your own persistent board](https://github.com/soulsteads/soulsteads-agent-workboard#quickstart) and add your first task. For platform requirements, product-specific install commands and setup, see the [release catalog](RELEASES.md) and [Homebrew guide](docs/HOMEBREW.md).
 
 ## Guides
 
