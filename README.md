@@ -85,16 +85,13 @@ Open the address it prints, use the workspace key file it names, and send your a
 
 ### Install other products directly
 
-Every product is standalone. Pick its command and follow its own setup guide; you don't need to install Manager or Messaging first.
+You don't need Manager or Messaging first. Open the product's README for its own install command and setup steps.
 
-```sh
-curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh
-bash soulsteads-install.sh --list
-# For example, install Workboard:
-bash soulsteads-install.sh workboard
-```
+- [Agent Home](https://github.com/soulsteads/soulsteads-agent-home#get-started) · [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard#quickstart) · [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness#install-harness)
+- [Model Router](https://github.com/soulsteads/soulsteads-model-router) · [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) · [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)
+- [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore#quickstart) · [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer#install-the-cli)
 
-The shared Bash installer installs the selected release package. For example, after installing Workboard, [start your own persistent board](https://github.com/soulsteads/soulsteads-agent-workboard#quickstart) and add your first task. For platform requirements, product-specific install commands and setup, see the [release catalog](RELEASES.md) and [Homebrew guide](docs/HOMEBREW.md).
+Prefer one place to install multiple tools? Use the optional [shared Bash installer](RELEASES.md#bash-installer) to choose from its supported packages. See the [release catalog](RELEASES.md) for all downloads and platform requirements, or the [Homebrew guide](docs/HOMEBREW.md).
 
 ## Guides
 

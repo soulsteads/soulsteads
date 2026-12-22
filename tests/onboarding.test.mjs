@@ -341,8 +341,9 @@ test('GitHub profile offers Manager and Messaging before standalone software', (
   assert.deepEqual(install.split('\n').filter((line) => line.includes('raw.githubusercontent.com')), ["curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash","curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash"]);
   assert.match(install, /Manager can install a prepared native Skillstore build/);
   const standalone = install.split('### Install other products directly\n')[1];
-  assert.match(standalone, /bash soulsteads-install\.sh --list/);
-  assert.match(standalone, /bash soulsteads-install\.sh workboard/);
+  assert.match(standalone, /soulsteads-agent-workboard#quickstart/);
+  assert.match(standalone, /\[shared Bash installer\]\(RELEASES\.md#bash-installer\)/);
+  assert.doesNotMatch(standalone, /soulsteads-install\.sh/);
   assert.match(standalone, /\[release catalog\]\(RELEASES\.md\)/);
   assert.doesNotMatch(install, /git clone|--dry-run/);
 });
