@@ -69,7 +69,7 @@ See the [release catalog](RELEASES.md) for downloads, checksums, and matching se
 (set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash)
 ```
 
-Open the address it prints, follow the sign-in prompt, then open **Machines** and look for **local**. Under **Software**, choose a product to find its install guide or manage an existing registered service. Manager can install a prepared native Skillstore build on an enrolled Linux machine; use the direct installers below for products it can't install yet.
+Open the address it prints, sign in with the key file it names, then open **Machines** and look for **local** and its **console** resource. The installed v0.2.0 release uses **Setup** to guide you through registering machines and components. These guides give you owner-run instructions, not a general product installer. **Setup → Install Skillstore** is the exception for a [prepared native build on an enrolled Linux machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/operations.md#install-and-manage-skillstore). Install other products directly below, then register their resources in Manager. The Software tab in newer source builds is not part of the v0.2.0 release.
 
 [Install Manager with Homebrew](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#homebrew-macos-and-linux) · [Connect another machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/operations.md#additional-machines)
 

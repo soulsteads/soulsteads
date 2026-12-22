@@ -344,7 +344,17 @@ test('GitHub profile offers Manager and Messaging before standalone software', (
     assert.ifError(result.error);
     assert.equal(result.status, 22, 'a failed installer download must not report success');
   }
-  assert.match(install, /Manager can install a prepared native Skillstore build/);
+  const manager = install.split('### Install Agent Manager\n')[1].split('### Install Agent Messaging\n')[0];
+  const release = catalog.products.find(({ slug }) => slug === 'agent-manager').published.releaseTag;
+  assert.ok(manager.includes(`installed ${release} release`), 'first-run instructions must identify the pinned Manager release');
+  assert.match(manager, /open \*\*Machines\*\* and look for \*\*local\*\* and its \*\*console\*\*/);
+  assert.match(manager, /uses \*\*Setup\*\* to guide you through registering/);
+  assert.match(manager, /owner-run instructions, not a general product installer/);
+  assert.match(manager, /\*\*Setup → Install Skillstore\*\* is the exception/);
+  assert.ok(manager.includes(`/blob/${release}/docs/operations.md#install-and-manage-skillstore`));
+  assert.match(manager, /Software tab in newer source builds is not part of the v0\.2\.0 release/);
+  assert.doesNotMatch(manager, /Under \*\*Software\*\*/);
+  assert.match(manager, /Install other products directly below/);
   const standalone = install.split('### Install other products directly\n')[1];
   assert.match(standalone, /soulsteads-agent-workboard#quickstart/);
   assert.match(standalone, /\[shared Bash installer\]\(RELEASES\.md#bash-installer\)/);
