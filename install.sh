@@ -361,8 +361,10 @@ else
   fi
 fi
 
-printf 'Installed %s %s: %s\nBin directory: %s\nSetup guide: %s\n' "$product" "$tag" "$executables" "$bin_dir" "$setup"
+printf 'Installed %s %s: %s\nBin directory: %s\n' "$product" "$tag" "$executables" "$bin_dir"
+printf 'Check the install: %q --help\n' "$bin_dir/${commands[0]}"
 case ":$PATH:" in
   *":$bin_dir:"*) ;;
-  *) printf 'Add this directory to PATH in your shell: %s\n' "$bin_dir";;
+  *) printf 'Use short command names in this terminal: export PATH=%q:"$PATH"\n' "$bin_dir";;
 esac
+printf 'Nothing was configured or started.\nNext: %s\n' "$setup"
