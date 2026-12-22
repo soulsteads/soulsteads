@@ -24,7 +24,7 @@ For a bug report, include the version or commit, the steps to reproduce, and wha
 
 A quickstart should install the real product and take someone to one useful result using setup they can keep. Test it in a clean home or a disposable machine, without relying on a previous install, credentials, or a checkout that the guide did not ask them to create.
 
-1. Lead with the released product, or the actual dependency and integration steps for a library. Use persistent user-owned paths and preserve existing settings; do not seed sample records or start a throwaway workspace by default. Explain direct startup and service registration separately, where the product supports both.
+1. Put a copyable Bash install command in the README wherever the project ships a CLI or service. Like Homebrew, it should install the published package without cloning, building from source, or starting the product. For libraries, lead with the actual dependency and integration steps. Use persistent user-owned paths and preserve existing settings; do not seed sample records or start a throwaway workspace by default. Explain direct startup and service registration separately, where the product supports both.
 2. Tell people what to open next. For a browser app, give the exact local URL and say where to find the right key or password, without putting any secret in the guide, URL, or logs.
 3. Give them one useful thing to do and say what success looks like. Keep demos and fixtures in optional or developer guides. Test against a disposable environment, but use the same install path you tell users to run.
 4. Show how to stop and restart, what data remains, and where it lives. Keep upgrade, service setup, and advanced options in linked guides.
