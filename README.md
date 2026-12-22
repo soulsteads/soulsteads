@@ -112,7 +112,7 @@ Try one of these tasks with a guide for the matching release.
 
 ### Create a local workboard
 
-Track issues locally with SQLite. No model or database server needed.
+Install a prebuilt Workboard, create a sample task, and see it in your browser. SQLite is built in; no model, database server, or checkout needed.
 
 - [Install Workboard from a native release](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 

@@ -10,7 +10,7 @@
       "title": "Create a local workboard",
       "product": "agent-workboard",
       "source": "tagged",
-      "summary": "Track issues locally with SQLite. No model or database server needed.",
+      "summary": "Install a prebuilt Workboard, create a sample task, and see it in your browser. SQLite is built in; no model, database server, or checkout needed.",
       "guides": [
         {
           "path": "docs/native-releases.md",
@@ -447,9 +447,8 @@
         "Project-specific roles: keys identify agents in one trusted pool"
       ],
       "prerequisites": [
-        "Rust's stable toolchain and a C compiler (SQLite is bundled)",
-        "A checkout of the repository: the install command runs from it",
-        "Agents that can call a CLI, MCP, or HTTP"
+        "A supported Linux or macOS system. The prebuilt binary includes SQLite.",
+        "A terminal and browser. You do not need an agent to try the example."
       ],
       "limits": [
         "Designed for one host that owns the SQLite database. Remote agents use HTTP; do not share the database file over a network filesystem.",
@@ -464,8 +463,8 @@
             "title": "Install the verified Workboard CLI",
             "kind": "commands",
             "lang": "bash",
-            "note": "Run the installer from the Soulsteads checkout or setup bundle. Use an absolute database path with an existing parent directory.",
-            "code": "bash ./install.sh workboard\nexport PATH=\"$HOME/.local/bin:$PATH\"\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\"\nexport WORKBOARD_ACTOR=\"coordinator\"",
+            "note": "Run this in a new, empty folder. No clone or compiler is needed. Continue only after the version command succeeds.",
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard &&\nexport PATH=\"$HOME/.local/bin:$PATH\" &&\nsoulsteads-workboard --version &&\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\" &&\nexport WORKBOARD_ACTOR=\"coordinator\"",
             "source": {
               "path": "README.md"
             }
