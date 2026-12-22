@@ -66,7 +66,7 @@ See the [release catalog](RELEASES.md) for downloads, checksums, and matching se
 **Bash:** Run this from your own login session on [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install). It starts Manager as a user service.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
+(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash)
 ```
 
 Open the address it prints, follow the sign-in prompt, then open **Machines** and look for **local**. Under **Software**, choose a product to find its install guide or manage an existing registered service. Manager can install a prepared native Skillstore build on an enrolled Linux machine; use the direct installers below for products it can't install yet.
@@ -78,7 +78,7 @@ Open the address it prints, follow the sign-in prompt, then open **Machines** an
 **Bash:** On supported [x86-64 Linux](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), install and sign in to your coding agent first. The installer sets up a private browser workspace without a chat bot.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash
+(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash)
 ```
 
 Open the address it prints, use the workspace key file it names, and send your agent a message. [Install Messaging with Homebrew](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#homebrew-macos-and-linux) · [Connect a chat app](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
