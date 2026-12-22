@@ -22,12 +22,12 @@ For a bug report, include the version or commit, the steps to reproduce, and wha
 
 ## Test a quickstart from scratch
 
-A quickstart should take someone from install to one useful result. Test it in a clean home or a disposable machine, without relying on a previous install, credentials, or a checkout that the guide did not ask them to create.
+A quickstart should install the real product and take someone to one useful result using setup they can keep. Test it in a clean home or a disposable machine, without relying on a previous install, credentials, or a checkout that the guide did not ask them to create.
 
-1. Start with a foreground trial where the product supports one. Put service installation in a separate, optional step.
+1. Lead with the released product, or the actual dependency and integration steps for a library. Use persistent user-owned paths and preserve existing settings; do not seed sample records or start a throwaway workspace by default. Explain direct startup and service registration separately, where the product supports both.
 2. Tell people what to open next. For a browser app, give the exact local URL and say where to find the right key or password, without putting any secret in the guide, URL, or logs.
-3. Give them one useful thing to do and say what success looks like. If the guide uses a demo or a fixture, say so; don't imply that a real provider was tested.
-4. Show how to stop the trial and what data remains. Keep upgrade, service setup, and advanced options in linked guides.
+3. Give them one useful thing to do and say what success looks like. Keep demos and fixtures in optional or developer guides. Test against a disposable environment, but use the same install path you tell users to run.
+4. Show how to stop and restart, what data remains, and where it lives. Keep upgrade, service setup, and advanced options in linked guides.
 
 In the PR, record which release or commit you tested and where you stopped. For a browser flow, try a wrong or missing credential as well as a valid one, and test a narrow and a wide viewport. Don't count a screenshot or a passing download as a successful sign-in.
 
