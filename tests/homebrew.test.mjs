@@ -51,6 +51,22 @@ test('Homebrew CI tests the exact candidate tap on native platform runners', () 
   assert.doesNotMatch(workflow, /brew install (?!.*--formula)/s);
 });
 
+test('Intel source builds get separate bounded budgets before the full formula checks', () => {
+  const workflow = read('.github/workflows/homebrew.yml');
+  assert.ok(workflow.includes("timeout-minutes: ${{ matrix.platform == 'macos-x86_64' && 120 || 50 }}"));
+  const installed = workflow.indexOf('name: Install and test published formulas');
+  for (const version of ['3.11', '3.12']) {
+    const step = workflow.match(new RegExp(
+      'name: Prepare Intel Python ' + version.replace('.', '\\.') + ' dependencies without global links\\n' +
+      "        if: matrix.platform == 'macos-x86_64'\\n" +
+      '        timeout-minutes: 50\\n' +
+      '        run: bash scripts/prepare-homebrew-python.sh python@' + version.replace('.', '\\.'),
+    ));
+    assert.ok(step, 'Each Python source build should retain its own bounded preparation step');
+    assert.ok(step.index < installed, 'Python preparation must precede full formula qualification');
+  }
+});
+
 test('installation guide uses custom-tap and fully-qualified install commands', () => {
   const guide = read('docs/HOMEBREW.md');
   assert.match(guide, /brew tap soulsteads\/tools https:\/\/github\.com\/soulsteads\/soulsteads\.git/);

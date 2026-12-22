@@ -12,7 +12,9 @@ jobs:
   homebrew:
     name: Homebrew (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 50
+    # Intel Homebrew no longer publishes bottles; dependency setup may compile
+    # both Python versions and their dependencies before formula qualification.
+    timeout-minutes: ${{ matrix.platform == 'macos-x86_64' && 120 || 50 }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
     strategy:
@@ -74,12 +76,15 @@ jobs:
           test "$(git --git-dir="$tap" rev-parse refs/heads/main)" = "$CANDIDATE_SHA"
           echo "SOULSTEADS_CANDIDATE_TAP=file://$tap" >> "$GITHUB_ENV"
 
-      - name: Prepare Intel Python dependencies without global links
+      - name: Prepare Intel Python 3.11 dependencies without global links
         if: matrix.platform == 'macos-x86_64'
-        timeout-minutes: 35
-        run: |
-          bash scripts/prepare-homebrew-python.sh python@3.11
-          bash scripts/prepare-homebrew-python.sh python@3.12
+        timeout-minutes: 50
+        run: bash scripts/prepare-homebrew-python.sh python@3.11
+
+      - name: Prepare Intel Python 3.12 dependencies without global links
+        if: matrix.platform == 'macos-x86_64'
+        timeout-minutes: 50
+        run: bash scripts/prepare-homebrew-python.sh python@3.12
 
       - name: Install and test published formulas from the candidate tap
         env:
