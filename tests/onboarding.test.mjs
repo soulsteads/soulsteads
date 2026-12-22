@@ -332,3 +332,17 @@ test('the released Workboard example starts in an empty directory', () => {
   assert.doesNotMatch(workboard.prerequisites.join(' '), /compiler|checkout/);
   assert.match(html, /bash soulsteads-install\.sh workboard &amp;&amp;/);
 });
+
+test('GitHub profile presents a one-product release install before examples', () => {
+  const intro = readme.split(/^## /m)[0];
+  assert.match(intro, /\[Install one product\]\(#try-it\)/);
+  assert.match(intro, /soulsteads-agent-messaging#get-started/);
+  assert.match(intro, /soulsteads-model-router\/blob\/v0\.4\.0\/docs\/SETUP\.md#quickstart-with-a-release-binary/);
+  const install = readme.split('## Try it\n')[1].split('## Guides\n')[0];
+  assert.match(install, /curl -fsSL [^\n]+ && bash soulsteads-install\.sh workboard/);
+  assert.deepEqual(install.match(/^brew install .*$/gm), [
+    'brew install --formula soulsteads/tools/soulsteads-agent-workboard',
+  ]);
+  assert.match(install, /soulsteads-agent-workboard#quickstart/);
+  assert.match(install, /\[release catalog\]\(RELEASES\.md\)/);
+});
