@@ -338,7 +338,12 @@ test('GitHub profile offers Manager and Messaging before standalone software', (
   assert.match(intro, /\[Install Agent Manager\]\(#install-agent-manager\)[\s\S]*\[Install Agent Messaging\]\(#install-agent-messaging\)/);
   const install = readme.split('## Try it\n')[1].split('## Guides\n')[0];
   assert.match(install, /### Install Agent Manager[\s\S]*### Install Agent Messaging[\s\S]*### Install other products directly/);
-  assert.deepEqual(install.split('\n').filter((line) => line.includes('raw.githubusercontent.com')), ["curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash","curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash"]);
+  assert.deepEqual(install.split('\n').filter((line) => line.includes('raw.githubusercontent.com')), ["(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash)","(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash)"]);
+  for (const command of install.split('\n').filter((line) => line.includes('raw.githubusercontent.com'))) {
+    const result = spawnSync('bash', ['--noprofile', '--norc', '-c', `curl() { return 22; }; ${command}`]);
+    assert.ifError(result.error);
+    assert.equal(result.status, 22, 'a failed installer download must not report success');
+  }
   assert.match(install, /Manager can install a prepared native Skillstore build/);
   const standalone = install.split('### Install other products directly\n')[1];
   assert.match(standalone, /soulsteads-agent-workboard#quickstart/);
