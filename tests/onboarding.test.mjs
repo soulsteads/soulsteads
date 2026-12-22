@@ -322,3 +322,13 @@ test('the documented reviewed-source recipe pins a detached checkout and fails c
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('the released Workboard example starts in an empty directory', () => {
+  const workboard = catalog.products.find(({ slug }) => slug === 'agent-workboard');
+  const [install] = workboard.journey.steps;
+  assert.match(install.code, /^curl -fsSL https:\/\/github\.com\/soulsteads\/soulsteads\/raw\/main\/install\.sh -o soulsteads-install\.sh && bash soulsteads-install\.sh workboard &&/);
+  assert.match(install.note, /new, empty folder/);
+  assert.match(install.code, /export PATH="\$HOME\/\.local\/bin:\$PATH" &&\nsoulsteads-workboard --version &&/);
+  assert.doesNotMatch(workboard.prerequisites.join(' '), /compiler|checkout/);
+  assert.match(html, /bash soulsteads-install\.sh workboard &amp;&amp;/);
+});
