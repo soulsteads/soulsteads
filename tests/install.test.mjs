@@ -378,3 +378,16 @@ test('checks the native bin directory again after download', (t) => {
   assert.equal(realpathSync(bin), env.OTHER, 'the directory was replaced during download');
   assert.deepEqual(readdirSync(`${bin}.original`), []);
 });
+
+test('prints runnable first steps for a new shell and a path with spaces', (t) => {
+  const { copy, slug, env, bin } = fixture(t, false, true);
+  const result = run(copy, [slug], env);
+  assert.equal(result.status, 0, result.stderr);
+  const check = result.stdout.match(/^Check the install: (.+)$/m)?.[1];
+  const setPath = result.stdout.match(/^Use short command names in this terminal: (.+)$/m)?.[1];
+  assert.ok(check && setPath);
+  const runLine = (line) => spawnSync('bash', ['-c', line], { env, encoding: 'utf8' });
+  assert.equal(runLine(check).stdout, 'fixture\n');
+  assert.equal(runLine(`${setPath}; command -v soulsteads-workboard`).stdout.trim(), join(bin, 'soulsteads-workboard'));
+  assert.match(result.stdout, /Nothing was configured or started\.\nNext: https:\/\/github\.com\/soulsteads\/soulsteads-agent-workboard\/blob\//);
+});
