@@ -2,12 +2,20 @@
 
 ![Soulsteads — Pick the tools you need.](assets/masthead.svg)
 
-**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Try it](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
+**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Install one product](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
 **Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
+
+**Start with the job you have:**
+
+- **Track tasks for people or agents:** [Install Agent Workboard](#try-it). Start with a local board; no model or separate database server needed.
+- **Talk to a coding agent you already use:** [Set up Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging#get-started). Use your existing agent and choose a chat app or the web interface.
+- **Put one address in front of your model servers:** [Set up Model Router](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/SETUP.md#quickstart-with-a-release-binary). The current release needs a running inference endpoint.
+
+[See all tools and what they need](#what-you-can-do).
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
@@ -54,38 +62,26 @@ See the [release catalog](RELEASES.md) for downloads, checksums, and matching se
 
 ## Try it
 
-### Install a tool
+### Install one product
 
-Download the installer, list the available products, and preview what would be installed for Workboard. The dry run doesn't install anything or start a service.
+New to Soulsteads? Start with Workboard. Choose **one** of the install methods below; both install the released CLI. No checkout, model account, or separate database server is required.
+
+**Bash**
 
 ```sh
-curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh
-bash soulsteads-install.sh --list
-bash soulsteads-install.sh --dry-run workboard
+curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard
 ```
 
-When you're ready, follow the [installer requirements and removal instructions](RELEASES.md#bash-installer) and use the setup guide for your chosen tool. Not every product is distributed through this installer.
-
-## Homebrew
-
-Use the shared tap for published Homebrew packages.
+**Homebrew**
 
 ```sh
 brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
-brew install --formula soulsteads/tools/soulsteads-agent-messaging
-brew install --formula soulsteads/tools/soulsteads-agent-home
-brew install --formula soulsteads/tools/soulsteads-model-router
-brew install --formula soulsteads/tools/soulsteads-agent-harness
-brew install --formula soulsteads/tools/soulsteads-agent-gateway
-brew install --formula soulsteads/tools/soulsteads-agent-forge
-brew install --formula soulsteads/tools/soulsteads-agent-skillstore
 brew install --formula soulsteads/tools/soulsteads-agent-workboard
-brew install --formula soulsteads/tools/soulsteads-acp
-brew install --formula soulsteads/tools/soulsteads-agent-computer
-brew install --formula soulsteads/tools/soulsteads-chat-connector
 ```
 
-See the [Homebrew install guide](docs/HOMEBREW.md) for platform requirements and safe upgrades. Package installation installs CLI commands. Follow the product's release guide to configure or start its service or registry.
+**Next:** [Start your actual Workboard](https://github.com/soulsteads/soulsteads-agent-workboard#quickstart). Follow the PATH line printed by the installer so setup finds your installed CLI. Open the local dashboard with the key issued during setup, then add your first task. Your board stays on disk. Use the [Linux user-service setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/operations.md#quickstart-options) if you want it running in the background.
+
+Installing a different tool? Use its setup guide in the [release catalog](RELEASES.md) or select its package from the [Homebrew guide](docs/HOMEBREW.md). The Bash installer supports `--list` and `--dry-run` if you want to inspect a choice before installing it.
 
 ## Guides
 
