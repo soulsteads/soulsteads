@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -189,7 +189,7 @@ test('Start here offers release-matched chat guides on the website and README', 
   const messaging = catalog.products.find(({ slug }) => slug === 'agent-messaging');
   const { commit, releaseTag } = messaging.published;
   const repo = 'https://github.com/soulsteads/soulsteads-agent-messaging/blob/';
-  for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md']) {
+  for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md', 'SLACK.md', 'DISCORD.md']) {
     assert.ok(card.includes(`${repo}${commit}/docs/${path}`), `Website Start here needs ${path}`);
     assert.ok(markdown.includes(`${repo}${releaseTag}/docs/${path}`), `README Start here needs the released ${path}`);
   }
@@ -197,6 +197,8 @@ test('Start here offers release-matched chat guides on the website and README', 
     ['Telegram', 'Guided setup on Linux or macOS for Claude Code or Codex.'],
     ['Mattermost', 'Manual Linux setup with a dedicated bot.'],
     ['Matrix', 'Manual Linux setup in an unencrypted room.'],
+    ['Slack', 'Manual setup with a dedicated Slack app using Socket Mode.'],
+    ['Discord', 'Manual setup with a dedicated Discord bot and Message Content Intent.'],
   ];
   for (const [name, note] of options) {
     const rows = [...card.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, body]) => body);
@@ -205,6 +207,87 @@ test('Start here offers release-matched chat guides on the website and README', 
   }
   assert.doesNotMatch(section, /\b[a-f0-9]{40}\b(?!\/)/, 'Commit pins belong in setup link destinations, not display copy');
   assert.doesNotMatch(markdown, /\b[a-f0-9]{40}\b(?!\/)/, 'Commit pins belong in setup link destinations, not display copy');
+});
+
+test('main README links to local Slack and Discord setup with restricted single-agent examples', () => {
+  const shared = read('docs/chat-apps/README.md');
+  assert.match(shared, /--check-config/);
+  assert.match(shared, /service install --user --dry-run/);
+  assert.match(shared, /v0\.7\.0 does not support Slack or Discord in a multi-agent gateway manifest/);
+  for (const name of ['SLACK', 'DISCORD']) {
+    const path = `docs/chat-apps/${name}.md`;
+    const guide = read(path);
+    assert.ok(readme.includes(`](${path})`), `${name} guide must be reachable from the README`);
+    const config = JSON.parse(guide.match(/```json\n([\s\S]*?)\n```/)[1]);
+    const connector = config[name.toLowerCase()];
+    assert.equal(connector.enabled, true);
+    assert.ok(connector.allowedUsers.length && connector.allowedChannels.length);
+    assert.notEqual(connector.allowAllUsers, true);
+    assert.equal(config.agents, undefined, 'released setup must not use a gateway manifest');
+    assert.match(guide, /Reply with OK\./);
+    assert.match(guide, /README\.md#3-validate-and-start-in-the-foreground/);
+    assert.match(guide, new RegExp(`soulsteads-agent-messaging/blob/v0\\.7\\.0/docs/${name}\\.md`));
+    const dotenv = guide.match(/```dotenv\n([\s\S]*?)\n```/)[1];
+    assert.ok(dotenv.split('\n').every(line => /^[A-Z_]+=REPLACE_WITH_[A-Z_]+$/.test(line)));
+    if (name === 'SLACK') {
+      assert.equal(connector.allowDirectMessages, false);
+      assert.match(dotenv, /SLACK_APP_TOKEN=/);
+      assert.match(dotenv, /SLACK_BOT_TOKEN=/);
+      assert.match(guide, /connections:write/);
+      assert.match(guide, /app_mention/);
+    } else {
+      assert.match(dotenv, /DISCORD_BOT_TOKEN=/);
+      assert.match(guide, /Message Content Intent/);
+      assert.equal(config.trigger, '!oc');
+    }
+  }
+});
+
+test('chat guide install blocks verify the CLI only after a successful setup', () => {
+  const [bashInstall, brewInstall] = [...read('docs/chat-apps/README.md').matchAll(/```bash\n([\s\S]*?)\n```/g)].map(([, block]) => block);
+  const home = mkdtempSync(join(tmpdir(), 'chat-guide-'));
+  try {
+    const bin = join(home, '.local', 'bin');
+    const temp = join(home, 'temp');
+    mkdirSync(bin, { recursive: true });
+    mkdirSync(temp);
+    writeFileSync(join(bin, 'soulsteads-messaging'), '#!/bin/sh\ntest "$#:$1" = "1:--version" || exit 41\nprintf "soulsteads-messaging 0.7.0\\n"\n', { mode: 0o700 });
+    const installer = 'test "$#:$1" = "1:messaging" || exit 42\nprintf "installer ran\\n"\n';
+    const run = (block, stubs) => {
+      const result = spawnSync('bash', ['--noprofile', '--norc', '-c', `set +e +o pipefail\n${stubs}\n${block}`], {
+        cwd: home,
+        env: { HOME: home, PATH: `${bin}:${process.env.PATH}`, TMPDIR: temp },
+        encoding: 'utf8', timeout: 5000,
+      });
+      assert.ifError(result.error);
+      return [result.status, result.stdout];
+    };
+    const curl = (status, payload) => `mktemp() {
+      # Check the system-temp template, but keep all test writes in the fixture.
+      case "$1" in /tmp/soulsteads-install.XXXXXX) ;; *) return 44;; esac
+      command mktemp "$TMPDIR/soulsteads-install.XXXXXX"
+    }
+    curl() {
+      while [ "$#" -gt 0 ]; do
+        if [ "$1" = -o ]; then shift; output=$1; fi
+        shift
+      done
+      printf '%s' '${payload}' > "\${output:-/dev/stdout}"
+      return ${status}
+    }`;
+    assert.deepEqual(run(bashInstall, curl(22, '')), [22, ''], 'early download failure must not show an existing version');
+    assert.deepEqual(run(bashInstall, curl(18, installer)), [18, ''], 'late download failure must not execute received bytes');
+    assert.deepEqual(run(bashInstall, curl(0, `${installer}exit 37\n`)), [37, 'installer ran\n']);
+    assert.deepEqual(run(bashInstall, curl(0, installer)), [0, 'installer ran\nsoulsteads-messaging 0.7.0\n']);
+    assert.deepEqual(readdirSync(temp), [], 'installer staging must be cleaned up');
+
+    const brew = (tap, install) => `brew() { printf '%s\\n' "$1"; case "$1" in tap) return ${tap};; install) return ${install};; *) return 43;; esac; }`;
+    assert.deepEqual(run(brewInstall, brew(31, 0)), [31, 'tap\n']);
+    assert.deepEqual(run(brewInstall, brew(0, 32)), [32, 'tap\ninstall\n']);
+    assert.deepEqual(run(brewInstall, brew(0, 0)), [0, 'tap\ninstall\nsoulsteads-messaging 0.7.0\n']);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
 });
 
 test('the documented reviewed-source recipe pins a detached checkout and fails closed', () => {
