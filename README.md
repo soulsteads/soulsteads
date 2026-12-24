@@ -113,6 +113,7 @@ Use **Choose by task** on the website to find the tool that fits what you want t
 <a name="maintain-this-lineup"></a>
 - [Follow a first-run walkthrough for Workboard or Forge](https://soulsteads.github.io/soulsteads/#start-here).
 - [See release status, install requirements and removal instructions](RELEASES.md).
+- [Read the native networking standard for localhost, LAN, Tailscale, and Headscale](docs/NETWORKING.md).
 - [Maintain this site and the public product catalog](MAINTAIN.md).
 
 <a name="start-here"></a>
