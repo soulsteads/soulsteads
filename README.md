@@ -7,7 +7,9 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
-**Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
+**Build purpose-built agents without adopting an all-in-one assistant.** Soulsteads is a set of open-source tools you can use independently. Keep the agent you already use, or assemble just the pieces a job needs: a runtime, workflow runner, shared task board, or controlled access to outside services.
+
+A pull request reviewer is one example: it should run when a change needs review, report findings against that commit, and stop. It shouldn't need a chat session or a desktop app. See the [standalone workflow design](docs/ARCHITECTURE.md#standalone-workflows).
 
 **Start here. Pick one:**
 

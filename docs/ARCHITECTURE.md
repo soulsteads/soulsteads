@@ -9,6 +9,24 @@ a work board, a workflow runner, or a model gateway. There is no required
 Soulsteads control plane, shared database, or all-in-one installation. This
 repository is the public catalog and website; it does not sit on any runtime path.
 
+## Standalone workflows
+
+Not every agent needs to be an assistant. For a job that doesn't fit an
+interactive product, compose the tools that job needs and run it on its own.
+Chat and dashboards can help with setup and inspection; they should not be
+required to start or finish a standalone workflow.
+
+An autonomous pull request reviewer is a design example, not a bundled product.
+It illustrates the checks we expect a standalone reviewer to pass:
+
+- Run from a pull request event or a direct invocation, without starting a chat
+  session or opening an app.
+- Read the diff and run approved checks with only the permissions needed.
+- Tie findings to the exact commit. Post them only with explicit permission;
+  reviewing does not require merge authority.
+- Check the pull request head before posting, rerun or stop if it changed, and
+  never post a duplicate review just because a run was retried.
+
 ## What each tool owns
 
 | Tool | What it owns | Use it on its own when you want to… |
