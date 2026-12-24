@@ -189,7 +189,7 @@ test('Start here offers release-matched chat guides on the website and README', 
   const messaging = catalog.products.find(({ slug }) => slug === 'agent-messaging');
   const { commit, releaseTag } = messaging.published;
   const repo = 'https://github.com/soulsteads/soulsteads-agent-messaging/blob/';
-  for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md']) {
+  for (const path of ['SETUP.md#telegram', 'MATTERMOST.md', 'MATRIX.md', 'SLACK.md', 'DISCORD.md']) {
     assert.ok(card.includes(`${repo}${commit}/docs/${path}`), `Website Start here needs ${path}`);
     assert.ok(markdown.includes(`${repo}${releaseTag}/docs/${path}`), `README Start here needs the released ${path}`);
   }
@@ -197,6 +197,8 @@ test('Start here offers release-matched chat guides on the website and README', 
     ['Telegram', 'Guided setup on Linux or macOS for Claude Code or Codex.'],
     ['Mattermost', 'Manual Linux setup with a dedicated bot.'],
     ['Matrix', 'Manual Linux setup in an unencrypted room.'],
+    ['Slack', 'Manual setup with a dedicated Slack app using Socket Mode.'],
+    ['Discord', 'Manual setup with a dedicated Discord bot and Message Content Intent.'],
   ];
   for (const [name, note] of options) {
     const rows = [...card.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(([, body]) => body);
@@ -205,6 +207,41 @@ test('Start here offers release-matched chat guides on the website and README', 
   }
   assert.doesNotMatch(section, /\b[a-f0-9]{40}\b(?!\/)/, 'Commit pins belong in setup link destinations, not display copy');
   assert.doesNotMatch(markdown, /\b[a-f0-9]{40}\b(?!\/)/, 'Commit pins belong in setup link destinations, not display copy');
+});
+
+test('main README links to local Slack and Discord setup with restricted single-agent examples', () => {
+  const shared = read('docs/chat-apps/README.md');
+  assert.match(shared, /bash -s -- messaging/);
+  assert.match(shared, /--check-config/);
+  assert.match(shared, /service install --user --dry-run/);
+  assert.match(shared, /v0\.7\.0 does not support Slack or Discord in a multi-agent gateway manifest/);
+  for (const name of ['SLACK', 'DISCORD']) {
+    const path = `docs/chat-apps/${name}.md`;
+    const guide = read(path);
+    assert.ok(readme.includes(`](${path})`), `${name} guide must be reachable from the README`);
+    const config = JSON.parse(guide.match(/```json\n([\s\S]*?)\n```/)[1]);
+    const connector = config[name.toLowerCase()];
+    assert.equal(connector.enabled, true);
+    assert.ok(connector.allowedUsers.length && connector.allowedChannels.length);
+    assert.notEqual(connector.allowAllUsers, true);
+    assert.equal(config.agents, undefined, 'released setup must not use a gateway manifest');
+    assert.match(guide, /Reply with OK\./);
+    assert.match(guide, /README\.md#3-validate-and-start-in-the-foreground/);
+    assert.match(guide, new RegExp(`soulsteads-agent-messaging/blob/v0\\.7\\.0/docs/${name}\\.md`));
+    const dotenv = guide.match(/```dotenv\n([\s\S]*?)\n```/)[1];
+    assert.ok(dotenv.split('\n').every(line => /^[A-Z_]+=REPLACE_WITH_[A-Z_]+$/.test(line)));
+    if (name === 'SLACK') {
+      assert.equal(connector.allowDirectMessages, false);
+      assert.match(dotenv, /SLACK_APP_TOKEN=/);
+      assert.match(dotenv, /SLACK_BOT_TOKEN=/);
+      assert.match(guide, /connections:write/);
+      assert.match(guide, /app_mention/);
+    } else {
+      assert.match(dotenv, /DISCORD_BOT_TOKEN=/);
+      assert.match(guide, /Message Content Intent/);
+      assert.equal(config.trigger, '!oc');
+    }
+  }
 });
 
 test('the documented reviewed-source recipe pins a detached checkout and fails closed', () => {

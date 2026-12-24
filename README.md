@@ -83,6 +83,14 @@ Open the address it prints, sign in with the key file it names, then open **Mach
 
 Open the address it prints, use the workspace key file it names, and send your agent a message. [Install Messaging with Homebrew](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#homebrew-macos-and-linux) · [Connect a chat app](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
 
+### Connect Slack or Discord
+
+Use these step-by-step guides to create a dedicated bot, grant only the permissions it needs, configure Agent Messaging, and verify a first reply. No public webhook or source checkout is required.
+
+- **[Slack setup guide](docs/chat-apps/SLACK.md)** — Socket Mode, app and bot tokens, channel mentions, and optional DMs.
+- **[Discord setup guide](docs/chat-apps/DISCORD.md)** — Developer Portal, bot invite and permissions, Message Content Intent, and a first message.
+- [Shared CLI installation and user-service setup](docs/chat-apps/README.md) · [All supported chat apps](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#find-your-platform)
+
 ### Install other products directly
 
 You don't need Manager or Messaging first. Open the product's README for its own install command and setup steps.
@@ -129,6 +137,8 @@ Keep your existing agent harness. Choose a setup guide:
 - [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
 - [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
 - [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
+- [Slack setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Manual setup with a dedicated Slack app using Socket Mode.
+- [Discord setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Manual setup with a dedicated Discord bot and Message Content Intent.
 
 ### Run your first Forge workflow
 

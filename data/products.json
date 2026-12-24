@@ -39,6 +39,16 @@
           "path": "docs/MATRIX.md",
           "label": "Matrix setup",
           "note": "Manual Linux setup in an unencrypted room."
+        },
+        {
+          "path": "docs/SLACK.md",
+          "label": "Slack setup",
+          "note": "Manual setup with a dedicated Slack app using Socket Mode."
+        },
+        {
+          "path": "docs/DISCORD.md",
+          "label": "Discord setup",
+          "note": "Manual setup with a dedicated Discord bot and Message Content Intent."
         }
       ]
     },
@@ -322,12 +332,12 @@
         {
           "name": "Slack",
           "mode": "Manual",
-          "releasePath": "docs/SETUP.md#slack"
+          "releasePath": "docs/SLACK.md"
         },
         {
           "name": "Discord",
           "mode": "Manual",
-          "releasePath": "docs/SETUP.md#discord"
+          "releasePath": "docs/DISCORD.md"
         },
         {
           "name": "WhatsApp",
