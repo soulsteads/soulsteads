@@ -7,14 +7,18 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
-**Build purpose-built agents without adopting an all-in-one assistant.** Soulsteads is a set of open-source tools you can use independently. Keep the agent you already use, or assemble just the pieces a job needs: a runtime, workflow runner, shared task board, or controlled access to outside services.
+**Give your team of AI agents a place to work.**
 
-A pull request reviewer is one example: it should run when a change needs review, report findings against that commit, and stop. It shouldn't need a chat session or a desktop app. See the [standalone workflow design](docs/ARCHITECTURE.md#standalone-workflows).
+Soulsteads is open-source, self-hosted infrastructure for coordinating AI agents on shared work. Build a team that can divide tasks, hand off results, request approvals, and keep a record of what happened. Start with one agent in chat, then add only the tools your project needs.
+
+A conversation is a great way to work with an assistant. Shared work needs more: a clear owner, separate agents that can work in parallel, independent review, and a way to pick up where someone stopped. Keep your existing agents, or use Harness to run a team; install only the tools you need.
 
 **Start here. Pick one:**
 
-- **[Install Agent Manager](#install-agent-manager)** if you want one private web console to see where agents run and manage your machines and services. You can start with just this machine and enroll agents later.
-- **[Install Agent Messaging](#install-agent-messaging)** if you already have a coding agent and want to talk to it from your browser or chat app. You don't need Manager.
+- **[Install Agent Messaging](#install-agent-messaging)** to chat with a supported coding agent from your browser or chat app. You don't need Manager.
+- **[Install Agent Manager](#install-agent-manager)** to see where your enrolled agents run and manage their machines and services from one private console. Start with one machine.
+- **[Build an agent team with Harness](https://github.com/soulsteads/soulsteads-agent-harness#build-a-team-with-a2a)** if you want independent workers and reviewers, resumable sessions and explicit handoffs.
+- **[Try Agent Workboard](#create-a-local-workboard)** if your existing agents need a shared task board.
 
 [Already know which tool you want? Install it directly.](#install-other-products-directly)
 
@@ -52,6 +56,31 @@ For example, keep your existing coding agent and connect it to Messaging first. 
 When connecting Messaging to an agent, pointing it at an existing workspace sets the working directory, not an Agent Home import or a migration of chat history.
 
 [Lineup diagram](docs/assets/lineup-map.svg) · [Compact diagram](docs/assets/agent-connections-compact.svg) · [Read the architecture guide](docs/ARCHITECTURE.md)
+
+## Which tool should I use?
+
+| I want to… | Start with |
+| --- | --- |
+| Chat with Claude Code, Codex, OpenCode, Pi, or another supported coding agent from my phone or browser | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) |
+| Run a team of agents with separate models, roles, permissions and durable task handoffs | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) |
+| Coordinate multiple agents with shared tasks, ownership, dependencies and independent review | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) |
+| Schedule repeatable agent jobs and inspect the evidence from each run | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) |
+| Control external API operations and approval requirements without distributing provider credentials | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) |
+| Share reviewed, versioned agent skills across a team | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) |
+| Make agent instructions, skills and notes portable across supported runtimes | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) |
+| Manage enrolled Hermes, OpenClaw and Soulsteads agents across machines | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) |
+| Share model servers behind one OpenAI-compatible endpoint | [Model Router](https://github.com/soulsteads/soulsteads-model-router) |
+| Give agents dedicated persistent Linux workspaces | [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer) |
+| Embed an existing ACP-capable coding agent in a Rust application | [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) |
+| Build a multi-platform chat integration into a Rust application | [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) |
+
+## How Soulsteads compares with Hermes and OpenClaw
+
+If Hermes or OpenClaw already works for your day-to-day assistant, keep using it. Soulsteads is designed around the infrastructure of shared jobs rather than requiring everyone to adopt the same assistant. [Agent Home](https://github.com/soulsteads/soulsteads-agent-home#import-from-hermes) can preview selected instructions, notes and skills for import from Hermes or OpenClaw; it does not migrate live sessions or sign-ins. [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) supports enrolled profiles for both. Other products have their own documented integration requirements.
+
+For example, a small engineering team can put a release checklist on Workboard, have a fix agent and a documentation agent claim separate tasks, ask a reviewer to inspect the results, and keep the decisions alongside the evidence. If agents use Gateway for configured external operations, sensitive requests can require approval. Harness can coordinate independent agent peers; Forge can run a separately configured recurring workflow.
+
+A standalone pull request reviewer is another example of a job-specific agent: it should examine a specific change, report findings, and stop. This is a [design example, not a bundled reviewer product](docs/ARCHITECTURE.md#standalone-workflows). These are composable tools, not a preconfigured release pipeline. Each repository explains supported platforms, setup, examples and limitations.
 
 ## Latest releases
 
