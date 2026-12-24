@@ -47,15 +47,21 @@ Choose Slack or Discord and use its guide to create the private working director
 - [Slack setup](SLACK.md#2-configure-messaging)
 - [Discord setup](DISCORD.md#2-configure-messaging)
 
-The examples keep configuration and default session bindings/workspaces under the private working directory. Keep the directory and the agent's own session history if you want to resume conversations. Do not mix credentials between instances. If connecting both apps to one agent, merge the two connector objects into one single-agent JSON configuration and put both sets of tokens in that directory's `.env`; do not run two processes against the same bot. Platform conversations remain separate.
+For backups or a planned migration, keep these separate locations together:
+
+- The private working directory contains the configuration, `.env` and default conversation binding file (`.opencode/chat-sessions.json`). Protect credentials in backups.
+- By default, generated conversation working directories and files live under `$HOME/.cache/soulsteads-messaging/sessions`, **outside** the private working directory. If you set `SESSION_BASE_DIR`, preserve that directory instead. If you configure an existing `acp.agentHome` or backend-specific home, preserve that actual working directory as well.
+- Preserve the selected agent's own native session history and the original working paths. Messaging does not import or migrate that history.
+
+Stop active work and the bridge before taking a consistent backup. Do not mix credentials between instances. If connecting both apps to one agent, merge the two connector objects into one single-agent JSON configuration and put both sets of tokens in that directory's `.env`; do not run two processes against the same bot. Platform conversations remain separate.
 
 ## 3. Validate and start in the foreground
 
 From the working directory created in the connector guide, run:
 
 ```bash
-chmod 600 .env soulsteads-messaging.json
-soulsteads-messaging --config "$PWD/soulsteads-messaging.json" --check-config
+chmod 600 .env soulsteads-messaging.json &&
+  soulsteads-messaging --config "$PWD/soulsteads-messaging.json" --check-config
 ```
 
 The check reads local configuration without starting connectors or contacting the chat service. It is not a guarantee that your token, bot membership, scopes or agent sign-in are valid. Resolve errors before you continue. Once you are ready to connect the dedicated bot:
@@ -79,10 +85,10 @@ soulsteads-messaging --config "$PWD/soulsteads-messaging.json" service install -
 Confirm the preview points to your installed CLI, working directory and config. When there is no existing unit and you are ready to start the service:
 
 ```bash
-soulsteads-messaging --config "$PWD/soulsteads-messaging.json" service install --user
-systemctl --user daemon-reload
-systemctl --user start soulsteads-messaging.service
-systemctl --user status soulsteads-messaging.service --no-pager
+soulsteads-messaging --config "$PWD/soulsteads-messaging.json" service install --user &&
+  systemctl --user daemon-reload &&
+  systemctl --user start soulsteads-messaging.service &&
+  systemctl --user status soulsteads-messaging.service --no-pager
 ```
 
 Send the first-reply test again and confirm an actual response. To enable automatic startup with the user manager, run `systemctl --user enable soulsteads-messaging.service` after verifying the service; startup before login depends on host policy. To stop or restart, use `systemctl --user stop soulsteads-messaging.service` or `systemctl --user restart soulsteads-messaging.service`. Review diagnostics privately with `journalctl --user -u soulsteads-messaging.service -n 50 --no-pager`.
