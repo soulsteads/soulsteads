@@ -13,18 +13,30 @@ Install and authenticate one supported agent (Codex, Claude Code, OpenCode, Pi, 
 The shared Bash installer installs the checksum-pinned CLI without configuring the browser workspace, creating a bot or starting a service. On Linux x86-64/ARM64 (glibc 2.39+) or macOS Intel/Apple Silicon:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- messaging
-export PATH="$HOME/.local/bin:$PATH"
-soulsteads-messaging --version
+(
+  # Stage in the system temporary directory, not a caller-selected TMPDIR.
+  if [[ ! -d /tmp || ! -k /tmp ]]; then
+    printf '%s\n' 'Expected a system /tmp directory with the sticky bit set.' >&2
+    exit 1
+  fi
+  installer=$(mktemp /tmp/soulsteads-install.XXXXXX) || exit
+  trap 'rm -f -- "$installer"' EXIT
+  curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh -o "$installer" &&
+    bash "$installer" messaging
+) &&
+  export PATH="$HOME/.local/bin:$PATH" &&
+  soulsteads-messaging --version
 ```
 
 Alternatively, with Homebrew:
 
 ```bash
-brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git
-brew install --formula soulsteads/tools/soulsteads-agent-messaging
-soulsteads-messaging --version
+brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git &&
+  brew install --formula soulsteads/tools/soulsteads-agent-messaging &&
+  soulsteads-messaging --version
 ```
+
+If either install block fails, resolve the reported error before continuing. A version from an existing installation does not prove this install succeeded.
 
 Expect version `0.7.0` for these instructions. If your version differs, use the [corresponding release guide](https://github.com/soulsteads/soulsteads-agent-messaging/releases). If you already installed the correct CLI, skip installation. The separate browser-workspace installer configures a gateway manifest; v0.7.0 does not support Slack or Discord in a multi-agent gateway manifest. These guides use an independent single-agent configuration instead. Do not overwrite your existing workspace or reuse a bot already served by another process.
 

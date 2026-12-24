@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -211,7 +211,6 @@ test('Start here offers release-matched chat guides on the website and README', 
 
 test('main README links to local Slack and Discord setup with restricted single-agent examples', () => {
   const shared = read('docs/chat-apps/README.md');
-  assert.match(shared, /bash -s -- messaging/);
   assert.match(shared, /--check-config/);
   assert.match(shared, /service install --user --dry-run/);
   assert.match(shared, /v0\.7\.0 does not support Slack or Discord in a multi-agent gateway manifest/);
@@ -241,6 +240,53 @@ test('main README links to local Slack and Discord setup with restricted single-
       assert.match(guide, /Message Content Intent/);
       assert.equal(config.trigger, '!oc');
     }
+  }
+});
+
+test('chat guide install blocks verify the CLI only after a successful setup', () => {
+  const [bashInstall, brewInstall] = [...read('docs/chat-apps/README.md').matchAll(/```bash\n([\s\S]*?)\n```/g)].map(([, block]) => block);
+  const home = mkdtempSync(join(tmpdir(), 'chat-guide-'));
+  try {
+    const bin = join(home, '.local', 'bin');
+    const temp = join(home, 'temp');
+    mkdirSync(bin, { recursive: true });
+    mkdirSync(temp);
+    writeFileSync(join(bin, 'soulsteads-messaging'), '#!/bin/sh\ntest "$#:$1" = "1:--version" || exit 41\nprintf "soulsteads-messaging 0.7.0\\n"\n', { mode: 0o700 });
+    const installer = 'test "$#:$1" = "1:messaging" || exit 42\nprintf "installer ran\\n"\n';
+    const run = (block, stubs) => {
+      const result = spawnSync('bash', ['--noprofile', '--norc', '-c', `set +e +o pipefail\n${stubs}\n${block}`], {
+        cwd: home,
+        env: { HOME: home, PATH: `${bin}:${process.env.PATH}`, TMPDIR: temp },
+        encoding: 'utf8', timeout: 5000,
+      });
+      assert.ifError(result.error);
+      return [result.status, result.stdout];
+    };
+    const curl = (status, payload) => `mktemp() {
+      # Check the system-temp template, but keep all test writes in the fixture.
+      case "$1" in /tmp/soulsteads-install.XXXXXX) ;; *) return 44;; esac
+      command mktemp "$TMPDIR/soulsteads-install.XXXXXX"
+    }
+    curl() {
+      while [ "$#" -gt 0 ]; do
+        if [ "$1" = -o ]; then shift; output=$1; fi
+        shift
+      done
+      printf '%s' '${payload}' > "\${output:-/dev/stdout}"
+      return ${status}
+    }`;
+    assert.deepEqual(run(bashInstall, curl(22, '')), [22, ''], 'early download failure must not show an existing version');
+    assert.deepEqual(run(bashInstall, curl(18, installer)), [18, ''], 'late download failure must not execute received bytes');
+    assert.deepEqual(run(bashInstall, curl(0, `${installer}exit 37\n`)), [37, 'installer ran\n']);
+    assert.deepEqual(run(bashInstall, curl(0, installer)), [0, 'installer ran\nsoulsteads-messaging 0.7.0\n']);
+    assert.deepEqual(readdirSync(temp), [], 'installer staging must be cleaned up');
+
+    const brew = (tap, install) => `brew() { printf '%s\\n' "$1"; case "$1" in tap) return ${tap};; install) return ${install};; *) return 43;; esac; }`;
+    assert.deepEqual(run(brewInstall, brew(31, 0)), [31, 'tap\n']);
+    assert.deepEqual(run(brewInstall, brew(0, 32)), [32, 'tap\ninstall\n']);
+    assert.deepEqual(run(brewInstall, brew(0, 0)), [0, 'tap\ninstall\nsoulsteads-messaging 0.7.0\n']);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
   }
 });
 
