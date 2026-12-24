@@ -15,8 +15,8 @@ A conversation is a great way to work with an assistant. Shared work needs more:
 
 **Start here. Pick one:**
 
-- **[Install Agent Messaging](#install-agent-messaging)** to chat with a supported coding agent from your browser or chat app. You don't need Manager.
 - **[Install Agent Manager](#install-agent-manager)** to see where your enrolled agents run and manage their machines and services from one private console. Start with one machine.
+- **[Install Agent Messaging](#install-agent-messaging)** to chat with a supported coding agent from your browser or chat app. You don't need Manager.
 - **[Build an agent team with Harness](https://github.com/soulsteads/soulsteads-agent-harness#build-a-team-with-a2a)** if you want independent workers and reviewers, resumable sessions and explicit handoffs.
 - **[Try Agent Workboard](#create-a-local-workboard)** if your existing agents need a shared task board.
 
