@@ -20,7 +20,15 @@ This requirement does **not** turn local-only surfaces into network services. Ke
 
 Join hosts through the existing Tailscale client and the operator's Headscale server URL. [Headscale documents `tailscale up --login-server <YOUR_HEADSCALE_URL>`](https://headscale.net/stable/ref/registration/). Follow the Headscale enrollment guide for a new test node; do not switch an enrolled host to a different control server as part of a Soulsteads setup or upgrade.
 
-Soulsteads products consume the address and DNS available to the host. They do not take custody of Headscale enrollment keys, change routes or tailnet policy, enroll devices, or require a Tailscale-hosted API, Serve, Funnel, or certificates. A custom Headscale DNS domain must work as the client-facing name when the operator configures it. Agent Manager may use its existing restricted OpenSSH helper across either tailnet without requiring the Tailscale SSH server feature.
+Soulsteads products consume the address and DNS available to the host. They do not take custody of Headscale enrollment keys, change routes or tailnet policy, enroll devices, or require a Tailscale-hosted API, Serve, Funnel, or certificates. A custom Headscale DNS domain must work as the client-facing name when the operator configures it.
+
+## Agent Manager fleet transport
+
+Use **restricted OpenSSH over Tailscale** as the standard path from Manager to enrolled nodes, including Headscale-managed nodes. Use the host's normal OpenSSH server, not the Tailscale SSH server feature. The same Manager SSH transport can also work on an approved private LAN. This is separate from how people reach the Manager web console and from each product's own listeners. No per-product management WebSocket is needed.
+
+1. Use the node's assigned tailnet IP or custom DNS name in Manager's `ssh_config`. Limit network reachability to the approved Manager host and node SSH endpoint. Do not change how either machine joins its existing tailnet.
+2. Follow [Manager's node enrollment guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/528622e4bd9858dd5d9e6acc239aba1177284b47/docs/operations.md#additional-machines) to pin the verified OpenSSH server host key and enroll a dedicated client key restricted to the forced Manager node helper. Do not use a root login, open a shell, or enable forwarding for this identity. Keep the node policy separate from agent-writable files.
+3. Start with read-only inventory. Qualify from the actual Manager host: the node returns its enrolled identity and resources; a mismatched host key or denied operation fails closed; losing the node does not hide healthy machines. Test a named operation on a disposable service before enabling write grants for real services. Repeat on a real custom Headscale peer before claiming that deployment is qualified.
 
 ## Authentication and transport
 
