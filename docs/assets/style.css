@@ -2129,3 +2129,75 @@ footer {
     gap: 8px;
   }
 }
+
+
+/* A readable, job-first entry point using the same product palette. */
+.team-example { margin-block: 38px 42px; }
+.team-example .section-heading { align-items: end; gap: 24px; margin-bottom: 20px; }
+.team-example .eyebrow { color: var(--ss-action); margin-bottom: 10px; }
+.team-example h2 { font-weight: 650; letter-spacing: -0.035em; }
+.team-example .section-intro { max-width: 44ch; font-size: 1rem; line-height: 1.6; }
+.team-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.team-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 2.5vw, 30px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 16px;
+  min-width: 0;
+}
+.team-step-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font: 650 0.75rem/1.4 system-ui, sans-serif;
+  letter-spacing: .06em;
+  margin-bottom: 16px;
+}
+.team-step-heading img { object-fit: contain; flex: 0 0 auto; }
+.team-steps h3 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  margin-bottom: 10px;
+}
+.team-steps p { color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.team-steps .text-link {
+  color: var(--ss-action);
+  font-size: .9375rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  margin-top: auto;
+  gap: .6rem;
+  min-height: 44px;
+}
+.capability-section { margin-top: 42px; }
+.capability-card { border-radius: 14px; }
+.capability-links .text-link { text-decoration: underline; text-underline-offset: .2em; min-height: 44px; }
+.product-card, .start-here-card { box-shadow: 0 4px 14px rgb(20 33 58 / 4%); }
+.product-card .feature-list { font-size: .9375rem; line-height: 1.65; }
+.product-card .feature-list li + li { margin-top: .4rem; }
+.hero-actions .button { min-height: 46px; }
+@media (max-width: 800px) {
+  .team-example .section-intro { margin-top: 12px; }
+  .team-steps { grid-template-columns: 1fr; gap: 12px; }
+  .team-example { margin-block: 28px; }
+  .team-step-heading { margin-bottom: 10px; }
+}
+@media (max-width: 540px) {
+  .hero-actions .button { width: 100%; }
+  .hero-paths a { min-height: 44px; }
+  .team-steps li { padding: 20px; }
+  .capability-section { margin-top: 28px; }
+}
