@@ -1,0 +1,4 @@
+{"version": 2, "width": 106, "height": 16, "timestamp": 1796174889, "idle_time_limit": 2.0, "env": {"TERM": "xterm-256color"}, "title": "Soulsteads router demo"}
+[0.087625, "o", "slotline configuration valid\r\n"]
+[1.351834, "o", "Same alias, two backends: fixture-a held one slot; fixture-b served the other request.\r\n"]
+[2.386254, "o", "\r\nDemo finished.\r\n"]
