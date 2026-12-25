@@ -168,19 +168,25 @@ export function renderReadme(data, markdown) {
   markdown = block(markdown, 'readme-start-here', renderStartHereReadme(data));
   const versions = publicProducts(data).filter(p => p.published.releaseTag).map(p => {
     const anchor = p.name.toLowerCase().replaceAll(' ', '-');
-    return `[${p.name} ${p.published.releaseTag}](RELEASES.md#${anchor})`;
+    return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | [${p.name}](RELEASES.md#${anchor}) | ${p.published.releaseTag} |`;
   });
   markdown = block(markdown, 'readme-releases', [
-    versions.join(' · '),
+    '|  | Product | Version |',
+    '|---|---|---|',
+    ...versions,
     '',
     'See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.',
   ].join('\n'));
   const entries = publicProducts(data).map(p => {
-    const name = `**[${p.name}](${data.organization}/${p.published.repo})**`;
+    const name = `[${p.name}](${data.organization}/${p.published.repo})`;
     const label = p.maturity === 'preview' || !p.published.releaseTag ? ' (source preview)' : '';
-    return `- ${name}${label} — ${productSummary(p)}`;
+    return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | ${name}${label} | ${productSummary(p)} |`;
   });
-  return block(markdown, 'readme-lineup', entries.join('\n'));
+  return block(markdown, 'readme-lineup', [
+    '|  | Tool | What it does |',
+    '|---|---|---|',
+    ...entries,
+  ].join('\n'));
 }
 
 export function renderReleases(data, markdown) {

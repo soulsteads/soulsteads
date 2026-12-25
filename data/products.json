@@ -911,7 +911,7 @@
         "steps": [
           {
             "title": "Install and start the private console with Bash",
-            "code": "(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash)",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash",
             "note": "Run from your own supported Linux or macOS login. Starts a loopback-only user service; use the printed address and key file for first sign-in."
           },
           {
