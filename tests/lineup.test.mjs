@@ -112,11 +112,15 @@ test('Tools at a glance links each product name to its GitHub repository', () =>
   const lineup = readme.split('<!-- readme-lineup -->')[1]?.split('<!-- end-readme-lineup -->')[0];
   assert.ok(lineup, 'the README keeps the product overview');
   const products = data.products.filter(p => p.published.implementation);
-  assert.deepEqual(lineup.trim().split('\n'), products.map(p => {
-    const prefix = `- **[${p.name}](${data.organization}/${p.published.repo})**`;
-    if (!p.published.releaseTag) return `${prefix} (source preview) — ${p.purpose}`;
+  const [header, divider, ...rows] = lineup.trim().split('\n');
+  assert.equal(header, '|  | Tool | What it does |');
+  assert.equal(divider, '|---|---|---|');
+  assert.deepEqual(rows, products.map(p => {
+    const icon = `<img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28">`;
+    const name = `[${p.name}](${data.organization}/${p.published.repo})`;
+    if (!p.published.releaseTag) return `| ${icon} | ${name} (source preview) | ${p.purpose} |`;
     const suffix = p.maturity === 'preview' ? ' (source preview)' : '';
-    return `${prefix}${suffix} — ${p.taggedSetup.summary}`;
+    return `| ${icon} | ${name}${suffix} | ${p.taggedSetup.summary} |`;
   }));
 });
 
