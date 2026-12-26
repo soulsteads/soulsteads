@@ -947,23 +947,23 @@
       "published": {
         "repo": "soulsteads-agent-harness",
         "implementation": true,
-        "ref": "726f4c2b5638e6c5c1953430af17d1c84e8aa1ca",
-        "commit": "726f4c2b5638e6c5c1953430af17d1c84e8aa1ca",
-        "version": "0.2.0",
-        "releaseTag": "v0.2.0",
+        "ref": "83362bfecdc0f75c77616d772f115a5956c30812",
+        "commit": "83362bfecdc0f75c77616d772f115a5956c30812",
+        "version": "0.3.0",
+        "releaseTag": "v0.3.0",
         "assets": [
           "GLIBC-MINIMUM",
           "SHA256SUMS",
-          "soulsteads-harness-0.2.0-linux-amd64.tar.gz",
-          "soulsteads-harness-0.2.0-linux-arm64.tar.gz",
-          "soulsteads-harness-0.2.0-macos-arm64.tar.gz",
-          "soulsteads-harness-0.2.0-macos-x86_64.tar.gz",
-          "soulsteads-harness_0.2.0_amd64.deb",
-          "soulsteads-harness_0.2.0_arm64.deb"
+          "soulsteads-harness-0.3.0-linux-amd64.tar.gz",
+          "soulsteads-harness-0.3.0-linux-arm64.tar.gz",
+          "soulsteads-harness-0.3.0-macos-arm64.tar.gz",
+          "soulsteads-harness-0.3.0-macos-x86_64.tar.gz",
+          "soulsteads-harness_0.3.0_amd64.deb",
+          "soulsteads-harness_0.3.0_arm64.deb"
         ],
         "installer": {
-          "asset": "soulsteads-harness-0.2.0-linux-amd64.tar.gz",
-          "sha256": "7e5fc14a871b8119b8a6269049757813a1dd38e39c17e2439dea3700b6bb7e91",
+          "asset": "soulsteads-harness-0.3.0-linux-amd64.tar.gz",
+          "sha256": "aea0deb4513416cb966df64493e5c967e255cf2659fbc7a93290f01877214e6c",
           "commands": [
             "soulsteads-harness"
           ],
@@ -974,7 +974,7 @@
       "taggedSetup": {
         "summary": "Connect a model, choose its tools, and resume sessions from a local log.",
         "requirements": "macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer. A model endpoint is needed for the first task.",
-        "guide": "docs/native-releases.md"
+        "guide": "docs/START-HERE.md#set-up-your-workspace"
       },
       "does": [
         "Runs local CLI tasks with explicitly granted tools and approval rules.",
@@ -1003,19 +1003,19 @@
             "note": null,
             "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh harness\n\"$HOME/.local/bin/soulsteads-harness\" --version",
             "source": {
-              "path": "docs/native-releases.md"
+              "path": "docs/START-HERE.md#set-up-your-workspace"
             }
           }
         ],
         "after": "Configure your model endpoint, then run a read-only task in a disposable workspace.",
         "guides": [
           {
-            "label": "Install a native release",
-            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/docs/native-releases.md"
+            "label": "Set up your workspace",
+            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0f75c77616d772f115a5956c30812/docs/START-HERE.md#set-up-your-workspace"
           },
           {
             "label": "Run a read-only task",
-            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/README.md#run-a-read-only-task"
+            "href": "https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0f75c77616d772f115a5956c30812/docs/START-HERE.md#run-a-read-only-task"
           }
         ]
       },

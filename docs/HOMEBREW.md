@@ -33,7 +33,7 @@ Install each product independently by running only its qualified `brew install -
 - **Agent Workboard 0.5.0** has native packages for Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39 or newer, macOS Apple Silicon, macOS Intel. See the [release notes](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) for setup and macOS signing details.
 - **Agent Forge 0.4.0** runs on Linux x86-64 and ARM64 with glibc 2.39 or newer, macOS Intel, and Apple Silicon. Configure a dedicated PostgreSQL database before starting Forge.
 - **Agent Gateway 0.2.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.38 or newer. The formula installs `soulsteads-agent-gateway` and retains the release notices.
-- **Agent Harness 0.2.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula installs `soulsteads-harness` and retains the release notices.
+- **Agent Harness 0.3.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula installs `soulsteads-harness` and retains the release notices.
 - **Model Router 0.4.0** runs on macOS Intel and Apple Silicon and Linux x86-64 and ARM64 with glibc 2.34 or newer. Package share retains the project license, notice, LiteLLM license and dependency notices.
 - **Agent Manager 0.2.0:** macOS Intel and Apple Silicon, and Linux x86-64 and ARM64 with glibc 2.39 or newer. The formula installs the CLI and keeps its license, notice and dependency notices under package share. Use the tagged Manager guide to set up a service or enroll machines.
 

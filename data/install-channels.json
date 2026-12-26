@@ -136,9 +136,9 @@
       "aliases": [
         "agent-harness"
       ],
-      "tag": "v0.2.0",
-      "commit": "726f4c2b5638e6c5c1953430af17d1c84e8aa1ca",
-      "guide": "docs/native-releases.md",
+      "tag": "v0.3.0",
+      "commit": "83362bfecdc0f75c77616d772f115a5956c30812",
+      "guide": "docs/START-HERE.md#set-up-your-workspace",
       "command": "soulsteads-harness",
       "formula": "soulsteads-agent-harness",
       "noticeFiles": [
@@ -150,28 +150,28 @@
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "soulsteads-harness-0.2.0-linux-amd64.tar.gz",
-          "digest": "7e5fc14a871b8119b8a6269049757813a1dd38e39c17e2439dea3700b6bb7e91",
+          "file": "soulsteads-harness-0.3.0-linux-amd64.tar.gz",
+          "digest": "aea0deb4513416cb966df64493e5c967e255cf2659fbc7a93290f01877214e6c",
           "member": "soulsteads-harness",
           "glibc": "2.39"
         },
         {
           "platform": "linux-aarch64",
-          "file": "soulsteads-harness-0.2.0-linux-arm64.tar.gz",
-          "digest": "ac4f7288a22f0f80e2e7c174249d0fc8f1c60d64c9afd223793825833cd96bc9",
+          "file": "soulsteads-harness-0.3.0-linux-arm64.tar.gz",
+          "digest": "74cc87d0d18832a43b57e123b857b0f5ba45bcece649e8817ca03ab1a6958f62",
           "member": "soulsteads-harness",
           "glibc": "2.39"
         },
         {
           "platform": "macos-x86_64",
-          "file": "soulsteads-harness-0.2.0-macos-x86_64.tar.gz",
-          "digest": "ed513005423ec7e5148fb5a43bc9f3b8567dfded6f6233324c4caf0f6913bc3e",
+          "file": "soulsteads-harness-0.3.0-macos-x86_64.tar.gz",
+          "digest": "c8cd5172040772afcdcad9fcd0c32efaf777194e7f24682732fe2ef6cc042161",
           "member": "soulsteads-harness"
         },
         {
           "platform": "macos-arm64",
-          "file": "soulsteads-harness-0.2.0-macos-arm64.tar.gz",
-          "digest": "791676680ec776c64d68014ee8bde0e219a8cd26ea0ae7db2270fabbc59c77da",
+          "file": "soulsteads-harness-0.3.0-macos-arm64.tar.gz",
+          "digest": "0b2bbaa5d4d6625783e0fcacada211ec3bf39cbb0b617aef3c122f9d2a4cac07",
           "member": "soulsteads-harness"
         }
       ]

@@ -102,7 +102,7 @@ Manage enrolled Hermes, OpenClaw, and Soulsteads agents across machines through 
 
 Run a model with explicitly granted tools in a local workspace, then inspect or resume the session.
 
-[Agent Harness setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.2.0/docs/native-releases.md) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.2.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
+[Agent Harness setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/START-HERE.md#set-up-your-workspace) · [Release v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
 **Before you start:** macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer. A model endpoint is needed for the first task.
 
