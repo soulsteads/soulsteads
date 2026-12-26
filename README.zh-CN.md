@@ -52,6 +52,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 请参阅[发布版本目录](RELEASES.md)，了解当前版本、平台和相应指南。其中还包括[ACP CLI、Agent Computer 以及 Chat Connector 的开发测试组件](RELEASES.md#additional-downloads)。
 
+<a name="how-the-tools-fit-together"></a>
 ## 工具如何协同工作
 
 [![继续使用现有的智能体运行时，或尝试 Agent Harness。使用 Home 和 Skillstore 管理设置，使用 Messaging 和 Workboard 开展日常工作，或使用 Model Router 和 Gateway 处理模型请求及外部操作。Forge 可以独立运行工作流。](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
@@ -110,6 +111,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 | [架构](docs/ARCHITECTURE.md) | 各组件如何连接 |
 | [维护此产品目录](MAINTAIN.md) | 网站和公共产品目录 |
 
+<a name="release-setup-guides"></a>
 ### 发布版本配置指南
 
 <!-- readme-start-here -->
@@ -117,12 +119,14 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 
 选择以下任一任务，并使用对应发布版本的指南。
 
+<a name="create-a-local-workboard"></a>
 ### 创建本地工作看板
 
 安装预构建的 Workboard，创建一个示例任务，并在浏览器中查看。内置 SQLite；不需要模型、数据库服务器或检出代码。
 
 - [从原生发布版本安装 Workboard](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
+<a name="chat-with-your-agent"></a>
 ### 与智能体聊天
 
 保留现有的智能体 harness。选择配置指南：
@@ -133,6 +137,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 - [Slack 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — 使用专用 Slack 应用及 Socket Mode 手动配置。
 - [Discord 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — 使用专用 Discord 机器人及 Message Content Intent 手动配置。
 
+<a name="run-your-first-forge-workflow"></a>
 ### 运行第一个 Forge 工作流
 
 选择预构建的原生软件包，或从源代码构建以运行示例工作流。使用专用的 PostgreSQL 数据库，而非生产数据库。不需要模型或智能体 harness。
@@ -140,6 +145,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 - [安装预构建的 Forge 软件包](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
 - [从源代码构建 Forge 并运行示例工作流](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
 
+<a name="preview-a-hermes-import"></a>
 ### 预览 Hermes 导入
 
 使用 Agent Home 以只读方式检查 Hermes 导入。源文件不会被更改。
@@ -150,6 +156,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 
 [打印配置计划](docs/OVERVIEW.md#print-a-setup-plan) · [与智能体一起完成设置](docs/OVERVIEW.md#set-up-with-an-agent)
 
+<a name="latest-releases"></a>
 ## 最新发布版本
 
 <!-- readme-releases -->

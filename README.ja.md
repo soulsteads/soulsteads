@@ -52,6 +52,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 [リリースカタログ](RELEASES.md)で現在のバージョン、対応プラットフォーム、対応するガイドを確認できます。次の製品も含まれます：[ACP CLI、Agent Computer、Chat Connector の開発用フィクスチャ](RELEASES.md#additional-downloads)。
 
+<a name="how-the-tools-fit-together"></a>
 ## ツールの組み合わせ方
 
 [![既存のエージェントランタイムを維持するか、Agent Harness を試してください。セットアップには Home と Skillstore、日常業務には Messaging と Workboard、モデルリクエストや外部操作には Model Router と Gateway を追加できます。Forge はワークフローを個別に実行できます。](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
@@ -110,6 +111,7 @@ Manager や Messaging を先にインストールする必要はありません�
 | [アーキテクチャ](docs/ARCHITECTURE.md) | 各コンポーネントの接続方法 |
 | [製品カタログのメンテナンス](MAINTAIN.md) | ウェブサイトと公開製品カタログ |
 
+<a name="release-setup-guides"></a>
 ### リリース別セットアップガイド
 
 <!-- readme-start-here -->
@@ -117,12 +119,14 @@ Manager や Messaging を先にインストールする必要はありません�
 
 対応するリリースのガイドを使い、次のタスクから一つ試してください。
 
+<a name="create-a-local-workboard"></a>
 ### ローカルの作業ボードを作る
 
 ビルド済み Workboard をインストールし、サンプルタスクを作成してブラウザーで確認します。SQLite は組み込み済みです。モデル、データベースサーバー、ソースのチェックアウトは不要です。
 
 - [ネイティブリリースから Workboard をインストール](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
+<a name="chat-with-your-agent"></a>
 ### エージェントとチャットする
 
 既存のエージェントハーネスを維持できます。セットアップガイドを選んでください：
@@ -133,6 +137,7 @@ Manager や Messaging を先にインストールする必要はありません�
 - [Slack セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — 専用 Slack アプリと Socket Mode による手動セットアップを行います。
 - [Discord セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — 専用 Discord ボットと Message Content Intent による手動セットアップを行います。
 
+<a name="run-your-first-forge-workflow"></a>
 ### 最初の Forge ワークフローを実行する
 
 ビルド済みのネイティブパッケージを選ぶか、ソースからビルドしてサンプルワークフローを実行します。本番環境ではなく、専用の PostgreSQL データベースを使用してください。モデルやエージェントハーネスは必要ありません。
@@ -140,6 +145,7 @@ Manager や Messaging を先にインストールする必要はありません�
 - [ビルド済み Forge パッケージをインストール](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
 - [Forge をソースからビルドしてサンプルワークフローを実行](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
 
+<a name="preview-a-hermes-import"></a>
 ### Hermes インポートをプレビューする
 
 Agent Home で Hermes インポートを読み取り専用モードで確認できます。ソースのファイルは変更されません。
@@ -150,6 +156,7 @@ Agent Home で Hermes インポートを読み取り専用モードで確認で�
 
 [セットアッププランを出力](docs/OVERVIEW.md#print-a-setup-plan) · [エージェントとセットアップ](docs/OVERVIEW.md#set-up-with-an-agent)
 
+<a name="latest-releases"></a>
 ## 最新リリース
 
 <!-- readme-releases -->
