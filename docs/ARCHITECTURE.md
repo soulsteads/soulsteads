@@ -2,12 +2,19 @@
 
 **[Soulsteads](../README.md)**  /  [Start here](../README.md#start-here)  /  [Product lineup](../README.md#what-you-can-do)
 
-Soulsteads is a family of tools you can install separately. Keep your existing
-agent harness, or try the experimental Soulsteads Agent Harness. Add only the
-pieces you need: a portable agent definition, a chat bridge, a skills registry,
-a work board, a workflow runner, or a model gateway. There is no required
-Soulsteads control plane, shared database, or all-in-one installation. This
-repository is the public catalog and website; it does not sit on any runtime path.
+Soulsteads is a collection of tools that can work together without becoming a
+single application. Keep your existing agent harness, or try the experimental
+Soulsteads Agent Harness. Add portable agent configuration, chat, shared skills,
+work tracking, workflows, or model routing only as you need them.
+
+**The key architectural distinction:** there is no required Soulsteads control
+plane, shared database, or all-in-one installation. Each product owns its own
+state and authority. This repository is the public catalog and website; it does
+not sit on any runtime path.
+
+Read [what each tool owns](#what-each-tool-owns) to choose a boundary, then
+[how the pieces connect](#how-the-pieces-connect) to follow an example.
+For implementation compatibility, use [the MCP reference](#mcp-compatibility-across-products).
 
 ## What each tool owns
 

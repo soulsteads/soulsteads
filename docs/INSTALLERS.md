@@ -1,9 +1,20 @@
 # Shared CLI installers
 
-Use the [release catalog](../RELEASES.md) for published downloads and the setup
-guide that matches your version. CLI installation keeps service and registry
+Use the shared installers when you want a published CLI without cloning its
+source repository. Start with the [release catalog](../RELEASES.md) to choose
+an exact download and the setup guide that matches your version.
+
+**Installation is not activation.** CLI installation keeps service and registry
 enrollment separate. Configure your servers, credentials and databases only
 after the installed CLI starts successfully.
+
+| I want to… | Go to |
+|---|---|
+| Install using the shared script | [Bash](#bash) |
+| Install with a package manager | [Homebrew](#homebrew) |
+| Find a particular product, version and platform | [Agent Messaging](#agent-messaging-070) through [Agent Manager](#agent-manager-020) below |
+| Update or restore an earlier version | [Upgrades and rollback](#upgrades-and-rollback) |
+| Maintain the shared asset catalog | [Maintainer checks](#maintainer-checks) |
 
 ## Bash
 
@@ -224,18 +235,13 @@ and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/r
 
 ## Upgrades and rollback
 
-Check your installed command's version, save the old executable and private
-application state, and follow the product's tagged migration guide. Stop
-any service before replacing the executable it uses. Bash refuses to
-overwrite an unrelated native executable, so move the old copy aside
-yourself before installing to the same location. A failed download or
-checksum comparison leaves the old file intact. For a Python wheel, keep
-the previous verified artifact and follow the version's upgrade instructions.
-
-Use normal Homebrew update and upgrade commands with the fully qualified
-formula name. Keep a separate copy of any version you may need to restore
-before letting Homebrew remove older packages. Check whether the new version
-changed persistent state before restarting an older binary.
+1. **Record and back up.** Check your installed command's version, save the old executable and private application state, and follow the product's tagged migration guide.
+2. **Stop before replacing.** Stop any service before replacing the executable it uses.
+3. **Choose the matching upgrade method.**
+   - **Bash:** refuses to overwrite an unrelated native executable, so move the old copy aside yourself before installing to the same location. A failed download or checksum comparison leaves the old file intact.
+   - **Python wheel:** keep the previous verified artifact and follow the version's upgrade instructions.
+   - **Homebrew:** use normal update and upgrade commands with the fully qualified formula name. Keep a separate copy of any version you may need to restore before letting Homebrew remove older packages.
+4. **Before rolling back:** check whether the new version changed persistent state before restarting an older binary.
 
 The opt-in Skillstore Rust preview uses a separate selector, formula and
 executable. Use a separate registry store for preview testing.

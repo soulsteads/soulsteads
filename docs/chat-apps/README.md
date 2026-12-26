@@ -4,7 +4,15 @@
 
 These guides are for the published **Agent Messaging v0.7.0**: connect an agent you already use to a dedicated bot in a private test channel. You do not need Agent Manager, Agent Home, a public callback URL, or a source checkout.
 
-Messaging relays messages to your selected agent. The agent keeps the permissions of its own runtime and Unix account; Messaging is not a sandbox. Never give a bot access to a channel or user you do not want to be able to invoke that agent. Use a harmless first message and keep credentials out of chat, Git, screenshots and command arguments.
+### What success looks like
+
+1. Install the correct CLI and confirm your agent already works.
+2. Choose [Slack](SLACK.md) or [Discord](DISCORD.md), then create a dedicated bot and a private configuration.
+3. Start Messaging in the foreground and verify an actual reply in your permitted test conversation.
+4. Optionally run the same bridge as a user service, once the first reply works.
+
+> [!IMPORTANT]
+> Messaging relays messages to your selected agent. The agent keeps the permissions of its own runtime and Unix account; Messaging is not a sandbox. Never give a bot access to a channel or user you do not want to be able to invoke that agent. Use a harmless first message and keep credentials out of chat, Git, screenshots and command arguments.
 
 ## 1. Install the CLI and prepare your agent
 

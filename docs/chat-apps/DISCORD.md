@@ -4,6 +4,8 @@
 
 Bring your existing coding agent into a Discord server with a dedicated bot. Agent Messaging v0.7.0 connects through Discord's Gateway; no public callback server is needed. Use a test server/channel where you can manage an application and control who can talk to the agent. Complete the [CLI and agent prerequisites](README.md#1-install-the-cli-and-prepare-your-agent) first.
 
+**Your first successful setup:** [create and invite a dedicated bot](#1-create-and-invite-the-discord-bot), [configure only your permitted user and channel](#2-configure-messaging), then [verify an actual reply](#3-send-the-first-message). If it fails, use [Troubleshoot](#troubleshoot) before expanding access.
+
 ## 1. Create and invite the Discord bot
 
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications), choose **New Application**, and give it a name (such as `Soulsteads Agent`).

@@ -1,7 +1,18 @@
 # Soulsteads overview
 
-The [README](../README.md) is the short version. This page keeps the detail:
-how the tools differ, install notes, chat-app setup, and guides.
+Start with the work you want to do. Each tool can be installed independently;
+you do not need to install the whole lineup. The [README](../README.md) is the
+short introduction; this page helps you choose your next step.
+
+| Your goal | Where to start |
+|---|---|
+| See and organize the services on your machines | [Agent Manager](#agent-manager) |
+| Talk to the coding agent you already use | [Agent Messaging](#agent-messaging) |
+| Reach your agent from Slack or Discord | [Chat-app guides](#connect-slack-or-discord) |
+| Install another component on its own | [Direct installs](#install-other-products-directly) |
+
+The install notes below describe the published releases. A product's `main`
+branch may contain additional features that its current installer does not yet ship.
 
 ## How the tools fit together
 
@@ -24,7 +35,14 @@ When connecting Messaging to an agent, pointing it at an existing workspace sets
 
 Run the installer from your own login session on [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install). It starts Manager as a user service.
 
-Open the address it prints, sign in with the key file it names, then open **Machines** and look for **local** and its **console** resource. The installed v0.2.0 release uses **Setup** to guide you through registering machines and components. These guides give you owner-run instructions, not a general product installer. **Setup → Install Skillstore** is the exception for a [prepared native build on an enrolled Linux machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/operations.md#install-and-manage-skillstore). Install other products directly, then register their resources in Manager. The Software tab in newer source builds is not part of the v0.2.0 release.
+1. Open the address printed by the installer and sign in using the key file it names.
+2. Next, open **Machines** and look for **local** and its **console** resource.
+3. The installed v0.2.0 release uses **Setup** to guide you through registering machines and components.
+
+**What the installed v0.2.0 release can do:** Setup guides give you owner-run instructions, not a general product installer. **Setup → Install Skillstore** is the exception for a [prepared native build on an enrolled Linux machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/operations.md#install-and-manage-skillstore). Install other products directly, then register their resources in Manager.
+
+> [!NOTE]
+> The Software tab in newer source builds is not part of the v0.2.0 release.
 
 [Install Manager with Homebrew](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#homebrew-macos-and-linux) · [Connect another machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/operations.md#additional-machines)
 
