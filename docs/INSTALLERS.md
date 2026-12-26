@@ -18,9 +18,15 @@ choices, or `bash soulsteads-install.sh --dry-run workboard` to preview one.
 The native packages require `tar` and the reported Linux glibc minimum when
 applicable. Python wheels require `uv` and Python 3.11 or newer. Check the
 individual release before choosing a Python bundle or a Homebrew formula.
-Downloads are checksum-pinned and installed in `~/.local/bin` by default.
+Downloads are checksum-pinned and installed in `~/.soulsteads/bin` by default.
 The installer safely creates missing directories under your account and
-refuses links or shared writable install directories.
+refuses links or shared writable install directories. Add the new directory to
+your PATH when prompted, ahead of old installs. Existing binaries in
+`~/.local/bin` are not removed or overwritten. To retain an existing install
+location, set an absolute `SOULSTEADS_BIN_DIR`. This changes only the shared Bash
+installer; standalone installers and service configuration adopt the
+[configuration layout](CONFIGURATION-LAYOUT.md) separately. Homebrew and Deb
+packages retain package-manager-owned executable locations.
 
 ## Homebrew
 
@@ -37,7 +43,7 @@ tracks native Linux x86-64 and ARM64 and macOS Intel and Apple Silicon.
 
 ```sh
 bash soulsteads-install.sh messaging
-"$HOME/.local/bin/soulsteads-messaging" --version
+"$HOME/.soulsteads/bin/soulsteads-messaging" --version
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-agent-messaging`.
@@ -54,9 +60,9 @@ Use either selector with the downloaded Bash installer:
 
 ```sh
 bash soulsteads-install.sh home
-"$HOME/.local/bin/soulsteads" --version
+"$HOME/.soulsteads/bin/soulsteads" --version
 bash soulsteads-install.sh router
-"$HOME/.local/bin/soulsteads-router" --version
+"$HOME/.soulsteads/bin/soulsteads-router" --version
 ```
 
 After tapping, the matching formulas are `soulsteads/tools/soulsteads-agent-home`
@@ -75,7 +81,7 @@ supports either architecture. Check each download against its release's
 
 ```sh
 bash soulsteads-install.sh harness
-"$HOME/.local/bin/soulsteads-harness" --version
+"$HOME/.soulsteads/bin/soulsteads-harness" --version
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-agent-harness`. The
@@ -89,7 +95,7 @@ task. The release page includes Debian packages, native archives and checksums.
 
 ```sh
 bash soulsteads-install.sh gateway
-"$HOME/.local/bin/soulsteads-agent-gateway" --version
+"$HOME/.soulsteads/bin/soulsteads-agent-gateway" --version
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-agent-gateway`. The
@@ -103,7 +109,7 @@ macOS signing information, then use the Gateway setup guide to configure it.
 
 ```sh
 bash soulsteads-install.sh skillstore
-"$HOME/.local/bin/soulsteads-skillstore" --help
+"$HOME/.soulsteads/bin/soulsteads-skillstore" --help
 ```
 
 The Bash installer uses the Python wheel and supplies both
@@ -119,7 +125,7 @@ The Rust preview is an opt-in install with its own command. Use a separate previ
 
 ```sh
 bash soulsteads-install.sh skillstore-rust
-"$HOME/.local/bin/soulsteads-skillstore-rust" --help
+"$HOME/.soulsteads/bin/soulsteads-skillstore-rust" --help
 ```
 
 The preview archive supports both macOS architectures and Linux x86-64 and
@@ -138,7 +144,7 @@ soulsteads-skillstore-rust --version
 
 ```sh
 bash soulsteads-install.sh forge
-"$HOME/.local/bin/soulsteads-forge" --version
+"$HOME/.soulsteads/bin/soulsteads-forge" --version
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-agent-forge`. The archive
@@ -152,8 +158,8 @@ workflows. See the release notes for Debian packages and macOS signing details.
 
 ```sh
 bash soulsteads-install.sh chat-connector
-"$HOME/.local/bin/soulsteads-chat-web-fixture" --help
-"$HOME/.local/bin/soulsteads-chat-approval-fixture" --help
+"$HOME/.soulsteads/bin/soulsteads-chat-web-fixture" --help
+"$HOME/.soulsteads/bin/soulsteads-chat-approval-fixture" --help
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-chat-connector`. Available
@@ -167,7 +173,7 @@ These tools exercise the SDK with synthetic data. Installation starts neither a 
 
 ```sh
 bash soulsteads-install.sh computer
-"$HOME/.local/bin/agent-computer" --version
+"$HOME/.soulsteads/bin/agent-computer" --version
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-agent-computer`. Available
@@ -181,7 +187,7 @@ Running workspaces requires a Linux host and supported rootless container engine
 
 ```sh
 bash soulsteads-install.sh acp
-"$HOME/.local/bin/soulsteads-acp" --version
+"$HOME/.soulsteads/bin/soulsteads-acp" --version
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-acp`. Available
@@ -195,7 +201,7 @@ Configure credentials and choose a listener using the release's network guide. R
 
 ```sh
 bash soulsteads-install.sh workboard
-"$HOME/.local/bin/soulsteads-workboard" --version
+"$HOME/.soulsteads/bin/soulsteads-workboard" --version
 ```
 
 The matching formula is `soulsteads/tools/soulsteads-agent-workboard`. Available
@@ -211,8 +217,8 @@ Install with the shared Bash installer and inspect the CLI:
 
 ```sh
 curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh manager
-"$HOME/.local/bin/soulsteads-agent-manager" --version
-"$HOME/.local/bin/soulsteads-agent-manager" --help
+"$HOME/.soulsteads/bin/soulsteads-agent-manager" --version
+"$HOME/.soulsteads/bin/soulsteads-agent-manager" --help
 ```
 
 For Homebrew, run `brew install --formula soulsteads/tools/soulsteads-agent-manager`

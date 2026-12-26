@@ -77,6 +77,11 @@ jobs:
           IFS=' ' read -r selector version <<< "$preview"
           test "$selector" = "$PRODUCT"
           [[ $version =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          test ! -e "$HOME/.local/bin/$COMMAND"
+          installed="$HOME/.soulsteads/bin/$COMMAND"
+          previous="$HOME/.local/bin/$COMMAND"
+          [[ ! -e $installed && ! -L $installed ]]
+          [[ ! -e $previous && ! -L $previous ]]
           bash "$installer" "$PRODUCT"
-          test "$("$HOME/.local/bin/$COMMAND" --version)" = "$VERSION_NAME ${version#v}"
+          [[ -f $installed && ! -L $installed && -x $installed ]]
+          [[ ! -e $previous && ! -L $previous ]]
+          test "$("$installed" --version)" = "$VERSION_NAME ${version#v}"

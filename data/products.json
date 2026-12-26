@@ -474,7 +474,7 @@
             "kind": "commands",
             "lang": "bash",
             "note": "Run this in a new, empty folder. No clone or compiler is needed. Continue only after the version command succeeds.",
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard &&\nexport PATH=\"$HOME/.local/bin:$PATH\" &&\nsoulsteads-workboard --version &&\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\" &&\nexport WORKBOARD_ACTOR=\"coordinator\"",
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard &&\nexport PATH=\"$HOME/.soulsteads/bin:$PATH\" &&\nsoulsteads-workboard --version &&\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\" &&\nexport WORKBOARD_ACTOR=\"coordinator\"",
             "source": {
               "path": "README.md"
             }
@@ -605,7 +605,7 @@
             "kind": "commands",
             "lang": "sh",
             "note": null,
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh router\n\"$HOME/.local/bin/soulsteads-router\" --version",
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh router\n\"$HOME/.soulsteads/bin/soulsteads-router\" --version",
             "source": {
               "path": "docs/SETUP.md"
             }
@@ -911,7 +911,7 @@
           },
           {
             "title": "Check the installed version and commands",
-            "code": "\"$HOME/.local/bin/soulsteads-agent-manager\" --version\n\"$HOME/.local/bin/soulsteads-agent-manager\" --help"
+            "code": "\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --version\n\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --help"
           }
         ],
         "after": "Review the tagged service and enrollment steps before connecting any machines.",
@@ -1001,7 +1001,7 @@
             "kind": "commands",
             "lang": "sh",
             "note": null,
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh harness\n\"$HOME/.local/bin/soulsteads-harness\" --version",
+            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh harness\n\"$HOME/.soulsteads/bin/soulsteads-harness\" --version",
             "source": {
               "path": "docs/START-HERE.md#set-up-your-workspace"
             }

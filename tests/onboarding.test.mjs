@@ -248,7 +248,7 @@ test('chat guide install blocks verify the CLI only after a successful setup', (
   const [bashInstall, brewInstall] = [...read('docs/chat-apps/README.md').matchAll(/```bash\n([\s\S]*?)\n```/g)].map(([, block]) => block);
   const home = mkdtempSync(join(tmpdir(), 'chat-guide-'));
   try {
-    const bin = join(home, '.local', 'bin');
+    const bin = join(home, '.soulsteads', 'bin');
     const temp = join(home, 'temp');
     mkdirSync(bin, { recursive: true });
     mkdirSync(temp);
@@ -412,7 +412,7 @@ test('the released Workboard example starts in an empty directory', () => {
   const [install] = workboard.journey.steps;
   assert.match(install.code, /^curl -fsSL https:\/\/github\.com\/soulsteads\/soulsteads\/raw\/main\/install\.sh -o soulsteads-install\.sh && bash soulsteads-install\.sh workboard &&/);
   assert.match(install.note, /new, empty folder/);
-  assert.match(install.code, /export PATH="\$HOME\/\.local\/bin:\$PATH" &&\nsoulsteads-workboard --version &&/);
+  assert.match(install.code, /export PATH="\$HOME\/\.soulsteads\/bin:\$PATH" &&\nsoulsteads-workboard --version &&/);
   assert.doesNotMatch(workboard.prerequisites.join(' '), /compiler|checkout/);
   assert.match(html, /bash soulsteads-install\.sh workboard &amp;&amp;/);
 });

@@ -24,7 +24,7 @@ The shared Bash installer installs the checksum-pinned CLI without configuring t
   curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh -o "$installer" &&
     bash "$installer" messaging
 ) &&
-  export PATH="$HOME/.local/bin:$PATH" &&
+  export PATH="$HOME/.soulsteads/bin:$PATH" &&
   soulsteads-messaging --version
 ```
 
