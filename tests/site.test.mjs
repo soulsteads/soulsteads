@@ -45,8 +45,8 @@ test("Harness has released native installs and a matching product card", () => {
   assert.match(card, /soulsteads-agent-harness\/blob\/[a-f0-9]{40}\/docs\/native-releases\.md/);
   const releases = readFileSync(resolve(root, "RELEASES.md"), "utf8");
   const installer = readFileSync(resolve(root, "install.sh"), "utf8");
-  assert.match(releases, /## Agent Harness\n\n[^\n]+\n\n[^\n]+v0\.2\.0[^\n]+Linux x86-64/);
-  assert.match(installer, /^harness\|agent-harness\|soulsteads-agent-harness\|v0\.2\.0\|/m);
+  assert.match(releases, /## Agent Harness\n\n[^\n]+\n\n[^\n]+v0\.3\.0[^\n]+Linux x86-64/);
+  assert.match(installer, /^harness\|agent-harness\|soulsteads-agent-harness\|v0\.3\.0\|/m);
 });
 
 test("Skillstore is released with a setup guide and no model requirement", () => {
