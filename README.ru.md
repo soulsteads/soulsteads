@@ -52,6 +52,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 В [каталоге релизов](RELEASES.md) перечислены актуальные версии, платформы и соответствующие руководства. В него также входят [ACP CLI, Agent Computer и тестовые компоненты Chat Connector для разработчиков](RELEASES.md#additional-downloads).
 
+<a name="how-the-tools-fit-together"></a>
 ## Как инструменты работают вместе
 
 [![Сохраните свою среду выполнения агентов или попробуйте Agent Harness. Добавьте Home и Skillstore для настройки, Messaging и Workboard для ежедневной работы или Model Router и Gateway для запросов к моделям и внешних действий. Forge может запускать рабочие процессы отдельно.](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
@@ -110,6 +111,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 | [Архитектура](docs/ARCHITECTURE.md) | Как соединены компоненты |
 | [Поддержка каталога](MAINTAIN.md) | Веб-сайт и публичный каталог продуктов |
 
+<a name="release-setup-guides"></a>
 ### Руководства по настройке релизов
 
 <!-- readme-start-here -->
@@ -117,12 +119,14 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 
 Попробуйте одну из этих задач с руководством для соответствующего релиза.
 
+<a name="create-a-local-workboard"></a>
 ### Создать локальную рабочую доску
 
 Установите готовый Workboard, создайте пример задачи и просмотрите её в браузере. SQLite встроен; модель, сервер базы данных или клонирование репозитория не нужны.
 
 - [Установить Workboard из нативного релиза](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
+<a name="chat-with-your-agent"></a>
 ### Общаться со своим агентом
 
 Сохраните существующую harness-среду агента. Выберите руководство по настройке:
@@ -133,6 +137,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 - [Настройка Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Ручная настройка с выделенным приложением Slack в Socket Mode.
 - [Настройка Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Ручная настройка с выделенным ботом Discord и Message Content Intent.
 
+<a name="run-your-first-forge-workflow"></a>
 ### Запустить первый рабочий процесс Forge
 
 Выберите готовый нативный пакет или соберите проект из исходного кода, чтобы выполнить пример рабочего процесса. Используйте отдельную базу данных PostgreSQL, не рабочую производственную базу. Модель и harness агента не требуются.
@@ -140,6 +145,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 - [Установить готовый пакет Forge](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
 - [Собрать Forge из исходного кода и запустить пример рабочего процесса](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
 
+<a name="preview-a-hermes-import"></a>
 ### Предпросмотр импорта Hermes
 
 Используйте Agent Home для проверки импорта Hermes в режиме только для чтения. Исходные файлы не изменяются.
@@ -150,6 +156,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 
 [Вывести план настройки](docs/OVERVIEW.md#print-a-setup-plan) · [Настроить с помощью агента](docs/OVERVIEW.md#set-up-with-an-agent)
 
+<a name="latest-releases"></a>
 ## Последние релизы
 
 <!-- readme-releases -->

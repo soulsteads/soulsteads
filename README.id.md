@@ -52,6 +52,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 Lihat [katalog rilis](RELEASES.md) untuk versi terkini, platform, dan panduan yang sesuai. Katalog ini mencakup [CLI ACP, Agent Computer, dan fixture pengembangan Chat Connector](RELEASES.md#additional-downloads).
 
+<a name="how-the-tools-fit-together"></a>
 ## Cara alat-alat ini bekerja bersama
 
 [![Pertahankan runtime agen Anda atau coba Agent Harness. Tambahkan Home dan Skillstore untuk konfigurasi, Messaging dan Workboard untuk pekerjaan sehari-hari, atau Model Router dan Gateway untuk permintaan model dan tindakan eksternal. Forge dapat menjalankan alur kerja secara terpisah.](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
@@ -110,6 +111,7 @@ Anda tidak perlu memasang Manager atau Messaging terlebih dahulu — [instal pro
 | [Arsitektur](docs/ARCHITECTURE.md) | Cara komponen terhubung |
 | [Pelihara katalog produk ini](MAINTAIN.md) | Situs dan katalog produk publik |
 
+<a name="release-setup-guides"></a>
 ### Panduan pengaturan rilis
 
 <!-- readme-start-here -->
@@ -117,12 +119,14 @@ Anda tidak perlu memasang Manager atau Messaging terlebih dahulu — [instal pro
 
 Coba salah satu tugas berikut menggunakan panduan bagi rilis yang sesuai.
 
+<a name="create-a-local-workboard"></a>
 ### Buat papan kerja lokal
 
 Instal Workboard yang sudah dikompilasi, buat tugas contoh, dan lihat di browser. SQLite sudah terintegrasi; tidak perlu model, server basis data, atau checkout repositori.
 
 - [Instal Workboard dari rilis native](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
+<a name="chat-with-your-agent"></a>
 ### Chat dengan agen Anda
 
 Pertahankan harness agen yang sudah digunakan. Pilih panduan pengaturan:
@@ -133,6 +137,7 @@ Pertahankan harness agen yang sudah digunakan. Pilih panduan pengaturan:
 - [Pengaturan Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Pengaturan manual dengan aplikasi Slack khusus menggunakan Socket Mode.
 - [Pengaturan Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Pengaturan manual dengan bot Discord khusus dan Message Content Intent.
 
+<a name="run-your-first-forge-workflow"></a>
 ### Jalankan alur kerja Forge pertama Anda
 
 Pilih paket native yang sudah dikompilasi atau bangun dari kode sumber untuk mengikuti contoh alur kerja. Gunakan basis data PostgreSQL khusus, bukan basis data produksi. Tidak diperlukan model atau harness agen.
@@ -140,6 +145,7 @@ Pilih paket native yang sudah dikompilasi atau bangun dari kode sumber untuk men
 - [Instal paket Forge yang sudah dikompilasi](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
 - [Bangun Forge dari kode sumber dan jalankan contoh alur kerja](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
 
+<a name="preview-a-hermes-import"></a>
 ### Pratinjau impor Hermes
 
 Gunakan Agent Home untuk memeriksa impor Hermes dalam mode hanya baca. Tidak ada berkas sumber yang diubah.
@@ -150,6 +156,7 @@ Gunakan Agent Home untuk memeriksa impor Hermes dalam mode hanya baca. Tidak ada
 
 [Cetak rencana pengaturan](docs/OVERVIEW.md#print-a-setup-plan) · [Lakukan pengaturan bersama agen](docs/OVERVIEW.md#set-up-with-an-agent)
 
+<a name="latest-releases"></a>
 ## Rilis terbaru
 
 <!-- readme-releases -->

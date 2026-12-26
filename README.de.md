@@ -52,6 +52,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 Der [Release-Katalog](RELEASES.md) enthält aktuelle Versionen, Plattformen und die passenden Anleitungen. Er umfasst auch die [ACP CLI, Agent Computer und die Entwickler-Testkomponenten von Chat Connector](RELEASES.md#additional-downloads).
 
+<a name="how-the-tools-fit-together"></a>
 ## Wie die Tools zusammenpassen
 
 [![Behalte die Laufzeitumgebung deiner Agenten bei oder probiere Agent Harness aus. Ergänze Home und Skillstore für die Einrichtung, Messaging und Workboard für den Arbeitsalltag oder Model Router und Gateway für Modellanfragen und externe Aktionen. Forge kann Workflows separat ausführen.](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
@@ -110,6 +111,7 @@ Du musst Manager oder Messaging nicht zuerst installieren — [installiere jedes
 | [Architektur](docs/ARCHITECTURE.md) | Wie die Komponenten verbunden sind |
 | [Diese Produktübersicht pflegen](MAINTAIN.md) | Website und öffentlicher Produktkatalog |
 
+<a name="release-setup-guides"></a>
 ### Einrichtungsanleitungen für Releases
 
 <!-- readme-start-here -->
@@ -117,12 +119,14 @@ Du musst Manager oder Messaging nicht zuerst installieren — [installiere jedes
 
 Probiere eine der folgenden Aufgaben mit einer Anleitung für das passende Release aus.
 
+<a name="create-a-local-workboard"></a>
 ### Ein lokales Workboard erstellen
 
 Installiere ein vorkompiliertes Workboard, erstelle eine Beispielaufgabe und zeige sie im Browser an. SQLite ist integriert; du brauchst weder ein Modell noch einen Datenbankserver oder einen Checkout.
 
 - [Workboard aus einem nativen Release installieren](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
+<a name="chat-with-your-agent"></a>
 ### Mit deinem Agenten chatten
 
 Behalte dein vorhandenes Agenten-Harness bei. Wähle eine Einrichtungsanleitung:
@@ -133,6 +137,7 @@ Behalte dein vorhandenes Agenten-Harness bei. Wähle eine Einrichtungsanleitung:
 - [Slack einrichten](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Manuelle Einrichtung mit einer dedizierten Slack-App im Socket Mode.
 - [Discord einrichten](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Manuelle Einrichtung mit einem dedizierten Discord-Bot und Message Content Intent.
 
+<a name="run-your-first-forge-workflow"></a>
 ### Den ersten Forge-Workflow ausführen
 
 Wähle ein vorkompiliertes natives Paket oder kompiliere den Quellcode, um dem Beispiel-Workflow zu folgen. Verwende eine dedizierte PostgreSQL-Datenbank, keine Produktionsdatenbank. Ein Modell oder Agenten-Harness ist nicht erforderlich.
@@ -140,6 +145,7 @@ Wähle ein vorkompiliertes natives Paket oder kompiliere den Quellcode, um dem B
 - [Ein vorkompiliertes Forge-Paket installieren](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages)
 - [Forge aus dem Quellcode bauen und den Beispiel-Workflow ausführen](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#manual-setup-from-source)
 
+<a name="preview-a-hermes-import"></a>
 ### Vorschau eines Hermes-Imports
 
 Nutze Agent Home, um einen Hermes-Import im schreibgeschützten Modus zu prüfen. Quelldateien werden nicht verändert.
@@ -150,6 +156,7 @@ Nutze Agent Home, um einen Hermes-Import im schreibgeschützten Modus zu prüfen
 
 [Einrichtungsplan ausgeben](docs/OVERVIEW.md#print-a-setup-plan) · [Mit einem Agenten einrichten](docs/OVERVIEW.md#set-up-with-an-agent)
 
+<a name="latest-releases"></a>
 ## Neueste Releases
 
 <!-- readme-releases -->
