@@ -4,7 +4,7 @@
 
 ![Soulsteads — Pick the tools you need.](assets/masthead.svg)
 
-**Give your agents a place to work without replacing the tools you already use.**
+**Give your team of AI agents a place to work.**
 
 [Choose a tool](#what-you-can-do) · [Get started](#try-it) · [Details](docs/OVERVIEW.md) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)
 
@@ -13,9 +13,7 @@
 
 </div>
 
-Pick an open-source tool for the job in front of you: talk to an agent from
-chat, track shared work, or control which outside services an agent can use.
-Start with one tool and add others when you need them.
+One agent fixes a bug. Another checks the result. You see who owns the next step and where to pick up tomorrow. Soulsteads is open-source, self-hosted infrastructure for shared work. Keep the agents you already use, or run your own with Agent Harness. Start with one tool and add others when you need them.
 
 **Start here. Pick one:**
 
@@ -23,6 +21,7 @@ Start with one tool and add others when you need them.
 |---|---|
 | One private web console to see where agents run and manage machines and services | [Install Agent Manager](#install-agent-manager) |
 | To talk to a coding agent you already have, from your browser or chat app | [Install Agent Messaging](#install-agent-messaging) |
+| A shared task board without a model account or separate database | [Try a local Workboard](#create-a-local-workboard) |
 | A specific tool you already chose | [Install it directly](docs/OVERVIEW.md#install-other-products-directly) |
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
@@ -70,7 +69,7 @@ On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-man
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Open the address it prints and sign in with the key file it names.
+Open the printed local address and sign in with the key file it names. In the installed v0.2.0 release, open **Machines** and confirm **local → console**. This verifies the Manager service, not an enrolled agent.
 [Install notes](docs/OVERVIEW.md#agent-manager)
 
 ### Install Agent Messaging

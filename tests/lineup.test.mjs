@@ -180,9 +180,19 @@ test('Messaging connector, card and quickstart guides follow the Bash release co
   assert.ok(card.includes('/releases/tag/v9.8.7'), 'the release badge follows the generated version');
   assert.ok(!card.includes(`/blob/v9.8.7/`), 'setup guides remain pinned to the resolved commit');
 });
-test("Agent Manager's portal links the shared installer and shows both CLI checks", () => {
+test("Agent Manager portal offers service setup first and preserves the CLI-only path", () => {
   const card = html.match(/<article\b[^>]*id="agent-manager"[\s\S]*?<\/article>/)?.[0];
   assert.ok(card, "Manager needs a portal card");
+  const primary = "Install and start the private console";
+  const primaryHref = "https://github.com/soulsteads/soulsteads#install-agent-manager";
+  assert.ok(card.split("<details")[0].includes(`href="${primaryHref}">${primary}`), "Expose the service path before collapsed CLI details");
+  const links = html.split("<!-- setup-links -->")[1].split("<!-- end-setup-links -->")[0];
+  assert.ok(links.includes(`href="${primaryHref}">${primary}`), "Setup links lead to the service path as well");
+  const serviceCommand = "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash";
+  assert.ok(card.includes(`<code>${serviceCommand}</code>`), "Show the same service installer as the README");
+  assert.ok(card.indexOf(serviceCommand) < card.indexOf("Alternatively: install the CLI only (no service)"), "Distinguish and order the service and CLI-only paths");
+  assert.ok(card.includes("local → console"), "Describe first console success, not merely version");
+  assert.match(card, /docs\/service\.md#first-sign-in/);
   const install = [
     "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh",
     "bash soulsteads-install.sh manager",

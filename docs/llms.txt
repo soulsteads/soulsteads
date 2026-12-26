@@ -1,10 +1,12 @@
 # Soulsteads
 
-> Open-source tools for running and working with AI agents on your own infrastructure. Keep the agent runtime you already use and add only the tools you need.
+> Open-source, self-hosted infrastructure for teams of AI agents working on shared jobs. Keep your existing agent runtime or use Agent Harness; add only the tools your team needs.
 
 Base URL: https://soulsteads.github.io/soulsteads/
 
 The tools install separately and do not share a database or credential store. Use the release catalog for downloads, checksums, and version-matched instructions. The guide distinguishes packaged tools from SDK integrations and preview features.
+
+Start with Agent Messaging for a supported coding agent in chat or a private web workspace; choose Agent Workboard when independent workers need shared ownership, dependencies and review; choose Agent Harness when you need an inspectable, resumable runtime with optional team delegation. Agent Manager supports enrolled Hermes and OpenClaw profiles. Agent Home can preview selected imports from those tools, not transfer sessions or live integrations. The other products have their own compatibility and setup requirements. Soulsteads is a collection of independently usable tools, not a bundled multi-agent workflow or a universal replacement for another assistant.
 
 ### How the tools fit together
 

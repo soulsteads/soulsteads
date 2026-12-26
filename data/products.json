@@ -896,17 +896,26 @@
         "Lets each machine define which profiles, services, and operations Manager may access."
       ],
       "prerequisites": [
-        "Use a matching published archive or Debian package. Linux needs glibc 2.39 or newer.",
+        "Use a normal login with systemd on Linux (glibc 2.39+) or LaunchAgent on macOS to start the private console. A CLI-only install does not need a service.",
         "For remote management, follow the published SSH and enrollment guide."
       ],
       "limits": [
-        "Installing the CLI does not launch the service or enroll any machines."
+        "The standalone service installer starts Manager; neither install path enrolls machines or agents automatically. The shared CLI-only installer does not launch a service."
       ],
       "journey": {
-        "title": "Install the CLI and inspect available commands",
+        "title": "Install and start the private Manager console",
+        "primaryGuide": {
+          "label": "Install and start the private console",
+          "href": "https://github.com/soulsteads/soulsteads#install-agent-manager"
+        },
         "steps": [
           {
-            "title": "Install Agent Manager with Bash",
+            "title": "Install and start the private console with Bash",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash",
+            "note": "Run from your own supported Linux or macOS login. Starts a loopback-only user service; use the printed address and key file for first sign-in."
+          },
+          {
+            "title": "Alternatively: install the CLI only (no service)",
             "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh manager"
           },
           {
@@ -914,7 +923,7 @@
             "code": "\"$HOME/.local/bin/soulsteads-agent-manager\" --version\n\"$HOME/.local/bin/soulsteads-agent-manager\" --help"
           }
         ],
-        "after": "Review the tagged service and enrollment steps before connecting any machines.",
+        "after": "First success for the service path: privately sign in at the printed address with the key file it names, then open Machines and confirm local → console. The CLI-only path installs the same release without starting a service. Review the first-sign-in and enrollment steps before connecting machines.",
         "guides": [
           {
             "label": "Packaged installation",
@@ -922,9 +931,9 @@
             "releasePath": "docs/packaged-install.md"
           },
           {
-            "label": "Service setup",
-            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/service.md",
-            "releasePath": "docs/service.md"
+            "label": "Released first sign-in and service setup",
+            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/service.md#first-sign-in",
+            "releasePath": "docs/service.md#first-sign-in"
           }
         ]
       },
