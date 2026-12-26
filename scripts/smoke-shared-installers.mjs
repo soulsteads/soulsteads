@@ -86,9 +86,9 @@ async function qualifyManagerOnboarding(binary, tag, home, env) {
     assert.ok(nav, 'Manager navigation structure changed; review first-run docs');
     const tabs = [...nav[1].matchAll(/\[[^\]]+\]/g)].flatMap(match => JSON.parse(match[0]));
     assert.ok(tabs.includes('Machines') && tabs.includes('Setup'), 'documented navigation is absent');
-    const doc = readFileSync('README.md', 'utf8').split('### Install Agent Manager\n')[1]
-      .split('### Install Agent Messaging\n')[0];
-    assert.ok(doc.includes('installed ' + tag + ' release'), 'profile and tested release differ');
+    const doc = readFileSync('docs/OVERVIEW.md', 'utf8').split(/^### Agent Manager$/m)[1]
+      ?.split(/^#{1,3}[ \t]+/m)[0];
+    assert.ok(doc?.includes('installed ' + tag + ' release'), 'Manager install notes and tested release differ');
     if (tag === 'v0.2.0') {
       assert.ok(!tabs.includes('Software'), 'v0.2.0 profile must not direct users to Software');
     }

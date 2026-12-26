@@ -1,30 +1,30 @@
 class SoulsteadsAgentHarness < Formula
   desc "Install the Soulsteads harness CLI"
   homepage "https://github.com/soulsteads/soulsteads-agent-harness"
-  version "0.2.0"
+  version "0.3.0"
 
   on_linux do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.2.0/soulsteads-harness-0.2.0-linux-amd64.tar.gz"
-      sha256 "7e5fc14a871b8119b8a6269049757813a1dd38e39c17e2439dea3700b6bb7e91"
+      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.3.0/soulsteads-harness-0.3.0-linux-amd64.tar.gz"
+      sha256 "aea0deb4513416cb966df64493e5c967e255cf2659fbc7a93290f01877214e6c"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.2.0/soulsteads-harness-0.2.0-linux-arm64.tar.gz"
-      sha256 "ac4f7288a22f0f80e2e7c174249d0fc8f1c60d64c9afd223793825833cd96bc9"
+      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.3.0/soulsteads-harness-0.3.0-linux-arm64.tar.gz"
+      sha256 "74cc87d0d18832a43b57e123b857b0f5ba45bcece649e8817ca03ab1a6958f62"
     end
   end
   on_macos do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.2.0/soulsteads-harness-0.2.0-macos-x86_64.tar.gz"
-      sha256 "ed513005423ec7e5148fb5a43bc9f3b8567dfded6f6233324c4caf0f6913bc3e"
+      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.3.0/soulsteads-harness-0.3.0-macos-x86_64.tar.gz"
+      sha256 "c8cd5172040772afcdcad9fcd0c32efaf777194e7f24682732fe2ef6cc042161"
     end
   end
   on_macos do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.2.0/soulsteads-harness-0.2.0-macos-arm64.tar.gz"
-      sha256 "791676680ec776c64d68014ee8bde0e219a8cd26ea0ae7db2270fabbc59c77da"
+      url "https://github.com/soulsteads/soulsteads-agent-harness/releases/download/v0.3.0/soulsteads-harness-0.3.0-macos-arm64.tar.gz"
+      sha256 "0b2bbaa5d4d6625783e0fcacada211ec3bf39cbb0b617aef3c122f9d2a4cac07"
     end
   end
 

@@ -39,7 +39,7 @@ Example: one agent takes a bug, attaches test evidence, and hands it to another 
 
 Choose Harness when you need a runtime, not just a way to talk to one. Bring a supported model endpoint, give the session a working directory and explicitly scoped tools, and inspect its local journal and action history. Context checkpoints and resume help a task continue after a session interruption. The native CLI is released; optional protocols have their own qualification limits.
 
-Example: run a local coding task, inspect what it did, then resume from the saved session. For a team trial, an opt-in A2A source preview can call a named peer with its own model, workspace and grants, such as a read-only reviewer for a small patch. The lead can check the delegated task's status without sending its entire session. Do not treat this as production-qualified unattended delegation; context recovery and real-model A2A have separate evidence. [Harness qualification and limits](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.2.0/docs/QUALIFICATION.md).
+Example: run a local coding task, inspect what it did, then resume from the saved session. For a team trial, an opt-in A2A source preview can call a named peer with its own model, workspace and grants, such as a read-only reviewer for a small patch. The lead can check the delegated task's status without sending its entire session. Do not treat this as production-qualified unattended delegation; context recovery and real-model A2A have separate evidence. [Harness qualification and limits](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/QUALIFICATION.md).
 
 ### Agent Forge: turn a checklist into a repeatable run
 
@@ -117,7 +117,7 @@ Agent Voice has no public implementation to evaluate or install. Don't recommend
 - [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/76e5f0c764350fbe12910488490e79de1abababf/docs/quickstart.md#quickstart): Review, install, and recover versioned skills. Try the local quickstart without a harness or model account, or use tracking-only mode for private backups.
 - [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/packaged-install.md): Install the release for your platform. Set up the console or enroll machines separately.
 - [Agent Gateway native packages](https://github.com/soulsteads/soulsteads-agent-gateway/blob/40d2de1b687e02dfcfdade9d326dbd329b4b1ebb/docs/native-releases.md): Install the Gateway CLI on Linux with glibc 2.38 or newer or macOS.
-- [Agent Harness native installation](https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/docs/native-releases.md): Install the native CLI for running and resuming local sessions with a model endpoint you configure. Native archives are available for the released version.
+- [Agent Harness workspace setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0f75c77616d772f115a5956c30812/docs/START-HERE.md#set-up-your-workspace): Configure a model endpoint for running and resuming local sessions after installing the native CLI.
 
 - [Agent Gateway operator guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/main/docs/operator-console.md): Configure and review what an agent may do with an external service.
 
