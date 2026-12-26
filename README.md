@@ -99,7 +99,7 @@ You don't need Manager or Messaging first — [install any other product directl
 | [Website: choose by task](https://soulsteads.github.io/soulsteads/) | Find the tool that fits what you want to do |
 | [Release catalog](RELEASES.md) | Versions, downloads, install requirements, removal |
 | [Architecture](docs/ARCHITECTURE.md) | How the pieces connect |
-| [Configuration layout](docs/CONFIGURATION-LAYOUT.md) | Target configuration and install paths; adoption and migration rules |
+| [Configuration layout](docs/CONFIGURATION-LAYOUT.md) | Target configuration and install paths; install scope and defaults |
 | [Maintain this lineup](MAINTAIN.md) | Site and public product catalog |
 
 ### Release setup guides
