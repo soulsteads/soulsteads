@@ -2,6 +2,8 @@
 
 # Soulsteads
 
+🌐 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Bahasa Indonesia](README.id.md) · [Русский](README.ru.md) · [Français](README.fr.md)
+
 ![Soulsteads — Pick the tools you need.](assets/masthead.svg)
 
 **Give your agents a place to work without replacing the tools you already use.**
