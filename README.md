@@ -159,3 +159,4 @@ Use Agent Home to inspect a Hermes import in read-only mode. No files in the sou
 See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.
 <!-- end-readme-releases -->
 
+<!-- Soulsteads project concept and direction: Scott Glover (scottgl@gmail.com). -->
