@@ -6,7 +6,7 @@
 
 ![Soulsteads — 必要なツールを選びましょう。](assets/masthead.svg)
 
-**既存のツールを置き換えることなく、エージェントが作業する場所を用意しましょう。**
+**AI エージェントチームに共同作業の場を提供します。**
 
 [ツールを選ぶ](#what-you-can-do) · [使い始める](#try-it) · [詳細](docs/OVERVIEW.md) · [ガイド](#guides) · [アーキテクチャ](docs/ARCHITECTURE.md)
 
@@ -17,9 +17,9 @@
 
 この文書は [英語版 README](README.md) の日本語訳です。英語版が正本です。
 
-<!-- English source: README.md at 8c6d85db00ab3e88d293de6eac0bc21c17001454 (blob 17ce6f13c6035891c6349df8861f9f5bc1bb73d2). -->
+<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
 
-目の前のタスクに合ったオープンソースツールを選びましょう。チャットでエージェントとやり取りする、共同作業の進捗を管理する、エージェントが使える外部サービスを制御する、といったことができます。まず一つのツールから始め、必要に応じて追加してください。
+一人のエージェントがバグを修正し、別のエージェントが結果を確認します。次の作業を誰が担当し、翌日どこから再開すればよいかが分かります。Soulsteads は共同作業のためのオープンソース、セルフホスト型の基盤です。今使っているエージェントを維持するか、Agent Harness で独自のエージェントを実行できます。まず一つのツールから始め、必要に応じて追加してください。
 
 **ここから始めましょう。一つ選んでください：**
 
@@ -27,6 +27,7 @@
 |---|---|
 | エージェントの実行場所の確認とマシン・サービスの管理を、一つのプライベート Web コンソールで行いたい | [Agent Manager をインストール](#install-agent-manager) |
 | すでに使用しているコーディングエージェントとブラウザーやチャットアプリから会話したい | [Agent Messaging をインストール](#install-agent-messaging) |
+| モデルアカウントや別のデータベースを必要としない共有タスクボード | [ローカル Workboard を試す](#create-a-local-workboard) |
 | 使いたいツールが決まっている | [直接インストールする](docs/OVERVIEW.md#install-other-products-directly) |
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
@@ -78,7 +79,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-表示されたアドレスを開き、指定されたキーファイルを使ってサインインしてください。
+表示されたローカルアドレスを開き、指定されたキーファイルでサインインしてください。インストール済みの v0.2.0 リリースで **Machines** を開き、**local → console** を確認します。これは Manager サービスの確認であり、登録済みエージェントの確認ではありません。
 [インストールの注意事項](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-agent-messaging"></a>
@@ -109,6 +110,7 @@ Manager や Messaging を先にインストールする必要はありません�
 | [ウェブサイト：タスクから選ぶ](https://soulsteads.github.io/soulsteads/) | やりたいことに合ったツールを見つける |
 | [リリースカタログ](RELEASES.md) | バージョン、ダウンロード、インストール要件、アンインストール |
 | [アーキテクチャ](docs/ARCHITECTURE.md) | 各コンポーネントの接続方法 |
+| [ネイティブネットワークの対応目標](docs/NETWORKING.md) | localhost、LAN、Tailscale、Headscale のリリース検証要件。提供済みの対応機能を示すものではありません |
 | [製品カタログのメンテナンス](MAINTAIN.md) | ウェブサイトと公開製品カタログ |
 
 <a name="release-setup-guides"></a>
