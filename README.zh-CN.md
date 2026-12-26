@@ -6,7 +6,7 @@
 
 ![Soulsteads — 选择你需要的工具。](assets/masthead.svg)
 
-**为智能体提供工作空间，无需替换你已经在用的工具。**
+**给你的 AI 智能体团队一个协作空间。**
 
 [选择工具](#what-you-can-do) · [开始使用](#try-it) · [详细信息](docs/OVERVIEW.md) · [指南](#guides) · [架构](docs/ARCHITECTURE.md)
 
@@ -17,9 +17,9 @@
 
 本文是 [英文 README](README.md) 的简体中文译本。以英文版本为准。
 
-<!-- English source: README.md at 8c6d85db00ab3e88d293de6eac0bc21c17001454 (blob 17ce6f13c6035891c6349df8861f9f5bc1bb73d2). -->
+<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
 
-针对眼前的任务选择开源工具：在聊天中与智能体交流、跟踪共享任务，或控制智能体可以使用哪些外部服务。从一个工具开始，按需添加其他工具。
+一个智能体修复缺陷，另一个检查结果。你可以看到谁负责下一步，以及明天应从哪里继续。Soulsteads 是用于协作的开源、自托管基础设施。继续使用现有智能体，或通过 Agent Harness 运行自己的智能体。从一个工具开始，按需添加其他工具。
 
 **从这里开始，选择一项：**
 
@@ -27,6 +27,7 @@
 |---|---|
 | 通过一个私有 Web 控制台查看智能体在哪里运行，并管理机器和服务 | [安装 Agent Manager](#install-agent-manager) |
 | 通过浏览器或聊天应用与已在使用的编程智能体交流 | [安装 Agent Messaging](#install-agent-messaging) |
+| 一个无需模型账户或独立数据库的共享任务看板 | [试用本地 Workboard](#create-a-local-workboard) |
 | 使用你已经选定的某个工具 | [直接安装](docs/OVERVIEW.md#install-other-products-directly) |
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
@@ -78,7 +79,7 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-打开命令输出的地址，并使用其指定的密钥文件登录。
+打开命令输出的本地地址，使用其指定的密钥文件登录。在已安装的 v0.2.0 版本中打开 **Machines**，确认 **local → console**。这验证的是 Manager 服务，而不是已注册的智能体。
 [安装说明](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-agent-messaging"></a>
@@ -109,6 +110,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 | [网站：按任务选择工具](https://soulsteads.github.io/soulsteads/) | 寻找适合你要完成的任务的工具 |
 | [发布版本目录](RELEASES.md) | 版本、下载、安装要求和卸载 |
 | [架构](docs/ARCHITECTURE.md) | 各组件如何连接 |
+| [原生网络支持目标](docs/NETWORKING.md) | localhost、LAN、Tailscale 和 Headscale 的发布验收要求，并非已发布支持的声明 |
 | [维护此产品目录](MAINTAIN.md) | 网站和公共产品目录 |
 
 <a name="release-setup-guides"></a>

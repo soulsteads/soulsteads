@@ -6,7 +6,7 @@
 
 ![Soulsteads — Pilih alat yang Anda butuhkan.](assets/masthead.svg)
 
-**Berikan ruang kerja bagi agen Anda tanpa mengganti alat yang sudah digunakan.**
+**Berikan tim agen AI Anda ruang untuk bekerja bersama.**
 
 [Pilih alat](#what-you-can-do) · [Mulai](#try-it) · [Detail](docs/OVERVIEW.md) · [Panduan](#guides) · [Arsitektur](docs/ARCHITECTURE.md)
 
@@ -17,9 +17,9 @@
 
 Dokumen ini merupakan terjemahan Bahasa Indonesia dari [README bahasa Inggris](README.md), yang menjadi rujukan utama.
 
-<!-- English source: README.md at 8c6d85db00ab3e88d293de6eac0bc21c17001454 (blob 17ce6f13c6035891c6349df8861f9f5bc1bb73d2). -->
+<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
 
-Pilih alat sumber terbuka yang sesuai dengan tugas saat ini: berbicara dengan agen melalui chat, melacak pekerjaan bersama, atau mengontrol layanan eksternal yang boleh digunakan oleh agen. Mulai dengan satu alat dan tambahkan yang lain ketika diperlukan.
+Satu agen memperbaiki bug. Agen lain memeriksa hasilnya. Anda dapat melihat siapa yang bertanggung jawab atas langkah berikutnya dan dari mana melanjutkan pekerjaan besok. Soulsteads adalah infrastruktur sumber terbuka yang dihosting sendiri untuk pekerjaan bersama. Pertahankan agen yang sudah Anda gunakan, atau jalankan agen sendiri dengan Agent Harness. Mulai dengan satu alat dan tambahkan yang lain saat diperlukan.
 
 **Mulai di sini. Pilih satu:**
 
@@ -27,6 +27,7 @@ Pilih alat sumber terbuka yang sesuai dengan tugas saat ini: berbicara dengan ag
 |---|---|
 | Satu konsol web privat untuk melihat tempat agen dijalankan dan mengelola mesin serta layanan | [Instal Agent Manager](#install-agent-manager) |
 | Berbicara dengan agen pemrograman yang sudah Anda gunakan, dari browser atau aplikasi chat | [Instal Agent Messaging](#install-agent-messaging) |
+| Papan tugas bersama tanpa akun model atau basis data terpisah | [Coba Workboard lokal](#create-a-local-workboard) |
 | Alat tertentu yang sudah Anda pilih | [Instal langsung](docs/OVERVIEW.md#install-other-products-directly) |
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
@@ -78,7 +79,7 @@ Di [Linux atau macOS yang didukung](https://github.com/soulsteads/soulsteads-age
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Buka alamat yang ditampilkan dan masuk menggunakan berkas kunci yang disebutkan.
+Buka alamat lokal yang ditampilkan dan masuk menggunakan berkas kunci yang disebutkan. Pada versi v0.2.0 yang terpasang, buka **Machines** dan pastikan **local → console**. Ini memverifikasi layanan Manager, bukan agen yang terdaftar.
 [Catatan instalasi](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-agent-messaging"></a>
@@ -109,6 +110,7 @@ Anda tidak perlu memasang Manager atau Messaging terlebih dahulu — [instal pro
 | [Situs web: pilih berdasarkan tugas](https://soulsteads.github.io/soulsteads/) | Temukan alat yang sesuai dengan yang ingin Anda lakukan |
 | [Katalog rilis](RELEASES.md) | Versi, unduhan, persyaratan instalasi, penghapusan |
 | [Arsitektur](docs/ARCHITECTURE.md) | Cara komponen terhubung |
+| [Target dukungan jaringan native](docs/NETWORKING.md) | Persyaratan kualifikasi rilis untuk localhost, LAN, Tailscale, dan Headscale, bukan klaim bahwa dukungan tersebut sudah dirilis |
 | [Pelihara katalog produk ini](MAINTAIN.md) | Situs dan katalog produk publik |
 
 <a name="release-setup-guides"></a>

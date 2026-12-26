@@ -6,7 +6,7 @@
 
 ![Soulsteads — Elige las herramientas que necesitas.](assets/masthead.svg)
 
-**Da a tus agentes un lugar donde trabajar sin sustituir las herramientas que ya utilizas.**
+**Da a tu equipo de agentes de IA un lugar donde trabajar.**
 
 [Elige una herramienta](#what-you-can-do) · [Primeros pasos](#try-it) · [Detalles](docs/OVERVIEW.md) · [Guías](#guides) · [Arquitectura](docs/ARCHITECTURE.md)
 
@@ -17,9 +17,9 @@
 
 Esta es la traducción al español del [README en inglés](README.md), que es la versión de referencia.
 
-<!-- English source: README.md at 8c6d85db00ab3e88d293de6eac0bc21c17001454 (blob 17ce6f13c6035891c6349df8861f9f5bc1bb73d2). -->
+<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
 
-Elige una herramienta de código abierto para la tarea que tienes por delante: habla con un agente por chat, sigue el trabajo compartido o controla qué servicios externos puede utilizar un agente. Empieza con una sola herramienta y añade otras cuando las necesites.
+Un agente corrige un error. Otro comprueba el resultado. Tú ves quién se encarga del siguiente paso y desde dónde continuar mañana. Soulsteads es infraestructura de código abierto y autohospedada para el trabajo compartido. Conserva los agentes que ya utilizas o ejecuta los tuyos con Agent Harness. Empieza con una herramienta y añade otras cuando las necesites.
 
 **Empieza aquí. Elige una opción:**
 
@@ -27,6 +27,7 @@ Elige una herramienta de código abierto para la tarea que tienes por delante: h
 |---|---|
 | Una consola web privada para ver dónde se ejecutan los agentes y gestionar máquinas y servicios | [Instalar Agent Manager](#install-agent-manager) |
 | Hablar con un agente de programación que ya tienes, desde tu navegador o aplicación de chat | [Instalar Agent Messaging](#install-agent-messaging) |
+| Un tablero de tareas compartido sin cuenta de modelo ni base de datos independiente | [Probar un Workboard local](#create-a-local-workboard) |
 | Una herramienta específica que ya has elegido | [Instalarla directamente](docs/OVERVIEW.md#install-other-products-directly) |
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
@@ -78,7 +79,7 @@ En [Linux o macOS compatibles](https://github.com/soulsteads/soulsteads-agent-ma
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Abre la dirección que muestra el instalador e inicia sesión con el archivo de clave que indica.
+Abre la dirección local que muestra el instalador e inicia sesión con el archivo de clave que indica. En la versión v0.2.0 instalada, abre **Machines** y confirma **local → console**. Esto verifica el servicio Manager, no un agente registrado.
 [Notas de instalación](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-agent-messaging"></a>
@@ -109,6 +110,7 @@ No necesitas instalar Manager ni Messaging primero: [instala cualquier otro prod
 | [Sitio web: elegir por tarea](https://soulsteads.github.io/soulsteads/) | Encuentra la herramienta que se adapte a lo que quieres hacer |
 | [Catálogo de versiones](RELEASES.md) | Versiones, descargas, requisitos de instalación y desinstalación |
 | [Arquitectura](docs/ARCHITECTURE.md) | Cómo se conectan las piezas |
+| [Objetivo de redes nativas](docs/NETWORKING.md) | Requisitos de validación para publicar soporte de localhost, LAN, Tailscale y Headscale; no implica que ese soporte ya se haya publicado |
 | [Mantener este catálogo](MAINTAIN.md) | Sitio web y catálogo público de productos |
 
 <a name="release-setup-guides"></a>
