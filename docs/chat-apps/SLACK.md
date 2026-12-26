@@ -2,7 +2,13 @@
 
 [Back to Soulsteads](../../README.md#connect-slack-or-discord) · [Install Agent Messaging](README.md#1-install-the-cli-and-prepare-your-agent) · [Discord](DISCORD.md)
 
-Talk to your agent from a Slack channel, and get its response in the thread. Agent Messaging v0.7.0 connects using Slack Socket Mode, so the machine running your agent does not need an inbound public web endpoint. Start with a dedicated Slack app and a private test channel you control. Complete the [CLI and agent prerequisites](README.md#1-install-the-cli-and-prepare-your-agent) first.
+Talk to your agent from a Slack channel and receive its response in the thread.
+This walkthrough uses Agent Messaging v0.7.0 and Slack Socket Mode, so the machine
+running your agent does not need an inbound public web endpoint.
+
+**Before you start:** complete the [CLI and agent prerequisites](README.md#1-install-the-cli-and-prepare-your-agent). Choose a dedicated Slack app and a private test channel you control.
+
+**Your first successful setup:** [create the app and collect both tokens](#1-create-the-slack-app-and-collect-two-tokens), [configure only your permitted user and channel](#2-configure-messaging), then [verify an actual reply](#3-send-the-first-message). Add optional DMs or broader follow-ups only after that works.
 
 ## 1. Create the Slack app and collect two tokens
 
