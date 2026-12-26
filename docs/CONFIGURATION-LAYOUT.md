@@ -35,8 +35,7 @@ and on the exact configuration consumed by the runtime.
   product's separately documented persistent data directory (e.g.
   `/var/lib/soulsteads/<product>/` for a system service).
 - A product with a combined home/store must separate configuration from data
-  deliberately or migrate its combined layout using a verified product
-  procedure. Do not silently move its database or initialize a new registry.
+  deliberately. Do not silently move any existing database or registry.
 - Systemd and launchd unit definitions stay in normal OS service directories;
   unit definitions point to the explicit product path.
 - User directories containing secrets must be private. System configuration is
@@ -44,18 +43,15 @@ and on the exact configuration consumed by the runtime.
   or update its own files. Do not broaden permissions, create shared writable
   directories, or expose secrets in output.
 
-## Existing installations
+## New defaults
 
-Respect existing documented explicit flags, environment variables and managed
-service arguments. New defaults only apply when no explicit configuration is
-selected. Detect existing legacy configuration before creating an empty new
-profile. Preserve the existing configuration and state until the operator
-uses a supported migration, and report ambiguous old/new configurations
-rather than guessing. Do not copy or remove credentials automatically, chase
-untrusted symlinks, alter unrelated shell startup files, or overwrite existing
-binaries. Provide an opt-in, reversible migration with a validated backup and
-a rollback path. The shared Bash installer supports an explicit
-`SOULSTEADS_BIN_DIR` override; it does not migrate service definitions.
+The new directory layout replaces previous defaults. No automatic migration,
+legacy-path discovery or backward-compatibility fallback is required. Existing
+files and service definitions are not moved, removed or overwritten. Document
+the changed defaults so operators can explicitly select their intended config
+or data paths using existing supported flags and environment variables. Do not
+copy credentials, chase untrusted symlinks or alter unrelated shell startup
+files. The shared installer retains the `SOULSTEADS_BIN_DIR` override.
 
 ## Product acceptance
 
@@ -63,9 +59,8 @@ For each product, check both fresh user installation and supported system
 package/service installation in isolated environments. Assert the actual
 executable path/version, effective config path, service identity, permissions,
 readiness, restart persistence and first useful action. Confirm explicit
-overrides, a prior installed version with nonempty configuration and state,
-legacy-only detection, ambiguous paths, unsafe ownership or symlinks, and
-rollback. User and system installations must coexist without accessing
+overrides, no overwrite of existing files, and refusal of unsafe ownership or
+symlinks. User and system installations must coexist without accessing
 another user's configuration. Keep released and source-candidate evidence
 separate. On macOS, exercise the actual launch agent where supported.
 
