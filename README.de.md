@@ -27,7 +27,7 @@ Ein Agent behebt einen Fehler. Ein anderer prüft das Ergebnis. Du siehst, wer d
 |---|---|
 | Eine private Web-Konsole, um den Ausführungsort von Agenten zu sehen und Maschinen und Dienste zu verwalten | [Agent Manager installieren](#install-agent-manager) |
 | Mit einem vorhandenen Coding-Agenten über den Browser oder eine Chat-App sprechen | [Agent Messaging installieren](#install-agent-messaging) |
-| Ein gemeinsames Aufgabenboard ohne Modellkonto oder separaten Datenbank | [Ein lokales Workboard ausprobieren](#create-a-local-workboard) |
+| Ein gemeinsames Aufgabenboard ohne Modellkonto oder separate Datenbank | [Ein lokales Workboard ausprobieren](#create-a-local-workboard) |
 | Ein bestimmtes, bereits ausgewähltes Tool | [Direkt installieren](docs/OVERVIEW.md#install-other-products-directly) |
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
