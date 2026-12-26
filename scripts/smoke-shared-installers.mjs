@@ -1,8 +1,11 @@
 // Native hosted smoke against the real published assets pinned by this checkout.
-import { mkdtempSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { once } from 'node:events';
+import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { catalogEntries } from './install-catalog.mjs';
 
 const host = ({
@@ -18,7 +21,94 @@ const run = (command, args, options = {}) => {
   if (result.status !== 0) throw Error(`${command} ${args.join(' ')}: ${result.error ?? result.stderr ?? result.stdout}`);
   return result.stdout;
 };
-const qualifyBash = () => {
+// Exercise the exact published Manager executable, not source or a mocked
+// UI asset. No service manager, existing profile, or remote host is needed.
+async function qualifyManagerOnboarding(binary, tag, home, env) {
+  const root = mkdtempSync(join(realpathSync(home), 'manager-onboarding-'));
+  const key = randomBytes(32).toString('hex');
+  const nodeFile = join(root, 'node.toml');
+  writeFileSync(join(root, 'key'), key + '\n', {mode: 0o600});
+  writeFileSync(join(root, 'fleet.toml'),
+    '[[machine]]\nid = "local"\nlocal = ' + JSON.stringify(nodeFile) + '\n', {mode: 0o600});
+  // The node policy is read on the inventory request, after the process
+  // reports its own kernel-assigned loopback port.
+  const policy = port => 'id = "local"\n[[resource]]\nid = "console"\nkind = "manager"\nport = ' + port + '\n';
+  writeFileSync(nodeFile, policy(7810), {mode: 0o600});
+  const child = spawn(binary, ['serve', root, '--port', '0'], {env, stdio: ['ignore', 'pipe', 'inherit']});
+  try {
+    const port = await new Promise((resolve, reject) => {
+      let output = '';
+      const timer = setTimeout(() => reject(Error('Manager did not report a loopback address')), 15_000);
+      const done = (error, value) => {
+        clearTimeout(timer);
+        if (error) reject(error);
+        else resolve(value);
+      };
+      child.once('error', error => done(error));
+      child.once('exit', code => done(Error('Manager exited before startup: ' + code)));
+      child.stdout.setEncoding('utf8');
+      child.stdout.on('data', chunk => {
+        output += chunk;
+        if (output.length > 8192) return done(Error('Unexpected Manager startup output'));
+        const match = output.match(/^http:\/\/127\.0\.0\.1:(\d+)\r?\n/m);
+        if (match) {
+          const value = Number(match[1]);
+          if (value >= 1 && value <= 65535) done(null, value);
+          else done(Error('Invalid Manager loopback port'));
+        }
+      });
+    });
+    writeFileSync(nodeFile, policy(port), {mode: 0o600});
+    const origin = 'http://127.0.0.1:' + port;
+    const request = (path, headers = {}) => fetch(origin + path, {
+      headers, redirect: 'error', signal: AbortSignal.timeout(10_000),
+    });
+    const login = await request('/');
+    assert.equal(login.status, 200);
+    assert.match(await login.text(), /<label for="key">Access key<\/label>/);
+    const denied = await request('/api/fleet');
+    assert.equal(denied.status, 401, 'inventory must require sign-in');
+    await denied.body?.cancel();
+    const authenticated = await request('/api/fleet', {Authorization: 'Bearer ' + key});
+    assert.equal(authenticated.status, 200);
+    const fleet = await authenticated.json();
+    assert.equal(fleet.length, 1);
+    assert.equal(fleet[0].id, 'local');
+    assert.equal(fleet[0].online, true);
+    assert.deepEqual(fleet[0].resources.map(resource => resource.id), ['console']);
+
+    // Check the navigation and setup labels served by the installed release.
+    // This is an HTTP/asset smoke, not a simulated browser click.
+    const managerAsset = await request('/manager.js');
+    assert.equal(managerAsset.status, 200);
+    const manager = await managerAsset.text();
+    const nav = manager.match(/const navSections = \{([\s\S]*?)\n\s*\};/);
+    assert.ok(nav, 'Manager navigation structure changed; review first-run docs');
+    const tabs = [...nav[1].matchAll(/\[[^\]]+\]/g)].flatMap(match => JSON.parse(match[0]));
+    assert.ok(tabs.includes('Machines') && tabs.includes('Setup'), 'documented navigation is absent');
+    const doc = readFileSync('README.md', 'utf8').split('### Install Agent Manager\n')[1]
+      .split('### Install Agent Messaging\n')[0];
+    assert.ok(doc.includes('installed ' + tag + ' release'), 'profile and tested release differ');
+    if (tag === 'v0.2.0') {
+      assert.ok(!tabs.includes('Software'), 'v0.2.0 profile must not direct users to Software');
+    }
+    const setupAsset = await request('/setup.js');
+    assert.equal(setupAsset.status, 200);
+    const setup = await setupAsset.text();
+    assert.match(setup, /register:\s*"Register machine or component"/);
+    assert.match(setup, /skillstore:\s*"Install Skillstore"/);
+    console.log('PASS Manager ' + tag + ' released login, inventory, and onboarding navigation');
+  } finally {
+    if (child.pid && child.exitCode === null && child.signalCode === null) {
+      const stopped = once(child, 'exit');
+      child.kill('SIGTERM');
+      const timer = setTimeout(() => child.kill('SIGKILL'), 2000);
+      try { await stopped; } finally { clearTimeout(timer); }
+    }
+    rmSync(root, {recursive: true, force: true});
+  }
+}
+const qualifyBash = async () => {
   const root = mkdtempSync(join(process.env.RUNNER_TEMP || tmpdir(), 'soulsteads-cli-'));
   try {
     // HOME starts absent. The installer may only create owned child directories.
@@ -52,6 +142,7 @@ const qualifyBash = () => {
           throw Error(`Wrong installed version for ${selector}`);
         }
       }
+      if (selector === 'manager') await qualifyManagerOnboarding(join(home, '.local/bin', commands), tag, home, env);
       console.log(`PASS ${selector} ${tag} (${host}) from its pinned public URL`);
     }
   } finally {
@@ -77,6 +168,6 @@ const qualifyAdditionalBrew = () => {
   }
 };
 const mode = process.argv[2];
-if (mode === 'bash') qualifyBash();
+if (mode === 'bash') await qualifyBash();
 else if (mode === 'brew-additional') qualifyAdditionalBrew();
 else throw Error('Expected bash or brew-additional');

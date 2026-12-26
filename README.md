@@ -1,20 +1,29 @@
+<div align="center">
+
 # Soulsteads
 
 ![Soulsteads — Pick the tools you need.](assets/masthead.svg)
 
-**[Choose a tool](#what-you-can-do) · [How the tools differ](#how-the-tools-fit-together) · [Get started](#try-it) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)**
+**Give your agents a place to work without replacing the tools you already use.**
+
+[Choose a tool](#what-you-can-do) · [Get started](#try-it) · [Details](docs/OVERVIEW.md) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
-**Give your agents a place to work without replacing the tools you already use.** Pick an open-source tool for the job in front of you: talk to an agent from chat, track shared work, or control which outside services an agent can use. Start with one tool and add others when you need them.
+</div>
+
+Pick an open-source tool for the job in front of you: talk to an agent from
+chat, track shared work, or control which outside services an agent can use.
+Start with one tool and add others when you need them.
 
 **Start here. Pick one:**
 
-- **[Install Agent Manager](#install-agent-manager)** if you want one private web console to see where agents run and manage your machines and services. You can start with just this machine and enroll agents later.
-- **[Install Agent Messaging](#install-agent-messaging)** if you already have a coding agent and want to talk to it from your browser or chat app. You don't need Manager.
-
-[Already know which tool you want? Install it directly.](#install-other-products-directly)
+| If you want… | Start with |
+|---|---|
+| One private web console to see where agents run and manage machines and services | [Install Agent Manager](#install-agent-manager) |
+| To talk to a coding agent you already have, from your browser or chat app | [Install Agent Messaging](#install-agent-messaging) |
+| A specific tool you already chose | [Install it directly](docs/OVERVIEW.md#install-other-products-directly) |
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
@@ -23,15 +32,17 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 <a name="tools-at-a-glance"></a>
 
 <!-- readme-lineup -->
-- **[Agent Home](https://github.com/soulsteads/soulsteads-agent-home)** — Keep your agent’s instructions, skills, and settings in files you control.
-- **[Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging)** — Talk to your existing coding agent from a supported chat app or your browser.
-- **[Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard)** — Give your agents one board to claim tasks and track progress.
-- **[Model Router](https://github.com/soulsteads/soulsteads-model-router)** — Give compatible apps one address for the model servers you already run.
-- **[Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge)** — Schedule workflows and see what happened at each step.
-- **[Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore)** — Review, install, and roll back versions of agent skills.
-- **[Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager)** — See where your agents run and manage enrolled profiles from a private console.
-- **[Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness)** — Connect a model, choose its tools, and resume sessions from a local log.
-- **[Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)** — Let isolated agents use approved external operations without holding provider credentials.
+|  | Tool | What it does |
+|---|---|---|
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | Keep your agent’s instructions, skills, and settings in files you control. |
+| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | Talk to your existing coding agent from a supported chat app or your browser. |
+| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | Give your agents one board to claim tasks and track progress. |
+| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | Give compatible apps one address for the model servers you already run. |
+| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | Schedule workflows and see what happened at each step. |
+| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | Review, install, and roll back versions of agent skills. |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | See where your agents run and manage enrolled profiles from a private console. |
+| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | Connect a model, choose its tools, and resume sessions from a local log. |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | Let isolated agents use approved external operations without holding provider credentials. |
 <!-- end-readme-lineup -->
 
 See the [release catalog](RELEASES.md) for current versions, platforms, and matching guides. It includes the [ACP CLI, Agent Computer, and the Chat Connector developer fixtures](RELEASES.md#additional-downloads).
@@ -40,74 +51,55 @@ See the [release catalog](RELEASES.md) for current versions, platforms, and matc
 
 [![Keep your agent runtime or try Agent Harness. Add Home and Skillstore for setup, Messaging and Workboard for day-to-day work, or Model Router and Gateway for model requests and external actions. Forge can run workflows separately.](docs/assets/agent-connections.svg)](docs/assets/agent-connections.svg)
 
-- **Talk to an agent or run one?** Messaging brings a supported agent you already run into chat. Harness runs sessions itself: it connects a model to selected tools and records the session so you can resume it.
-- **Keep one agent's setup or share skills?** Home keeps an agent's instructions, skills and settings in files you control. Skillstore reviews and publishes specific skill versions so other agents can discover and install them.
-- **Track work or run it automatically?** Workboard holds tasks, claims and progress. Forge executes the steps of a repeatable workflow and records the result of each run.
-- **Route model requests or control outside actions?** Model Router forwards inference requests to configured model servers; it does not run those models. Gateway controls which external service operations an isolated agent can call, without giving the agent the service credentials.
+| Question | Answer |
+|---|---|
+| Talk to an agent, or run one? | **Messaging** brings your agent into chat. **Harness** runs sessions itself. |
+| One agent's setup, or shared skills? | **Home** keeps setup in files you control. **Skillstore** reviews and publishes skill versions. |
+| Track work, or run it automatically? | **Workboard** holds tasks and progress. **Forge** executes repeatable workflows. |
+| Route models, or control outside actions? | **Model Router** forwards inference requests. **Gateway** controls external service operations. |
 
-For example, keep your existing coding agent and connect it to Messaging first. Add Workboard only when you need to coordinate tasks across agents, and Forge when there's a repeatable process worth automating.
-
-When connecting Messaging to an agent, pointing it at an existing workspace sets the working directory, not an Agent Home import or a migration of chat history.
-
-[Lineup diagram](docs/assets/lineup-map.svg) · [Compact diagram](docs/assets/agent-connections-compact.svg) · [Read the architecture guide](docs/ARCHITECTURE.md)
-
-## Latest releases
-
-<!-- readme-releases -->
-[Agent Home v0.4.0](RELEASES.md#agent-home) · [Agent Messaging v0.7.0](RELEASES.md#agent-messaging) · [Agent Workboard v0.5.0](RELEASES.md#agent-workboard) · [Model Router v0.4.0](RELEASES.md#model-router) · [Agent Forge v0.4.0](RELEASES.md#agent-forge) · [Agent Skillstore v0.3.0](RELEASES.md#agent-skillstore) · [Agent Manager v0.2.0](RELEASES.md#agent-manager) · [Agent Harness v0.2.0](RELEASES.md#agent-harness) · [Agent Gateway v0.2.0](RELEASES.md#agent-gateway)
-
-See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.
-<!-- end-readme-releases -->
+[How they differ, in detail](docs/OVERVIEW.md#how-the-tools-fit-together) · [Architecture guide](docs/ARCHITECTURE.md)
 
 ## Try it
 
 ### Install Agent Manager
 
-**Bash:** Run this from your own login session on [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install). It starts Manager as a user service.
+On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install), from your own login session:
 
 ```bash
-(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash)
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Open the address it prints, follow the sign-in prompt, then open **Machines** and look for **local**. Under **Software**, choose a product to find its install guide or manage an existing registered service. Manager can install a prepared native Skillstore build on an enrolled Linux machine; use the direct installers below for products it can't install yet.
-
-[Install Manager with Homebrew](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#homebrew-macos-and-linux) · [Connect another machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/operations.md#additional-machines)
+Open the address it prints and sign in with the key file it names.
+[Install notes](docs/OVERVIEW.md#agent-manager)
 
 ### Install Agent Messaging
 
-**Bash:** On supported [x86-64 Linux](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), install and sign in to your coding agent first. The installer sets up a private browser workspace without a chat bot.
+On supported [x86-64 Linux](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), after installing and signing in to your coding agent:
 
 ```bash
-(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash)
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash
 ```
 
-Open the address it prints, use the workspace key file it names, and send your agent a message. [Install Messaging with Homebrew](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#homebrew-macos-and-linux) · [Connect a chat app](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
+Open the address it prints, use the workspace key file it names, and send your agent a message.
+[Install notes](docs/OVERVIEW.md#agent-messaging) · [Connect Slack or Discord](docs/OVERVIEW.md#connect-slack-or-discord)
 
-### Install other products directly
-
-You don't need Manager or Messaging first. Open the product's README for its own install command and setup steps.
-
-- [Agent Home](https://github.com/soulsteads/soulsteads-agent-home#get-started) · [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard#quickstart) · [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness#install-harness)
-- [Model Router](https://github.com/soulsteads/soulsteads-model-router) · [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) · [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway)
-- [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore#quickstart) · [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer#install-the-cli)
-
-Prefer one place to install multiple tools? Use the optional [shared Bash installer](RELEASES.md#bash-installer) to choose from its supported packages. See the [release catalog](RELEASES.md) for all downloads and platform requirements, or the [Homebrew guide](docs/HOMEBREW.md).
+<a name="install-other-products-directly"></a>
+You don't need Manager or Messaging first — [install any other product directly](docs/OVERVIEW.md#install-other-products-directly).
 
 ## Guides
 
-[![Soulsteads website filtered to the Operate task, showing Workboard, Forge, Model Router, and Harness](assets/website-operate-desktop.webp)](https://soulsteads.github.io/soulsteads/#browser-capabilities)
-
-Use **Choose by task** on the website to find the tool that fits what you want to do.
-
-[![The Soulsteads website with tool shortcuts, release filters, and setup guides](assets/website-desktop.png)](https://soulsteads.github.io/soulsteads/)
-
 <a name="released-on-github"></a>
 <a name="maintain-this-lineup"></a>
-- [Follow a first-run walkthrough for Workboard or Forge](https://soulsteads.github.io/soulsteads/#start-here).
-- [See release status, install requirements and removal instructions](RELEASES.md).
-- [Maintain this site and the public product catalog](MAINTAIN.md).
-
 <a name="start-here"></a>
+
+| Guide | What it covers |
+|---|---|
+| [Overview and details](docs/OVERVIEW.md) | How tools differ, install notes, Slack/Discord setup, direct installs |
+| [Website: choose by task](https://soulsteads.github.io/soulsteads/) | Find the tool that fits what you want to do |
+| [Release catalog](RELEASES.md) | Versions, downloads, install requirements, removal |
+| [Architecture](docs/ARCHITECTURE.md) | How the pieces connect |
+| [Maintain this lineup](MAINTAIN.md) | Site and public product catalog |
 
 ### Release setup guides
 
@@ -129,6 +121,8 @@ Keep your existing agent harness. Choose a setup guide:
 - [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
 - [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
 - [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
+- [Slack setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Manual setup with a dedicated Slack app using Socket Mode.
+- [Discord setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Manual setup with a dedicated Discord bot and Message Content Intent.
 
 ### Run your first Forge workflow
 
@@ -145,10 +139,23 @@ Use Agent Home to inspect a Hermes import in read-only mode. No files in the sou
 
 <!-- end-readme-start-here -->
 
-### Print a setup plan
+[Print a setup plan](docs/OVERVIEW.md#print-a-setup-plan) · [Set up with an agent](docs/OVERVIEW.md#set-up-with-an-agent)
 
-From a checkout of this repository, run `node scripts/setup.mjs agent-workboard` to print a setup plan. It doesn't install or start anything.
+## Latest releases
 
-### Set up with an agent
+<!-- readme-releases -->
+|  | Product | Version |
+|---|---|---|
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](RELEASES.md#agent-home) | v0.4.0 |
+| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](RELEASES.md#agent-messaging) | v0.7.0 |
+| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](RELEASES.md#agent-workboard) | v0.5.0 |
+| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](RELEASES.md#model-router) | v0.4.0 |
+| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](RELEASES.md#agent-forge) | v0.4.0 |
+| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](RELEASES.md#agent-skillstore) | v0.3.0 |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](RELEASES.md#agent-manager) | v0.2.0 |
+| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](RELEASES.md#agent-harness) | v0.3.0 |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.2.0 |
 
-Use the [setup skill](.agents/skills/soulsteads-setup/SKILL.md) to choose and prepare one tool, or the [connection skill](.agents/skills/soulsteads-connect/SKILL.md) to check how two tools can work together. Ask the agent to show its plan first, keep credentials out of chat and Git, and get approval before starting services or making live requests.
+See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.
+<!-- end-readme-releases -->
+

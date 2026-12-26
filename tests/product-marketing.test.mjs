@@ -20,7 +20,7 @@ for (const product of products) {
     const overview = card.split('<details')[0];
     const parseText = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
     assert.ok(parseText(overview).includes(taggedSetup.summary), 'show the same release-scoped summary as the README');
-    assert.ok(profile.includes(`**[${name}](${repo})**${maturity === 'preview' ? ' (source preview)' : ''} — ${taggedSetup.summary}`));
+    assert.ok(profile.includes(`| [${name}](${repo})${maturity === 'preview' ? ' (source preview)' : ''} | ${taggedSetup.summary} |`));
     assert.ok(overview.includes(`src="assets/product-marks/${slug}.png"`), 'give each product its own local mark');
     assert.ok(overview.includes(`href="${repo}/blob/${taggedSetup.pinWebsiteGuides ? published.commit : published.ref}/${taggedSetup.guide}"`), 'show the setup guide at the catalog’s website ref outside the details');
     if (maturity === 'preview') {

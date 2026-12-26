@@ -71,7 +71,7 @@ Debian packages. Agent Home's
 supports either architecture. Check each download against its release's
 `SHA256SUMS` before installation.
 
-## Agent Harness 0.2.0
+## Agent Harness 0.3.0
 
 ```sh
 bash soulsteads-install.sh harness
@@ -81,9 +81,9 @@ bash soulsteads-install.sh harness
 The matching formula is `soulsteads/tools/soulsteads-agent-harness`. The
 native archive supports macOS Intel and Apple Silicon and Linux x86-64 or
 ARM64 with glibc 2.39 or newer. Configure a model endpoint before the first
-task. The release guide covers Debian packages and macOS verification.
+task. The release page includes Debian packages, native archives and checksums.
 
-[Agent Harness release guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/726f4c2b5638e6c5c1953430af17d1c84e8aa1ca/docs/native-releases.md)
+[Agent Harness workspace setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0f75c77616d772f115a5956c30812/docs/START-HERE.md#set-up-your-workspace) · [v0.3.0 release assets](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)
 
 ## Agent Gateway 0.2.0
 
