@@ -29,6 +29,22 @@ When connecting Messaging to an agent, pointing it at an existing workspace sets
 
 [Lineup diagram](assets/lineup-map.svg) · [Compact diagram](assets/agent-connections-compact.svg) · [Read the architecture guide](ARCHITECTURE.md)
 
+## Pick a starting point
+
+- **Get feedback on a change without leaving chat.** Connect the coding agent you already use to [Agent Messaging](#agent-messaging). Ask it to check a failing test from a supported private chat or browser conversation, then read the result where you started. Keep your existing files and runtime; grant only the tools and workspace access the task needs.
+- **Hand off work without losing the thread.** Use [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/demo.md) to give two agents separate tasks: one claims a fix and posts its test evidence, while another reviews that evidence and records the decision. The board keeps the handoff in one place; the agents execute work in their own tools, and Workboard does not independently verify the result.
+- **Stop rerunning the same checklist by hand.** Use [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/docs/flows.md) to run a weekly report on a schedule. If it fails, open that run to see the step and outcome instead of guessing whether the report ran. A workflow does not need a model or agent harness; use Forge's dedicated database and review uncertain external effects before retrying.
+
+Each tool stands on its own. Connect independently working tools only when the connection saves you work. A documented example is not a claim of an automatically connected team or live provider qualification.
+
+### Developer integrations and workspaces
+
+- [Agent Computer v0.2.0](https://github.com/soulsteads/soulsteads-agent-computer/blob/v0.2.0/README.md) is an early Linux developer preview for persistent rootless workspaces. It publishes Linux and macOS CLI packages; running a workspace requires Linux with a supported rootless Podman or Docker engine. Offline local-file browser interaction and handoff are previews; public internet browsing and complete desktop access are not established by this release.
+- [Soulsteads ACP v0.2.0](https://github.com/soulsteads/soulsteads-acp/blob/v0.2.0/README.md#use-it-from-rust) gives Rust applications a client for an existing coding agent over the Agent Client Protocol. The separate released network CLI requires configured transport and credentials; it is not an agent runtime.
+- [Chat Connector v0.2.0](https://github.com/soulsteads/soulsteads-chat-connector/blob/v0.2.0/docs/RELEASES.md#use-the-standalone-source-sdk) offers a Rust library for chat providers via its standalone source SDK archive. The native packages contain loopback developer fixtures with synthetic data, not a hosted bot. Your application retains hosting, admission and action permissions.
+
+See the [additional downloads](../RELEASES.md#additional-downloads) for supported artifacts and release-matched setup.
+
 ## Install notes
 
 ### Agent Manager
