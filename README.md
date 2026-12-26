@@ -69,7 +69,7 @@ On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-man
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Open the printed local address and sign in with the key file it names. In the released v0.2.0 console, open **Machines** and confirm **local → console**. This verifies the Manager service, not an enrolled agent.
+Open the printed local address and sign in with the key file it names. In the installed v0.2.0 release, open **Machines** and confirm **local → console**. This verifies the Manager service, not an enrolled agent.
 [Install notes](docs/OVERVIEW.md#agent-manager)
 
 ### Install Agent Messaging
