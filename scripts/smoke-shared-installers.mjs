@@ -131,7 +131,7 @@ const qualifyBash = async () => {
         const args = selector === 'gateway' ? ['--version']
           : selector === 'router' && tag === 'v0.3.0'
             ? ['service', 'install', '--user', '--dry-run'] : ['--help'];
-        const installed = join(home, '.local/bin', command);
+        const installed = join(home, '.soulsteads/bin', command);
         run(installed, args, {env});
         if (selector === 'messaging'
           && run(installed, ['--version'], {env}).trim() !== `soulsteads-agent-messaging ${tag.slice(1)}`) {
@@ -142,7 +142,7 @@ const qualifyBash = async () => {
           throw Error(`Wrong installed version for ${selector}`);
         }
       }
-      if (selector === 'manager') await qualifyManagerOnboarding(join(home, '.local/bin', commands), tag, home, env);
+      if (selector === 'manager') await qualifyManagerOnboarding(join(home, '.soulsteads/bin', commands), tag, home, env);
       console.log(`PASS ${selector} ${tag} (${host}) from its pinned public URL`);
     }
   } finally {

@@ -160,7 +160,7 @@ test('private Rust preview fixture installs its nested member without replacing 
   const env = {HOME: home, TMPDIR: temp, PAYLOAD: payload, PATH: `${stubs}:${process.env.PATH}`};
   const installed = spawnSync('bash', [fixtureInstaller, 'skillstore-rust'], {env, encoding: 'utf8'});
   assert.equal(installed.status, 0, installed.stderr);
-  assert.equal(readFileSync(join(home, '.local/bin', rust.command), 'utf8'), bytes);
-  assert.equal(existsSync(join(home, '.local/bin/soulsteads-skillstore')), false);
-  assert.equal(existsSync(join(home, '.local/bin/skillstore')), false);
+  assert.equal(readFileSync(join(home, '.soulsteads/bin', rust.command), 'utf8'), bytes);
+  assert.equal(existsSync(join(home, '.soulsteads/bin/soulsteads-skillstore')), false);
+  assert.equal(existsSync(join(home, '.soulsteads/bin/skillstore')), false);
 });
