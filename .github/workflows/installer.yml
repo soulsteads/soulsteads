@@ -3,6 +3,9 @@ name: Native Bash installer
 on:
   pull_request:
     paths:
+      - '.gitmodules'
+      - 'platform'
+      - 'scripts/verify-platform-source.sh'
       - 'install.sh'
       - 'data/products.json'
       - 'scripts/render-lineup.mjs'

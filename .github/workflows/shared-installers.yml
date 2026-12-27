@@ -3,6 +3,9 @@ name: Shared Bash release installations
 on:
   pull_request:
     paths:
+      - '.gitmodules'
+      - 'platform'
+      - 'scripts/verify-platform-source.sh'
       - install.sh
       - data/products.json
       - data/install-channels.json
@@ -12,6 +15,9 @@ on:
   push:
     branches: [main]
     paths:
+      - '.gitmodules'
+      - 'platform'
+      - 'scripts/verify-platform-source.sh'
       - install.sh
       - data/products.json
       - data/install-channels.json
@@ -39,6 +45,10 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          submodules: false
+      - name: Verify reviewed Platform source and generated components
+        shell: bash
+        run: bash scripts/verify-platform-source.sh
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: "24"

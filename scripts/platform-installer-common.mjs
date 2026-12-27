@@ -7,8 +7,8 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const BUNDLE = resolve(fileURLToPath(new URL('../vendor/soulsteads-platform/', import.meta.url)));
-const SOURCE_COMMIT = 'fc9e771a188e8ff87a3b21624c67ddb737ae5aac';
-const MANIFEST_SHA256 = '438ba692ecfab48ed7a78d3c13217e6b520a015e2cb1588668a2c3d926fd01de';
+const SOURCE_COMMIT = 'ea2e08ec4a86508fa34d7a32b639c0ee8504b59a';
+const MANIFEST_SHA256 = '7173b52cced66b4613dabbbd6438efd36a23ece96ca2d4c1666f87157f6e80c3';
 const SOURCE = 'tooling/installer/installer-common.sh';
 const FILE = 'installer-common.sh';
 const MAX_BYTES = 1024 * 1024;

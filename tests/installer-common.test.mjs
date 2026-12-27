@@ -42,9 +42,9 @@ test('generator refuses missing or duplicate common function declarations instea
 test('exact reviewed public commit, independent manifest pin and fragment hash', () => {
   const manifestBytes = readFileSync(join(BUNDLE, 'components.json'));
   const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-  assert.equal(hash(manifestBytes), '438ba692ecfab48ed7a78d3c13217e6b520a015e2cb1588668a2c3d926fd01de');
+  assert.equal(hash(manifestBytes), '7173b52cced66b4613dabbbd6438efd36a23ece96ca2d4c1666f87157f6e80c3');
   const entry = JSON.parse(manifestBytes);
-  assert.equal(entry.source_commit, 'fc9e771a188e8ff87a3b21624c67ddb737ae5aac');
+  assert.equal(entry.source_commit, 'ea2e08ec4a86508fa34d7a32b639c0ee8504b59a');
   assert.equal(entry.components['installer-common'].source, 'tooling/installer/installer-common.sh');
   assert.equal(hash(readFileSync(join(BUNDLE, 'installer-common.sh'))),
     '19418a93f6f51f1758e6d9d9bbd996fb9af39a1ea368f44b7ed5d0765c94121f');
