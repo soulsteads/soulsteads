@@ -6,6 +6,11 @@ on:
       - 'install.sh'
       - 'data/products.json'
       - 'scripts/render-lineup.mjs'
+      - 'scripts/platform-installer-common.mjs'
+      - 'vendor/soulsteads-platform/**'
+      - 'vendor/soulsteads-platform.NOTICE'
+      - 'vendor/README.md'
+      - 'tests/installer-common.test.mjs'
       - '.github/workflows/installer.yml'
 
 permissions:
