@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { catalogEntries, formatFormula, renderAdditionalRows } from './install-catalog.mjs';
+import { loadInstallerCommon } from './platform-installer-common.mjs';
 
 const root = new URL('../', import.meta.url);
 const escape = (x) => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -239,6 +240,27 @@ export function renderSetupSkill(data, markdown) {
   ].join('\n'));
 }
 
+// Build-time shared installer function inputs. The generated install.sh is
+// still a complete standalone Bash program; it never sources this file.
+function renderInstallerCommon(script) {
+  const shared = loadInstallerCommon();
+  const blocks = [
+    /^install_directory\(\) \{\n[\s\S]*?^\}/gm,
+    /^publish_file\(\) \(\n[\s\S]*?^\)/gm,
+  ];
+  const functions = blocks.map(pattern => {
+    const matches = [...shared.matchAll(pattern)];
+    if (matches.length !== 1) throw Error('Missing or duplicate shared installer function');
+    return matches[0][0];
+  });
+  if (shared !== functions.join('\n\n') + '\n') throw Error('Unexpected shared installer fragment content');
+  for (const [index, pattern] of blocks.entries()) {
+    if ([...script.matchAll(pattern)].length !== 1) throw Error('Missing or duplicate installer function');
+    script = script.replace(pattern, () => functions[index]);
+  }
+  return script;
+}
+
 export function renderInstaller(data, script, catalog = {channels: {}, releases: []}) {
   const names = new Set(), activeCommands = new Set();
   const qualified = new Map(catalogEntries(catalog).map(row => [row.selector, row]));
@@ -302,7 +324,7 @@ export function renderInstaller(data, script, catalog = {channels: {}, releases:
     }
   }
   const extraRows = renderAdditionalRows(catalog);
-  return block(script, 'installer-releases', [...rows, ...extraRows].join('\n'), label => `# ${label}`);
+  return renderInstallerCommon(block(script, 'installer-releases', [...rows, ...extraRows].join('\n'), label => `# ${label}`));
 }
 
 // Embed locally rasterized copies of the website SVGs without external subresources:
