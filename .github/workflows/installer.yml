@@ -11,7 +11,7 @@ on:
       - 'scripts/render-lineup.mjs'
       - 'scripts/platform-installer-common.mjs'
       - 'vendor/soulsteads-platform/**'
-      - 'vendor/soulsteads-platform.NOTICE'
+      - 'NOTICE'
       - 'vendor/README.md'
       - 'tests/installer-common.test.mjs'
       - '.github/workflows/installer.yml'
