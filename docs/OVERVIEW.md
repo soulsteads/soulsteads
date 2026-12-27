@@ -107,8 +107,44 @@ Use **Choose by task** on the website to find the tool that fits what you want t
 
 ## Print a setup plan
 
-From a checkout of this repository, run `node scripts/setup.mjs agent-workboard` to print a setup plan. It doesn't install or start anything.
+If you want to compare requirements before installing, use this optional offline
+planner. It uses Node.js 24 and a local checkout of the catalog. You do not
+need either to install a released product: follow its own
+[release-matched guide](../RELEASES.md) instead.
+
+From the root of your Soulsteads catalog checkout, run:
+
+```sh
+node scripts/setup.mjs
+node scripts/setup.mjs agent-workboard
+```
+
+The first command lists available tools; the second prints the requirements,
+release downloads, reviewed commit and matching setup guide for Workboard.
+Substitute another product slug from the list to plan a different tool. Both
+commands read the local catalog; they do not contact a provider, install
+software, change configuration or start a service. Verify the actual selected
+release asset against its checksum before installation.
 
 ## Set up with an agent
 
-Use the [setup skill](../.agents/skills/soulsteads-setup/SKILL.md) to choose and prepare one tool, or the [connection skill](../.agents/skills/soulsteads-connect/SKILL.md) to check how two tools can work together. Ask the agent to show its plan first, keep credentials out of chat and Git, and get approval before starting services or making live requests.
+Use the [setup skill](../.agents/skills/soulsteads-setup/SKILL.md) to choose
+and prepare one tool, or the
+[connection skill](../.agents/skills/soulsteads-connect/SKILL.md) to check how
+two tools can work together. Review the skill before asking an agent to use it.
+Both live in `.agents/skills/`; in a Git checkout with symlink support,
+`.claude` and `.codex` point to that same `.agents` directory. Alternatively,
+copy the reviewed skill to your agent's documented skills location. Copying
+does not automatically register it with every runtime.
+
+Try asking your agent:
+
+> Help me plan setup for one Soulsteads tool. Read
+> `.agents/skills/soulsteads-setup/SKILL.md` from the Soulsteads catalog and ask
+> which tool I want. Show me the plan before making changes. Keep credentials
+> out of chat and Git. Ask before starting services or making live requests,
+> and report what was actually verified.
+
+Once each tool works independently, use the connection skill for the optional
+integration you want. A documented connection is not proof that every version
+or combination works together.

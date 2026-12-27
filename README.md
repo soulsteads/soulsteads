@@ -142,6 +142,8 @@ Use Agent Home to inspect a Hermes import in read-only mode. No files in the sou
 
 <!-- end-readme-start-here -->
 
+<a name="print-a-setup-plan"></a><a name="set-up-with-an-agent"></a>
+
 [Print a setup plan](docs/OVERVIEW.md#print-a-setup-plan) · [Set up with an agent](docs/OVERVIEW.md#set-up-with-an-agent)
 
 ## Latest releases
