@@ -17,7 +17,7 @@
 
 本文是 [英文 README](README.md) 的简体中文译本。以英文版本为准。
 
-<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
+<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
 
 一个智能体修复缺陷，另一个检查结果。你可以看到谁负责下一步，以及明天应从哪里继续。Soulsteads 是用于协作的开源、自托管基础设施。继续使用现有智能体，或通过 Agent Harness 运行自己的智能体。从一个工具开始，按需添加其他工具。
 
@@ -111,6 +111,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 | [发布版本目录](RELEASES.md) | 版本、下载、安装要求和卸载 |
 | [架构](docs/ARCHITECTURE.md) | 各组件如何连接 |
 | [原生网络支持目标](docs/NETWORKING.md) | localhost、LAN、Tailscale 和 Headscale 的发布验收要求，并非已发布支持的声明 |
+| [配置目录布局](docs/CONFIGURATION-LAYOUT.md) | 目标配置与安装路径；安装范围和默认值 |
 | [维护此产品目录](MAINTAIN.md) | 网站和公共产品目录 |
 
 <a name="release-setup-guides"></a>

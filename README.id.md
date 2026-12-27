@@ -17,7 +17,7 @@
 
 Dokumen ini merupakan terjemahan Bahasa Indonesia dari [README bahasa Inggris](README.md), yang menjadi rujukan utama.
 
-<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
+<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
 
 Satu agen memperbaiki bug. Agen lain memeriksa hasilnya. Anda dapat melihat siapa yang bertanggung jawab atas langkah berikutnya dan dari mana melanjutkan pekerjaan besok. Soulsteads adalah infrastruktur sumber terbuka yang dihosting sendiri untuk pekerjaan bersama. Pertahankan agen yang sudah Anda gunakan, atau jalankan agen sendiri dengan Agent Harness. Mulai dengan satu alat dan tambahkan yang lain saat diperlukan.
 
@@ -111,6 +111,7 @@ Anda tidak perlu memasang Manager atau Messaging terlebih dahulu — [instal pro
 | [Katalog rilis](RELEASES.md) | Versi, unduhan, persyaratan instalasi, penghapusan |
 | [Arsitektur](docs/ARCHITECTURE.md) | Cara komponen terhubung |
 | [Target dukungan jaringan native](docs/NETWORKING.md) | Persyaratan kualifikasi rilis untuk localhost, LAN, Tailscale, dan Headscale, bukan klaim bahwa dukungan tersebut sudah dirilis |
+| [Tata letak konfigurasi](docs/CONFIGURATION-LAYOUT.md) | Jalur konfigurasi dan pemasangan yang ditargetkan; cakupan dan nilai bawaan pemasangan |
 | [Pelihara katalog produk ini](MAINTAIN.md) | Situs dan katalog produk publik |
 
 <a name="release-setup-guides"></a>

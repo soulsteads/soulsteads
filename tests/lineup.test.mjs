@@ -202,8 +202,8 @@ test("Agent Manager portal offers service setup first and preserves the CLI-only
     "bash soulsteads-install.sh manager",
   ];
   assert.ok(card.includes(`${install[0]} &amp;&amp; ${install[1]}`), "Show the complete shared Bash install");
-  assert.ok(card.includes('<code>&quot;$HOME/.local/bin/soulsteads-agent-manager&quot; --version\n'
-    + '&quot;$HOME/.local/bin/soulsteads-agent-manager&quot; --help</code>'), "Show both CLI checks");
+  assert.ok(card.includes('<code>&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --version\n'
+    + '&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --help</code>'), "Show both CLI checks");
   const guide = readFileSync(new URL("../docs/INSTALLERS.md", import.meta.url), "utf8");
   assert.ok(guide.includes(install.join(" && ")), "The guide and portal use the same installer command");
   const manager = data.products.find(product => product.slug === "agent-manager");
