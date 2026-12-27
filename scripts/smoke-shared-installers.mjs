@@ -1,8 +1,8 @@
 // Native hosted smoke against the real published assets pinned by this checkout.
 import assert from 'node:assert/strict';
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
@@ -122,16 +122,38 @@ const qualifyBash = async () => {
     const rows = script.split('\n').filter(line => /^[a-z0-9-]+\|/.test(line)).map(line => line.split('|'));
     const selected = rows.filter(row => row[9] === host || row[9] === 'wheel');
     if (!selected.length) throw Error(`No qualified CLI downloads for ${host}`);
+    // Native products already share a disposable HOME in this real-release
+    // sweep. Keep identity and byte receipts for three representative CLIs
+    // so later installs cannot silently replace, remove or alias them.
+    const coexistenceProducts = new Set(['manager', 'harness', 'workboard']);
+    const coexistence = new Map();
+    const bin = join(home, '.soulsteads/bin');
+    const executableReceipt = (path) => {
+      const info = lstatSync(path, {bigint: true});
+      assert.ok(info.isFile() && !info.isSymbolicLink(), 'Expected a native regular executable: ' + path);
+      assert.equal(realpathSync(path), join(realpathSync(bin), path.slice(bin.length + 1)));
+      assert.equal(info.nlink, 1n, 'Expected an independent executable: ' + path);
+      assert.ok((info.mode & 0o111n) !== 0n, 'Executable lost execute bits: ' + path);
+      return {dev: info.dev, ino: info.ino, mode: info.mode,
+        sha256: createHash('sha256').update(readFileSync(path)).digest('hex')};
+    };
+    const verifyCoexistence = () => {
+      for (const [path, {receipt}] of coexistence) {
+        assert.deepEqual(executableReceipt(path), receipt,
+          'Installing another product changed the prior executable: ' + path);
+      }
+    };
     for (const [selector, , repo, tag, asset, digest, commands] of selected) {
       const preview = run('bash', ['install.sh', '--dry-run', selector], {env});
       const url = `https://github.com/soulsteads/${repo}/releases/download/${tag}/${asset}`;
       if (!preview.includes(url) || !preview.includes(digest)) throw Error(`Wrong release selected for ${selector}`);
       run('bash', ['install.sh', selector], {env});
+      verifyCoexistence();
       for (const command of commands.split(' ')) {
         const args = selector === 'gateway' ? ['--version']
           : selector === 'router' && tag === 'v0.3.0'
             ? ['service', 'install', '--user', '--dry-run'] : ['--help'];
-        const installed = join(home, '.local/bin', command);
+        const installed = join(home, '.soulsteads/bin', command);
         run(installed, args, {env});
         if (selector === 'messaging'
           && run(installed, ['--version'], {env}).trim() !== `soulsteads-agent-messaging ${tag.slice(1)}`) {
@@ -142,9 +164,25 @@ const qualifyBash = async () => {
           throw Error(`Wrong installed version for ${selector}`);
         }
       }
-      if (selector === 'manager') await qualifyManagerOnboarding(join(home, '.local/bin', commands), tag, home, env);
+      if (coexistenceProducts.has(selector)) {
+        assert.equal(commands.split(' ').length, 1);
+        const installed = join(bin, commands);
+        assert.ok(!coexistence.has(installed), 'Representative products must have distinct command paths');
+        coexistence.set(installed, {receipt: executableReceipt(installed),
+          version: `${commands} ${tag.slice(1)}`});
+      }
+      if (selector === 'manager') await qualifyManagerOnboarding(join(home, '.soulsteads/bin', commands), tag, home, env);
       console.log(`PASS ${selector} ${tag} (${host}) from its pinned public URL`);
     }
+    assert.equal(coexistence.size, coexistenceProducts.size,
+      'Expected all three representative published native products on this host');
+    verifyCoexistence();
+    assert.equal(new Set([...coexistence.values()].map(({receipt}) =>
+      `${receipt.dev}:${receipt.ino}`)).size, coexistence.size);
+    for (const [path, {version}] of coexistence) {
+      assert.equal(run(path, ['--version'], {env}).trim(), version);
+    }
+    console.log(`PASS Manager, Harness and Workboard coexist in the default shared bin (${host}); retained exact path, version, bytes and inode`);
   } finally {
     rmSync(root, {recursive: true, force: true});
   }

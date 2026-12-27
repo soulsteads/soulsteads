@@ -17,7 +17,7 @@
 
 この文書は [英語版 README](README.md) の日本語訳です。英語版が正本です。
 
-<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
+<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
 
 一人のエージェントがバグを修正し、別のエージェントが結果を確認します。次の作業を誰が担当し、翌日どこから再開すればよいかが分かります。Soulsteads は共同作業のためのオープンソース、セルフホスト型の基盤です。今使っているエージェントを維持するか、Agent Harness で独自のエージェントを実行できます。まず一つのツールから始め、必要に応じて追加してください。
 
@@ -111,6 +111,7 @@ Manager や Messaging を先にインストールする必要はありません�
 | [リリースカタログ](RELEASES.md) | バージョン、ダウンロード、インストール要件、アンインストール |
 | [アーキテクチャ](docs/ARCHITECTURE.md) | 各コンポーネントの接続方法 |
 | [ネイティブネットワークの対応目標](docs/NETWORKING.md) | localhost、LAN、Tailscale、Headscale のリリース検証要件。提供済みの対応機能を示すものではありません |
+| [設定ディレクトリ構成](docs/CONFIGURATION-LAYOUT.md) | 設定とインストールの目標パス、インストール範囲と既定値 |
 | [製品カタログのメンテナンス](MAINTAIN.md) | ウェブサイトと公開製品カタログ |
 
 <a name="release-setup-guides"></a>

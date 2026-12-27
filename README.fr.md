@@ -17,7 +17,7 @@
 
 Ce document est la traduction française du [README anglais](README.md), qui fait référence.
 
-<!-- English source: README.md at 3ee893ce5923b6467de4d8af6e020efada70a6c2 (blob ebe1988adc3e09393df57c64a4b4bdc8c23b5e39). -->
+<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
 
 Un agent corrige un bogue. Un autre vérifie le résultat. Vous voyez qui est responsable de la prochaine étape et où reprendre demain. Soulsteads est une infrastructure open source et autohébergée pour le travail partagé. Conservez les agents que vous utilisez déjà ou exécutez les vôtres avec Agent Harness. Commencez par un outil et ajoutez-en d’autres selon vos besoins.
 
@@ -110,6 +110,7 @@ Vous n’avez pas besoin d’installer Manager ou Messaging au préalable — [i
 | [Catalogue des releases](RELEASES.md) | Versions, téléchargements, prérequis d’installation et désinstallation |
 | [Architecture](docs/ARCHITECTURE.md) | Comment les composants sont reliés |
 | [Objectif de prise en charge réseau native](docs/NETWORKING.md) | Exigences de qualification des releases pour localhost, LAN, Tailscale et Headscale ; il ne s’agit pas d’une prise en charge déjà publiée |
+| [Organisation de la configuration](docs/CONFIGURATION-LAYOUT.md) | Chemins de configuration et d’installation visés ; périmètre et valeurs par défaut |
 | [Maintenir ce catalogue](MAINTAIN.md) | Site web et catalogue public de produits |
 
 <a name="release-setup-guides"></a>

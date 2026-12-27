@@ -50,7 +50,7 @@ test('lists the installer products and previews their pinned releases offline', 
     assert.ok(p.published.assets.filter(a => a !== 'SHA256SUMS').some(a => preview.stdout.includes(prefix + a)));
     assert.ok(preview.stdout.includes(`SHA-256: ${p.published.installer.sha256}`));
     assert.ok(preview.stdout.includes(`Commands: ${p.published.installer.commands.join(' ')}`));
-    assert.ok(preview.stdout.includes(join(env.HOME, '.local', 'bin')));
+    assert.ok(preview.stdout.includes(join(env.HOME, '.soulsteads', 'bin')));
     assert.ok(preview.stdout.includes(`${catalog.organization}/${p.published.repo}/blob/${p.published.releaseTag}/${p.taggedSetup.guide}`));
     const legacy = run(script, ['--dry-run', p.slug], env);
     assert.equal(legacy.status, 0, legacy.stderr);
@@ -103,7 +103,7 @@ function fixture(t, wheel = false, versioned = false) {
   const archiveDir = `${repo}-linux-x86_64`;
   const asset = versioned ? `${repo}-${releaseTag}-linux-x86_64.tar.gz` : installer.asset;
   const executable = wheel ? 'soulsteads' : 'soulsteads-workboard';
-  const bin = join(env.HOME, '.local', 'bin');
+  const bin = join(env.HOME, '.soulsteads', 'bin');
   env.PAYLOAD = join(dir, asset);
   const scriptBytes = '#!/bin/sh\nprintf "fixture\\n"\n';
   if (wheel) {
@@ -158,6 +158,20 @@ test('installer generation binds a versioned archive filename to its exact tag',
   assert.ok(renderInstaller(changed, source).includes(`|${name}|`));
   published.releaseTag = 'v9.8.7';
   assert.throws(() => renderInstaller(changed, source), /Invalid installer metadata for agent-workboard/);
+});
+
+test('default Soulsteads bin leaves the prior user install unchanged', (t) => {
+  const { copy, slug, env, dest, bin, scriptBytes } = fixture(t);
+  const prior = join(env.HOME, '.local', 'bin');
+  mkdirSync(prior, { recursive: true, mode: 0o700 });
+  const legacy = join(prior, 'soulsteads-workboard');
+  writeFileSync(legacy, '#!/bin/sh\necho old\n', { mode: 0o755 });
+  const result = run(copy, [slug], env);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(readFileSync(dest, 'utf8'), scriptBytes);
+  assert.equal(readFileSync(legacy, 'utf8'), '#!/bin/sh\necho old\n');
+  assert.ok(result.stdout.includes(`Bin directory: ${bin}\n`));
+  assert.match(result.stdout, /export PATH=/);
 });
 
 test('accepts a trailing slash on the native binary destination', (t) => {
@@ -237,7 +251,7 @@ test('does not report a Python install in a new bin directory when uv kept its p
 
 test('refuses an unrelated command in the Python bin directory before tool install', (t) => {
   const { env, copy, slug, bin, dest } = fixture(t, true);
-  mkdirSync(join(env.HOME, '.local'), { mode: 0o700 });
+  mkdirSync(join(env.HOME, '.soulsteads'), { mode: 0o700 });
   mkdirSync(bin, { mode: 0o700 });
   writeFileSync(dest, 'keep this command', { mode: 0o755 });
   const result = run(copy, [slug], env);
@@ -365,7 +379,7 @@ test('refuses a download staging directory writable by other users', (t) => {
 
 test('checks the native bin directory again after download', (t) => {
   const { dir, env, bin, copy, slug, stub } = fixture(t);
-  mkdirSync(join(env.HOME, '.local'), { mode: 0o700 });
+  mkdirSync(join(env.HOME, '.soulsteads'), { mode: 0o700 });
   mkdirSync(bin, { mode: 0o700 });
   env.BIN = bin;
   env.OTHER = join(dir, 'other');

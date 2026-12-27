@@ -101,6 +101,7 @@ You don't need Manager or Messaging first — [install any other product directl
 | [Release catalog](RELEASES.md) | Versions, downloads, install requirements, removal |
 | [Architecture](docs/ARCHITECTURE.md) | How the pieces connect |
 | [Native networking target](docs/NETWORKING.md) | Localhost, LAN, Tailscale and Headscale release qualification requirements, not a shipped-support claim |
+| [Configuration layout](docs/CONFIGURATION-LAYOUT.md) | Target configuration and install paths; install scope and defaults |
 | [Maintain this lineup](MAINTAIN.md) | Site and public product catalog |
 
 ### Release setup guides
