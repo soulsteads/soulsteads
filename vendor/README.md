@@ -2,8 +2,8 @@
 
 The exact two common installer functions are build-time source from
 [Platform ea2e08ec](https://github.com/soulsteads/soulsteads-platform/tree/ea2e08ec4a86508fa34d7a32b639c0ee8504b59a),
-under Apache-2.0 (see this repository's LICENSE and the preserved
-soulsteads-platform.NOTICE beside the verified bundle). The reviewed
+under Apache-2.0 (see the repository root LICENSE and NOTICE, which
+explicitly attribute Soulsteads Platform components). The reviewed
 manifest SHA-256 is
 7173b52cced66b4613dabbbd6438efd36a23ece96ca2d4c1666f87157f6e80c3.
 
