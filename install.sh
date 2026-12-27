@@ -133,6 +133,11 @@ fi
 base="https://github.com/soulsteads/$repo"
 url="$base/releases/download/$tag/$asset"
 setup="$base/blob/$tag/$guide"
+local_setup=
+case $product in
+  messaging) local_setup="$base/blob/main/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot";;
+  manager) local_setup="$base/blob/main/docs/service.md#first-install";;
+esac
 [[ ${HOME:-} == /* ]] || die 'HOME must be an absolute path.'
 bin_dir=${SOULSTEADS_BIN_DIR:-$HOME/.soulsteads/bin}
 bin_dir=${bin_dir%/}
@@ -151,6 +156,7 @@ if [[ $dry_run == 1 ]]; then
   printf '%s %s\nMethod: %s\nDownload: %s\nSHA-256: %s\nCommands: %s\nBin directory: %s\n' \
     "$product" "$tag" "$method" "$url" "$digest" "$executables" "$bin_dir"
   if [[ $asset == *.whl ]]; then printf 'Verified wheel cache: %s\n' "$wheel_dir"; fi
+  if [[ -n $local_setup ]]; then printf 'Local web setup: %s\n' "$local_setup"; fi
   printf 'Setup guide: %s\nDry run: no downloads or changes.\n' "$setup"
   exit 0
 fi
@@ -368,3 +374,4 @@ case ":$PATH:" in
   *) printf 'Use short command names in this terminal: export PATH=%q:"$PATH"\n' "$bin_dir";;
 esac
 printf 'Nothing was configured or started.\nNext: %s\n' "$setup"
+if [[ -n $local_setup ]]; then printf 'Local web setup: %s\n' "$local_setup"; fi

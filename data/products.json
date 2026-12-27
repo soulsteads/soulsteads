@@ -23,8 +23,12 @@
       "title": "Chat with your agent",
       "product": "agent-messaging",
       "source": "tagged",
-      "summary": "Keep your existing agent harness. Choose a setup guide:",
+      "summary": "Get a first reply from your existing agent harness in a private local Workspace. Add a chat connector when you want to reach it from another app.",
       "guides": [
+        {
+          "path": "docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot",
+          "label": "Private browser Workspace"
+        },
         {
           "path": "docs/SETUP.md#telegram",
           "label": "Telegram setup",
@@ -282,7 +286,7 @@
       "taggedSetup": {
         "pinWebsiteGuides": true,
         "summary": "Talk to your existing coding agent from a supported chat app or your browser.",
-        "requirements": "A supported, authenticated coding agent and connector credentials. Guided Telegram setup needs Git, Rust/Cargo, Python 3.11+, and a Linux systemd user session or a logged-in macOS GUI session. Set a nonempty sender allowlist before enabling a remote connector.",
+        "requirements": "A supported, authenticated coding agent. The private browser Workspace runs locally. A chat connector needs its own credentials and a nonempty sender allowlist. Guided Telegram setup needs Git, Rust/Cargo, Python 3.11+, and a Linux systemd user session or a logged-in macOS GUI session.",
         "guide": "docs/SETUP.md#before-you-start"
       },
       "does": [
@@ -303,8 +307,8 @@
       ],
       "prerequisites": [
         "A coding agent (harness) that is already installed and signed in",
-        "A chat account and that connector's credentials, such as a Telegram bot token, kept in a private file",
-        "Rust/Cargo and Git to build the bridge from source",
+        "For a chat connector, a chat account and that connector's credentials, such as a Telegram bot token, kept in a private file",
+        "For source builds, Rust/Cargo and Git",
         "For the guided Telegram helper: Python 3.11+ and a Linux systemd user session or a logged-in macOS GUI session"
       ],
       "limits": [
@@ -353,8 +357,12 @@
       "journey": {
         "title": "Connect an existing agent",
         "steps": [],
-        "after": "Follow the guide for the connector and runtime you actually use. Telegram setup is guided for Claude Code or Codex on Linux and macOS; other setups are manual. Start with a dedicated account and a harmless allowed-user prompt.",
+        "after": "Open the local Workspace, sign in, and send your installed agent a message. For a chat connector, follow the guide for your connector and runtime. Telegram has guided setup for Claude Code or Codex on Linux and macOS.",
         "guides": [
+          {
+            "label": "Private browser Workspace",
+            "releasePath": "docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot"
+          },
           {
             "label": "Messaging setup guide",
             "releasePath": "docs/SETUP.md"
@@ -911,8 +919,8 @@
         "steps": [
           {
             "title": "Install and start the private console with Bash",
-            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash",
-            "note": "Run from your own supported Linux or macOS login. Starts a loopback-only user service; use the printed address and key file for first sign-in."
+            "code": "(\n  installer=$(mktemp) || exit\n  trap 'rm -f -- \"$installer\"' EXIT\n  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o \"$installer\" &&\n    bash \"$installer\"\n)",
+            "note": "Run from your own supported Linux or macOS login. For a foreground trial, add --prepare and run the printed startup command."
           },
           {
             "title": "Check the standalone service installer binary",

@@ -61,6 +61,7 @@ See the [additional downloads](../RELEASES.md#additional-downloads) for supporte
 ### Agent Manager
 
 Run the installer from your own login session on [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install). It starts Manager as a user service.
+For a foreground trial, use the installer's [prepare mode](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#if-the-service-installer-cannot-start) and run the printed startup command.
 
 1. Open the address printed by the installer and sign in using the key file it names.
 2. Next, open **Machines** and look for **local** and its **console** resource.
@@ -75,9 +76,15 @@ Run the installer from your own login session on [supported Linux or macOS](http
 
 ### Agent Messaging
 
-On supported [x86-64 Linux](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), install and sign in to your coding agent first. The installer sets up a private browser workspace without a chat bot.
+Install and sign in to one coding agent first, then set up a local browser
+Workspace on x86-64 or ARM64 Linux (glibc 2.39+) or Intel or Apple Silicon macOS.
+Use the [private Workspace installer](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#private-workspace-installer-linux).
 
 Open the address it prints, use the workspace key file it names, and send your agent a message. [Install Messaging with Homebrew](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#homebrew-macos-and-linux) · [Connect a chat app](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
+
+Once your local chat works, add Manager if you want to register the agent or
+open the existing Workspace from a console. Messaging keeps its own Workspace
+state and login. [Register a Workspace in Manager](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/operations.md#connect-native-applications)
 
 ### Connect Slack or Discord
 

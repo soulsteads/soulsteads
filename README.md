@@ -63,30 +63,51 @@ See the [release catalog](RELEASES.md) for current versions, platforms, and matc
 
 ## Try it
 
+For a first local reply, start with [Agent Messaging](#install-agent-messaging)
+and one coding agent you already use. Add Manager when you want to see your
+registered agents and services in one console. Each tool runs in your own
+account and has its own setup.
+
 ### Install Agent Manager
 
 On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install), from your own login session:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
+(
+  installer=$(mktemp) || exit
+  trap 'rm -f -- "$installer"' EXIT
+  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o "$installer" &&
+    bash "$installer"
+)
 ```
 
-Open the printed local address and sign in with the key file it names. In the installed v0.2.0 release, open **Machines** and confirm **local → console**. This verifies the Manager service, not an enrolled agent.
-[Install notes](docs/OVERVIEW.md#agent-manager)
+Open the printed local address and sign in with the key file it names. In the
+installed v0.2.0 release, open **Machines** and confirm **local → console**.
+For a local foreground trial, add `--prepare` after `bash "$installer"` and
+follow the printed startup command. [Install notes](docs/OVERVIEW.md#agent-manager)
 
 ### Install Agent Messaging
 
-On supported [x86-64 Linux](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), after installing and signing in to your coding agent:
+Install and sign in to one supported coding agent first. The installer supports
+x86-64 and ARM64 Linux (glibc 2.39+) and Intel and Apple Silicon macOS.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash
+(
+  installer=$(mktemp) || exit
+  trap 'rm -f -- "$installer"' EXIT
+  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh -o "$installer" &&
+    bash "$installer"
+)
 ```
 
-Open the address it prints, use the workspace key file it names, and send your agent a message.
-[Install notes](docs/OVERVIEW.md#agent-messaging) · [Connect Slack or Discord](docs/OVERVIEW.md#connect-slack-or-discord)
+Linux uses a systemd user service by default. macOS runs in this terminal. To
+run in the terminal on Linux, add `--foreground` after `bash "$installer"`.
+Open the printed address, sign in with the Workspace key, and send your agent
+a message. [Install notes](docs/OVERVIEW.md#agent-messaging) · [Connect Slack or Discord](docs/OVERVIEW.md#connect-slack-or-discord)
 
 <a name="install-other-products-directly"></a>
-You don't need Manager or Messaging first — [install any other product directly](docs/OVERVIEW.md#install-other-products-directly).
+To add a component, [install any other product directly](docs/OVERVIEW.md#install-other-products-directly)
+and follow its own setup guide.
 
 ## Guides
 
@@ -119,8 +140,9 @@ Install a prebuilt Workboard, create a sample task, and see it in your browser. 
 
 ### Chat with your agent
 
-Keep your existing agent harness. Choose a setup guide:
+Get a first reply from your existing agent harness in a private local Workspace. Add a chat connector when you want to reach it from another app.
 
+- [Private browser Workspace](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot)
 - [Telegram setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — Guided setup on Linux or macOS for Claude Code or Codex.
 - [Mattermost setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — Manual Linux setup with a dedicated bot.
 - [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.

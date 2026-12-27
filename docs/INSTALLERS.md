@@ -63,6 +63,11 @@ macOS Intel and Apple Silicon. The release notes cover backup, migration,
 Debian packages and macOS signing. The setup guide covers provider credentials
 and sender allowlists before starting the connector.
 
+For a first local reply, sign in to your coding agent and follow the
+[Private Workspace quickstart](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot).
+The Workspace installer can reuse the CLI in the shared bin directory. If
+you set a different bin directory, add it to `PATH` first.
+
 [Agent Messaging v0.7.0 release](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) · [Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/docs/SETUP.md#before-you-start)
 
 ## Agent Home and Model Router 0.4.0
@@ -238,6 +243,12 @@ Linux x86-64 and ARM64 with glibc 2.39 or newer. Debian users can also download 
 published package for their architecture and verify it against the release
 manifest. See the [packaged installation guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md)
 and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0).
+
+To start a local console, follow the [Manager service guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install).
+Use `--binary "$HOME/.soulsteads/bin/soulsteads-agent-manager"` with the
+service installer to reuse this CLI, or pass the executable's actual
+absolute path if you used a custom directory. Add `--prepare` to set up a
+foreground console.
 
 ## Upgrades and rollback
 

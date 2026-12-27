@@ -445,7 +445,12 @@ test('GitHub profile offers Manager and Messaging before standalone software', (
   assert.match(intro, /\[Install Agent Manager\]\(#install-agent-manager\)[\s\S]*\[Install Agent Messaging\]\(#install-agent-messaging\)/);
   const install = readme.split('## Try it\n')[1].split('## Guides\n')[0];
   assert.match(install, /### Install Agent Manager[\s\S]*### Install Agent Messaging[\s\S]*install any other product directly/);
-  assert.deepEqual(install.split('\n').filter((line) => line.includes('raw.githubusercontent.com')), ["curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash","curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash"]);
+  for (const product of ['manager', 'messaging']) {
+    const url = `https://raw.githubusercontent.com/soulsteads/soulsteads-agent-${product}/main/install.sh`;
+    assert.ok(install.includes(`  curl -qfsSL ${url} -o "$installer" &&\n    bash "$installer"`));
+  }
+  assert.match(install, /first local reply, start with \[Agent Messaging\]/);
+  assert.match(install, /--foreground/);
   const manager = overview.split('### Agent Manager\n')[1].split('### Agent Messaging\n')[0];
   const release = catalog.products.find(({ slug }) => slug === 'agent-manager').published.releaseTag;
   assert.ok(manager.includes(`installed ${release} release`), 'first-run instructions must identify the pinned Manager release');

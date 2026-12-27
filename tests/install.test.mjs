@@ -52,6 +52,12 @@ test('lists the installer products and previews their pinned releases offline', 
     assert.ok(preview.stdout.includes(`Commands: ${p.published.installer.commands.join(' ')}`));
     assert.ok(preview.stdout.includes(join(env.HOME, '.soulsteads', 'bin')));
     assert.ok(preview.stdout.includes(`${catalog.organization}/${p.published.repo}/blob/${p.published.releaseTag}/${p.taggedSetup.guide}`));
+    if (selector === 'messaging' || selector === 'manager') {
+      const localGuide = selector === 'messaging'
+        ? 'PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot'
+        : 'service.md#first-install';
+      assert.ok(preview.stdout.includes(`Local web setup: ${catalog.organization}/${p.published.repo}/blob/main/docs/${localGuide}`));
+    }
     const legacy = run(script, ['--dry-run', p.slug], env);
     assert.equal(legacy.status, 0, legacy.stderr);
     assert.equal(legacy.stdout, preview.stdout, `${p.slug} remains an alias for ${selector}`);
