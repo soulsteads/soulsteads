@@ -37,6 +37,17 @@ When connecting Messaging to an agent, pointing it at an existing workspace sets
 
 Each tool stands on its own. Connect independently working tools only when the connection saves you work. A documented example is not a claim of an automatically connected team or live provider qualification.
 
+### Try one component without replacing your current setup
+
+Keep your existing installation working until a separate trial succeeds. Choose
+one change, use the [release catalog](../RELEASES.md) to match the deployed
+version, and keep the original configuration available for rollback.
+
+- **Bring your agent's portable setup.** Follow the released [Hermes import](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/docs/hermes-import.md) or [OpenClaw import](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/docs/openclaw-import.md) guide. Inspect an explicitly selected source before applying to a new private Home. Review selected files for secrets before they enter local Git history; live sessions, provider login, messaging bindings and schedules stay with the source. Verify the imported files, then test a fresh session with your separately configured harness. If the trial fails, stop it and keep using the original unchanged source.
+- **Try one local inference client.** Follow the [Model Router migration checklist](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/MIGRATION.md) on a separate permitted listener with one managed alias and a dedicated client key. Coordinate capacity across gateways. Verify a real completion, required request shapes and failure behavior; a successful configuration check or catalog response is not enough. If the trial fails, restore the client's original endpoint, private key reference and alias. Keep unrelated clients on their existing routes.
+
+Neither trial automatically moves a running service or grants equivalent tool permissions. Follow the individual release guide for commands, supported platforms and limitations.
+
 ### Developer integrations and workspaces
 
 - [Agent Computer v0.2.0](https://github.com/soulsteads/soulsteads-agent-computer/blob/v0.2.0/README.md) is an early Linux developer preview for persistent rootless workspaces. It publishes Linux and macOS CLI packages; running a workspace requires Linux with a supported rootless Podman or Docker engine. Offline local-file browser interaction and handoff are previews; public internet browsing and complete desktop access are not established by this release.
