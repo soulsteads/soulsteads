@@ -68,6 +68,8 @@ and one coding agent you already use. Add Manager when you want to see your
 registered agents and services in one console. Each tool runs in your own
 account and has its own setup.
 
+**Linux compatibility:** Public Bash installs have been tested on Debian 13 and Arch Linux (x86-64), with different products and setup modes. The suite's CLI-only selectors were tested for Manager and Home on Debian 13, and Manager, ACP and Chat Connector developer fixtures on Arch. Manager's full service setup also requires a running systemd user session; Messaging's prepared installation was tested without activating a service. Omarchy is Arch-based and expected to work where product prerequisites are met, but its desktop has not been directly qualified. See the [release catalog](RELEASES.md) and individual product guides for exact platform requirements.
+
 ### Install Agent Manager
 
 On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install), from your own login session:
