@@ -73,12 +73,7 @@ account and has its own setup.
 On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install), from your own login session:
 
 ```bash
-(
-  installer=$(mktemp) || exit
-  trap 'rm -f -- "$installer"' EXIT
-  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o "$installer" &&
-    bash -s < "$installer"
-)
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
 Open the printed local address and sign in with the key file it names. In the
@@ -91,16 +86,11 @@ Install and sign in to one supported coding agent first. The installer supports
 x86-64 and ARM64 Linux (glibc 2.39+) and Intel and Apple Silicon macOS.
 
 ```bash
-(
-  installer=$(mktemp) || exit
-  trap 'rm -f -- "$installer"' EXIT
-  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh -o "$installer" &&
-    bash "$installer"
-)
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash
 ```
 
 Linux uses a systemd user service by default. macOS runs in this terminal. To
-run in the terminal on Linux, add `--foreground` after `bash "$installer"`.
+run in the terminal on Linux, use `bash -s -- --foreground` after the pipe.
 Open the printed address, sign in with the Workspace key, and send your agent
 a message. [Install notes](docs/OVERVIEW.md#agent-messaging) · [Connect Slack or Discord](docs/OVERVIEW.md#connect-slack-or-discord)
 

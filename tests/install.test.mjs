@@ -146,6 +146,29 @@ fi`);
   return { dir, env, copy, slug, bin, dest: join(bin, executable), asset, scriptBytes, stub };
 }
 
+test('complete stdin is required before a shared installer can download or publish', (t) => {
+  const { copy, slug, env, dest, scriptBytes } = fixture(t);
+  const source = readFileSync(copy, 'utf8');
+  const stdin = input => spawnSync('bash', ['-s', '--', slug], { input, env, encoding: 'utf8', timeout: 10_000 });
+  assert.ok(source.endsWith('}\n'));
+  const offsets = [0, source.indexOf('release_rows()'), source.indexOf('publish_fixture_pair()'), source.lastIndexOf('printf \'Installed'), source.length - 2];
+  for (const offset of offsets) {
+    assert.ok(offset >= 0);
+    const result = stdin(source.slice(0, offset));
+    assert.ifError(result.error);
+    if (offset) assert.notEqual(result.status, 0, `truncated at ${offset}`);
+    assert.equal(result.stdout, '');
+    assert.equal(existsSync(env.LOG), false, 'no download was attempted');
+    assert.deepEqual(readdirSync(env.HOME), [], 'no install state created');
+    assert.deepEqual(readdirSync(env.TMPDIR), [], 'no temporary state created');
+  }
+  const complete = stdin(source);
+  assert.equal(complete.status, 0, complete.stderr);
+  assert.match(complete.stdout, /Installed workboard v0.5.0/);
+  assert.equal(readFileSync(dest, 'utf8'), scriptBytes);
+  assert.match(readFileSync(env.LOG, 'utf8'), /^curl https:\/\/github\.com\/soulsteads\//);
+});
+
 test('installs from a versioned archive with an unversioned bundle directory', (t) => {
   const { copy, slug, env, dest, asset, scriptBytes } = fixture(t, false, true);
   const result = run(copy, [slug], env);
@@ -302,6 +325,40 @@ test('selects the published native artifact for the current OS and architecture'
     assert.ok(preview.stdout.includes(`/${asset}\n`), preview.stdout);
   }
   assert.equal(existsSync(env.LOG), false);
+});
+
+test('streamed dry-run selects every cataloged CLI release on all four supported hosts', (t) => {
+  const { env, stub } = fixture(t);
+  const source = readFileSync(script, 'utf8');
+  const hosts = [
+    ['Linux', 'x86_64', 'linux-x86_64'],
+    ['Linux', 'aarch64', 'linux-aarch64'],
+    ['Darwin', 'arm64', 'macos-arm64'],
+    ['Darwin', 'x86_64', 'macos-x86_64'],
+  ];
+  for (const [kernel, arch, platform] of hosts) {
+    stub('uname', `case "$1" in -s) echo ${kernel};; -m) echo ${arch};; *) exit 2;; esac`);
+    const releases = channels.releases.map(release => {
+      const asset = release.assets.find(asset => asset.platform === platform);
+      assert.ok(asset, `${release.selector} lacks ${platform}`);
+      return [release.selector, asset.file, asset.digest];
+    });
+    for (const selector of ['home', 'skillstore']) {
+      const { published } = catalog.products.find(p => selectors[p.slug] === selector);
+      releases.push([selector, published.installer.asset, published.installer.sha256]);
+    }
+    for (const [selector, asset, digest] of releases) {
+      const result = spawnSync('bash', ['-s', '--', '--dry-run', selector], {input: source, env, encoding: 'utf8', timeout: 10_000});
+      assert.ifError(result.error);
+      assert.equal(result.status, 0, `${selector} ${platform}: ${result.stderr}`);
+      assert.ok(result.stdout.includes(`/${asset}\n`), result.stdout);
+      assert.ok(result.stdout.includes(`SHA-256: ${digest}`), result.stdout);
+      assert.match(result.stdout, /Dry run: no downloads or changes/);
+    }
+  }
+  assert.equal(existsSync(env.LOG), false);
+  assert.deepEqual(readdirSync(env.HOME), []);
+  assert.deepEqual(readdirSync(env.TMPDIR), []);
 });
 
 test('rejects an unsupported native platform before contacting GitHub', (t) => {

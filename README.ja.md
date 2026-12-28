@@ -85,7 +85,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 <a name="install-agent-messaging"></a>
 ### Agent Messaging をインストール
 
-対応する [x86-64 Linux](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)で、コーディングエージェントのインストールとサインインを済ませた後で実行します：
+コーディングエージェントのインストールとサインインを済ませてから実行します。インストーラーは Linux（x86-64 と ARM64、glibc 2.39+）および macOS（Intel と Apple Silicon）に対応します。 [前提条件](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash

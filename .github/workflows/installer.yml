@@ -89,7 +89,9 @@ jobs:
           previous="$HOME/.local/bin/$COMMAND"
           [[ ! -e $installed && ! -L $installed ]]
           [[ ! -e $previous && ! -L $previous ]]
-          bash "$installer" "$PRODUCT"
+          # Exercise the same stdin execution as the documented curl pipe, with
+          # the exact checked-out installer rather than an unreviewed network script.
+          bash -s -- "$PRODUCT" < "$installer"
           [[ -f $installed && ! -L $installed && -x $installed ]]
           [[ ! -e $previous && ! -L $previous ]]
           test "$("$installed" --version)" = "$VERSION_NAME ${version#v}"

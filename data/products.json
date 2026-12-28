@@ -186,11 +186,21 @@
         "title": "Create a home and preview its launch",
         "steps": [
           {
-            "title": "Install the CLI, create a home, preview the launch command",
+            "title": "Install the verified CLI",
             "kind": "commands",
             "lang": "sh",
-            "note": null,
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh home\nsoulsteads create helper --runtime opencode --path \"$HOME/agent-home-example\"\nsoulsteads verify \"$HOME/agent-home-example\"\nsoulsteads run \"$HOME/agent-home-example\" --dry-run",
+            "note": "Install the CLI only; no Home or service starts automatically.",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- home",
+            "source": {
+              "path": "README.md"
+            }
+          },
+          {
+            "title": "Create a home and preview the launch command",
+            "kind": "commands",
+            "lang": "sh",
+            "note": "Continue only after the installer prints its successful Installed message.",
+            "code": "soulsteads create helper --runtime opencode --path \"$HOME/agent-home-example\"\nsoulsteads verify \"$HOME/agent-home-example\"\nsoulsteads run \"$HOME/agent-home-example\" --dry-run",
             "source": {
               "path": "README.md"
             }
@@ -389,7 +399,7 @@
     {
       "slug": "agent-workboard",
       "name": "Agent Workboard",
-      "icon": "▤",
+      "icon": "\u25a4",
       "tone": "teal",
       "kicker": "THE SHARED PLAN",
       "tagline": "Shared work without collisions.",
@@ -481,8 +491,18 @@
             "title": "Install the verified Workboard CLI",
             "kind": "commands",
             "lang": "bash",
-            "note": "Run this in a new, empty folder. No clone or compiler is needed. Continue only after the version command succeeds.",
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard &&\nexport PATH=\"$HOME/.soulsteads/bin:$PATH\" &&\nsoulsteads-workboard --version &&\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\" &&\nexport WORKBOARD_ACTOR=\"coordinator\"",
+            "note": "Run this in a new, empty folder. No clone or compiler is needed.",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/scripts/install-release.sh | bash",
+            "source": {
+              "path": "README.md"
+            }
+          },
+          {
+            "title": "Check the CLI and select a database",
+            "kind": "commands",
+            "lang": "bash",
+            "note": "Continue only after the installer prints its successful Installed message.",
+            "code": "export PATH=\"$HOME/.soulsteads/bin:$PATH\" &&\nsoulsteads-workboard --version &&\nexport WORKBOARD_DB=\"$PWD/workboard.sqlite3\" &&\nexport WORKBOARD_ACTOR=\"coordinator\"",
             "source": {
               "path": "README.md"
             }
@@ -609,11 +629,21 @@
         "title": "Configure one model route",
         "steps": [
           {
-            "title": "Install and check the CLI",
+            "title": "Install the verified CLI",
             "kind": "commands",
             "lang": "sh",
             "note": null,
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh router\n\"$HOME/.soulsteads/bin/soulsteads-router\" --version",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-model-router/main/scripts/install-release.sh | bash",
+            "source": {
+              "path": "docs/SETUP.md"
+            }
+          },
+          {
+            "title": "Check the CLI",
+            "kind": "commands",
+            "lang": "sh",
+            "note": "Continue only after the installer prints its successful Installed message.",
+            "code": "\"$HOME/.soulsteads/bin/soulsteads-router\" --version",
             "source": {
               "path": "docs/SETUP.md"
             }
@@ -919,25 +949,25 @@
         "steps": [
           {
             "title": "Install and start the private console with Bash",
-            "code": "(\n  installer=$(mktemp) || exit\n  trap 'rm -f -- \"$installer\"' EXIT\n  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o \"$installer\" &&\n    bash -s < \"$installer\"\n)",
-            "note": "Run from your own supported Linux or macOS login. Bash reads the completed download from standard input to select the published release."
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash",
+            "note": "Run from your own supported Linux or macOS login. Bash reads standard input to select the published release."
           },
           {
             "title": "Check the standalone service installer binary",
             "code": "\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --version\n\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --help",
-            "note": "Use the exact binary path printed by the current-main standalone installer, which uses this shared bin directory."
+            "note": "Continue only after successful installation. Use the exact binary path printed by the current-main standalone installer, which uses this shared bin directory."
           },
           {
             "title": "Alternatively: install the CLI only (no service)",
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh manager"
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- manager"
           },
           {
             "title": "Check the shared CLI-only installer binary",
             "code": "\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --version\n\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --help",
-            "note": "This is the current shared installer default. If you override SOULSTEADS_BIN_DIR, use the path it prints instead."
+            "note": "Continue only after the installer prints its successful Installed message. This is the current shared installer default. If you override SOULSTEADS_BIN_DIR, use the path it prints instead."
           }
         ],
-        "after": "First success for the service path: privately sign in at the printed address with the key file it names, then open Machines and confirm local → console. The CLI-only path installs the same release without starting a service. Review the first-sign-in and enrollment steps before connecting machines.",
+        "after": "First success for the service path: privately sign in at the printed address with the key file it names, then open Machines and confirm local \u2192 console. The CLI-only path installs the same release without starting a service. Review the first-sign-in and enrollment steps before connecting machines.",
         "guides": [
           {
             "label": "Packaged installation",
@@ -1020,11 +1050,21 @@
         "title": "Install and try Agent Harness",
         "steps": [
           {
-            "title": "Install and check the CLI",
+            "title": "Install the verified CLI",
             "kind": "commands",
             "lang": "sh",
             "note": null,
-            "code": "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh harness\n\"$HOME/.soulsteads/bin/soulsteads-harness\" --version",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-harness/main/scripts/install-release.sh | bash",
+            "source": {
+              "path": "docs/START-HERE.md#set-up-your-workspace"
+            }
+          },
+          {
+            "title": "Check the CLI",
+            "kind": "commands",
+            "lang": "sh",
+            "note": "Continue only after the installer prints its successful Installed message.",
+            "code": "\"$HOME/.soulsteads/bin/soulsteads-harness\" --version",
             "source": {
               "path": "docs/START-HERE.md#set-up-your-workspace"
             }

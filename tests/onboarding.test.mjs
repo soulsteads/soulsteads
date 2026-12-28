@@ -267,8 +267,11 @@ test('main README links to local Slack and Discord setup with restricted single-
   }
 });
 
-test('chat guide install blocks verify the CLI only after a successful setup', () => {
-  const [bashInstall, brewInstall] = [...read('docs/chat-apps/README.md').matchAll(/```bash\n([\s\S]*?)\n```/g)].map(([, block]) => block);
+test('chat guide streams the CLI-only installer and separates verification from installation', () => {
+  const guide = read('docs/chat-apps/README.md');
+  const [bashInstall, versionCheck, brewInstall] = [...guide.matchAll(/```bash\n([\s\S]*?)\n```/g)].map(([, block]) => block);
+  assert.equal(bashInstall, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- messaging');
+  assert.match(guide, /After the installer prints its successful `Installed` message, check the CLI:/);
   const home = mkdtempSync(join(tmpdir(), 'chat-guide-'));
   try {
     const bin = join(home, '.soulsteads', 'bin');
@@ -276,9 +279,9 @@ test('chat guide install blocks verify the CLI only after a successful setup', (
     mkdirSync(bin, { recursive: true });
     mkdirSync(temp);
     writeFileSync(join(bin, 'soulsteads-messaging'), '#!/bin/sh\ntest "$#:$1" = "1:--version" || exit 41\nprintf "soulsteads-messaging 0.7.0\\n"\n', { mode: 0o700 });
-    const installer = 'test "$#:$1" = "1:messaging" || exit 42\nprintf "installer ran\\n"\n';
+    const installer = '{\ntest "$#:$1" = "1:messaging" || exit 42\nprintf "Installed fixture\\n"\n}\n';
     const run = (block, stubs) => {
-      const result = spawnSync('bash', ['--noprofile', '--norc', '-c', `set +e +o pipefail\n${stubs}\n${block}`], {
+      const result = spawnSync('bash', ['--noprofile', '--norc', '-c', `${stubs}\n${block}`], {
         cwd: home,
         env: { HOME: home, PATH: `${bin}:${process.env.PATH}`, TMPDIR: temp },
         encoding: 'utf8', timeout: 5000,
@@ -286,24 +289,21 @@ test('chat guide install blocks verify the CLI only after a successful setup', (
       assert.ifError(result.error);
       return [result.status, result.stdout];
     };
-    const curl = (status, payload) => `mktemp() {
-      # Check the system-temp template, but keep all test writes in the fixture.
-      case "$1" in /tmp/soulsteads-install.XXXXXX) ;; *) return 44;; esac
-      command mktemp "$TMPDIR/soulsteads-install.XXXXXX"
-    }
-    curl() {
-      while [ "$#" -gt 0 ]; do
-        if [ "$1" = -o ]; then shift; output=$1; fi
-        shift
-      done
-      printf '%s' '${payload}' > "\${output:-/dev/stdout}"
+    const curl = (status, payload) => `curl() {
+      test "$#:$1:$2" = "2:-fsSL:https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh" || return 43
+      printf '%s' '${payload}'
       return ${status}
     }`;
-    assert.deepEqual(run(bashInstall, curl(22, '')), [22, ''], 'early download failure must not show an existing version');
-    assert.deepEqual(run(bashInstall, curl(18, installer)), [18, ''], 'late download failure must not execute received bytes');
-    assert.deepEqual(run(bashInstall, curl(0, `${installer}exit 37\n`)), [37, 'installer ran\n']);
-    assert.deepEqual(run(bashInstall, curl(0, installer)), [0, 'installer ran\nsoulsteads-messaging 0.7.0\n']);
-    assert.deepEqual(readdirSync(temp), [], 'installer staging must be cleaned up');
+    // Bash can exit zero for an empty failed curl stream; never chain the
+    // existing CLI version check to that status.
+    assert.deepEqual(run(bashInstall, curl(22, '')), [0, '']);
+    const truncated = run(bashInstall, curl(18, installer.slice(0, -2)));
+    assert.notEqual(truncated[0], 0);
+    assert.equal(truncated[1], '');
+    assert.deepEqual(run(bashInstall, curl(0, '{\nexit 37\n}\n')), [37, '']);
+    assert.deepEqual(run(bashInstall, curl(0, installer)), [0, 'Installed fixture\n']);
+    assert.deepEqual(run(versionCheck, ''), [0, 'soulsteads-messaging 0.7.0\n']);
+    assert.deepEqual(readdirSync(temp), [], 'no installer staging in the user example');
 
     const brew = (tap, install) => `brew() { printf '%s\\n' "$1"; case "$1" in tap) return ${tap};; install) return ${install};; *) return 43;; esac; }`;
     assert.deepEqual(run(brewInstall, brew(31, 0)), [31, 'tap\n']);
@@ -432,37 +432,42 @@ test('the documented reviewed-source recipe pins a detached checkout and fails c
 
 test('the released Workboard example starts in an empty directory', () => {
   const workboard = catalog.products.find(({ slug }) => slug === 'agent-workboard');
-  const [install] = workboard.journey.steps;
-  assert.match(install.code, /^curl -fsSL https:\/\/github\.com\/soulsteads\/soulsteads\/raw\/main\/install\.sh -o soulsteads-install\.sh && bash soulsteads-install\.sh workboard &&/);
+  const [install, verify] = workboard.journey.steps;
+  assert.equal(install.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/scripts/install-release.sh | bash');
   assert.match(install.note, /new, empty folder/);
-  assert.match(install.code, /export PATH="\$HOME\/\.soulsteads\/bin:\$PATH" &&\nsoulsteads-workboard --version &&/);
+  assert.match(verify.note, /successful Installed message/);
+  assert.match(verify.code, /export PATH="\$HOME\/\.soulsteads\/bin:\$PATH" &&\nsoulsteads-workboard --version &&/);
   assert.doesNotMatch(workboard.prerequisites.join(' '), /compiler|checkout/);
-  assert.match(html, /bash soulsteads-install\.sh workboard &amp;&amp;/);
+  assert.ok(html.includes(install.code));
 });
 
-test('the Manager quickstart selects the release only after a complete download', () => {
-  const [step] = catalog.products.find(({ slug }) => slug === 'agent-manager').journey.steps;
+test('the Manager quickstart streams standard input and leaves the CLI check separate', () => {
+  const [step, verify] = catalog.products.find(({ slug }) => slug === 'agent-manager').journey.steps;
+  assert.equal(step.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash');
   assert.ok(readme.includes(step.code));
+  assert.match(verify.note, /Continue only after successful installation/);
   const directory = mkdtempSync(join(tmpdir(), 'manager download '));
   try {
-    // The published installer interprets a non-empty BASH_SOURCE as a checkout.
-    const script = [
+    // Synthetic guarded installer verifies the actual stdin selection. The
+    // downstream Manager repository qualifies its real installer separately.
+    const payload = '{\n[[ -z "${BASH_SOURCE[0]:-}" ]] && echo release\n}\n';
+    const run = (status, text) => spawnSync('bash', ['-c', [
       'curl() {',
-      '  [[ "$3" == -o && -n "$4" ]] || return 2',
-      '  echo \'[[ -z "${BASH_SOURCE[0]:-}" ]] && echo release\' > "$4"',
-      '  return "$DOWNLOAD_STATUS"',
+      '  [[ "$#:$1:$2" == "2:-fsSL:https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh" ]] || return 42',
+      `  printf '%s' '${text}'`,
+      `  return ${status}`,
       '}',
       step.code,
-    ].join('\n');
-    for (const status of [0, 22]) {
-      const result = spawnSync('bash', ['-c', script], {
-        encoding: 'utf8', cwd: directory,
-        env: { ...process.env, TMPDIR: directory, DOWNLOAD_STATUS: String(status) },
-      });
-      assert.equal(result.status, status, result.stderr);
-      assert.equal(result.stdout.trim(), status === 0 ? 'release' : '');
-      assert.deepEqual(readdirSync(directory), []);
-    }
+    ].join('\n')], { encoding: 'utf8', cwd: directory });
+    const complete = run(0, payload);
+    assert.equal(complete.status, 0, complete.stderr);
+    assert.equal(complete.stdout.trim(), 'release');
+    const partial = run(18, payload.slice(0, -2));
+    assert.notEqual(partial.status, 0);
+    assert.equal(partial.stdout, '');
+    const empty = run(22, '');
+    assert.equal(empty.stdout, '');
+    assert.deepEqual(readdirSync(directory), []);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -475,8 +480,11 @@ test('GitHub profile offers Manager and Messaging before standalone software', (
   assert.match(install, /### Install Agent Manager[\s\S]*### Install Agent Messaging[\s\S]*install any other product directly/);
   for (const product of ['manager', 'messaging']) {
     const url = `https://raw.githubusercontent.com/soulsteads/soulsteads-agent-${product}/main/install.sh`;
-    const launch = product === 'manager' ? 'bash -s < "$installer"' : 'bash "$installer"';
-    assert.ok(install.includes(`  curl -qfsSL ${url} -o "$installer" &&\n    ${launch}`));
+    const command = `curl -fsSL ${url} | bash`;
+    assert.ok(install.includes(command));
+    for (const locale of ['de', 'es', 'fr', 'id', 'ja', 'pt-BR', 'ru', 'zh-CN']) {
+      assert.ok(read(`README.${locale}.md`).includes(command), `${locale}: same installer command`);
+    }
   }
   assert.match(install, /first local reply, start with \[Agent Messaging\]/);
   assert.match(install, /--foreground/);

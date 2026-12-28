@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Install one pinned Soulsteads release into your user account.
+# Parse the complete compound command before starting setup from a stream.
+{
 set -euo pipefail
 
 usage() {
@@ -378,3 +380,4 @@ case ":$PATH:" in
 esac
 printf 'Nothing was configured or started.\nNext: %s\n' "$setup"
 if [[ -n $local_setup ]]; then printf 'Local web setup: %s\n' "$local_setup"; fi
+}
