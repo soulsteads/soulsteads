@@ -24,5 +24,6 @@ jobs:
         with:
           node-version: "24"
       - run: node --test tests/*.test.mjs
+      - run: python3 -B tests/homebrew-service.py
       - run: node --check docs/assets/site.js
       - run: git diff --check

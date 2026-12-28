@@ -257,7 +257,7 @@ installer with `bash -s -- --help < install.sh` to see which options it supports
 3. **Choose the matching upgrade method.**
    - **Bash:** refuses to overwrite an unrelated native executable, so move the old copy aside yourself before installing to the same location. A failed download or checksum comparison leaves the old file intact.
    - **Python wheel:** keep the previous verified artifact and follow the version's upgrade instructions.
-   - **Homebrew:** use normal update and upgrade commands with the fully qualified formula name. Keep a separate copy of any version you may need to restore before letting Homebrew remove older packages.
+   - **Homebrew:** use normal update and upgrade commands with the fully qualified formula name. Keep a separate copy of any version you may need to restore before letting Homebrew remove older packages. On Linux, [check and reattach a Messaging, Workboard or Router user service](HOMEBREW.md#linux-user-services-after-an-upgrade) before restarting it.
 4. **Before rolling back:** check whether the new version changed persistent state before restarting an older binary.
 
 The opt-in Skillstore Rust preview uses a separate selector, formula and

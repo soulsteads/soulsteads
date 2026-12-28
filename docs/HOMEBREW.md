@@ -29,9 +29,70 @@ not a script to install everything.
 - `brew install --formula soulsteads/tools/soulsteads-agent-computer`
 - `brew install --formula soulsteads/tools/soulsteads-chat-connector`
 
+For an existing Linux user service, see [service upgrades](#linux-user-services-after-an-upgrade).
+
 Use the fully qualified formula name shown above; it avoids ambiguity and
 preserves the installed formula names used by existing Messaging users.
 Once the package is installed, continue with [safe first use](#safe-first-use).
+
+## Linux user services after an upgrade
+
+The Messaging, Workboard and Model Router installers can record a versioned
+Homebrew Cellar path in a systemd user unit. After `brew upgrade`, restarting
+that unit can still run the old version. After `brew cleanup`, it can fail
+with `203/EXEC`. Keep a stopped backup of the old executable, configuration
+and private data as described in [Upgrades and rollback](INSTALLERS.md#upgrades-and-rollback).
+
+For the standard Linuxbrew prefix, use the
+[reattachment helper](../scripts/reattach-homebrew-service.py) from your
+updated tap as the account that owns the CLI and user service. It requires
+Python 3.9 or later. Stop the selected service and preview its replacement
+from the **original installation working directory**, with the same options
+and environment you used to install it. This example uses the default
+Messaging Workspace.
+
+```bash
+helper="$(brew --repository soulsteads/tools)/scripts/reattach-homebrew-service.py"
+systemctl --user stop soulsteads-messaging.service
+cd "$HOME/.soulsteads/messaging/workspace" &&
+  python3 "$helper" messaging --config "$PWD/workspace.json"
+```
+
+For Workboard or Router, stop the corresponding unit and run the matching
+preview. Supply your own original database, actor, listener or dashboard
+options. Keep any original `SOULSTEADS_ROUTER_CONFIG` setting.
+
+```bash
+systemctl --user stop soulsteads-workboard.service
+python3 "$helper" workboard --db "$HOME/.soulsteads/workboard/workboard.sqlite3" --actor local-owner
+```
+
+```bash
+systemctl --user stop soulsteads-router.service
+python3 "$helper" router
+```
+
+The preview checks the entire unit against the upgraded CLI's
+`service install --user --dry-run`. Only the version segment of the executable
+path can change, including the Router configuration check. If a custom unit,
+drop-in or different arguments prevent a match, keep your original definition
+and review it manually.
+
+After reviewing the two paths, repeat the preview with `--apply` **before**
+the product name. This backs up the original unit, runs the product's
+installer and reloads systemd. It leaves the service stopped and keeps its
+login startup setting. Run the following from the same Messaging directory.
+
+```bash
+python3 "$helper" --apply messaging --config "$PWD/workspace.json"
+systemctl --user cat soulsteads-messaging.service
+```
+
+After checking the unit, start it explicitly with
+`systemctl --user start soulsteads-messaging.service` or the corresponding
+Workboard or Router unit. Verify your saved data before removing older
+packages. If interrupted, inspect the printed backup and destination paths
+before starting anything. Keep both if a different unit appeared.
 
 ## Supported platforms
 
