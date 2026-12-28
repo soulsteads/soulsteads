@@ -68,7 +68,11 @@ and one coding agent you already use. Add Manager when you want to see your
 registered agents and services in one console. Each tool runs in your own
 account and has its own setup.
 
-**Linux compatibility:** Public Bash installs have been tested on Debian 13 and Arch Linux (x86-64), with different products and setup modes. The suite's CLI-only selectors were tested for Manager and Home on Debian 13, and Manager, ACP and Chat Connector developer fixtures on Arch. Manager's full service setup also requires a running systemd user session; Messaging's prepared installation was tested without activating a service. Omarchy is Arch-based and expected to work where product prerequisites are met, but its desktop has not been directly qualified. See the [release catalog](RELEASES.md) and individual product guides for exact platform requirements.
+**Linux compatibility**
+
+- **Tested (x86-64):** The suite's CLI-only selector installed Manager and Home on Debian 13, and Manager plus ACP and Chat Connector developer tools on Arch Linux. Individual Router, Gateway, Forge and Computer installers also passed on Fedora 45.
+- **Service requirements:** Manager needs a running systemd user session for its full setup. Messaging's preparation-only installation was tested separately, without starting a service.
+- **Other distributions:** Omarchy is expected to work where product requirements are met, but its desktop has not been tested directly. Check the [release catalog](RELEASES.md) and each product's guide.
 
 ### Install Agent Manager
 
