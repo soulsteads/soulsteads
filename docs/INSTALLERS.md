@@ -299,10 +299,11 @@ SQLite is bundled. Running the installer leaves the dashboard stopped. Use Ubunt
 
 ## Agent Manager 0.2.0
 
-Install with the shared Bash installer and inspect the CLI:
+Manager's direct root installer also offers an explicit CLI-only mode for the
+same published release, without its default service setup:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- manager
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --cli-only
 ```
 
 After successful installation:

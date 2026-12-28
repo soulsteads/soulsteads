@@ -433,12 +433,29 @@ test('the documented reviewed-source recipe pins a detached checkout and fails c
 test('the released Workboard example starts in an empty directory', () => {
   const workboard = catalog.products.find(({ slug }) => slug === 'agent-workboard');
   const [install, verify] = workboard.journey.steps;
-  assert.equal(install.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/scripts/install-release.sh | bash');
+  assert.equal(install.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard');
   assert.match(install.note, /new, empty folder/);
   assert.match(verify.note, /successful Installed message/);
   assert.match(verify.code, /export PATH="\$HOME\/\.soulsteads\/bin:\$PATH" &&\nsoulsteads-workboard --version &&/);
   assert.doesNotMatch(workboard.prerequisites.join(' '), /compiler|checkout/);
   assert.ok(html.includes(install.code));
+});
+
+test('the website uses the verified canonical root CLI commands where available', () => {
+  for (const [slug, repo] of [
+    ['agent-harness', 'soulsteads-agent-harness'],
+    ['agent-forge', 'soulsteads-agent-forge'],
+    ['model-router', 'soulsteads-model-router'],
+  ]) {
+    const [install, verify] = catalog.products.find(product => product.slug === slug).journey.steps;
+    assert.equal(install.code, `curl -fsSL https://raw.githubusercontent.com/soulsteads/${repo}/main/install.sh | bash`);
+    assert.ok(html.includes(install.code));
+    assert.match(verify.note, /successful Installed message/);
+  }
+  const manager = catalog.products.find(product => product.slug === 'agent-manager');
+  const cli = manager.journey.steps.find(step => step.title.includes('CLI only'));
+  assert.equal(cli.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --cli-only');
+  assert.ok(html.includes(cli.code));
 });
 
 test('the Manager quickstart streams standard input and leaves the CLI check separate', () => {
