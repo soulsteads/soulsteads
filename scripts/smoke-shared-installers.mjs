@@ -147,13 +147,17 @@ const qualifyBash = async () => {
       const preview = run('bash', ['install.sh', '--dry-run', selector], {env});
       const url = `https://github.com/soulsteads/${repo}/releases/download/${tag}/${asset}`;
       if (!preview.includes(url) || !preview.includes(digest)) throw Error(`Wrong release selected for ${selector}`);
-      run('bash', ['install.sh', selector], {env});
+      const receipt = run('bash', ['install.sh', selector], {env});
       verifyCoexistence();
-      for (const command of commands.split(' ')) {
+      for (const [index, command] of commands.split(' ').entries()) {
         const args = selector === 'gateway' ? ['--version']
           : selector === 'router' && tag === 'v0.3.0'
             ? ['service', 'install', '--user', '--dry-run'] : ['--help'];
         const installed = join(home, '.soulsteads/bin', command);
+        if (index === 0) {
+          const quoted = run('bash', ['-c', 'printf %q "$1"', 'bash', installed], {env});
+          assert.equal(receipt.match(/^Check the install: (.+)$/m)?.[1], [quoted, ...args].join(' '));
+        }
         run(installed, args, {env});
         if (selector === 'messaging'
           && run(installed, ['--version'], {env}).trim() !== `soulsteads-agent-messaging ${tag.slice(1)}`) {

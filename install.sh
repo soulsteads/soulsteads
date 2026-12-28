@@ -368,7 +368,10 @@ else
 fi
 
 printf 'Installed %s %s: %s\nBin directory: %s\n' "$product" "$tag" "$executables" "$bin_dir"
-printf 'Check the install: %q --help\n' "$bin_dir/${commands[0]}"
+check_flag=--help
+# The pinned Gateway CLI accepts --version but exits with an error for --help.
+if [[ $product == gateway ]]; then check_flag=--version; fi
+printf 'Check the install: %q %s\n' "$bin_dir/${commands[0]}" "$check_flag"
 case ":$PATH:" in
   *":$bin_dir:"*) ;;
   *) printf 'Use short command names in this terminal: export PATH=%q:"$PATH"\n' "$bin_dir";;
