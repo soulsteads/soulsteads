@@ -17,7 +17,9 @@ jobs:
         shell: bash
         run: bash scripts/verify-platform-source.sh
       - name: Verify pinned standalone Platform build helper
-        run: cd vendor && shasum -a 256 -c soulsteads-build.sha256
+        run: |
+          printf '%s  %s\n' '63f909549c59d375affb37ab40a3cf3dc72198af565256afda91589af4079866' 'vendor/soulsteads-build.sha256' | shasum -a 256 -c -
+          cd vendor && shasum -a 256 -c soulsteads-build.sha256
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: "24"
