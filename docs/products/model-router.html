@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f5f7" />
+    <title>Model Router | Soulsteads</title>
+    <meta name="description" content="Give compatible apps one address for the model servers you already run." />
+    <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/model-router.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Model Router | Soulsteads" />
+    <meta property="og:description" content="Give compatible apps one address for the model servers you already run." />
+    <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/model-router.html" />
+    <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social.png" />
+    <meta property="og:image:alt" content="Soulsteads team agent infrastructure" />
+    <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="describedby" href="../llms.txt" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main class="wrap product-guide-page" id="main">
+      <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">The lineup</a></nav>
+      <header class="product-guide-intro">
+        <div class="product-guide-heading">
+          <img src="../assets/product-marks/model-router.png" width="64" height="64" alt="" />
+          <div>
+            <p class="product-status"><span class="badge">Early release</span> <a href="https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0">v0.4.0</a></p>
+            <h1>Model Router</h1>
+          </div>
+        </div>
+        <p class="product-guide-tagline">Predictable access to suitable models.</p>
+        <p>Give compatible apps one address for the model servers you already run.</p>
+        <p>Linux and macOS archives for x86-64 and ARM64, plus Debian packages.</p>
+        <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-model-router/blob/c4763cb5c7d020fcd781a54b7606cbc74414d723/docs/SETUP.md#prerequisites">Set up Model Router</a> <a href="https://github.com/soulsteads/soulsteads-model-router">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0">Release downloads</a></p>
+      </header>
+      <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Puts stable model aliases in front of your own inference servers, and restricts each client key to the aliases and routes it needs.</li><li>Checks declared capabilities and available capacity before choosing a backend, with bounded retries before any response is exposed.</li><li>Opt-in routing policies (rules or a local decision model) choose among explicitly authorized local, Codex, and Copilot aliases.</li><li>Shows health, admission, and request timing without logging prompt text by default.</li></ul></section>
+      <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.34 or newer. Source builds need Rust/Cargo and a C toolchain.</li><li>A running local OpenAI-compatible inference server whose exact model ID and tested limits you know</li><li>An assigned Tailnet IPv4 address in default mode, or explicit loopback mode for same-host clients. LAN and wildcard binds are rejected; port <code>4001</code> is reserved.</li><li>Python 3 for the setup guide's configuration and request examples</li></ul></section>
+      <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>Request admission and placement across authorized routes</li><li>Client keys and what each key may reach</li><li>Shared capacity limits for the backends it fronts</li></ul></section>
+      <section class="product-guide-section"><h2>What stays separate</h2><ul class="feature-list"><li>The router does not host models or load them: bring an existing inference server</li><li>Task planning</li><li>Provider subscriptions or cloud accounts</li></ul></section>
+      <section class="product-guide-section"><h2>Current limits</h2><ul class="feature-list"><li>Not a universal OpenAI drop-in. It exposes an OpenAI-compatible subset, and support depends on your exact backend and the capabilities you declare.</li><li>Serves HTTP without built-in TLS. Keep it on a protected network and do not expose it directly to the internet.</li><li>A routing policy never grants permission: cloud routes need explicit grants on the client key.</li><li>Optional passthrough mode bypasses managed capacity and safety checks. Leave it off unless you accept that different contract.</li></ul></section>
+      <section class="product-guide-section"><h2>Setup and usage guides</h2><ul class="feature-list"><li><a href="https://github.com/soulsteads/soulsteads-model-router/blob/c4763cb5c7d020fcd781a54b7606cbc74414d723/docs/SETUP.md">Router setup guide</a></li><li><a href="https://github.com/soulsteads/soulsteads-model-router/blob/c4763cb5c7d020fcd781a54b7606cbc74414d723/docs/COMPATIBILITY.md">Compatibility and limits</a></li></ul></section>
+
+      <section class="product-guide-section"><h2>Historical example</h2><p>Recorded 2 December 2026 (UTC). Router v0.3.0: two scripted local endpoints, not loaded models. This is not current-release qualification.</p><p><a href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/README.md#model-router-route-two-requests-through-one-alias">Read the historical demonstration</a></p></section>
+      <footer class="product-guide-footer">
+        <p>Start with one independently usable tool. Follow the version-matched setup guide before connecting it to another product.</p>
+        <p><a href="../#model-router">Return to Model Router in the lineup</a> · <a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">Release catalog</a> · <a href="../llms.txt">Guide for AI agents</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
