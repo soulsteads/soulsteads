@@ -85,7 +85,7 @@ Buka alamat lokal yang ditampilkan dan masuk menggunakan berkas kunci yang diseb
 <a name="install-agent-messaging"></a>
 ### Instal Agent Messaging
 
-Pada sistem yang mendukung [Linux x86-64](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), setelah memasang agen pemrograman dan masuk ke akunnya:
+Setelah memasang agen pemrograman dan masuk ke akunnya: penginstal mendukung Linux (x86-64 dan ARM64, glibc 2.39+) serta macOS (Intel dan Apple Silicon). [Prasyarat](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash

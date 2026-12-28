@@ -85,7 +85,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 <a name="install-agent-messaging"></a>
 ### Установить Agent Messaging
 
-В поддерживаемой среде [Linux x86-64](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), после установки агента программирования и входа в его систему:
+После установки агента программирования и входа в его систему: установщик поддерживает Linux (x86-64 и ARM64, glibc 2.39+) и macOS (Intel и Apple Silicon). [Требования](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash

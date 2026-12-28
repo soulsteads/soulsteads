@@ -18,17 +18,22 @@ after the installed CLI starts successfully.
 
 ## Bash
 
-Download the official installer and run it as your ordinary account:
+Run the official installer as your ordinary account on supported Linux (x86-64
+or ARM64) or macOS (Intel or Apple Silicon). It installs CLI packages only,
+not product services or Linux-only runtimes:
 
 ```sh
-curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh workboard
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard
 ```
 
-Run `bash soulsteads-install.sh --list` for the published platform and tool
-choices, or `bash soulsteads-install.sh --dry-run workboard` to preview one.
+Run `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --list` for the published platform and tool
+choices, or `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --dry-run workboard` to preview one.
 The native packages require `tar` and the reported Linux glibc minimum when
 applicable. Python wheels require `uv` and Python 3.11 or newer. Check the
 individual release before choosing a Python bundle or a Homebrew formula.
+Run each install command separately. Continue to the CLI check only after the
+installer prints its successful `Installed` message; a version from an older
+installation is not evidence that a new install succeeded.
 Downloads are checksum-pinned and installed in `~/.soulsteads/bin` by default.
 The installer safely creates missing directories under your account and
 refuses links or shared writable install directories. Add the new directory to
@@ -53,7 +58,12 @@ tracks native Linux x86-64 and ARM64 and macOS Intel and Apple Silicon.
 ## Agent Messaging 0.7.0
 
 ```sh
-bash soulsteads-install.sh messaging
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- messaging
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-messaging" --version
 ```
 
@@ -72,12 +82,27 @@ you set a different bin directory, add it to `PATH` first.
 
 ## Agent Home and Model Router 0.4.0
 
-Use either selector with the downloaded Bash installer:
+Use either selector with the shared Bash installer:
 
 ```sh
-bash soulsteads-install.sh home
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- home
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads" --version
-bash soulsteads-install.sh router
+```
+
+Or install Router:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- router
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-router" --version
 ```
 
@@ -96,7 +121,12 @@ supports either architecture. Check each download against its release's
 ## Agent Harness 0.3.0
 
 ```sh
-bash soulsteads-install.sh harness
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- harness
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-harness" --version
 ```
 
@@ -110,7 +140,12 @@ task. The release page includes Debian packages, native archives and checksums.
 ## Agent Gateway 0.2.0
 
 ```sh
-bash soulsteads-install.sh gateway
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- gateway
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-agent-gateway" --version
 ```
 
@@ -124,7 +159,12 @@ macOS signing information, then use the Gateway setup guide to configure it.
 ## Agent Skillstore 0.3.0
 
 ```sh
-bash soulsteads-install.sh skillstore
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- skillstore
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-skillstore" --help
 ```
 
@@ -140,7 +180,12 @@ with its packaged Python dependencies.
 The Rust preview is an opt-in install with its own command. Use a separate preview store.
 
 ```sh
-bash soulsteads-install.sh skillstore-rust
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- skillstore-rust
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-skillstore-rust" --help
 ```
 
@@ -159,7 +204,12 @@ soulsteads-skillstore-rust --version
 ## Agent Forge 0.4.0
 
 ```sh
-bash soulsteads-install.sh forge
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- forge
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-forge" --version
 ```
 
@@ -173,7 +223,12 @@ workflows. See the release notes for Debian packages and macOS signing details.
 ## Chat Connector developer fixtures 0.2.0
 
 ```sh
-bash soulsteads-install.sh chat-connector
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- chat-connector
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-chat-web-fixture" --help
 "$HOME/.soulsteads/bin/soulsteads-chat-approval-fixture" --help
 ```
@@ -188,7 +243,12 @@ These tools exercise the SDK with synthetic data. Installation starts neither a 
 ## Agent Computer 0.2.0
 
 ```sh
-bash soulsteads-install.sh computer
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- computer
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/agent-computer" --version
 ```
 
@@ -202,7 +262,12 @@ Running workspaces requires a Linux host and supported rootless container engine
 ## ACP CLI 0.2.0
 
 ```sh
-bash soulsteads-install.sh acp
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- acp
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-acp" --version
 ```
 
@@ -216,7 +281,12 @@ Configure credentials and choose a listener using the release's network guide. R
 ## Agent Workboard 0.5.0
 
 ```sh
-bash soulsteads-install.sh workboard
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-workboard" --version
 ```
 
@@ -232,7 +302,12 @@ SQLite is bundled. Running the installer leaves the dashboard stopped. Use Ubunt
 Install with the shared Bash installer and inspect the CLI:
 
 ```sh
-curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh && bash soulsteads-install.sh manager
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- manager
+```
+
+After successful installation:
+
+```sh
 "$HOME/.soulsteads/bin/soulsteads-agent-manager" --version
 "$HOME/.soulsteads/bin/soulsteads-agent-manager" --help
 ```
@@ -247,8 +322,11 @@ and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/r
 To start a local console, follow the [Manager service guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install).
 Use `--binary "$HOME/.soulsteads/bin/soulsteads-agent-manager"` with the
 service installer to reuse this CLI, or pass the executable's actual
-absolute path if you used a custom directory. Run the downloaded service
-installer with `bash -s -- --help < install.sh` to see which options it supports.
+absolute path if you used a custom directory. Show its other options with:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --help
+```
 
 ## Upgrades and rollback
 

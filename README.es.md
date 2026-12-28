@@ -85,7 +85,7 @@ Abre la dirección local que muestra el instalador e inicia sesión con el archi
 <a name="install-agent-messaging"></a>
 ### Instalar Agent Messaging
 
-En un sistema compatible con [Linux x86-64](https://github.com/soulsteads/soulsteads-agent-messaging#get-started), una vez que hayas instalado tu agente de programación e iniciado sesión en él:
+Una vez que hayas instalado tu agente de programación e iniciado sesión en él: el instalador admite Linux (x86-64 y ARM64, glibc 2.39+) y macOS (Intel y Apple Silicon). [Requisitos](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash

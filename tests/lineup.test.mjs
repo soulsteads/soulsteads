@@ -200,15 +200,12 @@ test("Agent Manager portal offers service setup first and preserves the CLI-only
   assert.ok(card.indexOf(serviceCheck) > card.indexOf(serviceCommand) && card.indexOf(serviceCheck) < card.indexOf("Alternatively: install the CLI only (no service)"), "Check standalone binary at its current installer path, before the shared CLI path");
   assert.ok(card.includes("local → console"), "Describe first console success, not merely version");
   assert.match(card, /docs\/service\.md#first-sign-in/);
-  const install = [
-    "curl -fsSL https://github.com/soulsteads/soulsteads/raw/main/install.sh -o soulsteads-install.sh",
-    "bash soulsteads-install.sh manager",
-  ];
-  assert.ok(card.includes(`${install[0]} &amp;&amp; ${install[1]}`), "Show the complete shared Bash install");
+  const install = "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- manager";
+  assert.ok(card.includes(install), "Show the complete shared Bash install");
   assert.ok(card.includes('<code>&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --version\n'
     + '&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --help</code>'), "Show both CLI checks");
   const guide = readFileSync(new URL("../docs/INSTALLERS.md", import.meta.url), "utf8");
-  assert.ok(guide.includes(install.join(" && ")), "The guide and portal use the same installer command");
+  assert.ok(guide.includes(install), "The guide and portal use the same installer command");
   const manager = data.products.find(product => product.slug === "agent-manager");
   for (const link of manager.journey.guides) {
     assert.ok(card.includes(`/blob/${manager.published.commit}/${link.releasePath}`));
