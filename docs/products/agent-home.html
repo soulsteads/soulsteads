@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f5f7" />
+    <title>Agent Home | Soulsteads</title>
+    <meta name="description" content="Keep your agent’s instructions, skills, and settings in files you control." />
+    <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/agent-home.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Agent Home | Soulsteads" />
+    <meta property="og:description" content="Keep your agent’s instructions, skills, and settings in files you control." />
+    <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/agent-home.html" />
+    <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social.png" />
+    <meta property="og:image:alt" content="Soulsteads team agent infrastructure" />
+    <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="describedby" href="../llms.txt" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main class="wrap product-guide-page" id="main">
+      <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">The lineup</a></nav>
+      <header class="product-guide-intro">
+        <div class="product-guide-heading">
+          <img src="../assets/product-marks/agent-home.png" width="64" height="64" alt="" />
+          <div>
+            <p class="product-status"><span class="badge">Early release</span> <a href="https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.0">v0.4.0</a></p>
+            <h1>Agent Home</h1>
+          </div>
+        </div>
+        <p class="product-guide-tagline">Keep the agent yours.</p>
+        <p>Keep your agent’s instructions, skills, and settings in files you control.</p>
+        <p>Python wheel, source distribution, platform archives and Debian package are available.</p>
+        <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/README.md#get-started">Set up Agent Home</a> <a href="https://github.com/soulsteads/soulsteads-agent-home">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.0">Release downloads</a></p>
+      </header>
+      <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Maps one portable agent definition into native configuration for pi, OpenCode, Codex, and Claude Code.</li><li>Keeps each home in a private local Git repository: commit changes, read the history, and restore earlier tracked contents as a new commit.</li><li>Refreshes native files from your edited Markdown with <code>soulsteads config &lt;agent&gt; --sync</code>.</li><li>Installs local skill directories, and can inspect and then optionally import selected Hermes profile files.</li></ul></section>
+      <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>Python 3.11 or newer, and Git</li><li><code>uv</code> for the Bash installer shown below</li><li>One supported harness (OpenCode, pi, Claude Code, or Codex), installed and authenticated separately</li></ul></section>
+      <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>The agent definition: identity, instructions, memory documents, skills, and learning preferences</li><li>Generated native configuration files inside the home</li><li>The home's tracked local Git history</li></ul></section>
+      <section class="product-guide-section"><h2>What stays separate</h2><ul class="feature-list"><li>Execution, native sessions, tools, or permissions: your harness keeps those</li><li>Harness installation, authentication, or global harness configuration</li><li>Models, gateways, scheduled jobs, or chat accounts</li></ul></section>
+      <section class="product-guide-section"><h2>Current limits</h2><ul class="feature-list"><li>Not a sandbox or a secret scanner: your harness keeps its machine permissions and can still load its own global configuration.</li><li>Start a new native session to load refreshed settings. Home-managed runs refresh the settings they own; native-only options remain harness-specific.</li><li><code>soulsteads verify</code> is an offline structural check. It never launches an agent, so it does not prove that a harness loaded the configuration.</li></ul></section>
+      <section class="product-guide-section"><h2>Setup and usage guides</h2><ul class="feature-list"><li><a href="https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/docs/runtimes.md">Harness adapters and limits</a></li></ul></section>
+
+      <section class="product-guide-section"><h2>Historical example</h2><p>Recorded 2 December 2026 (UTC). Home v0.3.0: native files and launch previews, not a live session. This is not current-release qualification.</p><p><a href="https://github.com/soulsteads/soulsteads/blob/main/examples/adoption/README.md#agent-home-change-the-default-harness-keep-the-same-identity">Read the historical demonstration</a></p></section>
+      <footer class="product-guide-footer">
+        <p>Start with one independently usable tool. Follow the version-matched setup guide before connecting it to another product.</p>
+        <p><a href="../#agent-home">Return to Agent Home in the lineup</a> · <a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">Release catalog</a> · <a href="../llms.txt">Guide for AI agents</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

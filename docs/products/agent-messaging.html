@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f5f7" />
+    <title>Agent Messaging | Soulsteads</title>
+    <meta name="description" content="Talk to your existing coding agent from a supported chat app or your browser." />
+    <link rel="canonical" href="https://soulsteads.github.io/soulsteads/products/agent-messaging.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Agent Messaging | Soulsteads" />
+    <meta property="og:description" content="Talk to your existing coding agent from a supported chat app or your browser." />
+    <meta property="og:url" content="https://soulsteads.github.io/soulsteads/products/agent-messaging.html" />
+    <meta property="og:image" content="https://soulsteads.github.io/soulsteads/assets/social.png" />
+    <meta property="og:image:alt" content="Soulsteads team agent infrastructure" />
+    <link rel="icon" href="../assets/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="../assets/style.css" />
+    <link rel="describedby" href="../llms.txt" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main class="wrap product-guide-page" id="main">
+      <nav aria-label="Breadcrumb"><a href="../">Soulsteads</a> / <a href="../#products">The lineup</a></nav>
+      <header class="product-guide-intro">
+        <div class="product-guide-heading">
+          <img src="../assets/product-marks/agent-messaging.png" width="64" height="64" alt="" />
+          <div>
+            <p class="product-status"><span class="badge">Early release</span> <a href="https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0">v0.7.0</a></p>
+            <h1>Agent Messaging</h1>
+          </div>
+        </div>
+        <p class="product-guide-tagline">Your agent in your chat.</p>
+        <p>Talk to your existing coding agent from a supported chat app or your browser.</p>
+        <p>Linux and macOS archives for x86-64 and ARM64, plus Debian packages for Linux amd64 and arm64.</p>
+        <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/docs/SETUP.md#before-you-start">Set up Agent Messaging</a> <a href="https://github.com/soulsteads/soulsteads-agent-messaging">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0">Release downloads</a></p>
+      </header>
+      <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Runs on your machine and relays messages between your own chat account and the coding agent you already have signed in.</li><li>Includes connectors for Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, and a built-in web interface. Connectors are included, not preconfigured.</li><li>Works with Claude Code, OpenAI Codex, OpenCode, and Pi, or another compatible ACP server through a custom command. GitHub Copilot CLI is supported through native ACP.</li><li>Guided setup covers Telegram with Claude Code or Codex on Linux and macOS. Every other combination is configured by hand.</li></ul></section>
+      <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>A coding agent (harness) that is already installed and signed in</li><li>For a chat connector, a chat account and that connector's credentials, such as a Telegram bot token, kept in a private file</li><li>For source builds, Rust/Cargo and Git</li><li>For the guided Telegram helper: Python 3.11+ and a Linux systemd user session or a logged-in macOS GUI session</li></ul></section>
+      <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>Connector admission and access rules</li><li>Chat transport</li><li>Bindings between chat conversations and agent sessions</li></ul></section>
+      <section class="product-guide-section"><h2>What stays separate</h2><ul class="feature-list"><li>Execution: the harness does the work, with its own permissions</li><li>Your terminal sessions: chat sessions are separate and terminal history is not transferred</li><li>Sandboxing, or a guaranteed stop for work that is already running</li></ul></section>
+      <section class="product-guide-section"><h2>Current limits</h2><ul class="feature-list"><li><code>/cancel</code> is not a kill switch. In the known Codex cancellation case a shell process can keep running, and unattended remote command execution is not qualified.</li><li>Telegram is not an end-to-end-encrypted connection to your machine. Matrix encrypted replies are not yet qualified for interoperability.</li><li>Approval prompts do not cover every tool: tools the agent already allows may run without another prompt.</li><li>Optional local agent tools (a build feature plus a runtime opt-in) let one conversation ask another already-attached agent in the same bridge process a question. Nothing is queued, there is no offline inbox, and there is no cross-machine transport. It is not a remote agent network.</li></ul></section>
+      <section class="product-guide-section"><h2>Setup and usage guides</h2><ul class="feature-list"><li><a href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot">Private browser Workspace</a></li><li><a href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/docs/SETUP.md">Messaging setup guide</a></li><li><a href="https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/README.md#know-before-you-connect">Know before you connect</a></li></ul></section>
+      <section class="product-guide-section"><h2>Choose a connector</h2><p>Use the connector-specific setup guide linked from <a href="../#agent-messaging">the lineup</a>; each combination has separate prerequisites and limits.</p></section>
+
+      <footer class="product-guide-footer">
+        <p>Start with one independently usable tool. Follow the version-matched setup guide before connecting it to another product.</p>
+        <p><a href="../#agent-messaging">Return to Agent Messaging in the lineup</a> · <a href="https://github.com/soulsteads/soulsteads/blob/main/RELEASES.md">Release catalog</a> · <a href="../llms.txt">Guide for AI agents</a></p>
+      </footer>
+    </main>
+  </body>
+</html>
