@@ -10,11 +10,15 @@ This repository contains the website, public product catalog, diagrams, and setu
 4. Run the checks:
 
 ```sh
-node scripts/render-lineup.mjs
+./build.sh
 node --test tests/*.test.mjs
 ```
 
 **Expected result:** the generated files agree with the catalog and the test suite passes. Review the resulting changes before opening a pull request.
+
+## Export a local site snapshot
+
+`./build.sh` uses Node.js 24 to regenerate the site and catalog in the checkout; unchanged files are left untouched. Use `./build.sh --install-dir PATH` to write a deterministic `soulsteads-site.tar.gz` archive to a local directory (Python 3 required for export). The archive contains the static `docs/` site at its root, including the Markdown guides as source, and one root LICENSE and NOTICE. Repeating an identical export keeps the existing archive; a differing or unsafe destination is refused. This command does not deploy the website or install any Soulsteads products. For ordinary development, serve the existing `docs/` directory.
 
 ## How the website is served
 
