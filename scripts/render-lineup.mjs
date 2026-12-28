@@ -1,9 +1,10 @@
 // Maintainer-only generation. README and docs are committed; no runtime build.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { catalogEntries, formatFormula, renderAdditionalRows } from './install-catalog.mjs';
 import { loadInstallerCommon } from './platform-installer-common.mjs';
+import { renderProductPage, renderProductSitemap } from './product-pages.mjs';
 
 const root = new URL('../', import.meta.url);
 const escape = (x) => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -125,8 +126,23 @@ ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${pr
     <p class="product-status"><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span> ${p.published.releaseTag ? link({label: p.published.releaseTag, href: `${data.organization}/${p.published.repo}/releases/tag/${p.published.releaseTag}`}) + ' · ' : ''}<span>${prose(p.maturityDetail)}</span></p>
 ${releaseGuide ? `    <p class="card-guide">${links([p.journey?.primaryGuide, releaseGuide].filter(Boolean))}</p>` : ''}
     <details class="product-details"><summary>${p.journey ? 'Setup details and limits' : 'Direction and availability'}</summary>${details}</details>
-${p.links.length ? `    <div class="card-bottom">${links(p.links)}</div>` : ''}
+    <div class="card-bottom"><a class="text-link" href="products/${escape(p.slug)}.html">Explore ${escape(p.name)} <span aria-hidden="true">↗</span></a>${p.links.length ? ' · ' + links(p.links) : ''}</div>
   </article>`;
+}
+
+// Use the exact guide resolver already shared by homepage cards and setup links.
+export function renderStandalonePages(data) {
+  const products = publicProducts(data);
+  const pages = new Map(products.map(p => [
+    `docs/products/${p.slug}.html`,
+    renderProductPage(data, p, {
+      summary: productSummary(p),
+      guideHref: `${data.organization}/${p.published.repo}/blob/${websiteSetupRef(p)}/${p.taggedSetup.guide}`,
+      guides: (p.journey?.guides ?? []).map(guide => websiteGuide(data, p, guide)),
+    }),
+  ]));
+  pages.set('docs/sitemap.xml', renderProductSitemap(data, products));
+  return pages;
 }
 
 export function renderLineup(data, html) {
@@ -373,6 +389,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const catalog = JSON.parse(readFileSync(new URL('data/install-channels.json', root), 'utf8'));
   for (const [path, render] of [
     ['docs/index.html', renderLineup], ['README.md', renderReadme],
+    ...[...renderStandalonePages(data)].map(([path, page]) => [path, () => page]),
     ['RELEASES.md', renderReleases],
     ['.agents/skills/soulsteads-setup/SKILL.md', renderSetupSkill],
     ['install.sh', (site, script) => renderInstaller(site, script, catalog)],
@@ -386,7 +403,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const file = new URL(path, root);
     let current;
     try { current = readFileSync(file, 'utf8'); } catch (error) {
-      if (error.code !== 'ENOENT' || !path.startsWith('Formula/')) throw error;
+      if (error.code !== 'ENOENT' || !(path.startsWith('Formula/') || path.startsWith('docs/products/'))) throw error;
       current = '';
     }
     const updated = render(data, current);
@@ -396,6 +413,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         process.exitCode = 1;
       }
     } else if (updated !== current) {
+      if (path.startsWith('docs/products/')) mkdirSync(new URL('docs/products/', root), {recursive: true});
       writeFileSync(file, updated);
     }
   }

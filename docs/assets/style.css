@@ -2201,3 +2201,24 @@ footer {
   .team-steps li { padding: 20px; }
   .capability-section { margin-top: 28px; }
 }
+
+/* Standalone catalog product pages use the same light canvas and controls. */
+.product-guide-page { max-width: 860px; padding-block: 28px 52px; }
+.product-guide-page nav { margin-block-end: 24px; font-size: .9375rem; }
+.product-guide-page a { overflow-wrap: anywhere; }
+.product-guide-intro, .product-guide-section {
+  margin-block: 0 16px; padding: clamp(18px, 4vw, 36px);
+  background: var(--ss-surface); border: 1px solid var(--ss-border); border-radius: 16px;
+}
+.product-guide-heading { display: flex; align-items: center; gap: 16px; }
+.product-guide-heading > div { min-width: 0; }
+.product-guide-heading img { flex: 0 0 64px; }
+.product-guide-page h1 { margin: 0; font-size: clamp(1.65rem, 5vw, 2.8rem); line-height: 1.16; overflow-wrap: anywhere; }
+.product-guide-page h2 { margin-block: 0 12px; font-size: clamp(1.2rem, 3vw, 1.6rem); }
+.product-guide-tagline { font-size: 1.2rem; font-weight: 650; margin-block: 16px 10px; }
+.product-guide-intro p, .product-guide-section p { line-height: 1.65; }
+.product-guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 20px 0; }
+.product-guide-actions a { min-height: 44px; align-content: center; }
+.product-guide-actions .button { max-width: 100%; white-space: normal; text-align: center; }
+.product-guide-section .feature-list { margin-block: 0; }
+.product-guide-footer { padding-block: 14px 0; color: var(--ss-muted); line-height: 1.65; }
