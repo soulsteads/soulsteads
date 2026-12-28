@@ -919,8 +919,8 @@
         "steps": [
           {
             "title": "Install and start the private console with Bash",
-            "code": "(\n  installer=$(mktemp) || exit\n  trap 'rm -f -- \"$installer\"' EXIT\n  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o \"$installer\" &&\n    bash \"$installer\"\n)",
-            "note": "Run from your own supported Linux or macOS login. For a foreground trial, add --prepare and run the printed startup command."
+            "code": "(\n  installer=$(mktemp) || exit\n  trap 'rm -f -- \"$installer\"' EXIT\n  curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o \"$installer\" &&\n    bash -s < \"$installer\"\n)",
+            "note": "Run from your own supported Linux or macOS login. Bash reads the completed download from standard input to select the published release."
           },
           {
             "title": "Check the standalone service installer binary",

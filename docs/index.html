@@ -329,11 +329,11 @@ soulsteads-workboard web</code></pre>
 <h4>Current limits</h4><ul class="feature-list"><li>The standalone service installer starts Manager; neither install path enrolls machines or agents automatically. The shared CLI-only installer does not launch a service.</li></ul>
 
     <h4>Install and start the private Manager console</h4>
-    <h5>Install and start the private console with Bash</h5><p>Run from your own supported Linux or macOS login. For a foreground trial, add --prepare and run the printed startup command.</p><pre tabindex="0" role="region" aria-label="Install and start the private console with Bash"><code>(
+    <h5>Install and start the private console with Bash</h5><p>Run from your own supported Linux or macOS login. Bash reads the completed download from standard input to select the published release.</p><pre tabindex="0" role="region" aria-label="Install and start the private console with Bash"><code>(
   installer=$(mktemp) || exit
   trap 'rm -f -- &quot;$installer&quot;' EXIT
   curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o &quot;$installer&quot; &amp;&amp;
-    bash &quot;$installer&quot;
+    bash -s &lt; &quot;$installer&quot;
 )</code></pre>
     <h5>Check the standalone service installer binary</h5><p>Use the exact binary path printed by the current-main standalone installer, which uses this shared bin directory.</p><pre tabindex="0" role="region" aria-label="Check the standalone service installer binary"><code>&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --version
 &quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --help</code></pre>

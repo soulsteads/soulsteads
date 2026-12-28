@@ -440,6 +440,34 @@ test('the released Workboard example starts in an empty directory', () => {
   assert.match(html, /bash soulsteads-install\.sh workboard &amp;&amp;/);
 });
 
+test('the Manager quickstart selects the release only after a complete download', () => {
+  const [step] = catalog.products.find(({ slug }) => slug === 'agent-manager').journey.steps;
+  assert.ok(readme.includes(step.code));
+  const directory = mkdtempSync(join(tmpdir(), 'manager download '));
+  try {
+    // The published installer interprets a non-empty BASH_SOURCE as a checkout.
+    const script = [
+      'curl() {',
+      '  [[ "$3" == -o && -n "$4" ]] || return 2',
+      '  echo \'[[ -z "${BASH_SOURCE[0]:-}" ]] && echo release\' > "$4"',
+      '  return "$DOWNLOAD_STATUS"',
+      '}',
+      step.code,
+    ].join('\n');
+    for (const status of [0, 22]) {
+      const result = spawnSync('bash', ['-c', script], {
+        encoding: 'utf8', cwd: directory,
+        env: { ...process.env, TMPDIR: directory, DOWNLOAD_STATUS: String(status) },
+      });
+      assert.equal(result.status, status, result.stderr);
+      assert.equal(result.stdout.trim(), status === 0 ? 'release' : '');
+      assert.deepEqual(readdirSync(directory), []);
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('GitHub profile offers Manager and Messaging before standalone software', () => {
   const intro = readme.split(/^## /m)[0];
   assert.match(intro, /\[Install Agent Manager\]\(#install-agent-manager\)[\s\S]*\[Install Agent Messaging\]\(#install-agent-messaging\)/);
@@ -447,7 +475,8 @@ test('GitHub profile offers Manager and Messaging before standalone software', (
   assert.match(install, /### Install Agent Manager[\s\S]*### Install Agent Messaging[\s\S]*install any other product directly/);
   for (const product of ['manager', 'messaging']) {
     const url = `https://raw.githubusercontent.com/soulsteads/soulsteads-agent-${product}/main/install.sh`;
-    assert.ok(install.includes(`  curl -qfsSL ${url} -o "$installer" &&\n    bash "$installer"`));
+    const launch = product === 'manager' ? 'bash -s < "$installer"' : 'bash "$installer"';
+    assert.ok(install.includes(`  curl -qfsSL ${url} -o "$installer" &&\n    ${launch}`));
   }
   assert.match(install, /first local reply, start with \[Agent Messaging\]/);
   assert.match(install, /--foreground/);

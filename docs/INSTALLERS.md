@@ -247,8 +247,8 @@ and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/r
 To start a local console, follow the [Manager service guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install).
 Use `--binary "$HOME/.soulsteads/bin/soulsteads-agent-manager"` with the
 service installer to reuse this CLI, or pass the executable's actual
-absolute path if you used a custom directory. Add `--prepare` to set up a
-foreground console.
+absolute path if you used a custom directory. Run the downloaded service
+installer with `bash -s -- --help < install.sh` to see which options it supports.
 
 ## Upgrades and rollback
 

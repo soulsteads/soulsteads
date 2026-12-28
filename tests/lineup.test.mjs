@@ -191,7 +191,7 @@ test("Agent Manager portal offers service setup first and preserves the CLI-only
   const serviceMarkdown = readme.split("### Install Agent Manager\n")[1].split("### Install Agent Messaging\n")[0];
   const readmeCommand = serviceMarkdown.match(/```bash\n([\s\S]*?)\n```/)?.[1];
   assert.ok(readmeCommand);
-  const serviceCommand = readmeCommand.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+  const serviceCommand = readmeCommand.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
   assert.ok(card.includes(`<code>${serviceCommand}</code>`), "Show the same service installer as the README");
   assert.ok(card.indexOf(serviceCommand) < card.indexOf("Alternatively: install the CLI only (no service)"), "Distinguish and order the service and CLI-only paths");
   assert.ok(html.includes('class="button primary" href="#agent-manager">Start with Manager'), "Manager-first portal entry");

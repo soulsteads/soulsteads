@@ -77,14 +77,13 @@ On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-man
   installer=$(mktemp) || exit
   trap 'rm -f -- "$installer"' EXIT
   curl -qfsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh -o "$installer" &&
-    bash "$installer"
+    bash -s < "$installer"
 )
 ```
 
 Open the printed local address and sign in with the key file it names. In the
 installed v0.2.0 release, open **Machines** and confirm **local → console**.
-For a local foreground trial, add `--prepare` after `bash "$installer"` and
-follow the printed startup command. [Install notes](docs/OVERVIEW.md#agent-manager)
+For other setup options, see the [Manager install notes](docs/OVERVIEW.md#agent-manager).
 
 ### Install Agent Messaging
 
