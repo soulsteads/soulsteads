@@ -1,0 +1,4 @@
+{"version": 2, "width": 106, "height": 16, "timestamp": 1796174889, "idle_time_limit": 2.0, "env": {"TERM": "xterm-256color"}, "title": "Soulsteads forge demo"}
+[2.864944, "o", "Manual release-readiness run produced the expected report.\r\n"]
+[11.760074, "o", "UTC due occurrence succeeded: Observed: example checklist ready\r\n"]
+[11.962978, "o", "\r\nDemo finished.\r\n"]
