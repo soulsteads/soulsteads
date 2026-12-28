@@ -985,8 +985,8 @@ h3 {
 }
 .chat-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0 1.25rem;
   margin-bottom: 20px;
 }
 .chat-list a {
@@ -995,16 +995,18 @@ h3 {
   align-items: center;
   padding-block: 10px;
   border-bottom: 1px solid var(--line);
-  font-size: 12px;
+  min-height: 46px;
+  font-size: .9375rem;
+  font-weight: 600;
   gap: 8px;
 }
 .chat-list a:hover {
   color: var(--mint);
 }
 .chat-list span {
-  font-family: Consolas, monospace;
-  font-size: 7px;
-  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.4;
+  color: var(--ss-muted);
 }
 .start-section {
   background:
@@ -1447,9 +1449,6 @@ footer {
   .runtime-list {
     grid-template-columns: 1fr;
   }
-  .chat-list {
-    grid-template-columns: 1fr;
-  }
   .quickstart {
     grid-template-columns: 1fr;
     gap: 25px;
@@ -1749,16 +1748,6 @@ footer {
   }
   .runtime-list span {
     font-size: 15px;
-  }
-  .chat-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 0 15px;
-  }
-  .chat-list a {
-    font-size: 11px;
-  }
-  .chat-list span {
-    font-size: 6px;
   }
   .quickstart-tabs {
     gap: 20px;
@@ -2221,4 +2210,6 @@ footer {
 .product-guide-actions a { min-height: 44px; align-content: center; }
 .product-guide-actions .button { max-width: 100%; white-space: normal; text-align: center; }
 .product-guide-section .feature-list { margin-block: 0; }
+.product-guide-section .chat-list { margin-block: .75rem; }
+.product-guide-section .fine-print { margin: 0; font-size: .875rem; }
 .product-guide-footer { padding-block: 14px 0; color: var(--ss-muted); line-height: 1.65; }

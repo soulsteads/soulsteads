@@ -70,6 +70,17 @@ try {
         assert.ok((await setup.boundingBox()).height >= 44);
         await setup.focus();
         assert.ok(await setup.evaluate(el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'));
+        if (product.connectors?.length) {
+          const connectors = page.getByRole('region', {name:'Choose a connector'}).getByRole('link');
+          assert.equal(await connectors.count(), product.connectors.length);
+          for (const [i, item] of product.connectors.entries()) {
+            const link = connectors.nth(i);
+            assert.equal(await link.getAttribute('href'), `${catalog.organization}/${product.published.repo}/blob/${product.published.commit}/${item.releasePath}`);
+            await link.focus();
+            assert.ok(await link.evaluate(el => el === document.activeElement && getComputedStyle(el).outlineStyle !== 'none'));
+            assert.ok((await link.boundingBox()).height >= 44);
+          }
+        }
         const back = page.getByRole('link',{name:`Return to ${product.name} in the lineup`,exact:true});
         await back.focus();
         assert.ok(await back.evaluate(el=>el===document.activeElement));

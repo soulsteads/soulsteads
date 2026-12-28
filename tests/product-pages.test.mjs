@@ -47,6 +47,21 @@ test('standalone pages use the same exact release-guide pointer, public status a
   assert.ok(sitemap.includes(`<loc>${catalog.siteUrl}</loc>`));
 });
 
+test('each chat app has a direct version-matched setup link on both entry points', () => {
+  const messaging = products.find(p => p.slug === 'agent-messaging');
+  const standalone = read('docs/products/agent-messaging.html');
+  const homepage = read('docs/index.html');
+  assert.equal(messaging.connectors.length, 7);
+  for (const {name, releasePath, mode} of messaging.connectors) {
+    const url = `${catalog.organization}/${messaging.published.repo}/blob/${messaging.published.commit}/${releasePath}`;
+    const link = `<a href="${url}">${name} <span>${mode.toUpperCase()}</span></a>`;
+    assert.ok(standalone.includes(link), name);
+    assert.ok(homepage.includes(link), name);
+  }
+  assert.ok(standalone.indexOf('id="chat-apps"') < standalone.indexOf('Published capabilities'));
+  assert.ok(standalone.includes('Guided Telegram setup supports Claude Code or Codex'));
+});
+
 test('product guides use available local assets and navigate without JS or remote runtime dependencies', () => {
   for (const p of products) {
     const path = 'docs/products/' + p.slug + '.html';

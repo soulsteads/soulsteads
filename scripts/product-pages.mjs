@@ -15,7 +15,7 @@ const historicalDemos = {
   'agent-harness': ['agent-harness-read-a-file-and-write-a-session-journal', 'Harness v0.1.0 source preview: real file tool and journal with a scripted model.'],
 };
 
-export function renderProductPage(data, product, { summary, guideHref, guides }) {
+export function renderProductPage(data, product, { summary, guideHref, guides, connectorLinks }) {
   const { slug, name, published } = product;
   if (!published.implementation || !published.releaseTag || !guideHref) {
     throw new Error(`No reviewed released product page for ${name}`);
@@ -30,7 +30,6 @@ export function renderProductPage(data, product, { summary, guideHref, guides })
   // generated share card or a historical recording as a current screenshot.
   const image = new URL('assets/social.png', data.siteUrl).href;
   const setupGuides = guides.filter(g => g.href !== guideHref);
-  const connectors = product.connectors || [];
   return `<!doctype html>
 <!-- Generated from data/products.json; run node scripts/render-lineup.mjs. -->
 <html lang="en">
@@ -67,14 +66,20 @@ export function renderProductPage(data, product, { summary, guideHref, guides })
         <p>${prose(summary)}</p>
         <p>${prose(product.maturityDetail)}</p>
         <p class="product-guide-actions"><a class="button primary" href="${escape(guideHref)}">Set up ${escape(name)}</a> ${link(repo, 'GitHub repository')} · ${link(release, 'Release downloads')}</p>
-      </header>
+      </header>${connectorLinks ? `
+      <section class="product-guide-section" aria-labelledby="chat-apps">
+        <h2 id="chat-apps">Choose a connector</h2>
+        <p>Start with the built-in web interface or open a setup guide for your chat app. These guides match ${escape(published.releaseTag)}.</p>
+        <div class="chat-list">${connectorLinks}</div>
+        <p class="fine-print">* Guided Telegram setup supports Claude Code or Codex on Linux and macOS.</p>
+      </section>` : ''}
       ${group('Published capabilities', product.does)}
       ${group('Before you start', product.prerequisites)}
       ${group('What it owns', product.owns)}
       ${group('What stays separate', product.doesNotOwn)}
       ${group('Current limits', product.limits)}
       ${setupGuides.length ? `<section class="product-guide-section"><h2>Setup and usage guides</h2><ul class="feature-list">${setupGuides.map(g => `<li>${link(g.href, g.label)}</li>`).join('')}</ul></section>` : ''}
-      ${connectors.length ? `<section class="product-guide-section"><h2>Choose a connector</h2><p>Use the connector-specific setup guide linked from ${link('../#' + slug, 'the lineup')}; each combination has separate prerequisites and limits.</p></section>` : ''}
+
       ${demo ? `<section class="product-guide-section"><h2>Historical example</h2><p>Recorded 2 December 2026 (UTC). ${escape(demo[1])} This is not current-release qualification.</p><p>${link(demoHref, 'Read the historical demonstration')}</p></section>` : ''}
       <footer class="product-guide-footer">
         <p>Start with one independently usable tool. Follow the version-matched setup guide before connecting it to another product.</p>

@@ -139,6 +139,7 @@ export function renderStandalonePages(data) {
       summary: productSummary(p),
       guideHref: `${data.organization}/${p.published.repo}/blob/${websiteSetupRef(p)}/${p.taggedSetup.guide}`,
       guides: (p.journey?.guides ?? []).map(guide => websiteGuide(data, p, guide)),
+      connectorLinks: p.slug === 'agent-messaging' ? renderMessagingConnectors(data) : '',
     }),
   ]));
   pages.set('docs/sitemap.xml', renderProductSitemap(data, products));
