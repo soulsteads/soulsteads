@@ -23,3 +23,25 @@ node --test tests/*.test.mjs
 ## How the website is served
 
 GitHub Pages serves `docs/` directly. The site has no runtime build, tracking scripts, or third-party requests.
+
+## Stage a shared setup release
+
+After reviewing and merging the version heading in `CHANGELOG.md`, use a clean
+checkout of the exact release candidate. On Linux, with Git, Node.js 24, Python
+3 and `dpkg-deb`, create the four setup archives, architecture-independent
+Debian setup package, standalone Bash installer and checksum manifest:
+
+```sh
+python3 -B scripts/package-setup.py /absolute/new/setup-assets --expected-sha REVIEWED_MAIN_SHA
+(cd /absolute/new/setup-assets && sha256sum -c SHA256SUMS)
+python3 -B tests/package-setup.py
+```
+
+The destination must not already exist. Packages contain the current reviewed
+installer, offline planner, catalogs, legal files and platform download
+references, not product binaries. Schema 2 references exact release tags and
+commits, checksums and guides rather than internal numeric release IDs. The
+same setup script detects the actual host. No product install or service starts
+while packaging. The **Suite setup packages** workflow can stage the same
+assets on reviewed `main` with its exact expected commit; inspect the completed
+artifact before creating a tag or release.

@@ -1,0 +1,63 @@
+name: Suite setup packages
+
+on:
+  pull_request:
+    paths:
+      - 'CHANGELOG.md'
+      - 'install.sh'
+      - 'data/**'
+      - 'Formula/**'
+      - 'scripts/setup.mjs'
+      - 'scripts/package-setup.py'
+      - 'tests/package-setup.py'
+      - '.github/workflows/setup-release.yml'
+      - 'LICENSE'
+      - 'NOTICE'
+      - 'scripts/render-lineup.mjs'
+      - 'scripts/install-catalog.mjs'
+      - 'scripts/platform-installer-common.mjs'
+      - 'scripts/verify-platform-source.sh'
+      - '.gitmodules'
+      - 'platform'
+      - 'vendor/soulsteads-platform/**'
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact reviewed main commit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Verify reviewed Platform source and generated components
+        run: bash scripts/verify-platform-source.sh
+      - name: Check generated catalog and exact setup package layout
+        run: python3 -B tests/package-setup.py
+      - name: Stage reviewed main setup assets
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+          python3 -B scripts/package-setup.py "$RUNNER_TEMP/setup-release" --expected-sha "$EXPECTED_SHA"
+          cd "$RUNNER_TEMP/setup-release"
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: soulsteads-setup-release-assets
+          path: ${{ runner.temp }}/setup-release/
+          if-no-files-found: error

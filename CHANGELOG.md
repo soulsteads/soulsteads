@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0
+
+Changes since [v0.2.0](https://github.com/soulsteads/soulsteads/releases/tag/v0.2.0). This is a release of the shared catalog, installer and setup planner, not a combined agent runtime. Individual product releases retain their own versions and prerequisites.
+
+### Easier installation and discovery
+
+- Start with Agent Manager when managing multiple machines or use the standalone product installer for a single tool. Find version-matched setup guides and separate first-reply instructions for Slack, Discord and the private browser Workspace.
+- Use simple root installer commands, with the deliberate suite selector still available to install one checksum-pinned product without starting a service. The shared installer rejects an incomplete streamed script before beginning setup; default native CLI installation uses `~/.soulsteads/bin`.
+- Install Agent Harness v0.3.0 through the shared Bash installer or Homebrew. Other catalog release pins remain unchanged, including stable Python Skillstore and its separately selected Rust preview.
+- Linux Homebrew user-service reattachment preserves existing state and waits for active operations; it does not implicitly start a stopped service.
+
+### Documentation and developer tools
+
+- Read the complete lineup in English or eight localized editions. The website now offers standalone product guides, historical demos with explicit version boundaries, practical first-use and migration guidance, and clearer mobile navigation.
+- Build the site with `./build.sh`; an explicit install directory exports a deterministic static-site archive locally, without deploying it or installing products. The shared installer and build helper use verified, pinned Platform source components.
+- The multiuser RFC and native networking documentation describe planned boundaries and qualification requirements, not production availability.
+
+### Setup packages
+
+- Reproduce the four platform-labelled setup archives and architecture-independent Debian setup package from the exact reviewed checkout. They contain the shared installer, pinned catalog, offline planner and legal files, not product binaries. Product installation still fetches and verifies the selected release over the network. The platform download reference uses schema 2 (tag and commit provenance rather than an untracked internal numeric release ID).
+
 ## 0.2.0
 
 Changes since [v0.1.0](https://github.com/soulsteads/soulsteads/releases/tag/v0.1.0).
