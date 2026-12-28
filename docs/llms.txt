@@ -17,6 +17,18 @@ Start with Agent Manager for the private console and explicitly enrolled machine
 - Manage enrolled agents: Agent Manager shows which profiles share a gateway and lets each machine choose which operations to expose.
 - Automate separately: Agent Forge can run workflows without an agent harness. Use it to schedule repeatable work and inspect each run; use Agent Workboard when you need to track who owns a task.
 
+### Agent identity and workflow files
+
+These files form an emerging standard for AI agents, created by Scott Glover. The aim is to let people carry an agent’s identity and repeatable tasks between compatible runtimes.
+
+- `AGENT.yaml` defines one agent. Keep a stable ID as the display name, role, purpose, personality, communication style, values, expertise, boundaries and instructions evolve.
+- Use `WORKFLOW.md` or `WORKFLOW.yaml` for a task. Markdown pairs readable instructions with structured front matter. YAML can keep an ordered list of steps and their required checks in one file. Choose one entry file per workflow.
+- Keep `AGENTS.md` for shared project instructions. Configure credentials and permissions in the runtime, outside the portable files.
+
+For example, a reviewer keeps the same identity across projects. Each repository can specify its own test commands in `AGENTS.md`, and a release workflow can require a test receipt before the reviewer gives a decision.
+
+See the [Harness source guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/main/docs/MARKDOWN-DEFINITIONS.md) for one implementation. Check which formats your installed version supports before using them.
+
 ### Agent Home: keep your agent's setup when you switch tools
 
 Choose Home when the valuable part of your agent is the way you've taught it to work: its instructions, project habits, and reusable skills. Home keeps those in files you control and prepares native settings for supported runtimes such as Pi, OpenCode, Codex, and Claude Code. Local Git history helps you compare a change to the agent's instructions and recover the previous tracked version without reconstructing it from chat.
