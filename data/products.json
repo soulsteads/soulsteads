@@ -491,8 +491,8 @@
             "title": "Install the verified Workboard CLI",
             "kind": "commands",
             "lang": "bash",
-            "note": "Run this in a new, empty folder. The shared installer installs the Workboard CLI only; no clone, compiler or service is needed.",
-            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard",
+            "note": "Run this in a new, empty folder. The Workboard installer installs the CLI only; no clone, compiler or service is needed.",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh | bash",
             "source": {
               "path": "README.md"
             }

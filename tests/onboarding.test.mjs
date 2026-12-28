@@ -433,7 +433,7 @@ test('the documented reviewed-source recipe pins a detached checkout and fails c
 test('the released Workboard example starts in an empty directory', () => {
   const workboard = catalog.products.find(({ slug }) => slug === 'agent-workboard');
   const [install, verify] = workboard.journey.steps;
-  assert.equal(install.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard');
+  assert.equal(install.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh | bash');
   assert.match(install.note, /new, empty folder/);
   assert.match(verify.note, /successful Installed message/);
   assert.match(verify.code, /export PATH="\$HOME\/\.soulsteads\/bin:\$PATH" &&\nsoulsteads-workboard --version &&/);
