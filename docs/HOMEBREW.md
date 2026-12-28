@@ -43,6 +43,29 @@ that unit can still run the old version. After `brew cleanup`, it can fail
 with `203/EXEC`. Keep a stopped backup of the old executable, configuration
 and private data as described in [Upgrades and rollback](INSTALLERS.md#upgrades-and-rollback).
 
+As the service owner, inspect the unit and record whether it is running and
+enabled at login. Use the appropriate unit name for your service. Keep the
+output private, since it can include local paths and settings.
+
+```bash
+unit=soulsteads-messaging.service  # or soulsteads-workboard.service or soulsteads-router.service
+systemctl --user cat "$unit"
+systemctl --user is-active "$unit"
+systemctl --user is-enabled "$unit"
+```
+
+Check `ExecStart` and any Router `ExecStartPre` before restarting.
+
+- A versioned path inside the Linuxbrew `Cellar/` directory needs
+  [reattachment](#reattach-a-versioned-cellar-unit) when its version changes.
+- A path under `~/.soulsteads/services/<command>/<sha256>/` uses a
+  [private executable](#keep-or-update-a-private-executable). The service
+  stays on the selected build until you choose an update.
+- For other paths, system services or customized units, follow the product
+  guide and review the definition manually.
+
+### Reattach a versioned Cellar unit
+
 For the standard Linuxbrew prefix, use the
 [reattachment helper](../scripts/reattach-homebrew-service.py) from your
 updated tap as the account that owns the CLI and user service. It requires
@@ -60,14 +83,24 @@ cd "$HOME/.soulsteads/messaging/workspace" &&
 
 For Workboard or Router, stop the corresponding unit and run the matching
 preview. Supply your own original database, actor, listener or dashboard
-options. Keep any original `SOULSTEADS_ROUTER_CONFIG` setting.
+options. Keep `--private-default-db` if it appears in the Workboard unit.
 
 ```bash
+helper="$(brew --repository soulsteads/tools)/scripts/reattach-homebrew-service.py"
 systemctl --user stop soulsteads-workboard.service
 python3 "$helper" workboard --db "$HOME/.soulsteads/workboard/workboard.sqlite3" --actor local-owner
 ```
 
+For Router, read the absolute policy path in the old unit. Confirm that
+`ExecStartPre` and `ExecStart` use the same path. Export that exact value
+for the preview, application and any later reinstall, even if you previously
+used the default. Router 0.4.0 used the XDG configuration directory. Newer
+builds can default to a different directory. This example assumes the
+original path shown below. Replace it if your unit differs.
+
 ```bash
+helper="$(brew --repository soulsteads/tools)/scripts/reattach-homebrew-service.py"
+export SOULSTEADS_ROUTER_CONFIG="$HOME/.config/soulsteads-router/config.yaml"
 systemctl --user stop soulsteads-router.service
 python3 "$helper" router
 ```
@@ -84,6 +117,7 @@ installer and reloads systemd. It leaves the service stopped and keeps its
 login startup setting. Run the following from the same Messaging directory.
 
 ```bash
+helper="$(brew --repository soulsteads/tools)/scripts/reattach-homebrew-service.py"
 python3 "$helper" --apply messaging --config "$PWD/workspace.json"
 systemctl --user cat soulsteads-messaging.service
 ```
@@ -93,6 +127,56 @@ After checking the unit, start it explicitly with
 Workboard or Router unit. Verify your saved data before removing older
 packages. If interrupted, inspect the printed backup and destination paths
 before starting anything. Keep both if a different unit appeared.
+
+Reattachment still selects a versioned path. Repeat this check at each
+upgrade, or migrate to a private copy when the installed CLI supports it.
+Do not pass `--private-executable` to the reattachment helper.
+
+### Keep or update a private executable
+
+Check `service install --help` on the CLI you intend to install. Continue
+only if it explicitly lists `--private-executable`. Messaging 0.7.0,
+Workboard 0.5.0 and Model Router 0.4.0 lack this option and the service
+control commands below. With those versions, use the reattachment and
+`systemctl --user` instructions above.
+
+On builds that offer this option, fresh Linuxbrew Messaging Workspace setup
+and Workboard's `bash install.sh --install-service` select a private copy.
+Model Router requires an explicit choice. An existing unit keeps its current
+path. The private copy covers the service executable only. Keep the
+configured backend, such as Harness, available separately.
+
+**To keep the current build**, leave its directory and the archived unit
+intact. Use the product's `service status` and `service restart` commands
+to check it when ready. A Homebrew upgrade or uninstall leaves this copy
+in place, so a package update alone does not update the running service.
+After removing the formula, use the verified private executable's absolute
+path from `ExecStart` for these commands.
+If verification fails, check for edits or restore the original unit,
+matching archive and executable before restarting.
+
+**To switch builds or migrate a direct unit**, finish active work first.
+If the unit still points to an older Cellar version, reattach it to the
+new CLI as described above, even when the older executable still exists.
+Leave it stopped. Confirm the current CLI recognizes the unit with
+`service status`. Use the original installation directory, options and
+environment for the following steps.
+
+1. Preview the new CLI with `service install --user --private-executable --dry-run`
+   and your original arguments. Check the executable, working directory,
+   configuration and listener. For a custom Messaging Workspace, include
+   `--config`. Preserve Workboard's database, `--private-default-db` if
+   present, actor and sign-in options. For Router, export the original
+   policy path as `SOULSTEADS_ROUTER_CONFIG` and keep dashboard options.
+2. Use the CLI controlling the existing service to run `service stop`.
+   Back up the unit, configuration and stopped data, including any private
+   executable and its matching archive. Then run `service uninstall --yes`
+   with that CLI to remove the old definition.
+3. Repeat the reviewed installation with the new CLI, omitting `--dry-run`.
+   Run `systemctl --user daemon-reload` and inspect the new unit. Use
+   `service enable` only if you want startup at login, and `service start`
+   when ready. Check sign-in and a saved conversation, issue or route.
+   Keep the backups until you verify the result.
 
 ## Supported platforms
 
