@@ -197,11 +197,11 @@ test("Agent Manager portal offers service setup first and preserves the CLI-only
   assert.ok(html.includes('class="button primary" href="#agent-manager">Start with Manager'), "Manager-first portal entry");
   const serviceCheck = '<code>&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --version\n'
     + '&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --help</code>';
-  assert.ok(card.indexOf(serviceCheck) > card.indexOf(serviceCommand) && card.indexOf(serviceCheck) < card.indexOf("Alternatively: install the CLI only (no service)"), "Check standalone binary at its current installer path, before the shared CLI path");
+  assert.ok(card.indexOf(serviceCheck) > card.indexOf(serviceCommand) && card.indexOf(serviceCheck) < card.indexOf("Alternatively: install the CLI only (no service)"), "Check standalone binary at its current installer path, before the CLI-only path");
   assert.ok(card.includes("local → console"), "Describe first console success, not merely version");
   assert.match(card, /docs\/service\.md#first-sign-in/);
-  const install = "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- manager";
-  assert.ok(card.includes(install), "Show the complete shared Bash install");
+  const install = "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --cli-only";
+  assert.ok(card.includes(install), "Show the explicit root CLI-only install");
   assert.ok(card.includes('<code>&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --version\n'
     + '&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --help</code>'), "Show both CLI checks");
   const guide = readFileSync(new URL("../docs/INSTALLERS.md", import.meta.url), "utf8");
