@@ -129,3 +129,14 @@ test('llms.txt is discoverable and its H2 sections are structured link lists', (
   }
   assert.equal(lists[2].split('\n').filter(line => line.startsWith('- ')).length, 3);
 });
+
+test('the agent file standard is credited separately from project guidance and releases', () => {
+  const guide = read('docs/llms.txt').split('### Agent identity and workflow files\n')[1]?.split('\n### ')[0];
+  assert.ok(guide);
+  assert.match(guide, /emerging standard for AI agents, created by Scott Glover/);
+  assert.match(guide, /AGENT\.yaml` defines one agent/);
+  assert.match(guide, /AGENTS\.md` for shared project instructions/);
+  assert.match(guide, /WORKFLOW\.md` or `WORKFLOW\.yaml`/);
+  assert.match(guide, /credentials and permissions/);
+  assert.match(guide, /Harness source guide\]\(https:\/\/github\.com\/soulsteads\/soulsteads-agent-harness\/blob\/main\/docs\/MARKDOWN-DEFINITIONS\.md\)/);
+});
