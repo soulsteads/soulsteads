@@ -1,6 +1,7 @@
 """Preview or explicitly reattach a stopped Linuxbrew user service after upgrade."""
 
 import argparse
+import fcntl
 import os
 from pathlib import Path
 import re
@@ -73,7 +74,10 @@ def stopped_unit(path):
         sticky = info.st_uid == 0 and info.st_mode & stat.S_ISVTX
         require(info.st_uid in (0, uid) and (sticky or not info.st_mode & 0o022),
                 "Expected user configuration directories controlled by you or root.")
+    parent = path.parent.stat()
+    require(parent.st_uid == uid and not parent.st_mode & 0o022, "Expected a private user unit directory.")
     info = path.lstat()
+    require(0 < info.st_size <= 64 * 1024, "Expected a nonempty service unit of at most 64 KiB.")
     require(stat.S_ISREG(info.st_mode) and info.st_uid == uid and info.st_nlink == 1
             and not info.st_mode & 0o022, "Expected a user-owned regular unit without links.")
     expected = {"Id": path.name, "LoadState": "loaded", "ActiveState": "inactive", "MainPID": "0",
@@ -118,7 +122,18 @@ def previous_executable(current, original, generated):
 
 
 def reinstall(path, command, original, generated):
-    require(stopped_unit(path) == original, "The original service changed during review.")
+    # Use the same lock as the product CLI before making any change.
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as unit:
+        try:
+            fcntl.flock(unit, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError("Another service change is in progress.") from error
+        require(stopped_unit(path) == original and os.path.samestat(os.fstat(unit.fileno()), path.lstat()),
+                "The original service changed during review.")
+        install_with_backup(path, command, generated)
+
+
+def install_with_backup(path, command, generated):
     directory = Path(tempfile.mkdtemp(prefix=".soulsteads-backup-", dir=path.parent))
     backup = directory / path.name
     print(f"Original unit backup {backup}", flush=True)
@@ -144,7 +159,7 @@ def reinstall(path, command, original, generated):
 
 def main():
     product, flags, apply = arguments()
-    require(sys.platform == "linux" and os.getuid() != 0, "Run as your ordinary Linux user.")
+    require(sys.platform == "linux" and os.getuid() == os.geteuid() != 0, "Run as your ordinary Linux user.")
     directory = Path(os.getenv("XDG_CONFIG_HOME") or Path.home() / ".config")
     path = directory / "systemd/user" / f"soulsteads-{product}.service"
     command = command_for(product, flags)

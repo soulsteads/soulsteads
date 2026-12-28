@@ -1,5 +1,6 @@
 """Exercise the Homebrew service recovery helper without changing real units."""
 
+import fcntl
 import importlib.util
 import os
 from pathlib import Path
@@ -74,6 +75,18 @@ class Reattach(unittest.TestCase):
             helper.stopped_unit(link)
         os.link(self.path, self.root / "hard-link")
         with self.assertRaises(ValueError):
+            helper.stopped_unit(self.path)
+
+    def test_busy_or_oversized_unit_is_untouched(self):
+        with self.path.open("rb") as owner, mock.patch.object(subprocess, "run") as installer:
+            fcntl.flock(owner, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaisesRegex(ValueError, "in progress"):
+                helper.reinstall(self.path, self.cmd, self.before, self.after)
+            installer.assert_not_called()
+            self.assertEqual(self.path.read_bytes(), self.before)
+            self.assertEqual(list(self.root.iterdir()), [self.path])
+        self.path.write_bytes(b"x" * (64 * 1024 + 1))
+        with self.assertRaisesRegex(ValueError, "64 KiB"):
             helper.stopped_unit(self.path)
 
     def test_install_keeps_backup_and_does_not_start(self):
