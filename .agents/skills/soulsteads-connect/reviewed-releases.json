@@ -1,0 +1,22 @@
+{
+  "Agent Home": {
+    "tag": "v0.4.2",
+    "commit": "72f1781e06f9570398e2b5b3198796176a08dbb5"
+  },
+  "Agent Messaging": {
+    "tag": "v0.7.0",
+    "commit": "0bc73955341f8702fa385a3b9320f077fe4d006a"
+  },
+  "Agent Workboard": {
+    "tag": "v0.4.0",
+    "commit": "d0b704491f5221150fe7670659ab28a71c13b746"
+  },
+  "Agent Forge": {
+    "tag": "v0.4.0",
+    "commit": "c11f3904dbe931bc77c5bb3ee0289dfb503ad27b"
+  },
+  "Model Router": {
+    "tag": "v0.4.0",
+    "commit": "c4763cb5c7d020fcd781a54b7606cbc74414d723"
+  }
+}

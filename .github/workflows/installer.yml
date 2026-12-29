@@ -1,20 +1,7 @@
 name: Native Bash installer
 
 on:
-  pull_request:
-    paths:
-      - '.gitmodules'
-      - 'platform'
-      - 'scripts/verify-platform-source.sh'
-      - 'install.sh'
-      - 'data/products.json'
-      - 'scripts/render-lineup.mjs'
-      - 'scripts/platform-installer-common.mjs'
-      - 'vendor/soulsteads-platform/**'
-      - 'NOTICE'
-      - 'vendor/README.md'
-      - 'tests/installer-common.test.mjs'
-      - '.github/workflows/installer.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read

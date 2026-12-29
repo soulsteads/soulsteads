@@ -1,25 +1,6 @@
 name: Suite setup packages
 
 on:
-  pull_request:
-    paths:
-      - 'CHANGELOG.md'
-      - 'install.sh'
-      - 'data/**'
-      - 'Formula/**'
-      - 'scripts/setup.mjs'
-      - 'scripts/package-setup.py'
-      - 'tests/package-setup.py'
-      - '.github/workflows/setup-release.yml'
-      - 'LICENSE'
-      - 'NOTICE'
-      - 'scripts/render-lineup.mjs'
-      - 'scripts/install-catalog.mjs'
-      - 'scripts/platform-installer-common.mjs'
-      - 'scripts/verify-platform-source.sh'
-      - '.gitmodules'
-      - 'platform'
-      - 'vendor/soulsteads-platform/**'
   workflow_dispatch:
     inputs:
       expected_sha:

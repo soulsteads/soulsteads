@@ -73,7 +73,7 @@ test('Harness and Gateway share each exact archive pin with their generated form
     for (const asset of entry.assets) {
       assert.ok(installer.includes(`|${asset.file}|${asset.digest}|`));
       if (asset.platform.startsWith('linux-')) {
-        assert.equal(asset.glibc, selector === 'harness' ? '2.39' : '2.38');
+        assert.equal(asset.glibc, '2.39');
       }
       assert.equal(asset.member, selector === 'harness'
         ? entry.command : `${entry.repo}-${asset.platform}/${entry.command}`);
@@ -105,6 +105,8 @@ test('release metadata rejects synthetic or misleading selectors, paths, version
   mutate(row => { row.assets[0].digest = 'invalid'; });
   mutate(row => { row.command = undefined; });
   mutate(row => { row.guide = 'docs/../bad'; });
+  mutate(row => { row.guideRef = 'main'; });
+  mutate(row => { row.guideRef = null; });
   mutate(row => { row.aliases = ['skillstore']; });
 });
 
@@ -163,4 +165,25 @@ test('private Rust preview fixture installs its nested member without replacing 
   assert.equal(readFileSync(join(home, '.soulsteads/bin', rust.command), 'utf8'), bytes);
   assert.equal(existsSync(join(home, '.soulsteads/bin/soulsteads-skillstore')), false);
   assert.equal(existsSync(join(home, '.soulsteads/bin/skillstore')), false);
+});
+
+test('Gateway uses corrected immutable setup docs without changing the package release identity', () => {
+  const gateway = pending.releases.find(entry => entry.selector === 'gateway');
+  const product = products.products.find(entry => entry.slug === 'agent-gateway');
+  const guideRef = '8c1fce8543496ef1335ecfd77a6af84e5804eecd';
+  assert.equal(gateway.guideRef, guideRef);
+  assert.equal(product.taggedSetup.guideRef, guideRef);
+  assert.equal(gateway.tag, 'v0.3.1');
+  assert.equal(gateway.commit, 'f25507fc3e5dda22e1fa734792110382974be9ee');
+  assert.equal(product.published.commit, gateway.commit);
+  for (const row of installer.split('\n').filter(line => line.startsWith('gateway|'))) {
+    assert.equal(row.split('|').at(-1), guideRef);
+  }
+  const result = spawnSync('bash', [new URL('../install.sh', import.meta.url).pathname, '--dry-run', 'gateway'],
+    {encoding: 'utf8'});
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(result.stdout.includes('/releases/download/v0.3.1/'));
+  assert.ok(result.stdout.includes('/blob/' + guideRef + '/docs/first-run.md'));
+  assert.ok(!result.stdout.includes('/blob/v0.3.1/'));
+  assert.ok(!pending.releases.some(entry => entry.selector !== 'gateway' && entry.guideRef));
 });

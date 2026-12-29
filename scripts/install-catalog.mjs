@@ -33,13 +33,14 @@ export function catalogEntries(catalog) {
   requireValid(catalog?.channels && Array.isArray(catalog.releases), 'shape');
   const selectors = new Set(), commands = new Set();
   return catalog.releases.map(release => {
-    const {selector, tag, commit, guide, command, assets, wheel, formula, aliases = [], extraCommands = []} = release;
+    const {selector, tag, commit, guide, guideRef, command, assets, wheel, formula, aliases = [], extraCommands = []} = release;
     const definition = Object.hasOwn(catalog.channels, selector) && catalog.channels[selector];
     requireValid(definition && matches(selector, identifier) && matches(definition.repo, identifier), 'registered selector');
     const {repo, preview = false} = definition;
     requireValid(matches(tag, preview ? previewTag : semver) && matches(commit, gitOid), `${selector} tag and commit`);
     requireValid(typeof guide === 'string' && safeMember(guide.split('#')[0]) && /^[a-zA-Z0-9._/#-]+$/.test(guide)
       && guide.split('#').length <= 2 && matches(command, identifier), `${selector} guide and command`);
+    requireValid(guideRef === undefined || matches(guideRef, gitOid), `${selector} guide revision`);
     const fixturePair = selector === 'chat-connector' && repo === 'soulsteads-chat-connector'
       && command === 'soulsteads-chat-web-fixture' && Array.isArray(extraCommands)
       && extraCommands.length === 1 && extraCommands[0] === 'soulsteads-chat-approval-fixture';
@@ -105,11 +106,11 @@ export function catalogEntries(catalog) {
 }
 
 export function renderAdditionalRows(catalog) {
-  return catalogEntries(catalog).flatMap(({selector, aliases, repo, tag, guide, installedCommands, assets, wheel}) => {
+  return catalogEntries(catalog).flatMap(({selector, aliases, repo, tag, guide, guideRef, installedCommands, assets, wheel}) => {
     const choices = wheel ? [{...wheel, platform: 'wheel'}] : assets;
     return choices.map(asset => [
       selector, aliases[0] ?? selector, repo, tag, asset.file, asset.digest, installedCommands.join(' '),
-      guide, asset.glibc ?? '-', asset.platform, asset.member ?? '-',
+      guide, asset.glibc ?? '-', asset.platform, asset.member ?? '-', ...(guideRef ? [guideRef] : []),
     ].join('|'));
   });
 }

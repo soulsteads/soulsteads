@@ -70,6 +70,9 @@ class SetupPackage(unittest.TestCase):
                         actual = parsed['tools'][item['selector']]
                         self.assertEqual(actual['tag'], item['tag'])
                         self.assertEqual(actual['commit'], item['commit'])
+                        self.assertEqual(actual['guide'], 'https://github.com/soulsteads/' +
+                                         channels['channels'][item['selector']]['repo'] + '/blob/' +
+                                         item.get('guideRef', item['tag']) + '/' + item['guide'])
                         self.assertEqual(actual['bash']['sha256'], asset['digest'])
                         self.assertEqual(actual['brew']['sha256'], asset['digest'])
                         self.assertTrue(actual['bash']['url'].endswith('/' + asset['file']))

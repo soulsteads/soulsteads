@@ -17,7 +17,7 @@
 
 Ce document est la traduction française du [README anglais](README.md), qui fait référence.
 
-<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
+<!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
 Un agent corrige un bogue. Un autre vérifie le résultat. Vous voyez qui est responsable de la prochaine étape et où reprendre demain. Soulsteads est une infrastructure open source et autohébergée pour le travail partagé. Conservez les agents que vous utilisez déjà ou exécutez les vôtres avec Agent Harness. Commencez par un outil et ajoutez-en d’autres selon vos besoins.
 
@@ -172,7 +172,7 @@ Utilisez Agent Home pour examiner un import Hermes en lecture seule. Aucun fichi
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](RELEASES.md#agent-skillstore) | v0.3.0 |
 | <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](RELEASES.md#agent-manager) | v0.2.0 |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](RELEASES.md#agent-harness) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.2.0 |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.3.1 |
 
 Consultez le [catalogue des releases](RELEASES.md) pour les téléchargements, les sommes de contrôle et les guides de configuration correspondants.
 <!-- end-readme-releases -->

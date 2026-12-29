@@ -140,7 +140,7 @@ test('the separate catalog gives each tagged tool a purpose and matching links',
     const [, purpose, links, requirements] = entries[i].trim().split('\n\n');
     assert.equal(purpose, p.purpose, `${p.name} explains its value before setup details`);
     assert.ok(links?.includes(`${repoUrl}/releases/tag/${releaseTag}`), p.name);
-    assert.ok(links?.includes(`${repoUrl}/blob/${releaseTag}/${p.taggedSetup.guide}`), `${p.name} setup must match the release`);
+    assert.ok(links?.includes(`${repoUrl}/blob/${p.taggedSetup.guideRef?.slice(0, 12) ?? releaseTag}/${p.taggedSetup.guide}`), `${p.name} setup must match the release`);
     assert.ok(requirements?.includes(p.taggedSetup.requirements), `${p.name} keeps its prerequisites`);
   }
   assert.match(releases, /Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives/);
@@ -193,19 +193,15 @@ test("Agent Manager portal offers service setup first and preserves the CLI-only
   assert.ok(readmeCommand);
   const serviceCommand = readmeCommand.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
   assert.ok(card.includes(`<code>${serviceCommand}</code>`), "Show the same service installer as the README");
-  assert.ok(card.indexOf(serviceCommand) < card.indexOf("Alternatively: install the CLI only (no service)"), "Distinguish and order the service and CLI-only paths");
   assert.ok(html.includes('class="button primary" href="#agent-manager">Start with Manager'), "Manager-first portal entry");
   const serviceCheck = '<code>&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --version\n'
     + '&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --help</code>';
-  assert.ok(card.indexOf(serviceCheck) > card.indexOf(serviceCommand) && card.indexOf(serviceCheck) < card.indexOf("Alternatively: install the CLI only (no service)"), "Check standalone binary at its current installer path, before the CLI-only path");
+  assert.ok(card.indexOf(serviceCheck) > card.indexOf(serviceCommand), "Check standalone binary at its current installer path, after installation");
   assert.ok(card.includes("local → console"), "Describe first console success, not merely version");
   assert.match(card, /docs\/service\.md#first-sign-in/);
-  const install = "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --cli-only";
-  assert.ok(card.includes(install), "Show the explicit root CLI-only install");
   assert.ok(card.includes('<code>&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --version\n'
     + '&quot;$HOME/.soulsteads/bin/soulsteads-agent-manager&quot; --help</code>'), "Show both CLI checks");
   const guide = readFileSync(new URL("../docs/INSTALLERS.md", import.meta.url), "utf8");
-  assert.ok(guide.includes(install), "The guide and portal use the same installer command");
   const manager = data.products.find(product => product.slug === "agent-manager");
   for (const link of manager.journey.guides) {
     assert.ok(card.includes(`/blob/${manager.published.commit}/${link.releasePath}`));

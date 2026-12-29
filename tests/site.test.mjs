@@ -33,7 +33,7 @@ test("Gateway appears with current release and setup links", () => {
   const card = html.match(/<article\b[^>]*id="agent-gateway"[\s\S]*?<\/article>/)?.[0];
   assert.ok(card);
   assert.match(card, /data-status="available"/);
-  assert.match(card, /soulsteads-agent-gateway\/releases\/tag\/v0\.2\.0/);
+  assert.match(card, /soulsteads-agent-gateway\/releases\/tag\/v0\.3\.1/);
   assert.match(card, /soulsteads-agent-gateway\/blob\/[a-f0-9]{40}\/docs\/native-releases\.md/);
 });
 

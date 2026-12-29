@@ -20,20 +20,20 @@ If the operator has not picked a tool, suggest Workboard for a local SQLite sand
 
 ## Public source records
 
-These are reviewed public source pins for this skill, not claims that the pinned revisions are the newest available. Fetch the exact reviewed ref directly into a fresh temporary repository, then verify its resolved commit against the listed SHA before following the guide. A mismatch, missing guide, or rewritten history is a stop-and-report condition; do not clone a moving branch and check it only afterward, silently substitute newer source, reset an existing checkout, or use a private snapshot.
+These are reviewed public source pins for this skill, not claims that the pinned revisions are the newest available. Fetch the exact reviewed ref directly into a fresh temporary repository, then verify its resolved commit against the complete `published.commit` in [the release catalog](../../../data/products.json) for that repository and tag before following the guide. A mismatch, missing guide, or rewritten history is a stop-and-report condition; do not clone a moving branch and check it only afterward, silently substitute newer source, reset an existing checkout, or use a private snapshot.
 
 <!-- setup-pins -->
 | Product | Public repository / release tag | Reviewed commit | Read first |
 | --- | --- | --- | --- |
-| Agent Home | `https://github.com/soulsteads/soulsteads-agent-home.git` / `v0.4.0` | `36ad45449c0ef096eb62c15c255a26975dadd146` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/README.md#get-started) |
-| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.7.0` | `0bc73955341f8702fa385a3b9320f077fe4d006a` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#before-you-start) |
-| Agent Workboard | `https://github.com/soulsteads/soulsteads-agent-workboard.git` / `v0.5.0` | `0f531205e95c93ebf9b0315d888373fef56da2ba` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md) |
-| Model Router | `https://github.com/soulsteads/soulsteads-model-router.git` / `v0.4.0` | `c4763cb5c7d020fcd781a54b7606cbc74414d723` | [Setup guide](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/SETUP.md#prerequisites) |
-| Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.4.0` | `c11f3904dbe931bc77c5bb3ee0289dfb503ad27b` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages) |
-| Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.3.0` | `76e5f0c764350fbe12910488490e79de1abababf` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/quickstart.md#quickstart) |
-| Agent Manager | `https://github.com/soulsteads/soulsteads-agent-manager.git` / `v0.2.0` | `db227114cf811850c6fab4c31192de4901bdf235` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) |
-| Agent Harness | `https://github.com/soulsteads/soulsteads-agent-harness.git` / `v0.3.0` | `83362bfecdc0f75c77616d772f115a5956c30812` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/START-HERE.md#set-up-your-workspace) |
-| Agent Gateway | `https://github.com/soulsteads/soulsteads-agent-gateway.git` / `v0.2.0` | `40d2de1b687e02dfcfdade9d326dbd329b4b1ebb` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/v0.2.0/docs/native-releases.md) |
+| Agent Home | `https://github.com/soulsteads/soulsteads-agent-home.git` / `v0.4.2` | `72f1781e06f9` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.2/README.md#get-started) |
+| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.7.0` | `0bc73955341f` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#before-you-start) |
+| Agent Workboard | `https://github.com/soulsteads/soulsteads-agent-workboard.git` / `v0.5.0` | `0f531205e95c` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md) |
+| Model Router | `https://github.com/soulsteads/soulsteads-model-router.git` / `v0.4.0` | `c4763cb5c7d0` | [Setup guide](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/SETUP.md#prerequisites) |
+| Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.4.0` | `c11f3904dbe9` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages) |
+| Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.3.0` | `76e5f0c76435` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/quickstart.md#quickstart) |
+| Agent Manager | `https://github.com/soulsteads/soulsteads-agent-manager.git` / `v0.2.0` | `db227114cf81` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) |
+| Agent Harness | `https://github.com/soulsteads/soulsteads-agent-harness.git` / `v0.3.0` | `83362bfecdc0` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/START-HERE.md#set-up-your-workspace) |
+| Agent Gateway | `https://github.com/soulsteads/soulsteads-agent-gateway.git` / `v0.3.1` | `f25507fc3e5d` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce854349/docs/native-releases.md) |
 <!-- end-setup-pins -->
 
 Do not treat an empty public repository or an unpublished name as installable source.

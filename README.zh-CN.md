@@ -17,7 +17,7 @@
 
 本文是 [英文 README](README.md) 的简体中文译本。以英文版本为准。
 
-<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
+<!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
 一个智能体修复缺陷，另一个检查结果。你可以看到谁负责下一步，以及明天应从哪里继续。Soulsteads 是用于协作的开源、自托管基础设施。继续使用现有智能体，或通过 Agent Harness 运行自己的智能体。从一个工具开始，按需添加其他工具。
 
@@ -173,7 +173,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](RELEASES.md#agent-skillstore) | v0.3.0 |
 | <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](RELEASES.md#agent-manager) | v0.2.0 |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](RELEASES.md#agent-harness) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.2.0 |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.3.1 |
 
 请参阅[发布版本目录](RELEASES.md)，获取下载、校验和及相应的配置指南。
 <!-- end-readme-releases -->

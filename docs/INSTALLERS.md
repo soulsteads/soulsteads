@@ -18,16 +18,17 @@ after the installed CLI starts successfully.
 
 ## Bash
 
-Run the official installer as your ordinary account on supported Linux (x86-64
-or ARM64) or macOS (Intel or Apple Silicon). It installs CLI packages only,
-not product services or Linux-only runtimes:
+For the current stable version, use the one-line installer in the product
+README. For example, install Workboard as your normal user:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh | bash
 ```
 
-Run `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --list` for the published platform and tool
-choices, or `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --dry-run workboard` to preview one.
+The version-specific commands below use the shared CLI installer. Run them
+from [this repository](../install.sh) after checking out the source. To
+see available packages, run `bash install.sh --list` for the published platform and tool
+choices, or `bash install.sh --dry-run workboard` to preview one.
 The native packages require `tar` and the reported Linux glibc minimum when
 applicable. Python wheels require `uv` and Python 3.11 or newer. Check the
 individual release before choosing a Python bundle or a Homebrew formula.
@@ -58,7 +59,7 @@ tracks native Linux x86-64 and ARM64 and macOS Intel and Apple Silicon.
 ## Agent Messaging 0.7.0
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- messaging
+bash install.sh messaging
 ```
 
 After successful installation:
@@ -78,14 +79,14 @@ For a first local reply, sign in to your coding agent and follow the
 The Workspace installer can reuse the CLI in the shared bin directory. If
 you set a different bin directory, add it to `PATH` first.
 
-[Agent Messaging v0.7.0 release](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) · [Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/docs/SETUP.md#before-you-start)
+[Agent Messaging v0.7.0 release](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) · [Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f/docs/SETUP.md#before-you-start)
 
-## Agent Home and Model Router 0.4.0
+## Agent Home 0.4.2 and Model Router 0.4.0
 
 Use either selector with the shared Bash installer:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- home
+bash install.sh home
 ```
 
 After successful installation:
@@ -97,7 +98,7 @@ After successful installation:
 Or install Router:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- router
+bash install.sh router
 ```
 
 After successful installation:
@@ -114,14 +115,14 @@ Apple Silicon. The Router release also has
 [amd64](https://github.com/soulsteads/soulsteads-model-router/releases/download/v0.4.0/soulsteads-model-router_0.4.0-1_amd64.deb)
 and [arm64](https://github.com/soulsteads/soulsteads-model-router/releases/download/v0.4.0/soulsteads-model-router_0.4.0-1_arm64.deb)
 Debian packages. Agent Home's
-[Debian package](https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.0/soulsteads-agent-home_0.4.0_all.deb)
+[Debian package](https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.2/soulsteads-agent-home_0.4.2_all.deb)
 supports either architecture. Check each download against its release's
 `SHA256SUMS` before installation.
 
 ## Agent Harness 0.3.0
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- harness
+bash install.sh harness
 ```
 
 After successful installation:
@@ -135,12 +136,12 @@ native archive supports macOS Intel and Apple Silicon and Linux x86-64 or
 ARM64 with glibc 2.39 or newer. Configure a model endpoint before the first
 task. The release page includes Debian packages, native archives and checksums.
 
-[Agent Harness workspace setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0f75c77616d772f115a5956c30812/docs/START-HERE.md#set-up-your-workspace) · [v0.3.0 release assets](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)
+[Agent Harness workspace setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0/docs/START-HERE.md#set-up-your-workspace) · [v0.3.0 release assets](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)
 
-## Agent Gateway 0.2.0
+## Agent Gateway 0.3.1
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- gateway
+bash install.sh gateway
 ```
 
 After successful installation:
@@ -151,15 +152,17 @@ After successful installation:
 
 The matching formula is `soulsteads/tools/soulsteads-agent-gateway`. The
 native archive supports macOS Intel and Apple Silicon and Linux x86-64 or
-ARM64 with glibc 2.38 or newer. See the release notes for Debian packages and
+ARM64 with glibc 2.39 or newer. See the release notes for Debian packages and
 macOS signing information, then use the Gateway setup guide to configure it.
 
-[Agent Gateway v0.2.0 release](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.2.0) · [Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/40d2de1b687e02dfcfdade9d326dbd329b4b1ebb/README.md#try-it)
+[Agent Gateway v0.3.1 release](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) · [Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce854349/docs/first-run.md)
+
+The setup guide includes the reviewed documentation corrections made after the v0.3.1 release. The package tag and checksums are unchanged.
 
 ## Agent Skillstore 0.3.0
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- skillstore
+bash install.sh skillstore
 ```
 
 After successful installation:
@@ -173,14 +176,14 @@ The Bash installer uses the Python wheel and supplies both
 `soulsteads/tools/soulsteads-agent-skillstore` supplies the same commands
 with its packaged Python dependencies.
 
-[Skillstore release channels](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/76e5f0c764350fbe12910488490e79de1abababf/docs/release-channels.md)
+[Skillstore release channels](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/76e5f0c76435/docs/release-channels.md)
 
 ### Skillstore Rust preview
 
 The Rust preview is an opt-in install with its own command. Use a separate preview store.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- skillstore-rust
+bash install.sh skillstore-rust
 ```
 
 After successful installation:
@@ -204,7 +207,7 @@ soulsteads-skillstore-rust --version
 ## Agent Forge 0.4.0
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- forge
+bash install.sh forge
 ```
 
 After successful installation:
@@ -218,12 +221,12 @@ supports macOS Intel and Apple Silicon and Linux x86-64 or ARM64 with glibc
 2.39 or newer. Forge requires a dedicated PostgreSQL database before it can run
 workflows. See the release notes for Debian packages and macOS signing details.
 
-[Agent Forge v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) · [Native package guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/c11f3904dbe931bc77c5bb3ee0289dfb503ad27b/README.md#release-packages) · [Source-based workflow example](https://github.com/soulsteads/soulsteads-agent-forge/blob/c11f3904dbe931bc77c5bb3ee0289dfb503ad27b/README.md#manual-setup-from-source)
+[Agent Forge v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) · [Native package guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/c11f3904dbe9/README.md#release-packages) · [Source-based workflow example](https://github.com/soulsteads/soulsteads-agent-forge/blob/c11f3904dbe9/README.md#manual-setup-from-source)
 
 ## Chat Connector developer fixtures 0.2.0
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- chat-connector
+bash install.sh chat-connector
 ```
 
 After successful installation:
@@ -238,12 +241,12 @@ platforms are Linux x86-64 with glibc 2.34 or newer, Linux ARM64 with glibc 2.34
 
 These tools exercise the SDK with synthetic data. Installation starts neither a listener nor a provider connection. Download the separate source crate to integrate the library. Use the fixtures only on loopback.
 
-[Chat Connector developer fixtures release](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md)
+[Chat Connector developer fixtures release](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e/docs/RELEASES.md)
 
-## Agent Computer 0.2.0
+## Agent Computer 0.3.0
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- computer
+bash install.sh computer
 ```
 
 After successful installation:
@@ -257,12 +260,14 @@ platforms are Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39
 
 Running workspaces requires a Linux host and supported rootless container engine. The macOS build supplies the CLI. CLI installation leaves runtime and workspace settings alone.
 
-[Agent Computer release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.2.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/15484ef3a8f7f6e208339c03a30ae6483129a990/packaging/README.md)
+This release is stable for its verified CLI/package scope. Actual Linux guest persistence and same-workspace browser takeover are not qualified end to end; Docker/KVM and microVM viewer capabilities remain previews. macOS packages provide the CLI, not a local guest engine.
 
-## ACP CLI 0.2.0
+[Agent Computer release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.3.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832be/packaging/README.md)
+
+## ACP CLI 0.2.1
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- acp
+bash install.sh acp
 ```
 
 After successful installation:
@@ -276,12 +281,12 @@ platforms are Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39
 
 Configure credentials and choose a listener using the release's network guide. Rust callers can use the library from the reviewed source revision.
 
-[ACP CLI release](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/RELEASES.md)
+[ACP CLI release](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.1) · [Version-matched setup](https://github.com/soulsteads/soulsteads-acp/blob/f78e8fc65677/docs/RELEASES.md)
 
 ## Agent Workboard 0.5.0
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard
+bash install.sh workboard
 ```
 
 After successful installation:
@@ -295,15 +300,14 @@ platforms are Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39
 
 SQLite is bundled. Running the installer leaves the dashboard stopped. Use Ubuntu 24.04 or a newer compatible Linux distribution for the archives. Debian packages declare their measured libc6 floor of 2.34. Back up the local database before an upgrade.
 
-[Agent Workboard release](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/0f531205e95c93ebf9b0315d888373fef56da2ba/docs/native-releases.md)
+[Agent Workboard release](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/0f531205e95c/docs/native-releases.md)
 
 ## Agent Manager 0.2.0
 
-Manager's direct root installer also offers an explicit CLI-only mode for the
-same published release, without its default service setup:
+For the pinned CLI package without a service, run this from the suite checkout:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --cli-only
+bash install.sh manager
 ```
 
 After successful installation:
@@ -323,10 +327,10 @@ and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/r
 To start a local console, follow the [Manager service guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install).
 Use `--binary "$HOME/.soulsteads/bin/soulsteads-agent-manager"` with the
 service installer to reuse this CLI, or pass the executable's actual
-absolute path if you used a custom directory. Show its other options with:
+absolute path if you used a custom directory. Show the suite installer options with:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --help
+bash install.sh --help
 ```
 
 ## Upgrades and rollback

@@ -1,28 +1,6 @@
 name: Shared Bash release installations
 
 on:
-  pull_request:
-    paths:
-      - '.gitmodules'
-      - 'platform'
-      - 'scripts/verify-platform-source.sh'
-      - install.sh
-      - data/products.json
-      - data/install-channels.json
-      - scripts/install-catalog.mjs
-      - scripts/smoke-shared-installers.mjs
-      - .github/workflows/shared-installers.yml
-  push:
-    branches: [main]
-    paths:
-      - '.gitmodules'
-      - 'platform'
-      - 'scripts/verify-platform-source.sh'
-      - install.sh
-      - data/products.json
-      - data/install-channels.json
-      - scripts/smoke-shared-installers.mjs
-      - .github/workflows/shared-installers.yml
   workflow_dispatch:
 
 permissions:

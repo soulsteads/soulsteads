@@ -252,6 +252,22 @@ test('publishes a verified native binary without clobbering an existing entry', 
   assert.equal(readFileSync(foreign, 'utf8'), 'keep me');
 });
 
+test('a catalog pin never replaces a mismatched CLI and explains current-release selection', (t) => {
+  const { env, copy, slug, bin, dest } = fixture(t);
+  mkdirSync(join(env.HOME, '.soulsteads'), { mode: 0o700 });
+  mkdirSync(bin, { mode: 0o700 });
+  writeFileSync(dest, 'existing newer CLI', { mode: 0o700 });
+  const before = statSync(dest);
+  const result = run(copy, [slug], env);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /pinned suite release will not replace a different existing entry/);
+  assert.match(result.stderr, /curl -fsSL https:\/\/raw.githubusercontent.com\/soulsteads\/soulsteads-agent-workboard\/main\/install.sh \| bash/);
+  assert.equal(readFileSync(dest, 'utf8'), 'existing newer CLI');
+  assert.equal(statSync(dest).ino, before.ino);
+  assert.deepEqual(readdirSync(bin), ['soulsteads-workboard']);
+  assert.doesNotMatch(result.stdout, /^Installed/m);
+});
+
 test('hands uv a persistent verified wheel and the selected bin directory', (t) => {
   const { env, copy, slug, asset } = fixture(t, true);
   env.SOULSTEADS_BIN_DIR = join(env.HOME, 'my bin');
@@ -290,6 +306,46 @@ test('refuses an unrelated command in the Python bin directory before tool insta
   assert.equal(readFileSync(dest, 'utf8'), 'keep this command');
 });
 
+test('upgrades only verified predecessor commands and recovers when the second replacement fails', (t) => {
+  const { dir, env, copy, bin, stub } = fixture(t);
+  const commands = ['soulsteads-chat-web-fixture', 'soulsteads-chat-approval-fixture'];
+  const archiveDir = 'soulsteads-chat-connector-linux-x86_64';
+  mkdirSync(join(dir, archiveDir));
+  for (const command of commands) writeFileSync(join(dir, archiveDir, command), 'verified new fixture');
+  const packed = spawnSync('tar', ['-czf', env.PAYLOAD, '-C', dir, archiveDir], { encoding: 'utf8' });
+  assert.equal(packed.status, 0, packed.stderr);
+  const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+  const previous = 'verified old fixture';
+  const source = readFileSync(script, 'utf8');
+  writeFileSync(copy, source
+    .replace(/^chat-connector\|.*\|linux-x86_64\|.*$/m, row => row.replace(/[0-9a-f]{64}/, sha256(readFileSync(env.PAYLOAD))))
+    .replace(/^chat-connector\|linux-x86_64\|[^|]+\|[0-9a-f]{64}$/gm, row => row.replace(/[0-9a-f]{64}/, sha256(previous))));
+  mkdirSync(bin, { recursive: true, mode: 0o700 });
+  const [web, approval] = commands.map(command => join(bin, command));
+  writeFileSync(web, previous, { mode: 0o755 });
+  writeFileSync(approval, 'unrelated command', { mode: 0o755 });
+  let result = run(copy, ['chat-connector'], env);
+  assert.notEqual(result.status, 0);
+  assert.equal(readFileSync(web, 'utf8'), previous);
+  assert.equal(readFileSync(approval, 'utf8'), 'unrelated command');
+
+  writeFileSync(approval, previous);
+  stub('mv', `for last do :; done
+if [ "${'$'}last" = soulsteads-chat-approval-fixture ]; then exit 1; fi
+exec /bin/mv "$@"`);
+  result = run(copy, ['chat-connector'], env);
+  assert.notEqual(result.status, 0);
+  for (const name of [web, approval]) assert.equal(readFileSync(name, 'utf8'), previous);
+
+  stub('mv', 'exec /bin/mv "$@"');
+  for (let repeat = 0; repeat < 2; repeat++) {
+    result = run(copy, ['chat-connector'], env);
+    assert.equal(result.status, 0, result.stderr);
+    for (const name of [web, approval]) assert.equal(readFileSync(name, 'utf8'), 'verified new fixture');
+  }
+  assert.deepEqual(readdirSync(bin).sort(), commands.sort());
+});
+
 test('installer generation rejects duplicate and mismatched platform variants', () => {
   const source = readFileSync(script, 'utf8');
   for (const change of [
@@ -312,10 +368,10 @@ test('selects the published native artifact for the current OS and architecture'
     ['Linux', 'aarch64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz'],
     ['Darwin', 'arm64', 'forge', 'soulsteads-agent-forge-macos-arm64.tar.gz'],
     ['Linux', 'x86_64', 'skillstore-rust', 'soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-amd64.tar.gz'],
-    ['Linux', 'aarch64', 'computer', 'agent-computer-v0.2.0-aarch64-unknown-linux-gnu.tar.gz'],
-    ['Darwin', 'arm64', 'computer', 'agent-computer-v0.2.0-aarch64-apple-darwin.tar.gz'],
-    ['Linux', 'aarch64', 'chat-connector', 'soulsteads-chat-connector-v0.2.0-linux-aarch64.tar.gz'],
-    ['Darwin', 'x86_64', 'chat-connector', 'soulsteads-chat-connector-v0.2.0-macos-x86_64.tar.gz'],
+    ['Linux', 'aarch64', 'computer', 'agent-computer-v0.3.0-aarch64-unknown-linux-gnu.tar.gz'],
+    ['Darwin', 'arm64', 'computer', 'agent-computer-v0.3.0-aarch64-apple-darwin.tar.gz'],
+    ['Linux', 'aarch64', 'chat-connector', 'soulsteads-chat-connector-v0.3.0-linux-aarch64.tar.gz'],
+    ['Darwin', 'x86_64', 'chat-connector', 'soulsteads-chat-connector-v0.3.0-macos-x86_64.tar.gz'],
     ['Linux', 'aarch64', 'workboard', 'soulsteads-agent-workboard-linux-aarch64.tar.gz'],
     ['Darwin', 'arm64', 'workboard', 'soulsteads-agent-workboard-macos-arm64.tar.gz'],
   ]) {
@@ -467,4 +523,5 @@ test('prints runnable first steps for a new shell and a path with spaces', (t) =
   assert.equal(runLine(check).stdout, 'fixture\n');
   assert.equal(runLine(`${setPath}; command -v soulsteads-workboard`).stdout.trim(), join(bin, 'soulsteads-workboard'));
   assert.match(result.stdout, /Nothing was configured or started\.\nNext: https:\/\/github\.com\/soulsteads\/soulsteads-agent-workboard\/blob\//);
+  assert.match(result.stdout, /After configuration and startup.*Default: http:\/\/127\.0\.0\.1:7878\//);
 });

@@ -17,7 +17,7 @@
 
 Это русский перевод [английского README](README.md), который остаётся исходной версией.
 
-<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
+<!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
 Один агент исправляет ошибку. Другой проверяет результат. Вы видите, кто отвечает за следующий шаг и с чего продолжить работу завтра. Soulsteads — инфраструктура с открытым исходным кодом для совместной работы на собственных серверах или компьютерах. Сохраните уже используемых агентов или запускайте своих с Agent Harness. Начните с одного инструмента и добавляйте другие по мере необходимости.
 
@@ -173,7 +173,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](RELEASES.md#agent-skillstore) | v0.3.0 |
 | <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](RELEASES.md#agent-manager) | v0.2.0 |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](RELEASES.md#agent-harness) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.2.0 |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.3.1 |
 
 В [каталоге релизов](RELEASES.md) указаны загрузки, контрольные суммы и соответствующие руководства.
 <!-- end-readme-releases -->

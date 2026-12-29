@@ -1,9 +1,9 @@
 class SoulsteadsAgentHome < Formula
   desc "Create and manage local, Git-tracked agent homes"
   homepage "https://github.com/soulsteads/soulsteads-agent-home"
-  url "https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.0/soulsteads-0.4.0-py3-none-any.whl"
-  version "0.4.0"
-  sha256 "6074b83e402ce5f70984a3ecde6ce27cec0a7898c8a47e9dc719b6e457efb27e"
+  url "https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.2/soulsteads-0.4.2-py3-none-any.whl"
+  version "0.4.2"
+  sha256 "4ec6b0126070375b2172d764a4f3a94b2624ffa9311c65ace984cb49a967164c"
   license "Apache-2.0"
 
   depends_on "python@3.11"
@@ -13,7 +13,7 @@ class SoulsteadsAgentHome < Formula
     # A keg installed without its post-install step can still seed a private
     # venv with ensurepip. Avoid Brew's keg-wide pip and prefix command links.
     system python, "-Im", "venv", libexec
-    wheel = buildpath/"soulsteads-0.4.0-py3-none-any.whl"
+    wheel = buildpath/"soulsteads-0.4.2-py3-none-any.whl"
     cp cached_download, wheel
     system libexec/"bin/python", "-Im", "pip", "install", "--no-index", "--no-deps", wheel
     bin.install_symlink libexec/"bin/soulsteads"

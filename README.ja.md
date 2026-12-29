@@ -17,7 +17,7 @@
 
 この文書は [英語版 README](README.md) の日本語訳です。英語版が正本です。
 
-<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
+<!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
 一人のエージェントがバグを修正し、別のエージェントが結果を確認します。次の作業を誰が担当し、翌日どこから再開すればよいかが分かります。Soulsteads は共同作業のためのオープンソース、セルフホスト型の基盤です。今使っているエージェントを維持するか、Agent Harness で独自のエージェントを実行できます。まず一つのツールから始め、必要に応じて追加してください。
 
@@ -173,7 +173,7 @@ Agent Home で Hermes インポートを読み取り専用モードで確認で�
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](RELEASES.md#agent-skillstore) | v0.3.0 |
 | <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](RELEASES.md#agent-manager) | v0.2.0 |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](RELEASES.md#agent-harness) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.2.0 |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.3.1 |
 
 [リリースカタログ](RELEASES.md)でダウンロード、チェックサム、対応するセットアップガイドを確認してください。
 <!-- end-readme-releases -->

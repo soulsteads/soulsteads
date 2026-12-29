@@ -56,7 +56,7 @@ def platform_manifest(files, platform, source, revision):
         formula = item.get('formula', f'{repo}-rust' if channel.get('preview') else repo)
         tools[selector] = {
             'tag': tag, 'commit': item['commit'], 'preview': channel.get('preview', False),
-            'guide': f'{ORIGIN}{repo}/blob/{tag}/{item["guide"]}',
+            'guide': f'{ORIGIN}{repo}/blob/{item.get("guideRef", tag)}/{item["guide"]}',
             'commands': [item['command'], *item.get('extraCommands', [])],
             'bash': {'url': url, 'sha256': asset['digest'], 'glibc': asset.get('glibc')},
             'brew': formula_pin(formula, url, revision, asset['digest']),
