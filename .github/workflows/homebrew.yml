@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
 
+  workflow_dispatch:
+
 permissions:
   contents: read
 
@@ -20,19 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: macos-15-intel
-            expected_arch: x86_64
-            platform: macos-x86_64
-          - runner: macos-15
-            expected_arch: arm64
-            platform: macos-arm64
-          - runner: ubuntu-24.04
-            expected_arch: x86_64
-            platform: linux-x86_64
-          - runner: ubuntu-24.04-arm
-            expected_arch: arm64
-            platform: linux-aarch64
+        include: ${{ fromJSON(format('[{0}{1}]', '{"runner":"ubuntu-24.04","expected_arch":"x86_64","platform":"linux-x86_64"},{"runner":"ubuntu-24.04-arm","expected_arch":"arm64","platform":"linux-aarch64"}', github.event_name == 'workflow_dispatch' && ',{"runner":"macos-15-intel","expected_arch":"x86_64","platform":"macos-x86_64"},{"runner":"macos-15","expected_arch":"arm64","platform":"macos-arm64"}' || '')) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

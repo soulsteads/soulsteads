@@ -16,6 +16,8 @@ on:
       - 'tests/installer-common.test.mjs'
       - '.github/workflows/installer.yml'
 
+  workflow_dispatch:
+
 permissions:
   contents: read
 
@@ -27,35 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: macos-arm64
-            runner: macos-15
-            kernel: Darwin
-            arch: arm64
-            product: messaging
-            command: soulsteads-messaging
-            version_name: soulsteads-agent-messaging
-          - platform: macos-x86_64
-            runner: macos-15-intel
-            kernel: Darwin
-            arch: x86_64
-            product: messaging
-            command: soulsteads-messaging
-            version_name: soulsteads-agent-messaging
-          - platform: linux-x86_64
-            runner: ubuntu-24.04
-            kernel: Linux
-            arch: x86_64
-            product: messaging
-            command: soulsteads-messaging
-            version_name: soulsteads-agent-messaging
-          - platform: linux-aarch64
-            runner: ubuntu-24.04-arm
-            kernel: Linux
-            arch: aarch64
-            product: forge
-            command: soulsteads-forge
-            version_name: soulsteads-forge
+        include: ${{ fromJSON(format('[{0}{1}]', '{"platform":"linux-x86_64","runner":"ubuntu-24.04","kernel":"Linux","arch":"x86_64","product":"messaging","command":"soulsteads-messaging","version_name":"soulsteads-agent-messaging"},{"platform":"linux-aarch64","runner":"ubuntu-24.04-arm","kernel":"Linux","arch":"aarch64","product":"forge","command":"soulsteads-forge","version_name":"soulsteads-forge"}', github.event_name == 'workflow_dispatch' && ',{"platform":"macos-arm64","runner":"macos-15","kernel":"Darwin","arch":"arm64","product":"messaging","command":"soulsteads-messaging","version_name":"soulsteads-agent-messaging"},{"platform":"macos-x86_64","runner":"macos-15-intel","kernel":"Darwin","arch":"x86_64","product":"messaging","command":"soulsteads-messaging","version_name":"soulsteads-agent-messaging"}' || '')) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

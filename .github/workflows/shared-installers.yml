@@ -36,11 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {runner: ubuntu-24.04, platform: linux-x86_64}
-          - {runner: ubuntu-24.04-arm, platform: linux-aarch64}
-          - {runner: macos-15-intel, platform: macos-x86_64}
-          - {runner: macos-15, platform: macos-arm64}
+        include: ${{ fromJSON(format('[{0}{1}]', '{"runner":"ubuntu-24.04","platform":"linux-x86_64"},{"runner":"ubuntu-24.04-arm","platform":"linux-aarch64"}', github.event_name == 'workflow_dispatch' && ',{"runner":"macos-15-intel","platform":"macos-x86_64"},{"runner":"macos-15","platform":"macos-arm64"}' || '')) }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:

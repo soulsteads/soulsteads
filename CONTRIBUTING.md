@@ -44,4 +44,4 @@ node --check docs/assets/site.js
 git diff --check
 ```
 
-You don’t need to run the whole CI matrix for a first PR. If you couldn’t run a relevant check, just say which one and why. See the [CI workflow](.github/workflows/check.yml) for the full setup. Contributions follow the repository’s [license](LICENSE).
+The installer and Homebrew checks run on Linux automatically. Trigger their workflows manually to include macOS qualification. You don’t need to run the whole CI matrix for a first PR. If you couldn’t run a relevant check, just say which one and why. See the [CI workflow](.github/workflows/check.yml) for the full setup. Contributions follow the repository’s [license](LICENSE).
