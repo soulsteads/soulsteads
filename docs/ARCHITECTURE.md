@@ -69,7 +69,7 @@ flowchart TD
   backend. Add Home if you want to version the agent's definition. Messaging's
   generic `acp.agentHome` only sets an existing working directory: it does not
   import a Home, generate settings, move credentials, or migrate history. The
-  [Home-managed ACP example](https://github.com/soulsteads/soulsteads-agent-home/blob/10418132e8d51adbe55cfd49afeeb66fe1ffa39a/docs/runtimes.md#launch-through-messaging)
+  [Home-managed ACP example](https://github.com/soulsteads/soulsteads-agent-home/blob/10418132e8d5/docs/runtimes.md#launch-through-messaging)
   is a separate, explicit launch path that needs a compatible Soulsteads
   Harness installed and a matching workspace grant.
 - **Give workers a shared board or run scheduled work.** A worker can use

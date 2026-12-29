@@ -126,8 +126,8 @@ test('the shared overview covers the optional tool roles and keeps Forge separat
 
 test('setup skill covers exactly the published implementations at the reviewed pins', () => {
   const skill = read('.agents/skills/soulsteads-setup/SKILL.md');
-  const pins = [...skill.matchAll(/\| `https:\/\/github.com\/soulsteads\/([\w-]+)\.git` \/ `(v[^`]+)` \| `([a-f0-9]{40})`/g)].map(([, repo, tag, sha]) => `${repo}:${tag}:${sha}`);
-  assert.deepEqual(pins.sort(), catalog.products.filter(p => p.published.implementation).map(p => `${p.published.repo}:${p.published.releaseTag}:${p.published.commit}`).sort());
+  const pins = [...skill.matchAll(/\| `https:\/\/github.com\/soulsteads\/([\w-]+)\.git` \/ `(v[^`]+)` \| `([a-f0-9]{12})`/g)].map(([, repo, tag, sha]) => `${repo}:${tag}:${sha}`);
+  assert.deepEqual(pins.sort(), catalog.products.filter(p => p.published.implementation).map(p => `${p.published.repo}:${p.published.releaseTag}:${p.published.commit.slice(0, 12)}`).sort());
   for (const name of ['soulsteads-setup', 'soulsteads-connect']) {
     assert.match(read(`.agents/skills/${name}/SKILL.md`), new RegExp(`^---\\nname: ${name}\\ndescription: .{1,60}\\n---\\n`));
   }
@@ -267,11 +267,11 @@ test('main README links to local Slack and Discord setup with restricted single-
   }
 });
 
-test('chat guide streams the CLI-only installer and separates verification from installation', () => {
+test('chat guide streams the product installer and separates verification from installation', () => {
   const guide = read('docs/chat-apps/README.md');
   const [bashInstall, versionCheck, brewInstall] = [...guide.matchAll(/```bash\n([\s\S]*?)\n```/g)].map(([, block]) => block);
-  assert.equal(bashInstall, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- messaging');
-  assert.match(guide, /After the installer prints its successful `Installed` message, check the CLI:/);
+  assert.equal(bashInstall, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash');
+  assert.match(guide, /After installation succeeds, check the CLI in a new terminal:/);
   const home = mkdtempSync(join(tmpdir(), 'chat-guide-'));
   try {
     const bin = join(home, '.soulsteads', 'bin');
@@ -279,7 +279,7 @@ test('chat guide streams the CLI-only installer and separates verification from 
     mkdirSync(bin, { recursive: true });
     mkdirSync(temp);
     writeFileSync(join(bin, 'soulsteads-messaging'), '#!/bin/sh\ntest "$#:$1" = "1:--version" || exit 41\nprintf "soulsteads-messaging 0.7.0\\n"\n', { mode: 0o700 });
-    const installer = '{\ntest "$#:$1" = "1:messaging" || exit 42\nprintf "Installed fixture\\n"\n}\n';
+    const installer = '{\ntest "$#" = 0 || exit 42\nprintf "Installed fixture\\n"\n}\n';
     const run = (block, stubs) => {
       const result = spawnSync('bash', ['--noprofile', '--norc', '-c', `${stubs}\n${block}`], {
         cwd: home,
@@ -290,7 +290,7 @@ test('chat guide streams the CLI-only installer and separates verification from 
       return [result.status, result.stdout];
     };
     const curl = (status, payload) => `curl() {
-      test "$#:$1:$2" = "2:-fsSL:https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh" || return 43
+      test "$#:$1:$2" = "2:-fsSL:https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh" || return 43
       printf '%s' '${payload}'
       return ${status}
     }`;
@@ -453,9 +453,10 @@ test('the website uses the verified canonical root CLI commands where available'
     assert.match(verify.note, /successful Installed message/);
   }
   const manager = catalog.products.find(product => product.slug === 'agent-manager');
-  const cli = manager.journey.steps.find(step => step.title.includes('CLI only'));
-  assert.equal(cli.code, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --cli-only');
-  assert.ok(html.includes(cli.code));
+  const commands = manager.journey.steps.filter(step => step.code?.startsWith('curl '));
+  assert.equal(commands.length, 1);
+  assert.ok(commands[0].code.endsWith('/main/install.sh | bash'));
+
 });
 
 test('the Manager quickstart streams standard input and leaves the CLI check separate', () => {
@@ -504,7 +505,11 @@ test('GitHub profile offers Manager and Messaging before standalone software', (
     }
   }
   assert.match(install, /first local reply, start with \[Agent Messaging\]/);
-  assert.match(install, /--foreground/);
+  assert.doesNotMatch(install, /install\.sh \| bash -/);
+  assert.ok(intro.includes('](assets/assistant-flow.gif)'));
+  const gif = readFileSync(new URL('assets/assistant-flow.gif', repoUrl));
+  assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+  assert.ok(gif.includes('NETSCAPE2.0'), 'profile animation should loop');
   const manager = overview.split('### Agent Manager\n')[1].split('### Agent Messaging\n')[0];
   const release = catalog.products.find(({ slug }) => slug === 'agent-manager').published.releaseTag;
   assert.ok(manager.includes(`installed ${release} release`), 'first-run instructions must identify the pinned Manager release');

@@ -232,7 +232,7 @@ export function renderReleases(data, markdown) {
     return [
       `## ${p.name}`,
       p.purpose,
-      `[${p.name} setup](${repo}/blob/${setupGuideRef(p, tag)}/${guide}) · [Release ${tag}](${repo}/releases/tag/${tag}) · ${format}`,
+      `[${p.name} setup](${repo}/blob/${setupGuideRef(p, tag).slice(0, 12)}/${guide}) · [Release ${tag}](${repo}/releases/tag/${tag}) · ${format}`,
       `**Before you start:** ${requirements}`,
       ...(p.published.previewRelease ? [`**Opt-in Rust preview:** [${p.published.previewRelease.tag}](${repo}/releases/tag/${p.published.previewRelease.tag}) · [Separate setup and data](${repo}/blob/${p.published.previewRelease.tag}/${p.published.previewRelease.guide}). Does not replace stable Python.`] : []),
     ].join('\n\n');
@@ -240,7 +240,7 @@ export function renderReleases(data, markdown) {
   const previews = products.filter((p) => !p.published.releaseTag).map((p) => {
     const guides = p.journey.guides.map(({ href, label }) => `[${label}](${href})`).join(' · ');
     return [
-      `- **[${p.name}](${repoUrl(p)}/tree/${p.published.commit})** — ${p.purpose} No tagged release; for evaluation.`,
+      `- **[${p.name}](${repoUrl(p)}/tree/${p.published.commit.slice(0, 12)})** — ${p.purpose} No tagged release; for evaluation.`,
       `  **What you need:** ${p.prerequisites.join(' · ')}. ${guides}`,
     ].join('\n');
   });
@@ -255,7 +255,7 @@ export function renderSetupSkill(data, markdown) {
   const pins = publicProducts(data).filter(p => p.published.releaseTag).map(p => {
     const { name, published, taggedSetup } = p;
     const { repo, commit, releaseTag } = published;
-    return `| ${name} | \`${data.organization}/${repo}.git\` / \`${releaseTag}\` | \`${commit}\` | [Setup guide](${data.organization}/${repo}/blob/${setupGuideRef(p, releaseTag)}/${taggedSetup.guide}) |`;
+    return `| ${name} | \`${data.organization}/${repo}.git\` / \`${releaseTag}\` | \`${commit.slice(0, 12)}\` | [Setup guide](${data.organization}/${repo}/blob/${setupGuideRef(p, releaseTag).slice(0, 12)}/${taggedSetup.guide}) |`;
   });
   return block(markdown, 'setup-pins', [
     '| Product | Public repository / release tag | Reviewed commit | Read first |',

@@ -61,5 +61,5 @@ The 0.2.0 release incorporates this proposal's changes since [v0.1.0](https://gi
 
 All commits already on the public default branch in this release range, before this version and attribution update. Unmerged branches are not included.
 
-- [`1557644`](https://github.com/soulsteads/soulsteads/commit/1557644fc3364ba93731e08905d1de330de9713d) Publish the complete Soulsteads product lineup
-- [`70a4129`](https://github.com/soulsteads/soulsteads/commit/70a412942d2fdca80ff385ed22ae629bda0b75a1) Present the tagged Soulsteads lineup and setup guides
+- [`1557644`](https://github.com/soulsteads/soulsteads/commit/1557644fc336) Publish the complete Soulsteads product lineup
+- [`70a4129`](https://github.com/soulsteads/soulsteads/commit/70a412942d2f) Present the tagged Soulsteads lineup and setup guides

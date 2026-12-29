@@ -18,13 +18,13 @@ These guides are for the published **Agent Messaging v0.7.0**: connect an agent 
 
 Install and authenticate one supported agent (Codex, Claude Code, OpenCode, Pi, or GitHub Copilot CLI) as the same normal user who will run Messaging. Verify that its own CLI works before connecting it to chat. The examples choose Codex; use the [release-specific backend setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#how-manual-configuration-works) if you use a different one.
 
-The shared Bash installer installs the checksum-pinned CLI without configuring the browser workspace, creating a bot or starting a service. On Linux x86-64/ARM64 (glibc 2.39+) or macOS Intel/Apple Silicon:
+The Messaging installer offers to start a private Workspace. It does not create a chat bot. On Linux x86-64/ARM64 (glibc 2.39+) or macOS Intel/Apple Silicon:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- messaging
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash
 ```
 
-After the installer prints its successful `Installed` message, check the CLI:
+After installation succeeds, check the CLI in a new terminal:
 
 ```bash
 export PATH="$HOME/.soulsteads/bin:$PATH" &&

@@ -17,14 +17,9 @@
 
 One agent fixes a bug. Another checks the result. You see who owns the next step and where to pick up tomorrow. Soulsteads is open-source, self-hosted infrastructure for shared work. Keep the agents you already use, or run your own with Agent Harness. Start with one tool and add others when you need them.
 
-**Start here. Pick one:**
+[![A request travels from Messaging to Harness, Model Router and Workboard, then returns to chat.](assets/assistant-flow.gif)](docs/assets/agent-connections.svg)
 
-| If you want… | Start with |
-|---|---|
-| One private web console to see where agents run and manage machines and services | [Install Agent Manager](#install-agent-manager) |
-| To talk to a coding agent you already have, from your browser or chat app | [Install Agent Messaging](#install-agent-messaging) |
-| A shared task board without a model account or separate database | [Try a local Workboard](#create-a-local-workboard) |
-| A specific tool you already chose | [Install it directly](docs/OVERVIEW.md#install-other-products-directly) |
+[Static diagram](docs/assets/agent-connections.svg) · [Install Agent Manager](#install-agent-manager) · [Install Agent Messaging](#install-agent-messaging) · [Create a board](#create-a-local-workboard)
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
@@ -68,12 +63,6 @@ and one coding agent you already use. Add Manager when you want to see your
 registered agents and services in one console. Each tool runs in your own
 account and has its own setup.
 
-**Linux compatibility**
-
-- **Tested (x86-64):** The suite's CLI-only selector installed Manager and Home on Debian 13, and Manager plus ACP and Chat Connector developer tools on Arch Linux. Individual Router, Gateway, Forge and Computer installers also passed on Fedora 45.
-- **Service requirements:** Manager needs a running systemd user session for its full setup. Messaging's preparation-only installation was tested separately, without starting a service.
-- **Other distributions:** Omarchy is expected to work where product requirements are met, but its desktop has not been tested directly. Check the [release catalog](RELEASES.md) and each product's guide.
-
 ### Install Agent Manager
 
 On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install), from your own login session:
@@ -82,8 +71,8 @@ On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-man
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Open the printed local address and sign in with the key file it names. In the
-installed v0.2.0 release, open **Machines** and confirm **local → console**.
+Open the printed address, follow the sign-in prompt and check that **Machines**
+shows **local → console**.
 For other setup options, see the [Manager install notes](docs/OVERVIEW.md#agent-manager).
 
 ### Install Agent Messaging
@@ -95,10 +84,8 @@ x86-64 and ARM64 Linux (glibc 2.39+) and Intel and Apple Silicon macOS.
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash
 ```
 
-Linux uses a systemd user service by default. macOS runs in this terminal. To
-run in the terminal on Linux, use `bash -s -- --foreground` after the pipe.
-Open the printed address, sign in with the Workspace key, and send your agent
-a message. [Install notes](docs/OVERVIEW.md#agent-messaging) · [Connect Slack or Discord](docs/OVERVIEW.md#connect-slack-or-discord)
+Follow the terminal prompt, open the Workspace address and sign in.
+Ask your agent a question about a project you know. [Install notes](docs/OVERVIEW.md#agent-messaging) · [Connect Slack or Discord](docs/OVERVIEW.md#connect-slack-or-discord)
 
 <a name="install-other-products-directly"></a>
 To add a component, [install any other product directly](docs/OVERVIEW.md#install-other-products-directly)
