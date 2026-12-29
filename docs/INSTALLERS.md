@@ -240,7 +240,7 @@ These tools exercise the SDK with synthetic data. Installation starts neither a 
 
 [Chat Connector developer fixtures release](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md)
 
-## Agent Computer 0.2.0
+## Agent Computer 0.3.0
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- computer
@@ -257,7 +257,9 @@ platforms are Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39
 
 Running workspaces requires a Linux host and supported rootless container engine. The macOS build supplies the CLI. CLI installation leaves runtime and workspace settings alone.
 
-[Agent Computer release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.2.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/15484ef3a8f7f6e208339c03a30ae6483129a990/packaging/README.md)
+This release is stable for its verified CLI/package scope. Actual Linux guest persistence and same-workspace browser takeover are not qualified end to end; Docker/KVM and microVM viewer capabilities remain previews. macOS packages provide the CLI, not a local guest engine.
+
+[Agent Computer release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.3.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832befc4ba2c3f1779fee0e39072aedae/packaging/README.md)
 
 ## ACP CLI 0.2.0
 
