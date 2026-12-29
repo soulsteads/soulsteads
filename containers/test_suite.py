@@ -19,17 +19,19 @@ class LauncherTests(unittest.TestCase):
         self.enterContext(patch.object(suite, "DATA", self.root))
         self.enterContext(patch.dict(os.environ, {"HOME": str(self.root), "PATH": os.environ["PATH"]}, clear=True))
 
-    def test_default_listeners_and_exceptions(self):
+    def test_default_and_headless_listeners(self):
         selected, web, ports = suite.settings()
         self.assertEqual(suite.listeners(selected, web, ports), suite.DEFAULTS)
         os.environ["SOULSTEADS_WEB_UI"] = "false"
         selected, web, ports = suite.settings()
-        self.assertTrue(web["manager"])
+        self.assertFalse(web["manager"])
         self.assertFalse(web["router"])
         self.assertEqual(set(suite.listeners(selected, web, ports)),
-                         {"router", "workboard", "skillstore", "forge", "gateway", "workload", "manager", "acp"})
+                         {"router", "workboard", "skillstore", "forge", "gateway", "workload", "acp"})
         os.environ["SOULSTEADS_MESSAGING_WEB_UI"] = "1"
         self.assertIn("messaging", suite.listeners(*suite.settings()))
+        os.environ["SOULSTEADS_MANAGER_WEB_UI"] = "1"
+        self.assertIn("manager", suite.listeners(*suite.settings()))
 
     def test_invalid_configuration_prevents_startup(self):
         for name, value in [("SERVICES", "router,router"), ("SERVICES", "messaging"),
@@ -93,11 +95,11 @@ class LauncherTests(unittest.TestCase):
         saved.write_text(json.dumps(manifest))
         self.assertEqual(suite.listeners(selected, enabled, ports), {"router": 4011})
 
-    def test_compose_passes_the_mattermost_callback_credentials(self):
+    def test_compose_passes_supported_connector_credentials(self):
         compose = Path(__file__).resolve().parent.parent / "compose.yaml"
         entries = {line.strip().removeprefix("- ") for line in compose.read_text().splitlines()
-                   if line.strip().startswith("- MATTERMOST_")}
-        self.assertEqual(entries, {"MATTERMOST_TOKEN", *suite.MATTERMOST_CALLBACK_CREDENTIALS})
+                   if line.strip().startswith("- ")}
+        self.assertTrue({*suite.CONNECTOR_CREDENTIALS, *suite.MATTERMOST_CALLBACK_CREDENTIALS} <= entries)
 
     def test_launch_then_restart_with_saved_headless_callback(self):
         os.environ.update(SOULSTEADS_SERVICES="router,messaging", MATTERMOST_NATIVE_USAGE_TOKEN="fixture-alias")
@@ -600,6 +602,24 @@ class LauncherTests(unittest.TestCase):
             with self.assertRaisesRegex(suite.StartupError, "terminal"):
                 suite.enroll_messaging()
             setup.assert_not_called()
+
+    def test_owner_setup_sends_credentials_only_on_stdin(self):
+        password = "Synthetic fixture password"
+        with patch.object(suite.sys, "stdin"), patch.object(suite.sys, "stdout") as output, \
+                patch("builtins.input", return_value="fixture-owner"), \
+                patch.object(suite.getpass, "getpass", return_value=password), \
+                patch.object(suite, "provision"), patch.object(suite, "service_spec", return_value=([], {})), \
+                patch.object(suite.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            suite.setup_owner()
+            self.assertEqual(run.call_count, 3)
+            for invocation in run.call_args_list:
+                self.assertNotIn(password, str(invocation.args))
+                self.assertNotIn(password, str(invocation.kwargs["env"]))
+                self.assertEqual(json.loads(invocation.kwargs["input"]), {
+                    "username": "fixture-owner", "password": password,
+                })
+            self.assertNotIn(password, str(output.write.call_args_list))
 
     def test_model_status_suggests_a_next_step_without_printing_the_policy(self):
         router = self.root / "router"

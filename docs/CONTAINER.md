@@ -35,7 +35,7 @@ the volume `soulsteads_suite-data`. For a different project, substitute its
 
 - **From the browser** — Leave the model variables unset. After starting, open
   Router and follow [Connect a model](#connect-a-model).
-- **During first initialization** — Export the following before enrollment
+- **During first initialization** — Export the following before owner setup
   or startup. Substitute a running local or Tailnet server and the exact
   model ID. The URL needs a supported numeric HTTP address and explicit
   port. Router checks the server's health, model list, text chat, streaming
@@ -51,47 +51,38 @@ export SOULSTEADS_CONTEXT=8192
 The initial values create the `local-chat` route. Changing these variables
 later leaves saved policy intact. Edit the existing route in Router.
 
-### Enroll Messaging and start the services
+### Set up your account and start the suite
 
-For owner access to connector credentials and settings, issue a one-time
-owner code **while stopped**. This initializes Router and Messaging if needed.
-The extra Compose file disables log collection for the transient enrollment
-process. Keep the printed code private. If you want [reviewed file tools in
-Messaging](#choose-reviewed-file-tools-in-messaging), set that option before
-the first enrollment or startup.
+Enter one username and password in a private terminal. This prepares the
+owners for the enabled Manager, Router and Messaging browser interfaces.
+The same credentials sign you in to these applications. Router can connect to your
+model during this setup if you supplied the model variables above.
+
+If you want [reviewed file tools in Messaging](#choose-reviewed-file-tools-in-messaging),
+set that option before the first setup or startup.
 
 ```sh
-docker compose -f compose.yaml -f containers/enroll.yaml run --rm --no-deps suite enroll-messaging
+docker compose -f compose.yaml -f containers/enroll.yaml run --rm --no-deps suite setup-owner
 docker compose up -d --no-build --wait --wait-timeout 360
-docker compose ps
-docker compose exec suite soulsteads-suite status
 ```
 
-Database initialization can take time. Open [Messaging](http://127.0.0.1:8787/)
-on the same machine, enter the one-time code and choose a username and password.
-Then sign in. If an unused code expires, stop the service, repeat the enrollment
-command and start it again. An existing owner signs in normally. Enrollment
-never replaces that account.
+Open [Manager](http://127.0.0.1:7810/) and sign in. From **Applications** open
+[Messaging](http://127.0.0.1:8787/), sign in and select **local**. Send a message.
+If you left the model variables unset, [connect a model](#connect-a-model)
+in Router first.
 
-You can skip enrollment to run services without a Messaging owner. The
-Messaging access key is a separate integration credential. Some configuration
-actions require the owner account. To enroll later, stop the suite first.
+If setup is interrupted, run `setup-owner` again with the same credentials.
+It verifies any saved owner before continuing. Existing users keep their
+saved accounts and sign in normally. For separate accounts, use the terminal enrollment commands below.
 
 ### Open Manager and the other applications
 
-In a private terminal, request the one-time Manager enrollment code and open
-[Manager](http://127.0.0.1:7810/).
-
-```sh
-docker compose exec suite soulsteads-suite key manager
-```
-
-Create the owner account and sign in. **Applications** opens each visible
-product in its own tab. Each product keeps its own sign-in rules. Entries
-track the UI and service selection on restart until you customize
-`/data/manager/fleet.toml` or `node.toml`. After customization, maintain
-the links in your inventory. This installation uses foreground processes.
-Host systemd management and remote machine enrollment require separate setup.
+Each product opens in its own tab and keeps its own sign-in rules. The Manager
+application links track the UI and service selection on restart until you
+customize `/data/manager/fleet.toml` or `node.toml`. After customization,
+maintain the links in your inventory. This installation uses foreground
+processes. Host systemd management and remote machine enrollment require
+separate setup.
 
 Use `docker compose exec suite soulsteads-suite key PRODUCT` with the product
 name below in a private terminal. Do not redirect credentials or paste them
@@ -99,9 +90,9 @@ into prompts, screenshots or logs. The launcher refuses nonterminal output.
 
 | Product | Default local entry | What to use |
 | --- | --- | --- |
-| `manager` | [Console](http://127.0.0.1:7810/) | First-owner code, then your own account |
-| `messaging` | [Private Workspace](http://127.0.0.1:8787/) | Owner enrollment above, or the integration access key for permitted actions |
-| `router` | [Dashboard](http://127.0.0.1:4012/dashboard) | Initial setup code, then the operator credential you create |
+| `manager` | [Console](http://127.0.0.1:7810/) | Owner username and password. For separate enrollment, use `key manager` for a one-time code. |
+| `messaging` | [Private Workspace](http://127.0.0.1:8787/) | Owner username and password, or the integration access key for permitted actions |
+| `router` | [Dashboard](http://127.0.0.1:4012/dashboard) | Operator username and password. For separate enrollment, use `key router` for the initial setup code. |
 | `workboard` | [Issue board](http://127.0.0.1:7878/) | Local console API key for the initial agent |
 | `skillstore-author` | [Registry](http://127.0.0.1:8765/) | Agent token for `local-author` to submit a candidate |
 | `skillstore` | [Registry](http://127.0.0.1:8765/) | Human token for `local-reviewer` to review the candidate |
@@ -137,11 +128,43 @@ docker compose exec suite soulsteads-skillstore --store /data/skillstore/registr
 
 Restarting the suite never issues replacement tokens for an existing registry.
 
+To change an owner later, use **Settings** in Manager, **Account settings**
+in Router or **Configuration → Change owner sign-in** in Messaging.
+Each application manages its own account after setup.
+
+For terminal-only changes, stop the suite and use the command for the
+application you want to change. Use the same Compose configuration that you
+used for `setup-owner`.
+
+```sh
+docker compose -f compose.yaml -f containers/enroll.yaml run --rm --no-deps \
+  --entrypoint soulsteads-agent-manager suite account-change /data/manager
+```
+
+For Router and Messaging, pass a JSON object containing the string fields
+`current_password`, `username`, `password` and `confirmation` through a private
+pipe on stdin. Use `run --rm --no-deps -T` with the following entry point and
+arguments.
+
+| Application | Entry point and arguments |
+| --- | --- |
+| Router | `--entrypoint soulsteads-router suite dashboard change-owner-stdin /data/router/dashboard` |
+| Messaging | `--entrypoint soulsteads-messaging suite workspace change-owner-stdin --directory /data/messaging/workspace` |
+
+Restart the suite and sign in with the updated credentials.
+
+For separate Messaging enrollment, stop the suite and run
+`docker compose -f compose.yaml -f containers/enroll.yaml run --rm --no-deps suite enroll-messaging`
+in a private terminal. Start the suite and enter the one-time code in the
+Workspace to create the owner. Rerun the stopped command to replace an expired
+unused code. For a deployment with no browser interfaces, skip owner setup and
+use the [headless configuration](#choose-services-ports-and-browser-access).
+
 ### Connect a model
 
-1. If you skipped initial model setup, run
-   `docker compose exec suite soulsteads-suite key router`. Open the dashboard,
-   enter the code and create the operator account.
+1. Open the Router dashboard and sign in. For separate setup, run
+   `docker compose exec suite soulsteads-suite key router` and use the code
+   to create the operator account.
 2. In **Model endpoints** choose **Local / Tailnet server**, enter your server
    URL and select **Check live models**. Choose a chat model, supply a tested
    context limit and confirm the **Model alias** is exactly `local-chat`.
@@ -156,6 +179,21 @@ Restarting the suite never issues replacement tokens for an existing registry.
    directories, chat connectors, cooldown, agent behavior and shared settings.
    Changes marked for restart need a service restart. For this bundled
    host-managed profile, Router owns model selection.
+
+To change a local model later, open **Model endpoints** in Router and choose
+**Edit local-chat**. Check live models, keep the alias and verify any
+capabilities you want to enable. Save and restart the suite.
+
+To change the same model from a terminal, use the Router command below.
+Use `--append` in place of `--replace` if the saved config has no `local-chat`
+endpoint yet.
+
+```sh
+docker compose exec suite soulsteads-router setup connect http://127.0.0.1:8000/v1 \
+  --directory /data/router --model your-served-model-id --alias local-chat \
+  --context 8192 --stream --tools --replace
+docker compose restart --timeout 45
+```
 
 The local agent uses the native `soulsteads-harness` binary. Its initial
 profile at `/data/harness/agent.toml` grants only `read_file` under
@@ -177,11 +215,17 @@ Mattermost and WhatsApp. As the owner, open **Configuration → Connectors**.
 Keep the app disabled while entering credentials and choosing allowed users
 and rooms. Verify saved authentication before enabling and restarting.
 WhatsApp requires an explicitly linked device. Only one process should use a
-given external bot or device. No external chat account is preconfigured.
+given external bot or device. For a headless deployment, configure the
+connector in the saved Workspace and use `soulsteads-messaging --check-config
+--config /data/messaging/workspace.json` in the container before starting it.
+For a saved environment reference, set the corresponding credential in
+the private Compose environment file. The image passes through
+`TELEGRAM_BOT_TOKEN`, `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`,
+`DISCORD_BOT_TOKEN`, `MATRIX_ACCESS_TOKEN` and `MATTERMOST_TOKEN` to Messaging.
 
 ### Enable Mattermost slash commands
 
-Finish [owner enrollment](#enroll-messaging-and-start-the-services) and save
+Finish [owner setup](#set-up-your-account-and-start-the-suite) and save
 the ordinary Mattermost connection first. Native slash commands and private
 menus use the [Mattermost callback setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATTERMOST.md#optional-native-slash-commands-and-model-dropdown).
 Use a private HTTPS proxy restricted to the Mattermost server's source address.
@@ -216,7 +260,7 @@ on a fresh suite volume.
 export SOULSTEADS_MESSAGING_REVIEWED_FILES=true
 ```
 
-Follow the [enrollment steps](#enroll-messaging-and-start-the-services),
+Follow the [owner setup steps](#set-up-your-account-and-start-the-suite),
 sign in as the Workspace owner and start a new chat with `local`. To test
 a harmless write, ask the agent to propose a new small file. Review the
 exact path and content before choosing **Approve once**. The four tools
@@ -354,25 +398,26 @@ Omit unused services or set a subset. Messaging and ACP require Router.
 Forge starts PostgreSQL 17 on a private Unix socket. It opens no database
 TCP port. A service excluded on a later run keeps its data.
 
-Set `SOULSTEADS_WEB_UI=false` to suppress the optional browser interfaces.
-Manager retains its own console when selected. The API services continue with
-their original authentication. Messaging runs headless when a chat connector
+Set `SOULSTEADS_WEB_UI=false` for a deployment with no browser interfaces.
+Manager is skipped and its saved state is retained. The API services continue
+with their original authentication. Messaging runs headless when a chat connector
 is configured. Without a connector or browser listener, it stays idle. ACP
 has no browser interface.
 
 Each optional UI also accepts `SOULSTEADS_<NAME>_WEB_UI=true` or `false`,
-where NAME is ROUTER, WORKBOARD, SKILLSTORE, FORGE, GATEWAY or MESSAGING.
+where NAME is ROUTER, WORKBOARD, SKILLSTORE, FORGE, GATEWAY, MESSAGING or MANAGER.
 For example, to keep only Messaging and Manager visible while running all
 services, use the same project and volume.
 
 ```sh
 export SOULSTEADS_WEB_UI=false
 export SOULSTEADS_MESSAGING_WEB_UI=true
+export SOULSTEADS_MANAGER_WEB_UI=true
 docker compose up -d --no-build --force-recreate --wait --wait-timeout 360
 docker compose exec suite soulsteads-suite status
 ```
 
-Unset both overrides and recreate to restore defaults. Save deployment
+Unset these overrides and recreate to restore defaults. Save deployment
 settings outside the checkout and keep using them on future recreations.
 Use `docker compose --env-file /private/path/suite.env ...` if preferred.
 
