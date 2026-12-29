@@ -36,6 +36,10 @@ ROUTER = "/usr/local/bin/soulsteads-router"
 REVIEWED_FILES = "SOULSTEADS_MESSAGING_REVIEWED_FILES"
 REVIEWED_TOOLS = ("read_file", "write_file", "edit_file", "edit_files")
 MESSAGING_MANIFEST_LIMIT = 1024 * 1024
+CONNECTOR_CREDENTIALS = (
+    "TELEGRAM_BOT_TOKEN", "SLACK_BOT_TOKEN", "SLACK_APP_TOKEN", "DISCORD_BOT_TOKEN",
+    "MATRIX_ACCESS_TOKEN", "MATTERMOST_TOKEN",
+)
 MATTERMOST_CALLBACK = "mattermost-callback"
 MATTERMOST_CALLBACK_CREDENTIALS = (
     "MATTERMOST_NATIVE_PROXY_KEY", "MATTERMOST_NATIVE_HELP_TOKEN", "MATTERMOST_NATIVE_MODEL_TOKEN",
@@ -569,8 +573,7 @@ def service_spec(name, ports, enabled, *, mattermost_callback=False):
         env["HARNESS_API_KEY"] = secret(DATA / "router/client.key")
         env["SOULSTEADS_HARNESS_NATIVE_PROVIDERS"] = "1"
         # Give only Messaging access to connector credentials supplied by the owner.
-        for key in ("TELEGRAM_BOT_TOKEN", "SLACK_BOT_TOKEN", "SLACK_APP_TOKEN", "DISCORD_BOT_TOKEN",
-                    "MATRIX_ACCESS_TOKEN", "MATTERMOST_TOKEN"):
+        for key in CONNECTOR_CREDENTIALS:
             if key in os.environ:
                 env[key] = os.environ[key]
         if mattermost_callback:

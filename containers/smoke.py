@@ -22,9 +22,9 @@ for p in ("acp/bearer", "router/client.key", "messaging/login-key", "workboard/c
 assert (pathlib.Path("/data/skillstore/reviewer.token").read_bytes()
         != pathlib.Path("/data/skillstore/author.token").read_bytes())
 
-def get(port, path, expected, html=False):
+def get(port, path, expected, html=False, headers=None):
     client = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
-    client.request("GET", path)
+    client.request("GET", path, headers=headers or {})
     reply = client.getresponse()
     assert reply.status == expected, (port, path, reply.status)
     if html:
@@ -55,6 +55,9 @@ if web:
         assert app["url"] == "http://127.0.0.1:" + expected.pop(app["resource"])
     assert not expected
 get(4011, "/v1/models", 401)
+get(7878, "/api/overview", 401)
+workboard_key = pathlib.Path("/data/workboard/console.key").read_text().strip()
+get(7878, "/api/overview", 200, headers={"Authorization": "Bearer " + workboard_key})
 if web:
     get(8787, "/api/workspace", 401)
     get(8787, "/api/configuration", 401)

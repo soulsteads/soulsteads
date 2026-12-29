@@ -95,11 +95,11 @@ class LauncherTests(unittest.TestCase):
         saved.write_text(json.dumps(manifest))
         self.assertEqual(suite.listeners(selected, enabled, ports), {"router": 4011})
 
-    def test_compose_passes_the_mattermost_callback_credentials(self):
+    def test_compose_passes_supported_connector_credentials(self):
         compose = Path(__file__).resolve().parent.parent / "compose.yaml"
         entries = {line.strip().removeprefix("- ") for line in compose.read_text().splitlines()
-                   if line.strip().startswith("- MATTERMOST_")}
-        self.assertEqual(entries, {"MATTERMOST_TOKEN", *suite.MATTERMOST_CALLBACK_CREDENTIALS})
+                   if line.strip().startswith("- ")}
+        self.assertTrue({*suite.CONNECTOR_CREDENTIALS, *suite.MATTERMOST_CALLBACK_CREDENTIALS} <= entries)
 
     def test_launch_then_restart_with_saved_headless_callback(self):
         os.environ.update(SOULSTEADS_SERVICES="router,messaging", MATTERMOST_NATIVE_USAGE_TOKEN="fixture-alias")

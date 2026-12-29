@@ -190,7 +190,13 @@ Mattermost and WhatsApp. As the owner, open **Configuration → Connectors**.
 Keep the app disabled while entering credentials and choosing allowed users
 and rooms. Verify saved authentication before enabling and restarting.
 WhatsApp requires an explicitly linked device. Only one process should use a
-given external bot or device. No external chat account is preconfigured.
+given external bot or device. For a headless deployment, configure the
+connector in the saved Workspace and use `soulsteads-messaging --check-config
+--config /data/messaging/workspace.json` in the container before starting it.
+For a saved environment reference, set the corresponding credential in
+the private Compose environment file. The image passes through
+`TELEGRAM_BOT_TOKEN`, `SLACK_BOT_TOKEN`, `SLACK_APP_TOKEN`,
+`DISCORD_BOT_TOKEN`, `MATRIX_ACCESS_TOKEN` and `MATTERMOST_TOKEN` to Messaging.
 
 ### Enable Mattermost slash commands
 
