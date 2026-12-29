@@ -1,11 +1,11 @@
 # Reviewed Platform installer fragment
 
 The exact two common installer functions are build-time source from
-[Platform ea2e08ec](https://github.com/soulsteads/soulsteads-platform/tree/ea2e08ec4a86508fa34d7a32b639c0ee8504b59a),
+[Platform ea2e08ec](https://github.com/soulsteads/soulsteads-platform/tree/ea2e08ec4a86),
 under Apache-2.0 (see the repository root LICENSE and NOTICE, which
 explicitly attribute Soulsteads Platform components). The reviewed
 manifest SHA-256 is
-7173b52cced66b4613dabbbd6438efd36a23ece96ca2d4c1666f87157f6e80c3.
+7173b52cced6….
 
 The existing maintainer generator verifies the independent commit and
 manifest pin plus the exact fragment bytes before regenerating the
@@ -14,7 +14,7 @@ the fragment at runtime. All product release pins, selectors, wheel/UV,
 multi-command behavior, archive names and defaults remain owned here.
 
 For an explicit reviewed component update, use the immutable
-[Platform offline exporter](https://github.com/soulsteads/soulsteads-platform/blob/ea2e08ec4a86508fa34d7a32b639c0ee8504b59a/tooling/component_bundle.py)
+[Platform offline exporter](https://github.com/soulsteads/soulsteads-platform/blob/ea2e08ec4a86/tooling/component_bundle.py)
 from a trusted local source checkout, select installer-common only and
 generate a new output directory. Review and independently record the
 source commit, printed manifest SHA-256 and fragment SHA-256 in the
@@ -37,3 +37,5 @@ bundle, independent manifest pin and tests in the same reviewed commit.
 A source archive, crate or installed release does not initialize the
 submodule. It retains the generated build inputs and existing offline
 product verification; no runtime or package-consumer fetch is required.
+
+[Full verification digests](../verification-digests.tsv) are indexed by the prefixes shown here.

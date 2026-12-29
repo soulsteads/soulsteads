@@ -17,7 +17,7 @@
 
 Esta es la traducción al español del [README en inglés](README.md), que es la versión de referencia.
 
-<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
+<!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
 Un agente corrige un error. Otro comprueba el resultado. Tú ves quién se encarga del siguiente paso y desde dónde continuar mañana. Soulsteads es infraestructura de código abierto y autohospedada para el trabajo compartido. Conserva los agentes que ya utilizas o ejecuta los tuyos con Agent Harness. Empieza con una herramienta y añade otras cuando las necesites.
 

@@ -190,7 +190,7 @@
             "kind": "commands",
             "lang": "sh",
             "note": "Install the CLI only; no Home or service starts automatically.",
-            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- home",
+            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-home/main/install.sh | bash",
             "source": {
               "path": "README.md"
             }
@@ -977,18 +977,9 @@
             "title": "Check the standalone service installer binary",
             "code": "\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --version\n\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --help",
             "note": "Continue only after successful installation. Use the exact binary path printed by the current-main standalone installer, which uses this shared bin directory."
-          },
-          {
-            "title": "Alternatively: install the CLI only (no service)",
-            "code": "curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash -s -- --cli-only"
-          },
-          {
-            "title": "Check the CLI-only installer binary",
-            "code": "\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --version\n\"$HOME/.soulsteads/bin/soulsteads-agent-manager\" --help",
-            "note": "Continue only after the installer prints its successful Installed message. This is the current CLI-only installer default. If you override SOULSTEADS_BIN_DIR, use the path it prints instead."
           }
         ],
-        "after": "First success for the service path: privately sign in at the printed address with the key file it names, then open Machines and confirm local \u2192 console. The CLI-only path installs the same release without starting a service. Review the first-sign-in and enrollment steps before connecting machines.",
+        "after": "Follow the local sign-in prompt, then open Machines and confirm local → console. For CLI-only use, see the packaged installation guide.",
         "guides": [
           {
             "label": "Packaged installation",

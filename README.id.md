@@ -17,7 +17,7 @@
 
 Dokumen ini merupakan terjemahan Bahasa Indonesia dari [README bahasa Inggris](README.md), yang menjadi rujukan utama.
 
-<!-- English source: README.md at e558bd50d23ef9c8195ba8409c1662589a08b683 (blob 396e9c67cc2123fcd032a3012e1a8b3715e0364f). -->
+<!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
 Satu agen memperbaiki bug. Agen lain memeriksa hasilnya. Anda dapat melihat siapa yang bertanggung jawab atas langkah berikutnya dan dari mana melanjutkan pekerjaan besok. Soulsteads adalah infrastruktur sumber terbuka yang dihosting sendiri untuk pekerjaan bersama. Pertahankan agen yang sudah Anda gunakan, atau jalankan agen sendiri dengan Agent Harness. Mulai dengan satu alat dan tambahkan yang lain saat diperlukan.
 

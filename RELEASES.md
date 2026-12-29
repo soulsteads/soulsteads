@@ -19,21 +19,21 @@ upgrades, rollback and the current installer catalog scope.
 Run the installer as your normal user. To install Workboard without cloning the repository:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh | bash
 ```
 
-To [inspect the script](install.sh), open its source. To list the products or preview the install first:
+To list or preview the exact versions in this catalog, run these commands from [the suite checkout](install.sh):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --list
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --dry-run workboard
+bash install.sh --list
+bash install.sh --dry-run workboard
 ```
 
 Continue only after the installer prints its successful `Installed` message; resolve any download or installation error first. The installer lists short names such as `home` and `workboard`. Older names such as `agent-home` and `agent-workboard` still work.
 
 - The Bash installer needs `curl`, `stat`, and either `sha256sum` or `shasum`. Native archives also need `tar`. Run `--list` for pinned platforms and minimum glibc versions, or `--dry-run PRODUCT` to see the package selected for this machine. The Home and stable Skillstore wheel paths require `uv` and Python 3.11 or newer. `uv` may download wheel dependencies. See the tagged guide for source-install options.
 - **Install location:** Commands go in `~/.soulsteads/bin` by default. Set `SOULSTEADS_BIN_DIR` to another absolute directory you own if needed. Install paths (including the wheel and `uv` tool directories) must not pass through symlinks or group/world-writable directories. Add the bin directory to `PATH` yourself if it isn't already there. The installer verifies the release asset against the SHA-256 pinned in the catalog. It doesn't invoke `sudo`, edit your shell startup files, provision databases or credentials, or start services.
-- **Native updates:** Preview the current pin with `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --dry-run PRODUCT`. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Before resuming the service, confirm the installer reports the expected version and bin directory. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
+- **Native updates:** Preview the current pin with `bash install.sh --dry-run PRODUCT`. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Before resuming the service, confirm the installer reports the expected version and bin directory. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
 - **Removal:** For native tools, remove the corresponding executable from the printed bin directory. For Python tools, use `uv tool uninstall soulsteads` or `uv tool uninstall soulsteads-agent-skillstore`. Keep the verified wheel in `${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels` while its tool is installed; `uv` records that path. Neither step removes product data or configuration.
 
 Once installed, follow the matching guide below for any configuration, dependencies, and first run.
@@ -109,7 +109,7 @@ Run a model with explicitly granted tools in a local workspace, then inspect or 
 
 Let isolated agents call named external operations while provider credentials stay with the gateway.
 
-[Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce8543496ef1335ecfd77a6af84e5804eecd/docs/native-releases.md) · [Release v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
+[Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce854349/docs/native-releases.md) · [Release v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
 **Before you start:** Linux x86-64 or ARM64 with glibc 2.39+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.
 <!-- end-release-catalog -->
@@ -118,6 +118,6 @@ Let isolated agents call named external operations while provider credentials st
 
 The [shared installer guide](docs/INSTALLERS.md) covers these additional commands. Each release has native archives for Linux and macOS on x86-64 and ARM64, plus Debian packages for Linux.
 
-- **ACP CLI v0.2.1** provides commands for running a listener, connecting a client and bridging local stdio clients. Configure credentials and transport settings before starting a listener. [Release](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.1) · [Setup guide](https://github.com/soulsteads/soulsteads-acp/blob/f78e8fc656772b5c781107f5b457f588279c9880/docs/RELEASES.md)
-- **Agent Computer v0.3.0** provides a CLI for persistent workspaces. Running a workspace requires Linux with rootless Podman or Docker. This release is stable for its verified CLI/package scope. Actual Linux guest persistence and same-workspace browser takeover are not qualified end to end; Docker/KVM and microVM viewer capabilities remain previews. macOS packages provide the CLI, not a local guest engine. [Release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.3.0) · [Setup guide](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832befc4ba2c3f1779fee0e39072aedae/packaging/README.md)
-- **Chat Connector v0.2.0** provides two loopback developer fixtures that use synthetic data. Download the separate Cargo source package to integrate the SDK. [Release](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0) · [Setup and SDK guide](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md)
+- **ACP CLI v0.2.1** provides commands for running a listener, connecting a client and bridging local stdio clients. Configure credentials and transport settings before starting a listener. [Release](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.1) · [Setup guide](https://github.com/soulsteads/soulsteads-acp/blob/f78e8fc65677/docs/RELEASES.md)
+- **Agent Computer v0.3.0** provides a CLI for persistent workspaces. Running a workspace requires Linux with rootless Podman or Docker. This release is stable for its verified CLI/package scope. Actual Linux guest persistence and same-workspace browser takeover are not qualified end to end; Docker/KVM and microVM viewer capabilities remain previews. macOS packages provide the CLI, not a local guest engine. [Release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.3.0) · [Setup guide](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832be/packaging/README.md)
+- **Chat Connector v0.2.0** provides two loopback developer fixtures that use synthetic data. Download the separate Cargo source package to integrate the SDK. [Release](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0) · [Setup and SDK guide](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e/docs/RELEASES.md)
