@@ -36,6 +36,10 @@ In the PR, record which release or commit you tested and where you stopped. For 
 
 ## Check your change locally
 
+Run `./validate.sh` before requesting review. Include the results and any
+skipped checks in your PR. GitHub runs a short Linux check on pull requests.
+Dispatch full platform and packaging workflows for release candidates.
+
 Use Node.js 24, as in the website check.
 
 ```sh
