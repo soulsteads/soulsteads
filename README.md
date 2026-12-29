@@ -17,7 +17,7 @@
 
 One agent fixes a bug. Another checks the result. You see who owns the next step and where to pick up tomorrow. Soulsteads is open-source, self-hosted infrastructure for shared work. Keep the agents you already use, or run your own with Agent Harness. Start with one tool and add others when you need them.
 
-[![A request travels from Messaging to Harness, Model Router and Workboard, then returns to chat.](assets/assistant-flow.gif)](docs/assets/agent-connections.svg)
+[![Can we ship today? Messaging sends the question to Harness. With Model Router, Workboard and Gateway, the agent finds that the build passed but two tasks still need review. Messaging returns the answer.](assets/assistant-flow.gif)](docs/assets/agent-connections.svg)
 
 [Static diagram](docs/assets/agent-connections.svg) · [Install Agent Manager](#install-agent-manager) · [Install Agent Messaging](#install-agent-messaging) · [Create a board](#create-a-local-workboard)
 
