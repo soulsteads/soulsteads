@@ -179,6 +179,33 @@ and rooms. Verify saved authentication before enabling and restarting.
 WhatsApp requires an explicitly linked device. Only one process should use a
 given external bot or device. No external chat account is preconfigured.
 
+### Enable Mattermost slash commands
+
+Finish [owner enrollment](#enroll-messaging-and-start-the-services) and save
+the ordinary Mattermost connection first. Native slash commands and private
+menus use the [Mattermost callback setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/MATTERMOST.md#optional-native-slash-commands-and-model-dropdown).
+Use a private HTTPS proxy restricted to the Mattermost server's source address.
+The proxy forwards the two callback paths to Messaging on `127.0.0.1`.
+
+Stop the suite and add `mattermost.nativeControls` to the intended agent's
+`config` in the saved `/data/messaging/workspace.json`. Keep the file private
+and owned by the image user. Choose a free `listenPort` distinct from the
+suite's service ports. Set `MATTERMOST_NATIVE_PROXY_KEY`,
+`MATTERMOST_NATIVE_HELP_TOKEN` and `MATTERMOST_NATIVE_MODEL_TOKEN` in the
+private Compose environment file. Add only the alias tokens for the commands
+you registered. You can also supply `MATTERMOST_TOKEN` there if the bot uses
+an environment credential reference.
+
+```sh
+docker compose --env-file /private/path/suite.env up -d --no-build --force-recreate --wait --wait-timeout 360
+docker compose --env-file /private/path/suite.env exec suite soulsteads-suite status
+```
+
+The status lists `mattermost-callback` when the receiver starts. Its saved
+port remains active when the Workspace UI is disabled. To turn the callback
+off, stop the suite, remove `nativeControls` and its credentials, and recreate
+the same Compose project with its existing data volume.
+
 ### Choose reviewed file tools in Messaging
 
 The suite starts Messaging and ACP with a read-only profile. To enable

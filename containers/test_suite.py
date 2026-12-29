@@ -42,6 +42,8 @@ class LauncherTests(unittest.TestCase):
 
     def test_service_secrets_and_loopback(self):
         os.environ.update(TELEGRAM_BOT_TOKEN="test-marker", UNRELATED_VALUE="never-forward")
+        credentials = {key: f"fixture-{key.lower()}" for key in suite.MATTERMOST_CALLBACK_CREDENTIALS}
+        os.environ.update(credentials, MATTERMOST_NATIVE_OTHER_TOKEN="unrecognized")
         (self.root / "router").mkdir()
         key = self.root / "router/client.key"
         key.write_text("fake-client-key\n")
@@ -54,6 +56,83 @@ class LauncherTests(unittest.TestCase):
             self.assertNotIn("fake-client-key", str(args))
             self.assertEqual("HARNESS_API_KEY" in env, name in ("messaging", "acp"))
             self.assertEqual("TELEGRAM_BOT_TOKEN" in env, name == "messaging")
+            self.assertEqual(env.get("SOULSTEADS_HARNESS_NATIVE_PROVIDERS"), "1" if name == "messaging" else None)
+            self.assertTrue(credentials.keys().isdisjoint(env))
+            _, callback_env = suite.service_spec(name, ports, web, mattermost_callback=True)
+            self.assertEqual({key: value for key, value in callback_env.items() if key.startswith("MATTERMOST_NATIVE_")},
+                             credentials if name == "messaging" else {})
+
+    def test_saved_callback_port_is_checked_with_workspace_disabled(self):
+        os.environ.update(SOULSTEADS_WEB_UI="false", SOULSTEADS_SERVICES="router,messaging")
+        selected, enabled, ports = suite.settings()
+        self.assertEqual(suite.listeners(selected, enabled, ports), {"router": 4011})
+        root = self.root / "messaging"
+        root.mkdir()
+        saved = root / "workspace.json"
+        native = {"callbackBase": "https://fixture.invalid", "teamId": "a" * 26, "listenPort": 17432}
+        connector = {"enabled": True, "nativeControls": native}
+        manifest = {"agents": [{"config": {"mattermost": connector}}]}
+        suite.new_file(saved, json.dumps(manifest))
+
+        callback = suite.MATTERMOST_CALLBACK
+        self.assertEqual(suite.listeners(selected, enabled, ports), {"router": 4011, callback: 17432})
+        with patch.object(suite, "listening", side_effect=lambda port: port == 17432), \
+                patch.object(suite, "provision") as provision:
+            self.assertTrue(suite.ready(callback, 17432))
+            with self.assertRaisesRegex(suite.StartupError, "Port 17432 is in use.*callback listenPort"):
+                suite.Suite().start()
+            provision.assert_not_called()
+
+        native["listenPort"] = ports["router"]
+        saved.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(suite.StartupError, "different port for each listener"):
+            suite.listeners(selected, enabled, ports)
+        self.assertEqual(suite.listeners(["router"], enabled, ports), {"router": 4011})
+
+        del connector["nativeControls"]
+        saved.write_text(json.dumps(manifest))
+        self.assertEqual(suite.listeners(selected, enabled, ports), {"router": 4011})
+
+    def test_compose_passes_the_mattermost_callback_credentials(self):
+        compose = Path(__file__).resolve().parent.parent / "compose.yaml"
+        entries = {line.strip().removeprefix("- ") for line in compose.read_text().splitlines()
+                   if line.strip().startswith("- MATTERMOST_")}
+        self.assertEqual(entries, {"MATTERMOST_TOKEN", *suite.MATTERMOST_CALLBACK_CREDENTIALS})
+
+    def test_launch_then_restart_with_saved_headless_callback(self):
+        os.environ.update(SOULSTEADS_SERVICES="router,messaging", MATTERMOST_NATIVE_USAGE_TOKEN="fixture-alias")
+        router = self.root / "router"
+        router.mkdir()
+        suite.new_file(router / "client.key", "fixture-router-key")
+        state = self.root / "runtime"
+        state.mkdir()
+        snapshot = state / "ready.json"
+        connector_envs = []
+
+        def launch():
+            launcher = suite.Suite()
+            with patch.object(suite, "RUNTIME", state), patch.object(suite, "provision"), \
+                    patch.object(suite, "listening", return_value=False), \
+                    patch.object(launcher, "spawn") as spawn, patch.object(launcher, "wait_for"), \
+                    patch.object(suite, "health", side_effect=lambda _verbose: launcher.stop(None, None)):
+                launcher.start()
+            services = {name: env for name, _args, env in (call.args for call in spawn.call_args_list)}
+            self.assertNotIn("MATTERMOST_NATIVE_USAGE_TOKEN", services["router"])
+            connector_envs.append(services["messaging"])
+            ports = json.loads(suite.secret(snapshot))["ports"]
+            snapshot.unlink()
+            return ports
+
+        self.assertEqual(launch(), {"router": 4011, "dashboard": 4012, "messaging": 8787})
+        self.assertNotIn("MATTERMOST_NATIVE_USAGE_TOKEN", connector_envs[0])
+        root = self.root / "messaging"
+        root.mkdir()
+        suite.new_file(root / "workspace.json", json.dumps({"agents": [{"config": {
+            "mattermost": {"enabled": True, "nativeControls": {"listenPort": 17432}},
+        }}]}))
+        os.environ["SOULSTEADS_MESSAGING_WEB_UI"] = "false"
+        self.assertEqual(launch(), {"router": 4011, "dashboard": 4012, suite.MATTERMOST_CALLBACK: 17432})
+        self.assertEqual(connector_envs[1]["MATTERMOST_NATIVE_USAGE_TOKEN"], "fixture-alias")
 
     def test_volume_ownership_and_reuse(self):
         selected, _, ports = suite.settings()
