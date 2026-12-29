@@ -16,24 +16,25 @@ upgrades, rollback and the current installer catalog scope.
 
 ## Bash installer
 
-Run the installer as your normal user. To install Workboard without cloning the repository:
+Run the installer as your normal user. The streamed command shows how to select a product.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- workboard
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash
 ```
 
-To [inspect the script](install.sh), open its source. To list the products or preview the install first:
+Save a local copy of the [installer](install.sh) to list products, preview a release, or install one.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --list
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --dry-run workboard
+bash install.sh --list
+bash install.sh --dry-run workboard
+bash install.sh workboard
 ```
 
 Continue only after the installer prints its successful `Installed` message; resolve any download or installation error first. The installer lists short names such as `home` and `workboard`. Older names such as `agent-home` and `agent-workboard` still work.
 
 - The Bash installer needs `curl`, `stat`, and either `sha256sum` or `shasum`. Native archives also need `tar`. Run `--list` for pinned platforms and minimum glibc versions, or `--dry-run PRODUCT` to see the package selected for this machine. The Home and stable Skillstore wheel paths require `uv` and Python 3.11 or newer. `uv` may download wheel dependencies. See the tagged guide for source-install options.
 - **Install location:** Commands go in `~/.soulsteads/bin` by default. Set `SOULSTEADS_BIN_DIR` to another absolute directory you own if needed. Install paths (including the wheel and `uv` tool directories) must not pass through symlinks or group/world-writable directories. Add the bin directory to `PATH` yourself if it isn't already there. The installer verifies the release asset against the SHA-256 pinned in the catalog. It doesn't invoke `sudo`, edit your shell startup files, provision databases or credentials, or start services.
-- **Native updates:** Preview the current pin with `curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- --dry-run PRODUCT`. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Before resuming the service, confirm the installer reports the expected version and bin directory. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
+- **Native updates:** The suite intentionally installs catalog pins, not the newest release. It will not replace a different existing executable. For the latest release, follow the selected product’s own root installer and upgrade guide. Preview the current suite pin with `bash install.sh --dry-run PRODUCT`. If a service uses the old executable, follow the product's backup and service upgrade instructions first. Move only the old executable aside and install into the same bin directory. Before resuming the service, confirm the installer reports the expected version and bin directory. The installer does not migrate or remove product data; follow the product's recovery guide before switching back after the new version has opened existing state.
 - **Removal:** For native tools, remove the corresponding executable from the printed bin directory. For Python tools, use `uv tool uninstall soulsteads` or `uv tool uninstall soulsteads-agent-skillstore`. Keep the verified wheel in `${XDG_DATA_HOME:-$HOME/.local/share}/soulsteads/wheels` while its tool is installed; `uv` records that path. Neither step removes product data or configuration.
 
 Once installed, follow the matching guide below for any configuration, dependencies, and first run.
