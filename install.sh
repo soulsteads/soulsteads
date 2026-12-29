@@ -70,7 +70,27 @@ workboard|agent-workboard|soulsteads-agent-workboard|v0.5.0|soulsteads-agent-wor
   printf '%s\n' "$rows"
 }
 
-if [[ $# == 0 || ( $# == 1 && ( $1 == --help || $1 == -h ) ) ]]; then
+interactive=0
+if [[ $# == 0 ]]; then
+  # A streamed script owns stdin. Read the choice only from a terminal.
+  if [[ -n ${CI:-} ]] || ! { exec 3<>/dev/tty; } 2>/dev/null; then
+    usage; exit 0
+  fi
+  printf 'Which CLI do you want to install? These are pinned releases.\n' >&3
+  previous=
+  while IFS='|' read -r selector _ repo tag _; do
+    [[ -n $repo && $selector != "$previous" ]] || continue
+    printf '  %-16s %s\n' "$selector" "$tag" >&3
+    previous=$selector
+  done < <(release_rows)
+  printf 'Enter a name, or press Enter to cancel: ' >&3
+  IFS= read -r choice <&3 || exit 0
+  exec 3>&-
+  [[ -n $choice ]] || exit 0
+  [[ $choice != -* ]] || die 'Enter a product name.'
+  interactive=1
+  set -- "$choice"
+elif [[ $# == 1 && ( $1 == --help || $1 == -h ) ]]; then
   usage; exit 0
 fi
 platform_label() {
@@ -457,10 +477,14 @@ else
   fi
 fi
 
-printf 'Installed %s %s: %s\nBin directory: %s\n' "$product" "$tag" "$executables" "$bin_dir"
 check_flag=--help
 # The pinned Gateway CLI accepts --version but exits with an error for --help.
 if [[ $product == gateway ]]; then check_flag=--version; fi
+if [[ $interactive == 1 ]]; then
+  printf 'Installed %s %s. Try: %q %s\nSetup: %s\n' "$product" "$tag" "$bin_dir/${commands[0]}" "$check_flag" "$setup"
+  exit 0
+fi
+printf 'Installed %s %s: %s\nBin directory: %s\n' "$product" "$tag" "$executables" "$bin_dir"
 printf 'Check the install: %q %s\n' "$bin_dir/${commands[0]}" "$check_flag"
 case ":$PATH:" in
   *":$bin_dir:"*) ;;
