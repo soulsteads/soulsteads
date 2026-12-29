@@ -85,7 +85,7 @@ Example: when an agent stops replying, find its registered gateway and see which
 
 ### Soulsteads ACP: drive an installed coding agent from a Rust application
 
-Choose [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) if you're building an editor, runner, or workflow host that needs to start a trusted coding agent and consume its streamed updates without implementing Agent Client Protocol yourself. It uses the official Rust ACP SDK. The packaged CLI can run a listener, connect a client, or bridge local stdio clients. The host supplies policy for permission requests; available modes and tools depend on the backend. The optional OpenCode native adapter starts its own installed OpenCode process rather than attaching to an existing server. ACP is not a model, sandbox, or replacement runtime. [Supported harnesses](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/HARNESSES.md).
+Choose [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) if you're building an editor, runner, or workflow host that needs to start a trusted coding agent and consume its streamed updates without implementing Agent Client Protocol yourself. It uses the official Rust ACP SDK. The packaged CLI can run a listener, connect a client, or bridge local stdio clients. The host supplies policy for permission requests; available modes and tools depend on the backend. The optional OpenCode native adapter starts its own installed OpenCode process rather than attaching to an existing server. ACP is not a model, sandbox, or replacement runtime. [Supported harnesses](https://github.com/soulsteads/soulsteads-acp/blob/f78e8fc656772b5c781107f5b457f588279c9880/docs/HARNESSES.md).
 
 ### Soulsteads Chat Connector: give your app a provider-neutral chat interface
 
@@ -135,7 +135,7 @@ Agent Voice has no public implementation to evaluate or install. Don't recommend
 
 ## Packaged developer tools and workspaces
 
-- [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/RELEASES.md): Install the ACP CLI or use the Rust SDK to drive trusted installed agent runtimes.
+- [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp/blob/f78e8fc656772b5c781107f5b457f588279c9880/docs/RELEASES.md): Install the ACP CLI or use the Rust SDK to drive trusted installed agent runtimes.
 - [Soulsteads Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md): Install loopback developer fixtures or get the Cargo source package for SDK integration.
 - [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832befc4ba2c3f1779fee0e39072aedae/packaging/README.md): Install the Linux or macOS CLI; workspace execution requires Linux, and guest persistence/browser takeover remain unqualified end to end.
 
