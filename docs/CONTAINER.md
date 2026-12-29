@@ -128,6 +128,31 @@ docker compose exec suite soulsteads-skillstore --store /data/skillstore/registr
 
 Restarting the suite never issues replacement tokens for an existing registry.
 
+To change an owner later, use **Settings** in Manager, **Account settings**
+in Router or **Configuration → Change owner sign-in** in Messaging.
+Each application manages its own account after setup.
+
+For terminal-only changes, stop the suite and use the command for the
+application you want to change. Use the same Compose configuration that you
+used for `setup-owner`.
+
+```sh
+docker compose -f compose.yaml -f containers/enroll.yaml run --rm --no-deps \
+  --entrypoint soulsteads-agent-manager suite account-change /data/manager
+```
+
+For Router and Messaging, pass a JSON object containing the string fields
+`current_password`, `username`, `password` and `confirmation` through a private
+pipe on stdin. Use `run --rm --no-deps -T` with the following entry point and
+arguments.
+
+| Application | Entry point and arguments |
+| --- | --- |
+| Router | `--entrypoint soulsteads-router suite dashboard change-owner-stdin /data/router/dashboard` |
+| Messaging | `--entrypoint soulsteads-messaging suite workspace change-owner-stdin --directory /data/messaging/workspace` |
+
+Restart the suite and sign in with the updated credentials.
+
 For separate Messaging enrollment, stop the suite and run
 `docker compose -f compose.yaml -f containers/enroll.yaml run --rm --no-deps suite enroll-messaging`
 in a private terminal. Start the suite and enter the one-time code in the
