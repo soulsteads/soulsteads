@@ -106,9 +106,9 @@ test('the guide links packaged developer tools and workspaces to the installer r
   const packages = sections.find(section => section.startsWith('Packaged developer tools and workspaces\n'));
   assert.ok(packages, 'packaged tools must not be listed as source-only previews');
   for (const selector of ['acp', 'chat-connector', 'computer']) {
-    const { commit, guide } = installs.releases.find(entry => entry.selector === selector);
+    const { commit, guide, tag } = installs.releases.find(entry => entry.selector === selector);
     const { repo } = installs.channels[selector];
-    assert.ok(packages.includes(`](${catalog.organization}/${repo}/blob/${commit}/${guide})`), selector);
+    assert.ok([commit, tag].some(ref => packages.includes(`](${catalog.organization}/${repo}/blob/${ref}/${guide})`)), selector);
   }
 });
 

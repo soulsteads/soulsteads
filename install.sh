@@ -49,10 +49,10 @@ skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|s
 skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-arm64.tar.gz|1d3f67018c1a7f2d5608105cf91b42591bd0f19618487283a4e16530d359e28c|soulsteads-skillstore-rust|docs/release-channels.md|2.39|linux-aarch64|soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-arm64/bin/soulsteads-skillstore-rust
 skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-arm64.tar.gz|b4a5e3f134a7c1260472890d9934e9289f25aa9f8fa8bb93dbf500d0c4eaa424|soulsteads-skillstore-rust|docs/release-channels.md|-|macos-arm64|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-arm64/bin/soulsteads-skillstore-rust
 skillstore-rust|skillstore-rust|soulsteads-agent-skillstore|rust-v0.2.0-beta.1|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-x86_64.tar.gz|5fb765ab91c2b0aca8fe8a07b3af4016cb162b2833619a9481d845e9aff8841d|soulsteads-skillstore-rust|docs/release-channels.md|-|macos-x86_64|soulsteads-agent-skillstore-rust-0.2.0-beta.1-macos-x86_64/bin/soulsteads-skillstore-rust
-chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-linux-x86_64.tar.gz|c81477c3dbe2198bc929b7f30057a00e16955c35a24d4efa7f1b48b115685cfd|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|2.34|linux-x86_64|soulsteads-chat-connector-linux-x86_64/soulsteads-chat-web-fixture
-chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-linux-aarch64.tar.gz|228f5f09cac748862025dc4403484d87c41b92fd7b7840ae24e51b2eb3f704a2|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|2.34|linux-aarch64|soulsteads-chat-connector-linux-aarch64/soulsteads-chat-web-fixture
-chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-macos-arm64.tar.gz|1ccd9d71105943effd87932ea784d9911f4cf2fb8336f71e1dddbb77cfa8e1c2|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|-|macos-arm64|soulsteads-chat-connector-macos-arm64/soulsteads-chat-web-fixture
-chat-connector|chat-connector|soulsteads-chat-connector|v0.2.0|soulsteads-chat-connector-v0.2.0-macos-x86_64.tar.gz|a89411c4831333832d55afc35c29bacde429a378d8ac8596150f4b5821ae68e5|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|-|macos-x86_64|soulsteads-chat-connector-macos-x86_64/soulsteads-chat-web-fixture
+chat-connector|chat-connector|soulsteads-chat-connector|v0.3.0|soulsteads-chat-connector-v0.3.0-linux-x86_64.tar.gz|97eb045d262ab98169ffcb42583073aa020454414553857a571ea8715378787d|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|2.39|linux-x86_64|soulsteads-chat-connector-linux-x86_64/soulsteads-chat-web-fixture
+chat-connector|chat-connector|soulsteads-chat-connector|v0.3.0|soulsteads-chat-connector-v0.3.0-linux-aarch64.tar.gz|2d57631614cb2d8744b4c39a46d7032c9d284fec34b5bdf6b80bf00fcc55239d|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|2.39|linux-aarch64|soulsteads-chat-connector-linux-aarch64/soulsteads-chat-web-fixture
+chat-connector|chat-connector|soulsteads-chat-connector|v0.3.0|soulsteads-chat-connector-v0.3.0-macos-arm64.tar.gz|8292488d4c2f110de7b4d794abaad103df1cd814d6a2d018acb0a365892a2957|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|-|macos-arm64|soulsteads-chat-connector-macos-arm64/soulsteads-chat-web-fixture
+chat-connector|chat-connector|soulsteads-chat-connector|v0.3.0|soulsteads-chat-connector-v0.3.0-macos-x86_64.tar.gz|fa6019b16653f7cf58f022a46c9f6e946596e2a5cb0df870beddfd0d15b84745|soulsteads-chat-web-fixture soulsteads-chat-approval-fixture|docs/RELEASES.md|-|macos-x86_64|soulsteads-chat-connector-macos-x86_64/soulsteads-chat-web-fixture
 computer|agent-computer|soulsteads-agent-computer|v0.3.0|agent-computer-v0.3.0-x86_64-unknown-linux-gnu.tar.gz|3c69848229a62dc3b13984caae433b59c195cfab45c2bcf3f3ec168f3d463e46|agent-computer|packaging/README.md|2.39|linux-x86_64|agent-computer
 computer|agent-computer|soulsteads-agent-computer|v0.3.0|agent-computer-v0.3.0-aarch64-unknown-linux-gnu.tar.gz|8fb2b7cc31865e6361e3a825e9148d9e3cd1e40b2a2ca3b7edf667a3c1d41f5a|agent-computer|packaging/README.md|2.39|linux-aarch64|agent-computer
 computer|agent-computer|soulsteads-agent-computer|v0.3.0|agent-computer-v0.3.0-aarch64-apple-darwin.tar.gz|7979c9e785ba0175dcd1e2d0d29db905cb40a1a0f6936dc862a31b4f519ad615|agent-computer|packaging/README.md|-|macos-arm64|agent-computer
@@ -255,8 +255,8 @@ curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '
 actual=$("${hash_command[@]}" < "$work/$asset")
 [[ ${actual%% *} == "$digest" ]] || die "SHA-256 mismatch for $asset; nothing installed."
 
-# The suite deliberately installs catalog pins. Never turn a mismatch into an
-# implicit downgrade; the product's own installer selects its current release.
+# The suite installs catalog pins. Only the explicitly recognized historical
+# command digests are eligible for replacement.
 product_upgrade_guide() {
   case "$product" in
     home|skillstore|manager|router|harness|gateway|messaging|forge|computer|workboard)
@@ -295,8 +295,42 @@ publish_file() (
   die "Could not publish $destination. Check the destination permissions and filesystem."
 )
 
-# Publish the two developer fixtures together. Keep previous identical entries usable
-# and remove only links created by this invocation if the second write fails.
+# Incumbent executable digests from the verified v0.2.0 catalog archives.
+legacy_command_rows() {
+  cat <<'LEGACY_ROWS'
+acp|linux-aarch64|soulsteads-acp|ae1f8aa4812da8f88279b090f27aa649c482310186f90010b7e3e804be98cea8
+acp|linux-x86_64|soulsteads-acp|6f234e9f45f76f6f719187a2b0d246c484a686e110cd0aef923512fc0d92cf70
+acp|macos-arm64|soulsteads-acp|125f82e98852ebf9cb986eb1b2272fee6010003def8d99f8d75a9cdf85bc2409
+acp|macos-x86_64|soulsteads-acp|49e2a078b477d28532a39d75bd9aea7e9efbcab9aa8e6228ebad67cdd5f6bd5f
+chat-connector|linux-aarch64|soulsteads-chat-web-fixture|f6c44d6108dfbe5fa74466ea172c3a23c34ad3c80545a86a23d6677fe81ad642
+chat-connector|linux-aarch64|soulsteads-chat-approval-fixture|c9891d25b5a3c689b7a12361d095bdb2844fd68797fdec60e6cf8a4aaf80586d
+chat-connector|linux-x86_64|soulsteads-chat-web-fixture|224aa3afc05627d14a6cb5b649de68ba47e8884b7ae4852cf297e6e8d1d7dac9
+chat-connector|linux-x86_64|soulsteads-chat-approval-fixture|1679539e2fc931d4e8852a0a7344c12eb236c0c27214699455b1320e6f6dc74e
+chat-connector|macos-arm64|soulsteads-chat-web-fixture|d10775108a34912a9b13ff12468f18aab5067a984fda9a8d2247e96bbdde6927
+chat-connector|macos-arm64|soulsteads-chat-approval-fixture|db9543f0269dd8222e0bdff8312af96e87e7cdd43079999afc62dcee2e9a7f91
+chat-connector|macos-x86_64|soulsteads-chat-web-fixture|4ace45a8932cc6581ed6e7e1547ee13b67b975c823f91d90870c4140ced72c0b
+chat-connector|macos-x86_64|soulsteads-chat-approval-fixture|cdc02976957869801b35d9f14665cc1ac0b7828bf942183a8641330cdaa93bed
+LEGACY_ROWS
+}
+
+legacy_command_matches() {
+  local path=$1 selector host command digest actual owner permissions inode
+  [[ -f $path && ! -L $path && -x $path ]] || return 1
+  read -r owner permissions inode < <(stat "${stat_args[@]}" "$path") || return 1
+  [[ $owner == "$EUID" && $permissions =~ ^[0-7]{1,4}$ ]] || return 1
+  (( (8#$permissions & 07022) == 0 )) || return 1
+  while IFS='|' read -r selector host command digest; do
+    if [[ $selector == "$product" && $host == "$platform" && $command == "${path##*/}" ]]; then
+      actual=$("${hash_command[@]}" < "$path") || return 1
+      [[ ${actual%% *} == "$digest" ]]
+      return
+    fi
+  done < <(legacy_command_rows)
+  return 1
+}
+
+# Preflight every command before publishing any. On failure, restore only a
+# destination that still contains the generation written by this invocation.
 publish_fixture_pair() (
   identity=$(install_directory "$bin_dir" create)
   cd -P -- "$bin_dir"
@@ -304,32 +338,65 @@ publish_fixture_pair() (
   stage=$(mktemp -d ./.soulsteads-install.XXXXXXXX)
   published=()
   committed=0
+  recover=0
+  lock=.soulsteads-"$product".lock
+  if ! mkdir -- "$lock"; then
+    rmdir -- "$stage"
+    die "Another $product installation is in progress. Check $bin_dir/$lock before retrying."
+  fi
+  rename_flags=(-fh)
+  if mv --version >/dev/null 2>&1; then rename_flags=(-fT); fi
   finish() {
     if [[ $committed == 0 ]]; then
       for name in "${published[@]}"; do
-        if [[ ! -L $name && $name -ef $stage/$name ]]; then rm -- "$name"; fi
+        if [[ ! -L $name && $name -ef $stage/$name ]]; then
+          if [[ -f $stage/previous/$name ]]; then
+            mv "${rename_flags[@]}" -- "$stage/previous/$name" "$name" || recover=1
+          else
+            rm -- "$name" || recover=1
+          fi
+        fi
       done
     fi
-    rm -rf -- "$stage"
+    if [[ $recover == 0 ]]; then
+      rm -rf -- "$stage"
+    else
+      printf 'Recovery files are available at %s/%s.\n' "$bin_dir" "$stage" >&2
+    fi
+    rmdir -- "$lock"
   }
   trap finish EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  mkdir -- "$stage/previous" "$stage/updates"
   for name in "${commands[@]}"; do
     if [[ -e $name || -L $name ]]; then
-      [[ -f $name && ! -L $name && -x $name ]] && cmp -s -- "$work/$name" "./$name" \
-        || die "Refusing to overwrite $bin_dir/$name. Move the existing entry aside and retry if you want this release."
-    else
-      install -m 0755 -- "$work/$name" "$stage/$name"
+      if [[ -f $name && ! -L $name && -x $name ]] && cmp -s -- "$work/$name" "./$name"; then
+        continue
+      fi
+      legacy_command_matches "./$name" ||
+        die "Refusing to overwrite $bin_dir/$name. Move the existing entry aside and retry if you want this release."
+      ln -- "./$name" "$stage/previous/$name"
+      legacy_command_matches "$stage/previous/$name" || die "Install path changed: $bin_dir/$name"
     fi
+    install -m 0755 -- "$work/$name" "$stage/$name"
+    ln -- "$stage/$name" "$stage/updates/$name"
   done
   for name in "${commands[@]}"; do
     [[ $(install_directory "$bin_dir" existing) == "$identity" ]] || die "Install directory changed: $bin_dir"
     if [[ -f $stage/$name ]]; then
-      ln -- "$stage/$name" . || die "Could not publish $bin_dir/$name."
       published+=("$name")
+      if [[ -f $stage/previous/$name ]]; then
+        [[ ! -L $name && $name -ef $stage/previous/$name ]] && legacy_command_matches "./$name" ||
+          die "Install path changed: $bin_dir/$name"
+        mv "${rename_flags[@]}" -- "$stage/updates/$name" "$name" || die "Could not replace $bin_dir/$name."
+      else
+        ln -- "$stage/$name" . || die "Could not publish $bin_dir/$name."
+      fi
       [[ ! -L $name && $name -ef $stage/$name ]] || die "Could not verify publication: $bin_dir/$name"
     else
-      [[ -f $name && ! -L $name && -x $name ]] && cmp -s -- "$work/$name" "./$name" \
-        || die "Install path changed: $bin_dir/$name"
+      [[ -f $name && ! -L $name && -x $name ]] && cmp -s -- "$work/$name" "./$name" ||
+        die "Install path changed: $bin_dir/$name"
     fi
   done
   committed=1
@@ -374,7 +441,7 @@ else
       || die "Could not extract $name from $asset."
     [[ -s $work/$name ]] || die "Missing executable $name in $asset."
   done
-  if (( ${#commands[@]} == 1 )); then
+  if (( ${#commands[@]} == 1 )) && [[ $product != acp ]]; then
     # Advisory only, before normal canonical no-clobber publication. Do not
     # infer the installed version or execute an unknown incumbent.
     destination="$bin_dir/${commands[0]}"

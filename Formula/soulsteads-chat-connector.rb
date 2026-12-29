@@ -1,30 +1,30 @@
 class SoulsteadsChatConnector < Formula
   desc "Soulsteads Chat Connector browser and approval fixtures"
   homepage "https://github.com/soulsteads/soulsteads-chat-connector"
-  version "0.2.0"
+  version "0.3.0"
 
   on_linux do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.2.0/soulsteads-chat-connector-v0.2.0-linux-x86_64.tar.gz"
-      sha256 "c81477c3dbe2198bc929b7f30057a00e16955c35a24d4efa7f1b48b115685cfd"
+      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.3.0/soulsteads-chat-connector-v0.3.0-linux-x86_64.tar.gz"
+      sha256 "97eb045d262ab98169ffcb42583073aa020454414553857a571ea8715378787d"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.2.0/soulsteads-chat-connector-v0.2.0-linux-aarch64.tar.gz"
-      sha256 "228f5f09cac748862025dc4403484d87c41b92fd7b7840ae24e51b2eb3f704a2"
+      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.3.0/soulsteads-chat-connector-v0.3.0-linux-aarch64.tar.gz"
+      sha256 "2d57631614cb2d8744b4c39a46d7032c9d284fec34b5bdf6b80bf00fcc55239d"
     end
   end
   on_macos do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.2.0/soulsteads-chat-connector-v0.2.0-macos-arm64.tar.gz"
-      sha256 "1ccd9d71105943effd87932ea784d9911f4cf2fb8336f71e1dddbb77cfa8e1c2"
+      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.3.0/soulsteads-chat-connector-v0.3.0-macos-arm64.tar.gz"
+      sha256 "8292488d4c2f110de7b4d794abaad103df1cd814d6a2d018acb0a365892a2957"
     end
   end
   on_macos do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.2.0/soulsteads-chat-connector-v0.2.0-macos-x86_64.tar.gz"
-      sha256 "a89411c4831333832d55afc35c29bacde429a378d8ac8596150f4b5821ae68e5"
+      url "https://github.com/soulsteads/soulsteads-chat-connector/releases/download/v0.3.0/soulsteads-chat-connector-v0.3.0-macos-x86_64.tar.gz"
+      sha256 "fa6019b16653f7cf58f022a46c9f6e946596e2a5cb0df870beddfd0d15b84745"
     end
   end
 
@@ -34,11 +34,11 @@ class SoulsteadsChatConnector < Formula
     platform = "#{kernel}-#{cpu}"
     if platform == "linux-x86_64"
       actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\Aglibc (\d+\.\d+)\s*\z/, 1]
-      odie "Requires system glibc 2.34 or newer." unless actual && Version.new(actual) >= Version.new("2.34")
+      odie "Requires system glibc 2.39 or newer." unless actual && Version.new(actual) >= Version.new("2.39")
       bin.install "soulsteads-chat-web-fixture", "soulsteads-chat-approval-fixture"
     elsif platform == "linux-aarch64"
       actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\Aglibc (\d+\.\d+)\s*\z/, 1]
-      odie "Requires system glibc 2.34 or newer." unless actual && Version.new(actual) >= Version.new("2.34")
+      odie "Requires system glibc 2.39 or newer." unless actual && Version.new(actual) >= Version.new("2.39")
       bin.install "soulsteads-chat-web-fixture", "soulsteads-chat-approval-fixture"
     elsif platform == "macos-arm64"
       bin.install "soulsteads-chat-web-fixture", "soulsteads-chat-approval-fixture"
