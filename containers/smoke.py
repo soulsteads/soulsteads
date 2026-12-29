@@ -14,10 +14,13 @@ web = sys.argv[1] == "on"
 assert os.getuid() == 10001
 assert stat.S_IMODE(os.stat("/data").st_mode) == 0o700
 for p in ("acp/bearer", "router/client.key", "messaging/login-key", "workboard/console.key",
-          "forge/config.json", "gateway/admin.key", "skillstore/reviewer.token", "manager/key"):
+          "forge/config.json", "gateway/admin.key", "skillstore/reviewer.token", "skillstore/author.token", "manager/key"):
     f = pathlib.Path("/data", p)
     assert f.is_file() and not f.is_symlink() and f.stat().st_size, p
     assert stat.S_IMODE(f.stat().st_mode) == 0o600, p
+
+assert (pathlib.Path("/data/skillstore/reviewer.token").read_bytes()
+        != pathlib.Path("/data/skillstore/author.token").read_bytes())
 
 def get(port, path, expected, html=False):
     client = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
@@ -139,13 +142,15 @@ os.kill(state['processes']['workboard'], signal.SIGINT)
             assert lock.returncode == 1, "Second writer was not rejected"
             print(execute("soulsteads-suite", "status"), end="")
             assert execute("soulsteads-suite", "versions") == Path(__file__).with_name("sources.lock").read_text()
-            for service in ("acp", "messaging", "manager", "router", "workboard", "skillstore", "gateway", "forge"):
+            for service in ("acp", "messaging", "manager", "router", "workboard", "skillstore", "skillstore-author",
+                            "gateway", "forge"):
                 result = run("exec", name, "soulsteads-suite", "key", service, check=False)
                 assert result.returncode == 1 and not result.stdout, "Noninteractive credential display"
             result = run("exec", "-i", name, "python3", "-I", "-", "on" if web else "off", script=PROBE)
             print(result.stdout, end="")
             keys = execute("sha256sum", "/data/manager/key", "/data/acp/bearer", "/data/router/client.key",
-                           "/data/gateway/admin.key", "/data/skillstore/reviewer.token", "/data/messaging/login-key",
+                           "/data/gateway/admin.key", "/data/skillstore/reviewer.token", "/data/skillstore/author.token",
+                           "/data/messaging/login-key",
                            "/data/forge/config.json", "/data/workboard/console.key")
             if fingerprint is not None:
                 assert fingerprint == keys, "Replacement changed a saved identity"

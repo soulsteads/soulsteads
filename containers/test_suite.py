@@ -192,6 +192,22 @@ class LauncherTests(unittest.TestCase):
         suite.setup_manager(root, ports, ["manager"], enabled, fresh=False)
         self.assertEqual(before, app.read_bytes())
 
+    @patch.object(suite, "command")
+    def test_skillstore_identities_created_only_for_fresh_registry(self, command):
+        selected, web, ports = suite.settings()
+        root = self.root / "skillstore"
+        suite.provision("skillstore", root, selected, ports, {}, web)
+        self.assertEqual(command.call_count, 3)
+        for role, actor in (("agent", "author"), ("human", "reviewer")):
+            command.assert_any_call("soulsteads-skillstore", "--store", root / "registry", "--kind", role,
+                                    "token", "local-" + actor, "--token-file", root / (actor + ".token"))
+        command.reset_mock()
+        suite.provision("skillstore", root, selected, ports, {}, web)
+        command.assert_not_called()
+        with patch("sys.stdout.isatty", return_value=True), self.assertRaisesRegex(
+                suite.StartupError, "No saved Skillstore author"):
+            suite.show_key("skillstore-author")
+
     def test_source_inventory(self):
         lines = Path(__file__).with_name("sources.lock").read_text().splitlines()
         products = set()

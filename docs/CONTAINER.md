@@ -101,7 +101,8 @@ into prompts, screenshots or logs. The launcher refuses nonterminal output.
 | `messaging` | [Private Workspace](http://127.0.0.1:8787/) | Owner enrollment above, or the integration access key for permitted actions |
 | `router` | [Dashboard](http://127.0.0.1:4012/dashboard) | Initial setup code, then the operator credential you create |
 | `workboard` | [Issue board](http://127.0.0.1:7878/) | Local console API key for the initial agent |
-| `skillstore` | [Registry](http://127.0.0.1:8765/) | Reviewer token for `local-reviewer` |
+| `skillstore-author` | [Registry](http://127.0.0.1:8765/) | Agent token for `local-author` to submit a candidate |
+| `skillstore` | [Registry](http://127.0.0.1:8765/) | Human token for `local-reviewer` to review the candidate |
 | `forge` | [Workflows](http://127.0.0.1:8110/) | Operator token |
 | `gateway` | [Operator console](http://127.0.0.1:8081/console) | Initial owner bootstrap key, then your own account |
 | `acp` | `ws://127.0.0.1:7413/acp` | WebSocket bearer, also referenced from `/data/acp/client.json` |
@@ -111,6 +112,28 @@ distinct from console enrollment. Gateway's workload listener is on port
 8080. Its starter policy names a read-only GitHub repository lookup. A route
 declaration alone grants no workload identity. Review policy and credential
 custody before using external operations.
+
+### Submit and review a skill
+
+In a private terminal, use `docker compose exec suite soulsteads-suite key skillstore-author`.
+Connect to Skillstore with that token and use **Submit release candidate** to
+upload a harmless skill archive. Record its name and version. Sign out, then
+open a separate browser session and use the **reviewer** token from
+`docker compose exec suite soulsteads-suite key skillstore`. Inspect the
+candidate under **Catalog release review**. After approval, verify the exact
+version in the catalog. Keep reviewer credentials away from agent clients.
+A submitter cannot approve their own release.
+
+Older volumes with a reviewer only keep their original access policy. If the
+registry operator wants to add a new author, first check that the identity
+and token file are unused. Issue the author credential once.
+
+```sh
+docker compose exec suite soulsteads-skillstore --store /data/skillstore/registry \
+  --kind agent token local-author --token-file /data/skillstore/author.token
+```
+
+Restarting the suite never issues replacement tokens for an existing registry.
 
 ### Connect a model
 

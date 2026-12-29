@@ -41,7 +41,8 @@ def private_dir(path):
 
 
 def new_file(path, contents):
-    with path.open("x", encoding="utf-8") as file:
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
+    with os.fdopen(os.open(path, flags, 0o600), "w", encoding="utf-8") as file:
         file.write(contents)
         file.flush()
         os.fsync(file.fileno())
@@ -260,8 +261,11 @@ def setup_workboard(root):
 def setup_skillstore(root):
     private_dir(root)
     command("soulsteads-skillstore", "init", root / "registry", "--reviewer", "local-reviewer")
-    command("soulsteads-skillstore", "--kind", "human", "token", "local-reviewer",
-            "--token-file", root / "reviewer.token")
+    # Release authors cannot approve their own submissions. Issue both
+    # identities once on a new volume and preserve revocations on restart.
+    for kind, actor in (("human", "reviewer"), ("agent", "author")):
+        command("soulsteads-skillstore", "--store", root / "registry", "--kind", kind,
+                "token", f"local-{actor}", "--token-file", root / f"{actor}.token")
 
 
 def setup_gateway(root):
@@ -543,10 +547,14 @@ def show_key(name):
     if not sys.stdout.isatty():
         raise StartupError("Use a private interactive terminal to view a credential.")
     paths = {"acp": "acp/bearer", "workboard": "workboard/console.key", "messaging": "messaging/login-key",
-             "skillstore": "skillstore/reviewer.token", "gateway": "gateway/admin.key",
+             "skillstore": "skillstore/reviewer.token", "skillstore-author": "skillstore/author.token",
+             "gateway": "gateway/admin.key",
              "router": "router/dashboard/setup-code", "forge": "forge/config.json"}
     if name == "manager":
         os.execvp("soulsteads-agent-manager", ["soulsteads-agent-manager", "account-enrollment", "/data/manager"])
+    if name == "skillstore-author" and not (DATA / paths[name]).exists():
+        raise StartupError("No saved Skillstore author token. Review the existing registry and see "
+                           "the Skillstore instructions in docs/CONTAINER.md.")
     value = secret(DATA / paths[name])
     if name == "forge":
         value = json.loads(value)["actors"]["operator"]["token"]
@@ -578,7 +586,7 @@ def main():
     actions.add_parser("versions", help="Show the installed source revisions")
     actions.add_parser("enroll-messaging", help="Issue a first owner code in a private terminal while stopped")
     actions.add_parser("key", help="Show a first-use credential in a private terminal").add_argument(
-        "product", choices=SERVICES)
+        "product", choices=(*SERVICES, "skillstore-author"))
     args = parser.parse_args()
     if args.action in ("status", "health"):
         return health(args.action == "status")
