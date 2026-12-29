@@ -36,7 +36,8 @@ In the PR, record which release or commit you tested and where you stopped. For 
 
 ## Check your change locally
 
-Run `./validate.sh` before requesting review. Include the results and any
+Run `./validate.sh` with Node.js and Python 3.11 or newer before requesting review.
+It runs the offline suite launcher tests without a container engine. Include the results and any
 skipped checks in your PR. GitHub runs a short Linux check on pull requests.
 Dispatch full platform and packaging workflows for release candidates.
 
