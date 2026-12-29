@@ -1,0 +1,9 @@
+# Only the suite launcher and pinned public source list are build inputs.
+**
+!LICENSE
+!NOTICE
+!containers/
+containers/**
+!containers/sources.lock
+!containers/build-products.sh
+!containers/suite.py
