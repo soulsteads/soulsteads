@@ -274,6 +274,74 @@ class LauncherTests(unittest.TestCase):
             with self.assertRaisesRegex(suite.StartupError, "ready suite"):
                 suite.background("list", [])
 
+    def test_background_question_opt_in_keeps_earlier_profile_and_state(self):
+        self.ready_router()
+        with patch.object(suite, "background_router_key", return_value="router-scoped") as key, \
+                patch.object(suite.os, "execve") as execute:
+            suite.background("list", [])
+            base = self.root / "background/agent.toml"
+            opt_in = self.root / "background/questions.toml"
+            original = base.read_bytes()
+            state = self.root / "background/state"
+            marker = state / "existing-receipt"
+            suite.new_file(marker, "preserve")
+
+            for control, args in [("question", ["task-id"]), ("answer", ["task-id", "request-id", "2"])]:
+                execute.reset_mock()
+                with self.assertRaisesRegex(suite.StartupError, "No saved questions profile"):
+                    suite.background(control, args)
+                execute.assert_not_called()
+            self.assertFalse(opt_in.exists())
+            key.assert_not_called()
+
+            suite.background("start", ["--questions", "--label", "review", "-"])
+            executable, args, env = execute.call_args.args
+            self.assertEqual(args, [executable, "--config", str(opt_in), "--home", str(state),
+                                    "background", "start", "--label", "review", "-"])
+            self.assertEqual(env["HARNESS_API_KEY"], "router-scoped")
+            expected = tomllib.loads(original.decode())
+            expected["grants"]["tools"].append("ask_operator")
+            self.assertEqual(tomllib.loads(suite.secret(opt_in)), expected)
+            self.assertEqual(base.read_bytes(), original)
+            self.assertEqual(suite.secret(marker), "preserve")
+
+            key.reset_mock()
+            for control, args in [("question", ["task-id"]), ("answer", ["task-id", "request-id", "2"])]:
+                suite.background(control, args)
+                executable, forwarded, env = execute.call_args.args
+                self.assertEqual(forwarded, [executable, "--config", str(opt_in), "--home", str(state),
+                                              "background", control, *args])
+                self.assertNotIn("HARNESS_API_KEY", env)
+            key.assert_not_called()
+
+            for arguments in [["-"], ["--", "--questions"]]:
+                suite.background("start", arguments)
+                forwarded = execute.call_args.args[1]
+                self.assertEqual(forwarded[2], str(base))
+                self.assertEqual(forwarded[-len(arguments):], arguments)
+
+            opt_in.write_text(suite.secret(opt_in) + '\n# changed profile\n')
+            execute.reset_mock()
+            with self.assertRaisesRegex(suite.StartupError, "profile was customized"):
+                suite.background("answer", ["task-id", "request-id", "2"])
+            execute.assert_not_called()
+            suite.background("status", ["task-id"])
+            self.assertEqual(execute.call_args.args[1][2], str(base))
+
+    def test_background_question_help_and_flag_validation_need_no_router(self):
+        with patch.object(suite, "background_router") as router, patch.object(suite.os, "execve") as execute:
+            out = io.StringIO()
+            with patch.object(suite.sys, "stdout", out):
+                suite.background("start", ["--help"])
+            self.assertIn("--questions", out.getvalue())
+            self.assertEqual(execute.call_args.args[1], [suite.HARNESS, "background", "start", "--help"])
+            for control, arguments in [("start", ["--questions=true", "-"]),
+                                        ("start", ["--questions", "--questions", "-"]),
+                                        ("question", ["--questions", "task-id"])]:
+                with self.assertRaises(suite.StartupError):
+                    suite.background(control, arguments)
+            router.assert_not_called()
+
     def test_model_inputs_and_timeouts_do_not_print_authority(self):
         for address in ("http://example.test", "http://owner:secret@127.0.0.1:8000",
                         "http://127.0.0.1:8000/v1?id=secret", "http://127.0.0.1:8000/v1/models"):

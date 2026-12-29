@@ -256,6 +256,33 @@ live under `/data/background`, separate from ACP and Messaging. Stopping
 the suite can interrupt active work. Inspect the receipt and journal
 before starting another run.
 
+#### Opt into operator questions
+
+Add `--questions` to `soulsteads-suite background start` for a task that
+may need clarification. The suite saves a separate question-enabled
+profile at `/data/background/questions.toml`. Existing installations keep
+their original `/data/background/agent.toml`, workspace, state and receipts.
+The opt-in adds only `ask_operator`. File tools retain their individual
+approval requirements. Use `--questions` again to continue a
+question-enabled session. Start a new session to change the tool grants.
+
+```sh
+printf '%s\n' 'Ask whether to format the report as one paragraph or a list.' |
+  docker compose exec -T suite soulsteads-suite background start --questions -
+
+task_id=TASK_ID
+docker compose exec suite soulsteads-suite background wait "$task_id" --seconds 90
+docker compose exec suite soulsteads-suite background question "$task_id"
+docker compose exec suite soulsteads-suite background answer "$task_id" REQUEST_ID 2
+docker compose exec suite soulsteads-suite background wait "$task_id" --seconds 90 --result
+```
+
+The same commands work through `docker exec` or `podman exec`. If status
+shows `needs_input`, review the private question and use its `request` and
+one displayed choice number. The choice applies to that question only.
+Use `cancel` to stop the task while it waits. Keep question output private;
+ordinary status and wait omit its text and options.
+
 ## Choose services, ports and browser access
 
 The default `SOULSTEADS_SERVICES` value is

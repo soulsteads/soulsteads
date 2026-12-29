@@ -33,6 +33,7 @@ BACKGROUND_OPTIONS = {
     "start": {"--session", "--label"}, "list": {"--limit"},
     "status": {"--review", "--result"}, "wait": {"--seconds", "--follow", "--result"},
     "approve": set(), "deny": set(), "cancel": set(), "steer": set(), "steer-status": set(),
+    "question": set(), "answer": set(),
 }
 PATHS = {"router": "/v1/models", "dashboard": "/dashboard", "gateway": "/console",
          "messaging": "/login", "acp": "/acp"}
@@ -200,10 +201,13 @@ def setup_harness(ports):
     return config, harness / "state"
 
 
-def reviewed_profile(port, *, messaging, create):
+def reviewed_profile(port, *, messaging, create, questions=False):
     agent = "messaging-files" if messaging else "background"
     root = DATA / agent
-    workspace, config, state = root / "workspace", root / "agent.toml", root / "state"
+    question_profile = questions and not messaging
+    config = root / ("questions.toml" if question_profile else "agent.toml")
+    workspace, state = root / "workspace", root / "state"
+    tools = (*REVIEWED_TOOLS, "ask_operator") if question_profile else REVIEWED_TOOLS
     limits = {
         "deadline_secs": 900 if messaging else 7200,
         "max_turns": 24 if messaging else 96,
@@ -229,7 +233,7 @@ max_tokens = {1024 if messaging else 4096}
 
 [grants]
 workspace = {json.dumps(str(workspace))}
-tools = {json.dumps(REVIEWED_TOOLS)}
+tools = {json.dumps(tools)}
 approval = {{ {approvals} }}
 '''
     if messaging:
@@ -779,6 +783,16 @@ def background_router_key(port, pid):
 
 
 def background(control, arguments):
+    arguments = list(arguments)
+    questions = control in ("question", "answer")
+    if control == "start":
+        end = arguments.index("--") if "--" in arguments else len(arguments)
+        before_separator = arguments[:end]
+        if "--questions" in before_separator:
+            if before_separator.count("--questions") != 1:
+                raise StartupError("Use --questions once on a background start.")
+            arguments.remove("--questions")
+            questions = True
     allowed = BACKGROUND_OPTIONS[control] | {"--help", "-h"}
     for argument in arguments:
         if argument == "--":
@@ -786,6 +800,9 @@ def background(control, arguments):
         if argument.startswith("-") and argument != "-" and argument.split("=", 1)[0] not in allowed:
             raise StartupError("Use only the public Harness background options. The suite selects the profile and home.")
     if arguments in (["--help"], ["-h"]):
+        print("The suite selects the Harness configuration and home.", flush=True)
+        if control == "start":
+            print("Suite option --questions enables numbered operator questions for this task.", flush=True)
         return os.execve(HARNESS, [HARNESS, "background", control, *arguments], environment())
 
     port, pid = background_router()
@@ -793,7 +810,10 @@ def background(control, arguments):
     env["HOME"] = str(DATA / "home")
     if control == "start":
         env["HARNESS_API_KEY"] = background_router_key(port, pid)
-    config, home, _ = reviewed_profile(port, messaging=False, create=True)
+    if control in ("question", "answer") and not (DATA / "background/questions.toml").is_file():
+        raise StartupError("No saved questions profile. Start a question-enabled task with background start --questions.")
+    config, home, _ = reviewed_profile(port, messaging=False, create=control not in ("question", "answer"),
+                                       questions=questions)
     os.execve(HARNESS, [HARNESS, "--config", str(config), "--home", str(home), "background", control, *arguments], env)
 
 
@@ -807,7 +827,10 @@ def main():
     actions.add_parser("versions", help="Show the installed source revisions")
     actions.add_parser("enroll-messaging", help="Issue a first owner code in a private terminal while stopped")
     actions.add_parser("disable-messaging-reviewed-files", help="Return suite-managed Messaging to read-only while stopped")
-    background_parser = actions.add_parser("background", help="Run native Harness background tasks in a ready suite")
+    background_parser = actions.add_parser(
+        "background", help="Run native Harness background tasks in a ready suite",
+        epilog="Use background start --questions to opt into numbered operator questions for that task.",
+    )
     background_parser.add_argument("control", choices=BACKGROUND_OPTIONS)
     background_parser.add_argument("arguments", nargs=argparse.REMAINDER)
     actions.add_parser("key", help="Show a first-use credential in a private terminal").add_argument(
