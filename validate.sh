@@ -15,3 +15,4 @@ if [[ $# != 0 ]]; then echo "Usage: $0 [--quick]" >&2; exit 2; fi
 
 node --test tests/*.test.mjs
 python3 -B tests/homebrew-service.py
+python3 -B tests/choose-cli.py

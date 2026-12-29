@@ -16,7 +16,7 @@ upgrades, rollback and the current installer catalog scope.
 
 ## Bash installer
 
-Run the installer as your normal user. The streamed command shows how to select a product.
+Run this as your normal user and type a name from the list, such as `workboard`. Press Enter without a name to cancel. This installs the selected CLI only.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash
