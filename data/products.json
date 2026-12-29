@@ -126,25 +126,25 @@
         "repo": "soulsteads-agent-home",
         "repoExists": true,
         "implementation": true,
-        "ref": "36ad45449c0ef096eb62c15c255a26975dadd146",
-        "commit": "36ad45449c0ef096eb62c15c255a26975dadd146",
-        "version": "0.4.0",
+        "ref": "72f1781e06f9570398e2b5b3198796176a08dbb5",
+        "commit": "72f1781e06f9570398e2b5b3198796176a08dbb5",
+        "version": "0.4.2",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.4.0",
+        "releaseTag": "v0.4.2",
         "assets": [
           "SHA256SUMS",
-          "soulsteads-0.4.0-py3-none-any.whl",
-          "soulsteads-0.4.0.tar.gz",
-          "soulsteads-agent-home-0.4.0-linux-aarch64.tar.gz",
-          "soulsteads-agent-home-0.4.0-linux-x86_64.tar.gz",
-          "soulsteads-agent-home-0.4.0-macos-arm64.tar.gz",
-          "soulsteads-agent-home-0.4.0-macos-x86_64.tar.gz",
-          "soulsteads-agent-home_0.4.0_all.deb"
+          "soulsteads-0.4.2-py3-none-any.whl",
+          "soulsteads-0.4.2.tar.gz",
+          "soulsteads-agent-home-0.4.2-linux-aarch64.tar.gz",
+          "soulsteads-agent-home-0.4.2-linux-x86_64.tar.gz",
+          "soulsteads-agent-home-0.4.2-macos-arm64.tar.gz",
+          "soulsteads-agent-home-0.4.2-macos-x86_64.tar.gz",
+          "soulsteads-agent-home_0.4.2_all.deb"
         ],
         "installer": {
-          "asset": "soulsteads-0.4.0-py3-none-any.whl",
-          "sha256": "6074b83e402ce5f70984a3ecde6ce27cec0a7898c8a47e9dc719b6e457efb27e",
+          "asset": "soulsteads-0.4.2-py3-none-any.whl",
+          "sha256": "4ec6b0126070375b2172d764a4f3a94b2624ffa9311c65ace984cb49a967164c",
           "commands": [
             "soulsteads"
           ]
@@ -210,11 +210,11 @@
         "guides": [
           {
             "label": "Create and verify a home",
-            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/README.md#get-started"
+            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/72f1781e06f9570398e2b5b3198796176a08dbb5/README.md#get-started"
           },
           {
             "label": "Harness adapters and limits",
-            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/docs/runtimes.md"
+            "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/72f1781e06f9570398e2b5b3198796176a08dbb5/docs/runtimes.md"
           }
         ]
       },
@@ -1254,7 +1254,7 @@
       "links": [
         {
           "label": "Read the import guide",
-          "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/36ad45449c0ef096eb62c15c255a26975dadd146/docs/hermes-import.md"
+          "href": "https://github.com/soulsteads/soulsteads-agent-home/blob/72f1781e06f9570398e2b5b3198796176a08dbb5/docs/hermes-import.md"
         }
       ]
     },

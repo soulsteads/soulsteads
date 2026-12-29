@@ -43,7 +43,7 @@ Once installed, follow the matching guide below for any configuration, dependenc
 
 Keep your agent’s identity, instructions, skills, and configuration in files you control, with local Git history.
 
-[Agent Home setup](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/README.md#get-started) · [Release v0.4.0](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.0) · Python packages · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
+[Agent Home setup](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.2/README.md#get-started) · [Release v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) · Python packages · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
 **Before you start:** Python 3.11+, Git, and a supported agent runtime to launch it.
 

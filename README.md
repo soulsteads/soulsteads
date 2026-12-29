@@ -155,7 +155,7 @@ Choose a prebuilt native package or build from source to follow the sample workf
 
 Use Agent Home to inspect a Hermes import in read-only mode. No files in the source are changed.
 
-- [Hermes import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/docs/hermes-import.md)
+- [Hermes import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.2/docs/hermes-import.md)
 
 <!-- end-readme-start-here -->
 
@@ -168,7 +168,7 @@ Use Agent Home to inspect a Hermes import in read-only mode. No files in the sou
 <!-- readme-releases -->
 |  | Product | Version |
 |---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](RELEASES.md#agent-home) | v0.4.0 |
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](RELEASES.md#agent-home) | v0.4.2 |
 | <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](RELEASES.md#agent-messaging) | v0.7.0 |
 | <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](RELEASES.md#agent-workboard) | v0.5.0 |
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](RELEASES.md#model-router) | v0.4.0 |
