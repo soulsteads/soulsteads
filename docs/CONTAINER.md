@@ -398,8 +398,11 @@ docker compose exec suite soulsteads-acp --help
 - Agent Home provides the `soulsteads` command. Keep agent directories in
   the persistent volume. The image includes Messaging's ACP adapters.
   Third-party native clients such as Pi and Codex require their own installation.
-- Chat Connector is linked into Messaging. The two web fixture binaries are
-  developer tools and stay stopped. Keep fixtures separate from live accounts.
+- Messaging links [Chat Connector 0.3.0](https://crates.io/crates/soulsteads-chat-connector/0.3.0)
+  from crates.io using the checksum in its Cargo lockfile. The separate
+  Chat Connector entry in `sources.lock` builds two web fixtures from the
+  GitHub release. These developer tools stay stopped. Keep fixtures separate
+  from live accounts.
 - Agent Computer's CLI is included. Isolated guest execution needs its own
   supported host engine. Use [the Computer deployment guide](https://github.com/soulsteads/soulsteads-agent-computer)
   for guest workspaces. This container does not run a nested container daemon.
