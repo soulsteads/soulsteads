@@ -350,8 +350,8 @@
     {
       "selector": "chat-connector",
       "aliases": [],
-      "tag": "v0.2.0",
-      "commit": "85f49a70668e788eb765d929022eb41209f646a6",
+      "tag": "v0.3.0",
+      "commit": "c2e849d48042e76bca682f05923e3995002ee60e",
       "guide": "docs/RELEASES.md",
       "command": "soulsteads-chat-web-fixture",
       "formula": "soulsteads-chat-connector",
@@ -364,28 +364,28 @@
       "assets": [
         {
           "platform": "linux-x86_64",
-          "file": "soulsteads-chat-connector-v0.2.0-linux-x86_64.tar.gz",
-          "digest": "c81477c3dbe2198bc929b7f30057a00e16955c35a24d4efa7f1b48b115685cfd",
+          "file": "soulsteads-chat-connector-v0.3.0-linux-x86_64.tar.gz",
+          "digest": "97eb045d262ab98169ffcb42583073aa020454414553857a571ea8715378787d",
           "member": "soulsteads-chat-connector-linux-x86_64/soulsteads-chat-web-fixture",
-          "glibc": "2.34"
+          "glibc": "2.39"
         },
         {
           "platform": "linux-aarch64",
-          "file": "soulsteads-chat-connector-v0.2.0-linux-aarch64.tar.gz",
-          "digest": "228f5f09cac748862025dc4403484d87c41b92fd7b7840ae24e51b2eb3f704a2",
+          "file": "soulsteads-chat-connector-v0.3.0-linux-aarch64.tar.gz",
+          "digest": "2d57631614cb2d8744b4c39a46d7032c9d284fec34b5bdf6b80bf00fcc55239d",
           "member": "soulsteads-chat-connector-linux-aarch64/soulsteads-chat-web-fixture",
-          "glibc": "2.34"
+          "glibc": "2.39"
         },
         {
           "platform": "macos-arm64",
-          "file": "soulsteads-chat-connector-v0.2.0-macos-arm64.tar.gz",
-          "digest": "1ccd9d71105943effd87932ea784d9911f4cf2fb8336f71e1dddbb77cfa8e1c2",
+          "file": "soulsteads-chat-connector-v0.3.0-macos-arm64.tar.gz",
+          "digest": "8292488d4c2f110de7b4d794abaad103df1cd814d6a2d018acb0a365892a2957",
           "member": "soulsteads-chat-connector-macos-arm64/soulsteads-chat-web-fixture"
         },
         {
           "platform": "macos-x86_64",
-          "file": "soulsteads-chat-connector-v0.2.0-macos-x86_64.tar.gz",
-          "digest": "a89411c4831333832d55afc35c29bacde429a378d8ac8596150f4b5821ae68e5",
+          "file": "soulsteads-chat-connector-v0.3.0-macos-x86_64.tar.gz",
+          "digest": "fa6019b16653f7cf58f022a46c9f6e946596e2a5cb0df870beddfd0d15b84745",
           "member": "soulsteads-chat-connector-macos-x86_64/soulsteads-chat-web-fixture"
         }
       ],

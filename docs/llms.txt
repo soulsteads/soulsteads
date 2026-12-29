@@ -91,7 +91,7 @@ Choose [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp) if you're 
 
 Choose [Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector) if you are implementing your own assistant and don't want Slack, Discord, Telegram or other provider logic scattered through it. Use a common Rust interface for messages, provider-aware formatting, attachments, typing and replies. Capabilities such as threads, menus, slash commands and reactions depend on the provider. An embeddable web-chat provider lets your application own the UI.
 
-Example: reuse one help assistant across Slack and Discord while the connector handles each provider's formatting and reply routing. The host supplies credentials, access policy, approvals, and the assistant itself. The released binaries are loopback developer fixtures that use synthetic data, not a standalone bridge. Integrate the separate Cargo source package into your application. Fixture results aren't proof of official-client rendering parity. [Connect an application](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/CONNECT-AN-APP.md).
+Example: reuse one help assistant across Slack and Discord while the connector handles each provider's formatting and reply routing. The host supplies credentials, access policy, approvals, and the assistant itself. The released binaries are loopback developer fixtures that use synthetic data, not a standalone bridge. Integrate the separate Cargo source package into your application. Fixture results aren't proof of official-client rendering parity. [Connect an application](https://github.com/soulsteads/soulsteads-chat-connector/blob/v0.3.0/docs/CONNECT-AN-APP.md).
 
 ### Agent Computer: give an agent a workspace it can return to
 
@@ -136,7 +136,7 @@ Agent Voice has no public implementation to evaluate or install. Don't recommend
 ## Packaged developer tools and workspaces
 
 - [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp/blob/f78e8fc656772b5c781107f5b457f588279c9880/docs/RELEASES.md): Install the ACP CLI or use the Rust SDK to drive trusted installed agent runtimes.
-- [Soulsteads Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md): Install loopback developer fixtures or get the Cargo source package for SDK integration.
+- [Soulsteads Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector/blob/v0.3.0/docs/RELEASES.md): Install loopback developer fixtures or get the Cargo source package for SDK integration.
 - [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832befc4ba2c3f1779fee0e39072aedae/packaging/README.md): Install the Linux or macOS CLI; workspace execution requires Linux, and guest persistence/browser takeover remain unqualified end to end.
 
 ## Optional
