@@ -252,6 +252,22 @@ test('publishes a verified native binary without clobbering an existing entry', 
   assert.equal(readFileSync(foreign, 'utf8'), 'keep me');
 });
 
+test('a catalog pin never replaces a mismatched CLI and explains current-release selection', (t) => {
+  const { env, copy, slug, bin, dest } = fixture(t);
+  mkdirSync(join(env.HOME, '.soulsteads'), { mode: 0o700 });
+  mkdirSync(bin, { mode: 0o700 });
+  writeFileSync(dest, 'existing newer CLI', { mode: 0o700 });
+  const before = statSync(dest);
+  const result = run(copy, [slug], env);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /pinned suite release will not replace a different existing entry/);
+  assert.match(result.stderr, /curl -fsSL https:\/\/raw.githubusercontent.com\/soulsteads\/soulsteads-agent-workboard\/main\/install.sh \| bash/);
+  assert.equal(readFileSync(dest, 'utf8'), 'existing newer CLI');
+  assert.equal(statSync(dest).ino, before.ino);
+  assert.deepEqual(readdirSync(bin), ['soulsteads-workboard']);
+  assert.doesNotMatch(result.stdout, /^Installed/m);
+});
+
 test('hands uv a persistent verified wheel and the selected bin directory', (t) => {
   const { env, copy, slug, asset } = fixture(t, true);
   env.SOULSTEADS_BIN_DIR = join(env.HOME, 'my bin');
@@ -467,4 +483,5 @@ test('prints runnable first steps for a new shell and a path with spaces', (t) =
   assert.equal(runLine(check).stdout, 'fixture\n');
   assert.equal(runLine(`${setPath}; command -v soulsteads-workboard`).stdout.trim(), join(bin, 'soulsteads-workboard'));
   assert.match(result.stdout, /Nothing was configured or started\.\nNext: https:\/\/github\.com\/soulsteads\/soulsteads-agent-workboard\/blob\//);
+  assert.match(result.stdout, /After configuration and startup.*Default: http:\/\/127\.0\.0\.1:7878\//);
 });

@@ -255,6 +255,18 @@ curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '
 actual=$("${hash_command[@]}" < "$work/$asset")
 [[ ${actual%% *} == "$digest" ]] || die "SHA-256 mismatch for $asset; nothing installed."
 
+# The suite deliberately installs catalog pins. Never turn a mismatch into an
+# implicit downgrade; the product's own installer selects its current release.
+product_upgrade_guide() {
+  case "$product" in
+    home|skillstore|manager|router|harness|gateway|messaging|forge|computer|workboard)
+      printf 'The pinned suite release will not replace a different existing entry. For the current release in the standard product location, use its installer:\n' >&2
+      printf 'curl -fsSL https://raw.githubusercontent.com/soulsteads/%s/main/install.sh | bash\n' "$repo" >&2
+      printf 'Review the product upgrade instructions before changing a running service or restoring an older version.\n' >&2
+      ;;
+  esac
+}
+
 # Stage in the destination directory's filesystem, then publish with a hard
 # link to the directory, not to a replaceable destination pathname.
 publish_file() (
@@ -363,6 +375,15 @@ else
     [[ -s $work/$name ]] || die "Missing executable $name in $asset."
   done
   if (( ${#commands[@]} == 1 )); then
+    # Advisory only, before normal canonical no-clobber publication. Do not
+    # infer the installed version or execute an unknown incumbent.
+    destination="$bin_dir/${commands[0]}"
+    if [[ -e $destination || -L $destination ]]; then
+      if [[ ! -f $destination || -L $destination || ! -x $destination ]] ||
+        ! cmp -s -- "$work/${commands[0]}" "$destination"; then
+        product_upgrade_guide
+      fi
+    fi
     publish_file "$work/${commands[0]}" "$bin_dir" 0755
   else
     publish_fixture_pair
@@ -379,5 +400,17 @@ case ":$PATH:" in
   *) printf 'Use short command names in this terminal: export PATH=%q:"$PATH"\n' "$bin_dir";;
 esac
 printf 'Nothing was configured or started.\nNext: %s\n' "$setup"
+case "$product" in
+  messaging) browser='http://127.0.0.1:8787/' ;;
+  workboard) browser='http://127.0.0.1:7878/' ;;
+  manager) browser='http://127.0.0.1:7810/' ;;
+  gateway) browser='http://127.0.0.1:8081/console' ;;
+  forge) browser='http://127.0.0.1:8110/' ;;
+  router) browser='http://127.0.0.1:4012/dashboard' ;;
+  *) browser= ;;
+esac
+if [[ -n $browser ]]; then
+  printf 'After configuration and startup (and enabling the dashboard if needed), open your configured URL. Default: %s\n' "$browser"
+fi
 if [[ -n $local_setup ]]; then printf 'Local web setup: %s\n' "$local_setup"; fi
 }
