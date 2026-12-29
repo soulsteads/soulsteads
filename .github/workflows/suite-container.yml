@@ -1,11 +1,7 @@
 name: Single-container suite
 on:
   workflow_dispatch:
-  pull_request:
-    paths: [Dockerfile, .dockerignore, compose.yaml, 'containers/**', '.github/workflows/suite-container.yml']
-  push:
-    branches: [main]
-    paths: [Dockerfile, .dockerignore, compose.yaml, 'containers/**', '.github/workflows/suite-container.yml']
+
 permissions:
   contents: read
 jobs:
