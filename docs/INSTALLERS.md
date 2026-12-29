@@ -261,7 +261,7 @@ This release is stable for its verified CLI/package scope. Actual Linux guest pe
 
 [Agent Computer release](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.3.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832befc4ba2c3f1779fee0e39072aedae/packaging/README.md)
 
-## ACP CLI 0.2.0
+## ACP CLI 0.2.1
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- acp
@@ -278,7 +278,7 @@ platforms are Linux x86-64 with glibc 2.39 or newer, Linux ARM64 with glibc 2.39
 
 Configure credentials and choose a listener using the release's network guide. Rust callers can use the library from the reviewed source revision.
 
-[ACP CLI release](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/RELEASES.md)
+[ACP CLI release](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.1) · [Version-matched setup](https://github.com/soulsteads/soulsteads-acp/blob/f78e8fc656772b5c781107f5b457f588279c9880/docs/RELEASES.md)
 
 ## Agent Workboard 0.5.0
 

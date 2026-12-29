@@ -1,30 +1,30 @@
 class SoulsteadsAcp < Formula
   desc "Install the Soulsteads acp CLI"
   homepage "https://github.com/soulsteads/soulsteads-acp"
-  version "0.2.0"
+  version "0.2.1"
 
   on_linux do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.0/soulsteads-acp-v0.2.0-linux-x86_64.tar.gz"
-      sha256 "eb35b54caa87f4a6de20dd4b98d76005c537c0892310abfba570696248dc92ed"
+      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.1/soulsteads-acp-v0.2.1-linux-x86_64.tar.gz"
+      sha256 "e49244098e6f75dd8aabf3ec04ee57f76cb779eb63a947f530d408bfd591ad84"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.0/soulsteads-acp-v0.2.0-linux-aarch64.tar.gz"
-      sha256 "8286ad3ef84593d1940514c505c79eb45a021c265d29edccf02ab096a7883ab7"
+      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.1/soulsteads-acp-v0.2.1-linux-aarch64.tar.gz"
+      sha256 "26c7e2065be3e6c7b4486a8257a943b934b5a28099697afd290d251646efb4e8"
     end
   end
   on_macos do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.0/soulsteads-acp-v0.2.0-macos-arm64.tar.gz"
-      sha256 "e7e8b63c589d4da0a14d6059b07d8de84a866b1cd8c4b3491fbfb85869ef4177"
+      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.1/soulsteads-acp-v0.2.1-macos-arm64.tar.gz"
+      sha256 "d5abafc773cb4efd3b9df8042c2a29d12467f84dd2945c1832b9e02f853e8a7f"
     end
   end
   on_macos do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.0/soulsteads-acp-v0.2.0-macos-x86_64.tar.gz"
-      sha256 "018105f011d5cfc219d9717694f2a7056f8e32991cb109215d1c3468df73a174"
+      url "https://github.com/soulsteads/soulsteads-acp/releases/download/v0.2.1/soulsteads-acp-v0.2.1-macos-x86_64.tar.gz"
+      sha256 "f9d9fecc6de17022b32e54ac3569b532386da00dd8e276b36d06b82417cb13fd"
     end
   end
 
