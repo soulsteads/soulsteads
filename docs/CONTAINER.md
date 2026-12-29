@@ -221,9 +221,17 @@ them. ACP continues using its own read-only sessions.
 
 Use `soulsteads-suite background` inside the running container after
 [connecting a model](#connect-a-model). `start` checks that the bundled
-Router advertises `local-chat` to the saved scoped client key. The selected
-model should support tool calls, streaming and usage reporting. Longer
-histories and summaries need a context limit tested with that model.
+Router advertises `local-chat` to the saved scoped client key, then waits
+up to 30 seconds for a route that key can use to reach `serving`. A running
+Router or a successful model listing can appear before the route is serving.
+The selected model should support tool calls, streaming and usage reporting.
+
+New tasks use a compact profile at 8,192–16,383 tokens. It reserves 1,024
+tokens for model replies and compaction summaries. At 16,384 tokens or
+more, the full profile keeps its 4,096-token reservations. The suite reads
+the saved Router context and its authenticated model listing when starting a
+task. The Router context setting itself is left as configured. Longer histories
+may still need a larger tested context.
 
 ```sh
 docker compose exec suite soulsteads-suite background list
@@ -256,12 +264,20 @@ live under `/data/background`, separate from ACP and Messaging. Stopping
 the suite can interrupt active work. Inspect the receipt and journal
 before starting another run.
 
+The full profile is `/data/background/agent.toml` and the compact profile is
+`/data/background/agent-compact.toml`. The suite keeps saved profiles and their
+existing journals. A continued session retains its original profile. If the
+live context no longer fits a full-profile session, restore the larger Router
+context or start a new task. Local inspection and cancellation do not contact
+the model or use the Router client key.
+
 #### Opt into operator questions
 
 Add `--questions` to `soulsteads-suite background start` for a task that
 may need clarification. The suite saves a separate question-enabled
-profile at `/data/background/questions.toml`. Existing installations keep
-their original `/data/background/agent.toml`, workspace, state and receipts.
+profile at `/data/background/questions.toml` or
+`/data/background/questions-compact.toml`. Existing installations keep their
+original profiles, workspace, state and receipts.
 The opt-in adds only `ask_operator`. File tools retain their individual
 approval requirements. Use `--questions` again to continue a
 question-enabled session. Start a new session to change the tool grants.
@@ -279,7 +295,8 @@ docker compose exec suite soulsteads-suite background wait "$task_id" --seconds 
 
 The same commands work through `docker exec` or `podman exec`. If status
 shows `needs_input`, review the private question and use its `request` and
-one displayed choice number. The choice applies to that question only.
+one displayed choice number. The choice applies to that question only. The
+suite opens the question and submits the answer through its original profile.
 Use `cancel` to stop the task while it waits. Keep question output private;
 ordinary status and wait omit its text and options.
 

@@ -195,7 +195,7 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(profile["grants"]["tools"], ["read_file"])
         self.assertNotIn("acp", profile)
 
-    def ready_router(self):
+    def ready_router(self, context=32768):
         runtime = self.root / "runtime"
         router = self.root / "router"
         suite.private_dir(runtime)
@@ -208,25 +208,49 @@ class LauncherTests(unittest.TestCase):
         config = router / "config.yaml"
         suite.new_file(config, json.dumps({
             "bind": "127.0.0.1", "port": 4011,
-            "aliases": {"local-chat": {"streaming": True, "capabilities": ["tools"]}},
-            "credentials": [{"key_file": str(key), "operator": False, "aliases": ["local-chat"],
-                             "allowed_routes": ["local-model"]}],
+            "aliases": {"local-chat": {"streaming": True, "capabilities": ["tools"], "context_limit": context,
+                                       "routes": [{"route": "local-model"}, {"route": "other-model"}]}},
+            "routes": [{"name": name, "enabled": True, "streaming": True, "capabilities": ["tools"]}
+                       for name in ("local-model", "other-model")],
+            "credentials": [{"name": "suite-client", "key_file": str(key), "operator": False,
+                             "aliases": ["local-chat"], "allowed_routes": ["local-model"]}],
         }))
         return key, config
 
+    @staticmethod
+    def router_status(state, *, operator=False, routes=("local-model",)):
+        return json.dumps({
+            "routes": {"local-model": {"state": state, "enabled": True},
+                       "other-model": {"state": "serving", "enabled": True}},
+            "credentials": {"suite-client": {"operator": operator, "aliases": {
+                "local-chat": [{"route": route} for route in routes],
+                "different-alias": [{"route": "other-model"}],
+            }}},
+        })
+
+    @staticmethod
+    def model_catalog(http, context=None):
+        response = http.return_value.getresponse.return_value
+        response.status = 200
+        model = {"id": "local-chat", "model_info": {"mode": "chat"}}
+        if context is not None:
+            model["context_length"] = context
+        response.read.return_value = json.dumps({"data": [model]}).encode()
+        return response
+
     def test_background_start_checks_router_and_execs_with_fixed_authority(self):
-        key, config = self.ready_router()
+        key, config = self.ready_router(32768)
         os.environ.update(TELEGRAM_BOT_TOKEN="ignored", HARNESS_API_KEY="wrong", HTTPS_PROXY="ignored")
-        with patch.object(suite.os, "kill") as alive, patch.object(suite.http.client, "HTTPConnection") as http, \
-                patch.object(suite.os, "execve") as execute:
-            client = http.return_value
-            response = client.getresponse.return_value
-            response.status = 200
-            response.read.return_value = b'{"data":[{"id":"local-chat","model_info":{"mode":"chat"}}]}'
+        with patch.object(suite.os, "kill") as alive, patch.object(suite.http.client, "HTTPConnection") as http,                 patch.object(suite, "command", side_effect=[self.router_status("ready"), self.router_status("serving")]) as status,                 patch.object(suite.time, "sleep"), patch.object(suite.os, "execve") as execute:
+            response = self.model_catalog(http)
             suite.background("start", ["--label", "review", "-"])
             alive.assert_called_once_with(123, 0)
+            client = http.return_value
             http.assert_called_once_with("127.0.0.1", 4011, timeout=2)
             client.request.assert_called_once_with("GET", "/v1/models", headers={"Authorization": "Bearer fixture-scoped-key"})
+            self.assertEqual(status.call_count, 2)
+            self.assertEqual(status.call_args.args, (suite.ROUTER, "status", str(config), "--json"))
+            self.assertNotIn("HARNESS_API_KEY", status.call_args.kwargs["env"])
             executable, args, env = execute.call_args.args
             profile = self.root / "background/agent.toml"
             self.assertEqual(executable, suite.HARNESS)
@@ -239,10 +263,12 @@ class LauncherTests(unittest.TestCase):
             self.assertEqual(parsed["grants"]["workspace"], str(self.root / "background/workspace"))
             self.assertEqual(parsed["grants"]["approval"], dict.fromkeys(suite.REVIEWED_TOOLS, "ask"))
             self.assertEqual(parsed["limits"]["deadline_secs"], 7200)
+            self.assertEqual(parsed["provider"]["max_tokens"], 4096)
+            self.assertEqual(parsed["limits"]["compaction_max_output_tokens"], 4096)
             self.assertNotIn("acp", parsed)
             response.status = 401
             execute.reset_mock()
-            with self.assertRaisesRegex(suite.StartupError, "did not advertise local-chat") as err:
+            with self.assertRaisesRegex(suite.StartupError, "did not advertise") as err:
                 suite.background("start", ["-"])
             self.assertNotIn("fixture-scoped-key", str(err.exception))
             execute.assert_not_called()
@@ -255,78 +281,141 @@ class LauncherTests(unittest.TestCase):
             client.request.assert_not_called()
 
             key.unlink()
-            suite.background("cancel", ["task-id"])
-            self.assertNotIn("HARNESS_API_KEY", execute.call_args.args[2])
+            with patch.object(suite.subprocess, "call", return_value=0) as local:
+                suite.background("cancel", ["task-id"])
+                self.assertNotIn("HARNESS_API_KEY", local.call_args.kwargs["env"])
             client.request.assert_not_called()
+
+    def test_unavailable_route_never_launches_even_if_other_routes_are_serving(self):
+        self.ready_router()
+        for state, routes, operator in [("ready", ("local-model",), False),
+                                         ("serving", ("other-model",), False),
+                                         ("serving", ("local-model",), True)]:
+            with self.subTest(state=state, routes=routes, operator=operator),                     patch.object(suite.os, "kill"), patch.object(suite.http.client, "HTTPConnection") as http,                     patch.object(suite, "command", return_value=self.router_status(state, routes=routes, operator=operator)),                     patch.object(suite, "BACKGROUND_SERVING_WAIT", 0.01), patch.object(suite.os, "execve") as execute:
+                self.model_catalog(http, 8192)
+                with self.assertRaisesRegex(suite.StartupError, "No route authorized.*serving"):
+                    suite.background("start", ["-"])
+                execute.assert_not_called()
+                self.assertFalse((self.root / "background").exists())
+
+    def test_small_live_context_keeps_legacy_profiles_and_selects_compact(self):
+        self.ready_router(32768)
+        legacy, home, workspace = suite.reviewed_profile(4011, messaging=False, create=True)
+        legacy_questions, _, _ = suite.reviewed_profile(4011, messaging=False, create=True, questions=True)
+        original = {path: path.read_bytes() for path in (legacy, legacy_questions)}
+        marker = home / "existing-receipt"
+        suite.new_file(marker, "preserve")
+        with patch.object(suite.os, "kill"), patch.object(suite.http.client, "HTTPConnection") as http,                 patch.object(suite, "command", return_value=self.router_status("serving")),                 patch.object(suite.os, "execve") as execute:
+            self.model_catalog(http, 8192)
+            for questions, name in [(False, "agent-compact.toml"), (True, "questions-compact.toml")]:
+                opts = ["--questions"] if questions else []
+                suite.background("start", [*opts, "--label", "review", "-"])
+                executable, args, env = execute.call_args.args
+                path = self.root / "background" / name
+                self.assertEqual(args, [executable, "--config", str(path), "--home", str(home),
+                                        "background", "start", "--label", "review", "-"])
+                self.assertEqual(env["HARNESS_API_KEY"], "fixture-scoped-key")
+                parsed = tomllib.loads(suite.secret(path))
+                self.assertEqual(parsed["grants"]["workspace"], str(workspace))
+                self.assertEqual(parsed["grants"]["approval"], dict.fromkeys(suite.REVIEWED_TOOLS, "ask"))
+                expected = [*suite.REVIEWED_TOOLS, "ask_operator"] if questions else list(suite.REVIEWED_TOOLS)
+                self.assertEqual(parsed["grants"]["tools"], expected)
+                self.assertEqual(parsed["provider"]["max_tokens"], 1024)
+                self.assertEqual(parsed["limits"]["compaction_max_output_tokens"], 1024)
+                self.assertLess(parsed["limits"]["auto_compact_bytes"], parsed["limits"]["max_context_bytes"])
+            compact = self.root / "background/agent-compact.toml"
+            compact.write_text(suite.secret(compact) + "\n# customized\n")
+            execute.reset_mock()
+            with self.assertRaisesRegex(suite.StartupError, "profile was customized"):
+                suite.background("start", ["-"])
+            execute.assert_not_called()
+            self.assertTrue(compact.read_text().endswith("# customized\n"))
+        self.assertEqual({path: path.read_bytes() for path in original}, original)
+        self.assertEqual(suite.secret(marker), "preserve")
+
+    def test_continuation_keeps_the_original_capacity_profile_and_question_grants(self):
+        self.ready_router()
+        full, home, workspace = suite.reviewed_profile(4011, messaging=False, create=True)
+        compact, _, _ = suite.reviewed_profile(4011, messaging=False, create=True, questions=True, compact=True)
+        sessions = home / "agents/background/sessions"
+        for path in (home / "agents", sessions.parent, sessions):
+            suite.private_dir(path)
+        full_id = "00000000-0000-0000-0000-000000000001"
+        compact_id = "00000000-0000-0000-0000-000000000002"
+        for session, instructions, questions in [(full_id, suite.BACKGROUND_INSTRUCTIONS, False),
+                                                   (compact_id, suite.COMPACT_BACKGROUND_INSTRUCTIONS, True)]:
+            tools = [*suite.REVIEWED_TOOLS, "ask_operator"] if questions else suite.REVIEWED_TOOLS
+            suite.new_file(sessions / f"{session}.jsonl", json.dumps({
+                "kind": "session_started", "agent_id": "background", "session_id": session, "workspace": str(workspace),
+                "instructions": [["config:agent.instructions", suite.hashlib.sha256(instructions.encode()).hexdigest()]],
+                "tools": sorted(tools),
+            }) + "\n")
+        with patch.object(suite, "background_route", return_value=("key", 32768)) as route,                 patch.object(suite.os, "execve") as execute:
+            suite.background("start", ["--session", full_id, "-"])
+            self.assertEqual(execute.call_args.args[1][2], str(full))
+            suite.background("start", ["--questions", f"--session={compact_id}", "-"])
+            self.assertEqual(execute.call_args.args[1][2], str(compact))
+            execute.reset_mock()
+            with self.assertRaisesRegex(suite.StartupError, "original --questions"):
+                suite.background("start", ["--session", compact_id, "-"])
+            route.return_value = ("key", 8192)
+            with self.assertRaisesRegex(suite.StartupError, "full profile"):
+                suite.background("start", ["--session", full_id, "-"])
+            execute.assert_not_called()
+
+    def test_question_and_answer_route_to_the_exact_or_original_profile(self):
+        large, home, _ = suite.reviewed_profile(4011, messaging=False, create=True, questions=True)
+        small, _, _ = suite.reviewed_profile(4011, messaging=False, create=True, questions=True, compact=True)
+        original = large.read_bytes()
+        task = "99999999-0000-0000-0000-000000000001"
+        request = "99999999-0000-0000-0000-000000000002"
+        matching = small
+
+        def review(*args, **kwargs):
+            self.assertEqual(args[5:], ("background", "question", "--", task))
+            self.assertNotIn("HARNESS_API_KEY", kwargs["env"])
+            if args[2] != str(matching):
+                raise suite.StartupError("different profile digest")
+            return '{"request":"fixture-request"}\n'
+
+        with patch.object(suite, "background_router") as router, patch.object(suite, "command", side_effect=review) as checked,                 patch.object(suite.os, "execve") as execute, patch.object(suite.sys, "stdout", io.StringIO()) as stdout:
+            suite.background("question", [task])
+            self.assertIn("fixture-request", stdout.getvalue())
+            self.assertEqual(checked.call_count, 2)
+            suite.background("answer", [task, request, "2"])
+            self.assertEqual(execute.call_args.args[1], [suite.HARNESS, "--config", str(small), "--home", str(home),
+                                                         "background", "answer", task, request, "2"])
+            self.assertNotIn("HARNESS_API_KEY", execute.call_args.args[2])
+            matching = large
+            suite.background("answer", [task, request, "2"])
+            self.assertEqual(execute.call_args.args[1][2], str(large))
+            large.write_text(suite.secret(large) + "\n# customized\n")
+            execute.reset_mock()
+            with self.assertRaisesRegex(suite.StartupError, "profile was customized"):
+                suite.background("answer", [task, request, "2"])
+            execute.assert_not_called()
+            router.assert_not_called()
+        self.assertNotEqual(large.read_bytes(), original)
 
     def test_background_blocks_hidden_and_authority_overriding_arguments(self):
         with patch.object(suite, "background_router") as router:
             for args in (["--config", "alternate"], ["--home=alternate"], ["--system"], ["-c", "alt"]):
                 with self.assertRaisesRegex(suite.StartupError, "selects the profile and home"):
                     suite.background("start", args)
-            with patch.object(suite.sys, "argv", ["soulsteads-suite", "background", "worker"]), \
-                    patch.object(suite.sys, "stderr", io.StringIO()):
+            with patch.object(suite.sys, "argv", ["soulsteads-suite", "background", "worker"]),                     patch.object(suite.sys, "stderr", io.StringIO()):
                 with self.assertRaises(SystemExit) as result:
                     suite.main()
                 self.assertEqual(result.exception.code, 2)
             router.assert_not_called()
-        with patch.object(suite, "RUNTIME", self.root / "unready"):
-            with self.assertRaisesRegex(suite.StartupError, "ready suite"):
+            with patch.object(suite.subprocess, "call", return_value=0) as local:
                 suite.background("list", [])
-
-    def test_background_question_opt_in_keeps_earlier_profile_and_state(self):
-        self.ready_router()
-        with patch.object(suite, "background_router_key", return_value="router-scoped") as key, \
-                patch.object(suite.os, "execve") as execute:
-            suite.background("list", [])
-            base = self.root / "background/agent.toml"
-            opt_in = self.root / "background/questions.toml"
-            original = base.read_bytes()
-            state = self.root / "background/state"
-            marker = state / "existing-receipt"
-            suite.new_file(marker, "preserve")
-
-            for control, args in [("question", ["task-id"]), ("answer", ["task-id", "request-id", "2"])]:
-                execute.reset_mock()
-                with self.assertRaisesRegex(suite.StartupError, "No saved questions profile"):
-                    suite.background(control, args)
-                execute.assert_not_called()
-            self.assertFalse(opt_in.exists())
-            key.assert_not_called()
-
-            suite.background("start", ["--questions", "--label", "review", "-"])
-            executable, args, env = execute.call_args.args
-            self.assertEqual(args, [executable, "--config", str(opt_in), "--home", str(state),
-                                    "background", "start", "--label", "review", "-"])
-            self.assertEqual(env["HARNESS_API_KEY"], "router-scoped")
-            expected = tomllib.loads(original.decode())
-            expected["grants"]["tools"].append("ask_operator")
-            self.assertEqual(tomllib.loads(suite.secret(opt_in)), expected)
-            self.assertEqual(base.read_bytes(), original)
-            self.assertEqual(suite.secret(marker), "preserve")
-
-            key.reset_mock()
-            for control, args in [("question", ["task-id"]), ("answer", ["task-id", "request-id", "2"])]:
-                suite.background(control, args)
-                executable, forwarded, env = execute.call_args.args
-                self.assertEqual(forwarded, [executable, "--config", str(opt_in), "--home", str(state),
-                                              "background", control, *args])
-                self.assertNotIn("HARNESS_API_KEY", env)
-            key.assert_not_called()
-
-            for arguments in [["-"], ["--", "--questions"]]:
-                suite.background("start", arguments)
-                forwarded = execute.call_args.args[1]
-                self.assertEqual(forwarded[2], str(base))
-                self.assertEqual(forwarded[-len(arguments):], arguments)
-
-            opt_in.write_text(suite.secret(opt_in) + '\n# changed profile\n')
-            execute.reset_mock()
-            with self.assertRaisesRegex(suite.StartupError, "profile was customized"):
-                suite.background("answer", ["task-id", "request-id", "2"])
-            execute.assert_not_called()
-            suite.background("status", ["task-id"])
-            self.assertEqual(execute.call_args.args[1][2], str(base))
+                self.assertEqual(local.call_args.args[0][-2:], ["background", "list"])
+                self.assertNotIn("HARNESS_API_KEY", local.call_args.kwargs["env"])
+                self.assertEqual(local.call_args.kwargs["stdin"], suite.subprocess.DEVNULL)
+                suite.background("steer", ["task-id", "-"])
+                self.assertEqual(local.call_args.args[0][-4:], ["background", "steer", "task-id", "-"])
+                self.assertIsNone(local.call_args.kwargs["stdin"])
+            router.assert_not_called()
 
     def test_background_question_help_and_flag_validation_need_no_router(self):
         with patch.object(suite, "background_router") as router, patch.object(suite.os, "execve") as execute:
@@ -373,7 +462,7 @@ class LauncherTests(unittest.TestCase):
             self.assertEqual(stdin, suite.subprocess.DEVNULL)
             return 7
 
-        with patch.object(suite, "background_router") as router, patch.object(suite, "background_router_key") as key, \
+        with patch.object(suite, "background_router") as router, patch.object(suite, "background_route") as key, \
                 patch.object(suite.subprocess, "call", side_effect=run) as execute:
             self.assertEqual(suite.work(11, True), 7)
             execute.assert_called_once()
