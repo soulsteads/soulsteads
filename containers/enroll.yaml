@@ -1,4 +1,4 @@
-# Keep the one-time Messaging code out of the transient engine log.
+# Keep first-owner setup out of the transient engine log.
 services:
   suite:
     logging:

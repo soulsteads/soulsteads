@@ -3,10 +3,12 @@
 
 import argparse
 import fcntl
+import getpass
 import hashlib
 import json
 import http.client
 import os
+import re
 from pathlib import Path
 import secrets
 import signal
@@ -16,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import warnings
 import tomllib
 from urllib.parse import urlsplit
 from uuid import UUID
@@ -128,8 +131,8 @@ def settings():
     if set(selected) & {"messaging", "acp"} and "router" not in selected:
         raise StartupError("Messaging and ACP use the bundled Router. Include router in SOULSTEADS_SERVICES.")
     show = flag("SOULSTEADS_WEB_UI", True)
-    enabled = {s: flag(f"SOULSTEADS_{s.upper()}_WEB_UI", show) for s in SERVICES if s not in ("manager", "acp")}
-    enabled["manager"] = enabled["acp"] = True
+    enabled = {s: flag(f"SOULSTEADS_{s.upper()}_WEB_UI", show) for s in SERVICES if s != "acp"}
+    enabled["acp"] = True
     ports = {}
     for name, default in DEFAULTS.items():
         value = os.environ.get(f"SOULSTEADS_{name.upper()}_PORT", str(default))
@@ -140,7 +143,7 @@ def settings():
 
 
 def listeners(selected, enabled, ports):
-    result = {s: ports[s] for s in selected if s != "messaging" or enabled[s]}
+    result = {s: ports[s] for s in selected if s not in ("manager", "messaging") or enabled[s]}
     if "router" in selected and enabled["router"]:
         result["dashboard"] = ports["dashboard"]
     if "gateway" in selected:
@@ -723,7 +726,7 @@ class Suite:
         for name in SERVICES:
             if self.stopping:
                 return
-            if name not in selected:
+            if name not in selected or (name == "manager" and not enabled[name]):
                 continue
             args, env = service_spec(name, ports, enabled, mattermost_callback=MATTERMOST_CALLBACK in expected)
             provision(name, DATA / name, selected, ports, env, enabled)
@@ -781,6 +784,46 @@ def show_key(name):
     if name == "forge":
         value = json.loads(value)["actors"]["operator"]["token"]
     print(value)
+
+
+def setup_owner():
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        raise StartupError("Use a private interactive terminal for owner setup.")
+    selected, enabled, ports = settings()
+    listeners(selected, enabled, ports)
+    targets = [name for name in ("messaging", "manager") if name in selected and enabled[name]]
+    if not targets:
+        raise StartupError("Enable the Manager or Messaging browser interface for owner setup.")
+    username = input("Owner username: ").strip()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,47}", username):
+        raise StartupError("Use 1–48 ASCII letters, digits, underscores, periods or hyphens, starting with a letter or digit.")
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", getpass.GetPassWarning)
+            password = getpass.getpass("Password (at least 15 characters): ")
+            if getpass.getpass("Repeat password: ") != password:
+                raise StartupError("Passwords do not match.")
+    except getpass.GetPassWarning:
+        raise StartupError("Cannot hide credential input in this terminal.") from None
+    if len(password) < 15 or len(password.encode()) > 512:
+        raise StartupError("Use at least 15 characters and at most 512 UTF-8 bytes.")
+    credentials = json.dumps({"username": username, "password": password}, ensure_ascii=False)
+    if "messaging" in targets:
+        targets.insert(0, "router")
+    for name in targets:
+        root = DATA / name
+        _, env = service_spec(name, ports, enabled)
+        provision(name, root, selected, ports, env, enabled)
+        if name == "router":
+            continue
+        args = (["soulsteads-agent-manager", "account-setup-stdin", root] if name == "manager" else
+                ["soulsteads-messaging", "workspace", "setup-owner-stdin", "--directory", root / "workspace"])
+        result = subprocess.run(args, env=environment(), input=credentials, text=True,
+                                capture_output=True, timeout=30)
+        if result.returncode:
+            raise StartupError(f"Could not set up the {name} owner. "
+                               "Use the saved credentials if that owner already exists.")
+    print("Owner sign-in is ready. Start the suite and sign in with the username and password you chose.")
 
 
 def enroll_messaging():
@@ -1067,6 +1110,7 @@ def main():
     actions.add_parser("health", help="Exit successfully when all expected listeners are up")
     actions.add_parser("status", help="List the active loopback listeners")
     actions.add_parser("versions", help="Show the installed source revisions")
+    actions.add_parser("setup-owner", help="Create or verify Manager and Messaging owners while stopped")
     actions.add_parser("enroll-messaging", help="Issue a first owner code in a private terminal while stopped")
     actions.add_parser("disable-messaging-reviewed-files", help="Return suite-managed Messaging to read-only while stopped")
     background_parser = actions.add_parser(
@@ -1106,6 +1150,8 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise StartupError("Another suite already holds the data volume.") from exc
+        if args.action == "setup-owner":
+            return setup_owner()
         if args.action == "enroll-messaging":
             return enroll_messaging()
         if args.action == "disable-messaging-reviewed-files":

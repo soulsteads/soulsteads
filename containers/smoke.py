@@ -34,25 +34,26 @@ def get(port, path, expected, html=False):
 
 for port, path in [(7878, "/"), (8765, "/"), (8110, "/"), (8081, "/console")]:
     get(port, path, 200 if web else 404, web)
-for port, path in [(4012, "/dashboard"), (8787, "/login")]:
+for port, path in [(4012, "/dashboard"), (8787, "/login"), (7810, "/")]:
     if web:
         get(port, path, 200, True)
     else:
         with socket.socket() as sock:
             assert sock.connect_ex(("127.0.0.1", port)) != 0, port
-get(7810, "/", 200, True)
-get(7810, "/api/fleet", 401)
+if web:
+    get(7810, "/api/fleet", 401)
 inventory = tomllib.loads(pathlib.Path("/data/manager/fleet.toml").read_text())
 apps = inventory.get("app", [])
 expected = {
     "router": "4012/dashboard", "workboard": "7878/", "skillstore": "8765/",
     "forge": "8110/", "gateway": "8081/console", "messaging": "8787/",
 } if web else {}
-assert len(apps) == len(expected)
-for app in apps:
-    assert app["node"] == "local" and app["embed"] is False
-    assert app["url"] == "http://127.0.0.1:" + expected.pop(app["resource"])
-assert not expected
+if web:
+    assert len(apps) == len(expected)
+    for app in apps:
+        assert app["node"] == "local" and app["embed"] is False
+        assert app["url"] == "http://127.0.0.1:" + expected.pop(app["resource"])
+    assert not expected
 get(4011, "/v1/models", 401)
 if web:
     get(8787, "/api/workspace", 401)
