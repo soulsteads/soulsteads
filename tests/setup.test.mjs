@@ -36,7 +36,7 @@ test('each product plan identifies its own verified installation path', () => {
     assert.equal(plan.status, 0, plan.stderr);
     assert.ok(plan.stdout.includes(published.commit), slug);
     assert.ok(plan.stdout.includes(`/releases/tag/${published.releaseTag}`), slug);
-    assert.ok(plan.stdout.includes(`/blob/${published.releaseTag}/${taggedSetup.guide}`), slug);
+    assert.ok(plan.stdout.includes(`/blob/${taggedSetup.guideRef ?? published.releaseTag}/${taggedSetup.guide}`), slug);
     assert.ok(plan.stdout.includes(taggedSetup.requirements.replaceAll('`', '')), slug);
     const selector = Object.keys(installers.channels)
       .find(key => installers.channels[key].repo === published.repo && !installers.channels[key].preview);

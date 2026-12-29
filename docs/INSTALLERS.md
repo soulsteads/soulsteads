@@ -154,7 +154,9 @@ native archive supports macOS Intel and Apple Silicon and Linux x86-64 or
 ARM64 with glibc 2.39 or newer. See the release notes for Debian packages and
 macOS signing information, then use the Gateway setup guide to configure it.
 
-[Agent Gateway v0.3.1 release](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) · [Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/f25507fc3e5dda22e1fa734792110382974be9ee/docs/first-run.md)
+[Agent Gateway v0.3.1 release](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) · [Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce8543496ef1335ecfd77a6af84e5804eecd/docs/first-run.md)
+
+The setup guide includes the reviewed documentation corrections made after the v0.3.1 release. The package tag and checksums are unchanged.
 
 ## Agent Skillstore 0.3.0
 

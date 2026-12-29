@@ -30,7 +30,7 @@ test('standalone pages use the same exact release-guide pointer, public status a
     assert.ok(card, p.slug);
     assert.ok(card.includes(`href="${path}"`), p.slug);
     assert.ok(page.includes(`<h1>${p.name}</h1>`));
-    const ref = p.taggedSetup?.pinWebsiteGuides ? p.published.commit : p.published.ref;
+    const ref = p.taggedSetup?.guideRef ?? (p.taggedSetup?.pinWebsiteGuides ? p.published.commit : p.published.ref);
     const expected = `${catalog.organization}/${p.published.repo}/blob/${ref}/${p.taggedSetup.guide}`;
     assert.ok(card.includes(`href="${expected}"`), expected);
     assert.ok(page.includes(`href="${expected}"`), expected);

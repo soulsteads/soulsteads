@@ -33,10 +33,10 @@ harness|agent-harness|soulsteads-agent-harness|v0.3.0|soulsteads-harness-0.3.0-l
 harness|agent-harness|soulsteads-agent-harness|v0.3.0|soulsteads-harness-0.3.0-linux-arm64.tar.gz|74cc87d0d18832a43b57e123b857b0f5ba45bcece649e8817ca03ab1a6958f62|soulsteads-harness|docs/START-HERE.md#set-up-your-workspace|2.39|linux-aarch64|soulsteads-harness
 harness|agent-harness|soulsteads-agent-harness|v0.3.0|soulsteads-harness-0.3.0-macos-x86_64.tar.gz|c8cd5172040772afcdcad9fcd0c32efaf777194e7f24682732fe2ef6cc042161|soulsteads-harness|docs/START-HERE.md#set-up-your-workspace|-|macos-x86_64|soulsteads-harness
 harness|agent-harness|soulsteads-agent-harness|v0.3.0|soulsteads-harness-0.3.0-macos-arm64.tar.gz|0b2bbaa5d4d6625783e0fcacada211ec3bf39cbb0b617aef3c122f9d2a4cac07|soulsteads-harness|docs/START-HERE.md#set-up-your-workspace|-|macos-arm64|soulsteads-harness
-gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-linux-x86_64.tar.gz|880421a7b0b42369f47d29f9bcad33e59597ab68a3e8c132bffb5571b56418f5|soulsteads-agent-gateway|docs/first-run.md|2.39|linux-x86_64|soulsteads-agent-gateway-linux-x86_64/soulsteads-agent-gateway
-gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-linux-aarch64.tar.gz|b5174c2fa7395a5ef160b766f0c86ad9f7dcb1c0e8afaa3f51c47db5c53ad8d0|soulsteads-agent-gateway|docs/first-run.md|2.39|linux-aarch64|soulsteads-agent-gateway-linux-aarch64/soulsteads-agent-gateway
-gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-macos-x86_64.tar.gz|da6e34eef9962db3e223c479528e0918ece1ee1cec43a28deba747c8ac93421c|soulsteads-agent-gateway|docs/first-run.md|-|macos-x86_64|soulsteads-agent-gateway-macos-x86_64/soulsteads-agent-gateway
-gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-macos-arm64.tar.gz|a34517eb9dc030f2400687ced90a24fb5452674beef032bf3d6943ace327745a|soulsteads-agent-gateway|docs/first-run.md|-|macos-arm64|soulsteads-agent-gateway-macos-arm64/soulsteads-agent-gateway
+gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-linux-x86_64.tar.gz|880421a7b0b42369f47d29f9bcad33e59597ab68a3e8c132bffb5571b56418f5|soulsteads-agent-gateway|docs/first-run.md|2.39|linux-x86_64|soulsteads-agent-gateway-linux-x86_64/soulsteads-agent-gateway|8c1fce8543496ef1335ecfd77a6af84e5804eecd
+gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-linux-aarch64.tar.gz|b5174c2fa7395a5ef160b766f0c86ad9f7dcb1c0e8afaa3f51c47db5c53ad8d0|soulsteads-agent-gateway|docs/first-run.md|2.39|linux-aarch64|soulsteads-agent-gateway-linux-aarch64/soulsteads-agent-gateway|8c1fce8543496ef1335ecfd77a6af84e5804eecd
+gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-macos-x86_64.tar.gz|da6e34eef9962db3e223c479528e0918ece1ee1cec43a28deba747c8ac93421c|soulsteads-agent-gateway|docs/first-run.md|-|macos-x86_64|soulsteads-agent-gateway-macos-x86_64/soulsteads-agent-gateway|8c1fce8543496ef1335ecfd77a6af84e5804eecd
+gateway|agent-gateway|soulsteads-agent-gateway|v0.3.1|soulsteads-agent-gateway-macos-arm64.tar.gz|a34517eb9dc030f2400687ced90a24fb5452674beef032bf3d6943ace327745a|soulsteads-agent-gateway|docs/first-run.md|-|macos-arm64|soulsteads-agent-gateway-macos-arm64/soulsteads-agent-gateway|8c1fce8543496ef1335ecfd77a6af84e5804eecd
 messaging|agent-messaging|soulsteads-agent-messaging|v0.7.0|soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz|700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275|soulsteads-messaging|docs/SETUP.md#before-you-start|2.39|linux-x86_64|soulsteads-agent-messaging-linux-x86_64/soulsteads-messaging
 messaging|agent-messaging|soulsteads-agent-messaging|v0.7.0|soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz|0165108b622331833ca8f58ad2670880b4e03433f4ca31fcf4dd3bef1e89816f|soulsteads-messaging|docs/SETUP.md#before-you-start|2.39|linux-aarch64|soulsteads-agent-messaging-linux-aarch64/soulsteads-messaging
 messaging|agent-messaging|soulsteads-agent-messaging|v0.7.0|soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz|fd0f6ba3b84f0f63273bda1ed6455c7b4becad8218099c8140ca7558eefe6317|soulsteads-messaging|docs/SETUP.md#before-you-start|-|macos-arm64|soulsteads-agent-messaging-macos-arm64/soulsteads-messaging
@@ -85,7 +85,7 @@ platform_label() {
 
 if [[ $# == 1 && $1 == --list ]]; then
   previous= previous_tag= labels=
-  while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member; do
+  while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member guide_ref; do
     [[ -n $repo ]] || continue
     if [[ $selector != "$previous" ]]; then
       if [[ -n $previous ]]; then printf '%-12s %-8s %s\n' "$previous" "$previous_tag" "$labels"; fi
@@ -117,9 +117,9 @@ case "$os:$arch" in
   *) host=unknown;;
 esac
 found=0 supported= setup=
-while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member; do
+while IFS='|' read -r selector legacy repo tag asset digest executables guide min_glibc platform member guide_ref; do
   [[ -n $repo && ( $product == "$selector" || $product == "$legacy" ) ]] || continue
-  setup="https://github.com/soulsteads/$repo/blob/$tag/$guide"
+  setup="https://github.com/soulsteads/$repo/blob/${guide_ref:-$tag}/$guide"
   if [[ $platform != wheel && $platform != "$host" ]]; then
     supported="${supported:+$supported, }$(platform_label "$platform" "$min_glibc")"
     continue
@@ -134,7 +134,7 @@ if [[ $found != 1 ]]; then
 fi
 base="https://github.com/soulsteads/$repo"
 url="$base/releases/download/$tag/$asset"
-setup="$base/blob/$tag/$guide"
+setup="$base/blob/${guide_ref:-$tag}/$guide"
 local_setup=
 case $product in
   messaging) local_setup="$base/blob/main/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot";;

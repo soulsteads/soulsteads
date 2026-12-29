@@ -74,7 +74,7 @@ if (args.length === 0 || (args.length === 1 && slug === '--help')) {
       `Requirements: ${taggedSetup.requirements.replaceAll('`', '')}`,
       `Availability: ${product.maturityDetail}`,
       `Release: ${repo}/releases/tag/${releaseTag}`,
-      `Setup guide: ${repo}/blob/${releaseTag}/${taggedSetup.guide}`,
+      `Setup guide: ${repo}/blob/${taggedSetup.guideRef ?? releaseTag}/${taggedSetup.guide}`,
       `Reviewed commit: ${commit}`,
       ...(product.installer ? [
         `Preview from this directory: bash ./install.sh --dry-run ${product.installer}`,

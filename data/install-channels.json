@@ -184,6 +184,7 @@
       "tag": "v0.3.1",
       "commit": "f25507fc3e5dda22e1fa734792110382974be9ee",
       "guide": "docs/first-run.md",
+      "guideRef": "8c1fce8543496ef1335ecfd77a6af84e5804eecd",
       "command": "soulsteads-agent-gateway",
       "formula": "soulsteads-agent-gateway",
       "noticeFiles": [
