@@ -19,7 +19,7 @@ One agent fixes a bug. Another checks the result. You see who owns the next step
 
 [![Can we ship today? Messaging sends the question to Harness. With Model Router, Workboard and Gateway, the agent finds that the build passed but two tasks still need review. Messaging returns the answer.](assets/assistant-flow.gif)](docs/assets/agent-connections.svg)
 
-[Static diagram](docs/assets/agent-connections.svg) · [Install Agent Manager](#install-agent-manager) · [Install Agent Messaging](#install-agent-messaging) · [Create a board](#create-a-local-workboard)
+[Static diagram](docs/assets/agent-connections.svg) · [Install Agent Manager](#install-agent-manager) · [Install Agent Messaging](#install-agent-messaging) · [Create a board](#create-a-local-workboard) · [Run the suite in a container](docs/CONTAINER.md)
 
 https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 

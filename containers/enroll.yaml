@@ -1,0 +1,5 @@
+# Keep first-owner setup out of the transient engine log.
+services:
+  suite:
+    logging:
+      driver: none

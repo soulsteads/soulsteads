@@ -1,0 +1,61 @@
+# Trusted single-owner Linux host. Product listeners stay on IPv4 loopback.
+services:
+  suite:
+    image: "${SOULSTEADS_IMAGE:-localhost/soulsteads:local}"
+    build:
+      context: .
+    pull_policy: never
+    network_mode: host
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 45s
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=512m
+    volumes:
+      - suite-data:/data
+    environment:
+      - SOULSTEADS_SERVICES
+      - SOULSTEADS_WEB_UI
+      - SOULSTEADS_MANAGER_WEB_UI
+      - SOULSTEADS_ROUTER_WEB_UI
+      - SOULSTEADS_WORKBOARD_WEB_UI
+      - SOULSTEADS_SKILLSTORE_WEB_UI
+      - SOULSTEADS_FORGE_WEB_UI
+      - SOULSTEADS_GATEWAY_WEB_UI
+      - SOULSTEADS_MESSAGING_WEB_UI
+      - SOULSTEADS_MESSAGING_REVIEWED_FILES
+      - TELEGRAM_BOT_TOKEN
+      - SLACK_BOT_TOKEN
+      - SLACK_APP_TOKEN
+      - DISCORD_BOT_TOKEN
+      - MATRIX_ACCESS_TOKEN
+      - MATTERMOST_TOKEN
+      - MATTERMOST_NATIVE_PROXY_KEY
+      - MATTERMOST_NATIVE_HELP_TOKEN
+      - MATTERMOST_NATIVE_MODEL_TOKEN
+      - MATTERMOST_NATIVE_STATUS_TOKEN
+      - MATTERMOST_NATIVE_MODELS_TOKEN
+      - MATTERMOST_NATIVE_EFFORT_TOKEN
+      - MATTERMOST_NATIVE_MODE_TOKEN
+      - MATTERMOST_NATIVE_APPROVAL_TOKEN
+      - MATTERMOST_NATIVE_APPROVALS_TOKEN
+      - MATTERMOST_NATIVE_CANCEL_TOKEN
+      - MATTERMOST_NATIVE_USAGE_TOKEN
+      - MATTERMOST_NATIVE_COMPACT_TOKEN
+      - MATTERMOST_NATIVE_COMMANDS_TOKEN
+      - SOULSTEADS_MODEL_URL
+      - SOULSTEADS_MODEL
+      - SOULSTEADS_CONTEXT
+      - SOULSTEADS_ROUTER_PORT
+      - SOULSTEADS_DASHBOARD_PORT
+      - SOULSTEADS_WORKBOARD_PORT
+      - SOULSTEADS_SKILLSTORE_PORT
+      - SOULSTEADS_FORGE_PORT
+      - SOULSTEADS_GATEWAY_PORT
+      - SOULSTEADS_WORKLOAD_PORT
+      - SOULSTEADS_MESSAGING_PORT
+      - SOULSTEADS_MANAGER_PORT
+      - SOULSTEADS_ACP_PORT
+volumes:
+  suite-data:

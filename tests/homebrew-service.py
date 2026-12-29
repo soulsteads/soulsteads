@@ -36,6 +36,8 @@ class Reattach(unittest.TestCase):
         self.before = definition("messaging", "0.6.1")
         self.after = definition("messaging", "0.7.0")
         self.path.write_bytes(self.before)
+        # Model an installed private unit even when the developer uses umask 002.
+        self.path.chmod(0o600)
         self.cmd = [command("messaging", "0.7.0"), "service", "install", "--user"]
         self.props = {"Id": self.path.name, "LoadState": "loaded", "ActiveState": "inactive",
                       "MainPID": "0", "FragmentPath": str(self.path), "DropInPaths": "", "NeedDaemonReload": "no"}
@@ -95,6 +97,7 @@ class Reattach(unittest.TestCase):
                 if args == self.cmd:
                     self.assertFalse(self.path.exists())
                     self.path.write_bytes(self.after)
+                    self.path.chmod(0o600)
             run.side_effect = install
             helper.reinstall(self.path, self.cmd, self.before, self.after)
             self.assertEqual(run.call_args_list, [mock.call(self.cmd, check=True),
