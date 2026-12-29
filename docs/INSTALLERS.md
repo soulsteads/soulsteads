@@ -80,7 +80,7 @@ you set a different bin directory, add it to `PATH` first.
 
 [Agent Messaging v0.7.0 release](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) · [Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f8702fa385a3b9320f077fe4d006a/docs/SETUP.md#before-you-start)
 
-## Agent Home and Model Router 0.4.0
+## Agent Home 0.4.2 and Model Router 0.4.0
 
 Use either selector with the shared Bash installer:
 
@@ -114,7 +114,7 @@ Apple Silicon. The Router release also has
 [amd64](https://github.com/soulsteads/soulsteads-model-router/releases/download/v0.4.0/soulsteads-model-router_0.4.0-1_amd64.deb)
 and [arm64](https://github.com/soulsteads/soulsteads-model-router/releases/download/v0.4.0/soulsteads-model-router_0.4.0-1_arm64.deb)
 Debian packages. Agent Home's
-[Debian package](https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.0/soulsteads-agent-home_0.4.0_all.deb)
+[Debian package](https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.2/soulsteads-agent-home_0.4.2_all.deb)
 supports either architecture. Check each download against its release's
 `SHA256SUMS` before installation.
 

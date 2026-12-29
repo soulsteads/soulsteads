@@ -198,7 +198,7 @@ plus Linux x86-64 and ARM64. On Linux, check the glibc floor for the product you
 
 **Python packages and the separate Rust preview**
 
-- **Agent Home 0.4.0:** Homebrew-supported macOS and Linux systems with Homebrew's `python@3.11`. The wheel is platform-independent and requires Python 3.11 or newer. The formula installs the dependency-free base package only. Formula install/test CI runs natively on macOS Intel (`macos-15-intel`), macOS ARM (`macos-15`), and Ubuntu 24.04 on x86-64 and ARM64. The installed package retains its `LICENSE` and `NOTICE` under package share.
+- **Agent Home 0.4.2:** Homebrew-supported macOS and Linux systems with Homebrew's `python@3.11`. The wheel is platform-independent and requires Python 3.11 or newer. The formula installs the dependency-free base package only. Formula install/test CI runs natively on macOS Intel (`macos-15-intel`), macOS ARM (`macos-15`), and Ubuntu 24.04 on x86-64 and ARM64. The installed package retains its `LICENSE` and `NOTICE` under package share.
 - **Agent Skillstore 0.3.0** uses Homebrew's `python@3.12` and installs `soulsteads-skillstore` and `skillstore` from the verified archive and its packaged Python dependencies.
 - **Skillstore Rust preview 0.2.0-beta.1** is opt-in via `brew install --formula soulsteads/tools/soulsteads-agent-skillstore-rust`. It preserves the packaged plugins and integrations and exposes only `soulsteads-skillstore-rust`. The stable formula and its two commands stay separate.
 
@@ -230,7 +230,7 @@ Use Homebrew's normal `brew uninstall` command to remove a formula. Removing Hom
 
 ## Agent Home optional extras
 
-The formula installs the tagged v0.4.0 wheel without optional extras. Ordinary Home commands do not need a Python runtime dependency beyond Python itself. Extras are opt-in and should be installed in a separate Python environment from the v0.4.0 source distribution, not injected into Homebrew's managed virtual environment:
+The formula installs the tagged v0.4.2 wheel without optional extras. Ordinary Home commands do not need a Python runtime dependency beyond Python itself. Extras are opt-in and should be installed in a separate Python environment from the v0.4.2 source distribution, not injected into Homebrew's managed virtual environment:
 
 - `hermes`: `PyYAML>=6.0.2,<7` for Hermes profile imports.
 - `settings`: `tomlkit>=0.12,<1` for format-preserving TOML editing.
@@ -239,11 +239,11 @@ The formula installs the tagged v0.4.0 wheel without optional extras. Ordinary H
 For example, download and extract the tagged source archive, then install only the extras you need in your own virtual environment:
 
 ```sh
-curl -fsSLO https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.0/soulsteads-0.4.0.tar.gz
-tar -xzf soulsteads-0.4.0.tar.gz
+curl -fsSLO https://github.com/soulsteads/soulsteads-agent-home/releases/download/v0.4.2/soulsteads-0.4.2.tar.gz
+tar -xzf soulsteads-0.4.2.tar.gz
 python3 -m venv .venv
 . .venv/bin/activate
-cd soulsteads-0.4.0
+cd soulsteads-0.4.2
 python -m pip install '.[hermes,settings]'
 ```
 

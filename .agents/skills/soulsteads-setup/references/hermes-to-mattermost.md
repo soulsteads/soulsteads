@@ -4,7 +4,7 @@ This is a side-by-side migration, not a cutover. Keep Hermes, its credentials, c
 
 ## 1. Inspect the definition without writing a Home
 
-Install the reviewed Agent Home v0.4.0 build with its `hermes` extra using the [tagged import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/docs/hermes-import.md). Use its verified release wheel with the extra or a checkout at the exact reviewed tag; do not install an unpinned `main` revision. Select one profile, one installed/qualified target harness, and a new owner-only destination outside a public checkout. For example, with OpenCode:
+Install the reviewed Agent Home v0.4.2 build with its `hermes` extra using the [tagged import guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.2/docs/hermes-import.md). Use its verified release wheel with the extra or a checkout at the exact reviewed tag; do not install an unpinned `main` revision. Select one profile, one installed/qualified target harness, and a new owner-only destination outside a public checkout. For example, with OpenCode:
 
 ```sh
 soulsteads import-hermes coding-test --source "$HOME/.hermes" \
@@ -16,7 +16,7 @@ soulsteads import-hermes coding-test --source "$HOME/.hermes" \
 
 If inspection refuses, distinguish unsafe ancestor permissions, configuration parsing, and skill/asset refusal from a successful report with manual work. Check the lexical source path and its ancestors, not just the leaf. Do not recursively change a live profile's permissions, follow links, or use `--allow-partial` to get around a refusal. If an owner prepares a private snapshot, document every omission and its effect before importing; a filtered snapshot does not prove direct or complete migration. Never copy the whole profile as a workaround.
 
-The v0.4.0 guide says `memory.user_profile_enabled: false` excludes `USER.md` and `memory.memory_enabled: false` excludes `MEMORY.md` independently. Verify the intended exclusions in the private review plan before using real data. If the selected profile or a synthetic check disagrees, stop; an owner-reviewed detached snapshot must never read or include excluded documents.
+The v0.4.2 guide says `memory.user_profile_enabled: false` excludes `USER.md` and `memory.memory_enabled: false` excludes `MEMORY.md` independently. Verify the intended exclusions in the private review plan before using real data. If the selected profile or a synthetic check disagrees, stop; an owner-reviewed detached snapshot must never read or include excluded documents.
 
 ## 2. Apply privately; qualify the harness before chat
 

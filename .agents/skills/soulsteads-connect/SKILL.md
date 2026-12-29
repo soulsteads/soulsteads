@@ -15,7 +15,7 @@ Use this skill only after each selected tool works independently. A connection i
 
 | Product | Release tag | Reviewed commit | Interface documentation |
 | --- | --- | --- | --- |
-| Agent Home | `v0.4.0` | `36ad45449c0ef096eb62c15c255a26975dadd146` | `README.md`, `docs/runtimes.md` |
+| Agent Home | `v0.4.2` | `72f1781e06f9570398e2b5b3198796176a08dbb5` | `README.md`, `docs/runtimes.md` |
 | Agent Messaging | `v0.7.0` | `0bc73955341f8702fa385a3b9320f077fe4d006a` | `README.md`, `docs/SETUP.md` |
 | Agent Workboard | `v0.4.0` | `d0b704491f5221150fe7670659ab28a71c13b746` | `README.md`, `docs/operations.md` |
 | Agent Forge | `v0.4.0` | `c11f3904dbe931bc77c5bb3ee0289dfb503ad27b` | `README.md`, `docs/operations.md` |
@@ -43,7 +43,7 @@ For a Hermes conversion and dedicated Mattermost test lane, use the [onboarding 
 
 Messaging's generic `acp.agentHome` sets an existing working directory for the selected backend; it does not import a Home, translate native settings, or transfer a login. Read Messaging's `docs/SETUP.md` for backend constraints and OpenCode profile-copy incompatibility.
 
-1. For a Home-managed ACP launch, read [Agent Home's documented native backend setup](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.0/docs/runtimes.md#launch-through-messaging). It requires a separately installed, compatible native Soulsteads harness; if the operator does not already have that prerequisite, report this path as blocked. Do not substitute an unrelated backend or private source.
+1. For a Home-managed ACP launch, read [Agent Home's documented native backend setup](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.2/docs/runtimes.md#launch-through-messaging). It requires a separately installed, compatible native Soulsteads harness; if the operator does not already have that prerequisite, report this path as blocked. Do not substitute an unrelated backend or private source.
 2. With that prerequisite present, verify the selected Home with `soulsteads verify <home>`. Follow the documented `acp.backends.soulsteads` command, args, workspace grant, and environment fragment. It invokes `soulsteads run <home> -- acp`; the backend `agentHome` must match `<home>/workspace`, not the canonical Home root. The fragment is not a complete connector config.
 3. Preserve connector secrets as private `{env:NAME}` references and set a narrow allowlist. Keep the old config and session state. Run `soulsteads-messaging --check-config` before a restart; a changed working directory or backend identity can prevent old sessions from resuming.
 4. Do not use `/clear` or `/reset` to troubleshoot continuity. They delete current session history; any deliberate deletion requires explicit approval and a retention decision.
