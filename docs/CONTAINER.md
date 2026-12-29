@@ -283,6 +283,25 @@ one displayed choice number. The choice applies to that question only.
 Use `cancel` to stop the task while it waits. Keep question output private;
 ordinary status and wait omit its text and options.
 
+#### Inspect current background work
+
+Use `work` to see which suite-managed tasks are active, waiting for approval
+or an answer, or need recovery. The report uses local task receipts and session
+journals. It omits prompt text, approval details, and question choices. Use
+`background status TASK_ID --review` or `background question TASK_ID` when
+you're ready to review a specific pending request.
+
+```sh
+docker compose exec suite soulsteads-suite work
+docker compose exec suite soulsteads-suite work --limit 10 --json
+```
+
+`work` uses no API key or model and can inspect saved state when the Router is
+unavailable. If the suite is stopped, run `docker compose run --rm --no-deps
+suite work --json` against the same Compose project and data volume. The report
+is scoped to `/data/background/workspace` and includes tasks from either suite
+background profile.
+
 ## Choose services, ports and browser access
 
 The default `SOULSTEADS_SERVICES` value is

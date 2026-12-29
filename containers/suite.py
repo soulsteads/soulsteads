@@ -43,8 +43,9 @@ class StartupError(Exception):
     pass
 
 
-def private_dir(path):
-    path.mkdir(mode=0o700, exist_ok=True)
+def private_dir(path, *, create=True):
+    if create:
+        path.mkdir(mode=0o700, exist_ok=True)
     info = path.lstat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
         raise StartupError(f"{path} must be a private directory owned by this user (0700)")
@@ -817,6 +818,54 @@ def background(control, arguments):
     os.execve(HARNESS, [HARNESS, "--config", str(config), "--home", str(home), "background", control, *arguments], env)
 
 
+def work_limit(value):
+    try:
+        limit = int(value)
+    except ValueError:
+        limit = 0
+    if not value.isascii() or not value.isdecimal() or not 1 <= limit <= 100:
+        raise argparse.ArgumentTypeError("Choose a work limit from 1 to 100.")
+    return limit
+
+
+def work(limit, as_json):
+    root = DATA / "background"
+    workspace, state = root / "workspace", root / "state"
+    try:
+        for path in (DATA, root, workspace, state):
+            private_dir(path, create=False)
+    except FileNotFoundError:
+        raise StartupError("No complete suite-managed background workspace and state were found.") from None
+    # Harness work inspects the exact agent and project without opening a
+    # provider. Use a separate authority-free profile so inspection can also
+    # recover work from either background profile without a working Router.
+    profile = f'''[agent]
+id = "background"
+instructions = "Inspect recorded work."
+
+[provider]
+kind = "openai-compat"
+base_url = "http://{LOCAL}:1/v1"
+model = "local-chat"
+
+[grants]
+workspace = {json.dumps(str(workspace))}
+tools = []
+'''
+    env = {key: os.environ[key] for key in ("PATH", "LANG") if key in os.environ}
+    env["HOME"] = str(DATA / "home")
+    with tempfile.TemporaryDirectory(prefix="soulsteads-work-", dir="/tmp") as scratch:
+        config = Path(scratch) / "work.toml"
+        new_file(config, profile)
+        args = [HARNESS, "--config", str(config), "--home", str(state), "work"]
+        if limit is not None:
+            args.extend(("--limit", str(limit)))
+        if as_json:
+            args.append("--json")
+        status = subprocess.call(args, env=env, stdin=subprocess.DEVNULL)
+    return status if status >= 0 else 128 - status
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -833,6 +882,9 @@ def main():
     )
     background_parser.add_argument("control", choices=BACKGROUND_OPTIONS)
     background_parser.add_argument("arguments", nargs=argparse.REMAINDER)
+    work_parser = actions.add_parser("work", help="Inspect current suite-managed background work", allow_abbrev=False)
+    work_parser.add_argument("--limit", type=work_limit, metavar="N", help="Show at most N work items (1–100)")
+    work_parser.add_argument("--json", action="store_true", help="Print the native Harness JSON report")
     actions.add_parser("key", help="Show a first-use credential in a private terminal").add_argument(
         "product", choices=(*SERVICES, "skillstore-author"))
     args = parser.parse_args()
@@ -846,6 +898,8 @@ def main():
         return 0
     if not os.geteuid():
         raise StartupError("Run as the image user, not root.")
+    if args.action == "work":
+        return work(args.limit, args.json)
     private_dir(DATA)
     if args.action == "background":
         return background(args.control, args.arguments)

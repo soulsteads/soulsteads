@@ -342,6 +342,76 @@ class LauncherTests(unittest.TestCase):
                     suite.background(control, arguments)
             router.assert_not_called()
 
+    def test_work_inspects_only_the_saved_project_without_router_or_grants(self):
+        background = self.root / "background"
+        workspace = background / "workspace"
+        state = background / "state"
+        for path in (background, workspace, state):
+            suite.private_dir(path)
+        question_profile = background / "questions.toml"
+        suite.new_file(question_profile, "question-profile-original\n")
+        marker = state / "existing-receipt"
+        suite.new_file(marker, "preserve\n")
+        os.environ.update(HARNESS_API_KEY="ignore", SOULSTEADS_HARNESS_CONFIG="ignore",
+                          SOULSTEADS_HARNESS_HOME="ignore", HTTP_PROXY="ignore")
+        inspected = []
+
+        def run(args, *, env, stdin):
+            config = Path(args[2])
+            inspected.append(config)
+            self.assertNotEqual(config.parent, background)
+            self.assertEqual(config.parent.stat().st_mode & 0o777, 0o700)
+            self.assertEqual(config.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(tomllib.loads(config.read_text()), {
+                "agent": {"id": "background", "instructions": "Inspect recorded work."},
+                "provider": {"kind": "openai-compat", "base_url": "http://127.0.0.1:1/v1", "model": "local-chat"},
+                "grants": {"workspace": str(workspace), "tools": []},
+            })
+            self.assertEqual(args, [suite.HARNESS, "--config", str(config), "--home", str(state),
+                                    "work", "--limit", "11", "--json"])
+            self.assertEqual(env, {"HOME": str(self.root / "home"), "PATH": os.environ["PATH"]})
+            self.assertEqual(stdin, suite.subprocess.DEVNULL)
+            return 7
+
+        with patch.object(suite, "background_router") as router, patch.object(suite, "background_router_key") as key, \
+                patch.object(suite.subprocess, "call", side_effect=run) as execute:
+            self.assertEqual(suite.work(11, True), 7)
+            execute.assert_called_once()
+            router.assert_not_called()
+            key.assert_not_called()
+        self.assertFalse(inspected[0].parent.exists())
+        self.assertFalse((background / "agent.toml").exists())
+        self.assertEqual(question_profile.read_text(), "question-profile-original\n")
+        self.assertEqual(marker.read_text(), "preserve\n")
+
+    def test_work_refuses_missing_and_untrusted_background_paths(self):
+        with patch.object(suite.subprocess, "call") as execute:
+            with self.assertRaisesRegex(suite.StartupError, "No complete suite-managed background"):
+                suite.work(None, False)
+            background = self.root / "background"
+            self.assertFalse(background.exists())
+            suite.private_dir(background)
+            (background / "workspace").symlink_to(self.root)
+            with self.assertRaisesRegex(suite.StartupError, "private directory"):
+                suite.work(None, False)
+            execute.assert_not_called()
+
+    def test_work_cli_exposes_only_limit_and_json(self):
+        with patch.object(suite, "work", return_value=0) as work, patch.object(suite.os, "geteuid", return_value=1), \
+                patch.object(suite.sys, "argv", ["soulsteads-suite", "work", "--limit", "11", "--json"]):
+            self.assertEqual(suite.main(), 0)
+            work.assert_called_once_with(11, True)
+        for arguments in (["--limit", "0"], ["--limit", "101"], ["--limit", "bad"],
+                          ["--workspace", "elsewhere"], ["--config", "alternate"], ["--home", "elsewhere"],
+                          ["--json=true"], ["--j"], ["start"]):
+            with self.subTest(arguments=arguments), patch.object(suite, "work") as work, \
+                    patch.object(suite.sys, "argv", ["soulsteads-suite", "work", *arguments]), \
+                    patch.object(suite.sys, "stderr", io.StringIO()):
+                with self.assertRaises(SystemExit) as exc:
+                    suite.main()
+                self.assertEqual(exc.exception.code, 2)
+                work.assert_not_called()
+
     def test_model_inputs_and_timeouts_do_not_print_authority(self):
         for address in ("http://example.test", "http://owner:secret@127.0.0.1:8000",
                         "http://127.0.0.1:8000/v1?id=secret", "http://127.0.0.1:8000/v1/models"):
