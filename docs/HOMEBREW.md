@@ -191,7 +191,7 @@ plus Linux x86-64 and ARM64. On Linux, check the glibc floor for the product you
 | ACP CLI 0.2.1 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.1): setup and macOS signing. |
 | Agent Workboard 0.5.0 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0): setup and macOS signing. |
 | Agent Forge 0.4.0 | glibc 2.39 | Configure a dedicated PostgreSQL database before starting Forge. |
-| Agent Gateway 0.2.0 | glibc 2.38 | Installs `soulsteads-agent-gateway` and retains the release notices. |
+| Agent Gateway 0.3.1 | glibc 2.39 | Installs `soulsteads-agent-gateway` and retains the release notices. |
 | Agent Harness 0.3.0 | glibc 2.39 | Installs `soulsteads-harness` and retains the release notices. |
 | Model Router 0.4.0 | glibc 2.34 | Package share retains the project license, notice, LiteLLM license and dependency notices. |
 | Agent Manager 0.2.0 | glibc 2.39 | Installs the CLI and retains its license, notice and dependency notices under package share. Use the tagged Manager guide to set up a service or enroll machines. |

@@ -73,7 +73,7 @@ test('Harness and Gateway share each exact archive pin with their generated form
     for (const asset of entry.assets) {
       assert.ok(installer.includes(`|${asset.file}|${asset.digest}|`));
       if (asset.platform.startsWith('linux-')) {
-        assert.equal(asset.glibc, selector === 'harness' ? '2.39' : '2.38');
+        assert.equal(asset.glibc, '2.39');
       }
       assert.equal(asset.member, selector === 'harness'
         ? entry.command : `${entry.repo}-${asset.platform}/${entry.command}`);
