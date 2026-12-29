@@ -140,7 +140,7 @@ test('the separate catalog gives each tagged tool a purpose and matching links',
     const [, purpose, links, requirements] = entries[i].trim().split('\n\n');
     assert.equal(purpose, p.purpose, `${p.name} explains its value before setup details`);
     assert.ok(links?.includes(`${repoUrl}/releases/tag/${releaseTag}`), p.name);
-    assert.ok(links?.includes(`${repoUrl}/blob/${releaseTag}/${p.taggedSetup.guide}`), `${p.name} setup must match the release`);
+    assert.ok(links?.includes(`${repoUrl}/blob/${p.taggedSetup.guideRef ?? releaseTag}/${p.taggedSetup.guide}`), `${p.name} setup must match the release`);
     assert.ok(requirements?.includes(p.taggedSetup.requirements), `${p.name} keeps its prerequisites`);
   }
   assert.match(releases, /Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives/);

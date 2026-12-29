@@ -16,13 +16,18 @@ const state = (p) => p.maturity === 'early' ? 'available' : p.maturity;
 const publicProducts = (data) => data.products.filter((p) => p.published.implementation);
 const productSummary = (p) => p.published.releaseTag ? p.taggedSetup.summary : p.purpose;
 
-const websiteSetupRef = (p) => p.taggedSetup?.pinWebsiteGuides ? p.published.commit : p.published.ref;
+function setupGuideRef(p, fallback) {
+  const ref = p.taggedSetup?.guideRef;
+  if (ref !== undefined && (typeof ref !== "string" || !/^[a-f0-9]{40}$/.test(ref))) throw Error(`Invalid setup guide revision for ${p.name}`);
+  return ref ?? fallback;
+}
+const websiteSetupRef = (p) => setupGuideRef(p, p.taggedSetup?.pinWebsiteGuides ? p.published.commit : p.published.ref);
 function websiteGuide(data, p, entry) {
   if (entry.releasePath === undefined) return entry;
   if (!p.published.releaseTag || !/^[a-f0-9]{40}$/.test(p.published.commit)) {
     throw Error(`Missing released commit for ${p.name}`);
   }
-  return { ...entry, href: `${data.organization}/${p.published.repo}/blob/${p.published.commit}/${entry.releasePath}` };
+  return { ...entry, href: `${data.organization}/${p.published.repo}/blob/${setupGuideRef(p, p.published.commit)}/${entry.releasePath}` };
 }
 function renderMessagingConnectors(data) {
   const messaging = data.products.find((p) => p.slug === 'agent-messaging');
@@ -227,7 +232,7 @@ export function renderReleases(data, markdown) {
     return [
       `## ${p.name}`,
       p.purpose,
-      `[${p.name} setup](${repo}/blob/${tag}/${guide}) · [Release ${tag}](${repo}/releases/tag/${tag}) · ${format}`,
+      `[${p.name} setup](${repo}/blob/${setupGuideRef(p, tag)}/${guide}) · [Release ${tag}](${repo}/releases/tag/${tag}) · ${format}`,
       `**Before you start:** ${requirements}`,
       ...(p.published.previewRelease ? [`**Opt-in Rust preview:** [${p.published.previewRelease.tag}](${repo}/releases/tag/${p.published.previewRelease.tag}) · [Separate setup and data](${repo}/blob/${p.published.previewRelease.tag}/${p.published.previewRelease.guide}). Does not replace stable Python.`] : []),
     ].join('\n\n');
@@ -247,9 +252,10 @@ export function renderReleases(data, markdown) {
 }
 
 export function renderSetupSkill(data, markdown) {
-  const pins = publicProducts(data).filter(p => p.published.releaseTag).map(({ name, published, taggedSetup }) => {
+  const pins = publicProducts(data).filter(p => p.published.releaseTag).map(p => {
+    const { name, published, taggedSetup } = p;
     const { repo, commit, releaseTag } = published;
-    return `| ${name} | \`${data.organization}/${repo}.git\` / \`${releaseTag}\` | \`${commit}\` | [Setup guide](${data.organization}/${repo}/blob/${releaseTag}/${taggedSetup.guide}) |`;
+    return `| ${name} | \`${data.organization}/${repo}.git\` / \`${releaseTag}\` | \`${commit}\` | [Setup guide](${data.organization}/${repo}/blob/${setupGuideRef(p, releaseTag)}/${taggedSetup.guide}) |`;
   });
   return block(markdown, 'setup-pins', [
     '| Product | Public repository / release tag | Reviewed commit | Read first |',

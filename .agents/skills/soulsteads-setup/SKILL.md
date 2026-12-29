@@ -33,7 +33,7 @@ These are reviewed public source pins for this skill, not claims that the pinned
 | Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.3.0` | `76e5f0c764350fbe12910488490e79de1abababf` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/quickstart.md#quickstart) |
 | Agent Manager | `https://github.com/soulsteads/soulsteads-agent-manager.git` / `v0.2.0` | `db227114cf811850c6fab4c31192de4901bdf235` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) |
 | Agent Harness | `https://github.com/soulsteads/soulsteads-agent-harness.git` / `v0.3.0` | `83362bfecdc0f75c77616d772f115a5956c30812` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/START-HERE.md#set-up-your-workspace) |
-| Agent Gateway | `https://github.com/soulsteads/soulsteads-agent-gateway.git` / `v0.3.1` | `f25507fc3e5dda22e1fa734792110382974be9ee` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/v0.3.1/docs/native-releases.md) |
+| Agent Gateway | `https://github.com/soulsteads/soulsteads-agent-gateway.git` / `v0.3.1` | `f25507fc3e5dda22e1fa734792110382974be9ee` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce8543496ef1335ecfd77a6af84e5804eecd/docs/native-releases.md) |
 <!-- end-setup-pins -->
 
 Do not treat an empty public repository or an unpublished name as installable source.

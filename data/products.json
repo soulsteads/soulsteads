@@ -1146,7 +1146,8 @@
       "taggedSetup": {
         "summary": "Let isolated agents use approved external operations without holding provider credentials.",
         "requirements": "Linux x86-64 or ARM64 with glibc 2.39+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.",
-        "guide": "docs/native-releases.md"
+        "guide": "docs/native-releases.md",
+        "guideRef": "8c1fce8543496ef1335ecfd77a6af84e5804eecd"
       },
       "does": [
         "Allows, denies, or asks for approval for individually configured external operations.",
