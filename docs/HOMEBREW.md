@@ -187,7 +187,7 @@ plus Linux x86-64 and ARM64. On Linux, check the glibc floor for the product you
 |---|---|---|
 | Agent Messaging 0.7.0 | glibc 2.39 | Homebrew tests each native runner; package share retains `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index. |
 | Chat Connector developer fixtures 0.2.0 | glibc 2.34 | [Release notes](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0): developer setup and macOS signing. |
-| Agent Computer 0.2.0 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.2.0): setup and macOS signing. |
+| Agent Computer 0.3.0 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.3.0): CLI/package scope only; guest persistence and browser takeover are not qualified. |
 | ACP CLI 0.2.0 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.0): setup and macOS signing. |
 | Agent Workboard 0.5.0 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0): setup and macOS signing. |
 | Agent Forge 0.4.0 | glibc 2.39 | Configure a dedicated PostgreSQL database before starting Forge. |

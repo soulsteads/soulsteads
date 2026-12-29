@@ -95,9 +95,9 @@ Example: reuse one help assistant across Slack and Discord while the connector h
 
 ### Agent Computer: give an agent a workspace it can return to
 
-Choose [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer) when a trusted agent needs its own working files across sessions rather than access to your desktop. The packaged workspace CLI runs on Linux with rootless Podman or Docker. Browser tooling is optional, and KVM microVM support is an opt-in preview. Supported local browser handoff lets an operator watch a tab, take control, and return that same tab to the agent.
+Choose [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer) when a trusted agent needs its own working files across sessions rather than access to your desktop. The packaged workspace CLI runs on Linux with rootless Podman or Docker. Browser tooling is optional, and KVM microVM support is an opt-in preview. Local browser handoff is a preview intended to let an operator watch, take control, and return the same tab.
 
-Example: give an agent a CSV, let it create a report in its workspace, and retrieve the report in a later session. The current local viewer is a Podman preview for offline browsing, not a hosted desktop. Docker and KVM do not have the same viewer support; real KVM guest browser qualification is separate. [Agent Computer source and setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/15484ef3a8f7f6e208339c03a30ae6483129a990/README.md).
+Example: give an agent a CSV, let it create a report in its workspace, and retrieve the report in a later session. The current local viewer is a Podman preview for offline browsing, not a hosted desktop. Docker and KVM do not have the same viewer support; actual Linux guest persistence and same-workspace browser takeover are not qualified end to end. v0.3.0 is stable for the verified CLI/package scope; the macOS builds are CLI only. [Agent Computer source and setup](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832befc4ba2c3f1779fee0e39072aedae/README.md).
 
 Agent Voice has no public implementation to evaluate or install. Don't recommend it as an available product.
 
@@ -137,7 +137,7 @@ Agent Voice has no public implementation to evaluate or install. Don't recommend
 
 - [Soulsteads ACP](https://github.com/soulsteads/soulsteads-acp/blob/86a6661872c51655faf86e1ea4b86ce2597ac87a/docs/RELEASES.md): Install the ACP CLI or use the Rust SDK to drive trusted installed agent runtimes.
 - [Soulsteads Chat Connector](https://github.com/soulsteads/soulsteads-chat-connector/blob/85f49a70668e788eb765d929022eb41209f646a6/docs/RELEASES.md): Install loopback developer fixtures or get the Cargo source package for SDK integration.
-- [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer/blob/15484ef3a8f7f6e208339c03a30ae6483129a990/packaging/README.md): Install the Linux workspace CLI; browser handoff and KVM have separate preview limits.
+- [Agent Computer](https://github.com/soulsteads/soulsteads-agent-computer/blob/62a2980832befc4ba2c3f1779fee0e39072aedae/packaging/README.md): Install the Linux or macOS CLI; workspace execution requires Linux, and guest persistence/browser takeover remain unqualified end to end.
 
 ## Optional
 
