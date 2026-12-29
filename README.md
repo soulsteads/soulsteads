@@ -22,6 +22,7 @@ One agent fixes a bug. Another checks the result. You see who owns the next step
 | If you want… | Start with |
 |---|---|
 | One private web console to see where agents run and manage machines and services | [Install Agent Manager](#install-agent-manager) |
+| The whole suite in a single container on a trusted Linux machine | [Build and start the suite](docs/CONTAINER.md) |
 | To talk to a coding agent you already have, from your browser or chat app | [Install Agent Messaging](#install-agent-messaging) |
 | A shared task board without a model account or separate database | [Try a local Workboard](#create-a-local-workboard) |
 | A specific tool you already chose | [Install it directly](docs/OVERVIEW.md#install-other-products-directly) |
@@ -62,6 +63,11 @@ See the [release catalog](RELEASES.md) for current versions, platforms, and matc
 [How they differ, in detail](docs/OVERVIEW.md#how-the-tools-fit-together) · [Architecture guide](docs/ARCHITECTURE.md)
 
 ## Try it
+
+For a single-container installation, follow [Run the suite on Linux](docs/CONTAINER.md).
+It includes the native Harness, an authenticated Messaging Workspace, Manager
+and the other services. You can connect a local model during setup or add it
+later in Router.
 
 For a first local reply, start with [Agent Messaging](#install-agent-messaging)
 and one coding agent you already use. Add Manager when you want to see your

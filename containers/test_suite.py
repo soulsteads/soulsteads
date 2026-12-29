@@ -90,6 +90,108 @@ class LauncherTests(unittest.TestCase):
                 }))
                 self.assertEqual(suite.connectors_configured(), value)
 
+    def test_acp_and_messaging_share_the_read_grant_but_separate_sessions(self):
+        old = os.umask(0o077)
+        self.addCleanup(os.umask, old)
+        root = self.root / "acp"
+        suite.setup_acp(root, suite.DEFAULTS)
+        server = json.loads(suite.secret(root / "server.json"))
+        client = json.loads(suite.secret(root / "client.json"))
+        self.assertEqual(client["token_file"], server["token_file"])
+        self.assertEqual(client["endpoint"], f"ws://{server['listen']}/acp")
+        self.assertFalse(server["allow_approval"])
+        profile, home = suite.setup_harness(suite.DEFAULTS)
+        self.assertIn(str(profile), server["args"])
+        self.assertNotIn(str(home), server["args"])
+        self.assertIn('tools = ["read_file"]', suite.secret(profile))
+        self.assertNotIn(suite.secret(root / "bearer"), suite.secret(profile))
+
+    def test_model_inputs_and_timeouts_do_not_print_authority(self):
+        for address in ("http://example.test", "http://owner:secret@127.0.0.1:8000",
+                        "http://127.0.0.1:8000/v1?id=secret", "http://127.0.0.1:8000/v1/models"):
+            with self.subTest(address=address), patch.dict(os.environ, SOULSTEADS_MODEL_URL=address,
+                                                           SOULSTEADS_MODEL="model"), patch.object(suite, "command") as run:
+                with self.assertRaises(suite.StartupError) as exc:
+                    suite.setup_router(self.root / "router", 4011)
+                run.assert_not_called()
+                self.assertNotIn("secret", str(exc.exception))
+        with patch.object(suite.subprocess, "run", side_effect=suite.subprocess.TimeoutExpired("secret", 10)):
+            with self.assertRaises(suite.StartupError) as exc:
+                suite.command("router", "setup", "secret")
+            self.assertNotIn("secret", str(exc.exception))
+
+    def test_enrollment_requires_a_private_terminal(self):
+        with patch.object(suite.sys, "stdin") as tty, patch.object(suite, "provision") as setup:
+            tty.isatty.return_value = False
+            with self.assertRaisesRegex(suite.StartupError, "terminal"):
+                suite.enroll_messaging()
+            setup.assert_not_called()
+
+    def test_model_status_suggests_a_next_step_without_printing_the_policy(self):
+        router = self.root / "router"
+        router.mkdir()
+        path = router / "config.yaml"
+        for policy, expected in [
+            ("{}", "Add a local-chat"),
+            ("aliases: {}", "Add a local-chat"),
+            ("aliases: {local-chat: {capabilities: [text]}}", "needs tool calls"),
+            ("aliases: {local-chat: {capabilities: [text, tools]}}", "no stream support"),
+            ("aliases: {local-chat: {capabilities: [text, tools], streaming: true}}", "Verify a reply"),
+            ("aliases: [", "Review the saved"),
+        ]:
+            with self.subTest(policy=policy):
+                path.write_text("private: private-config-value\n" + ("" if policy == "{}" else policy))
+                message = suite.model_status()
+                self.assertIn(expected, message)
+                self.assertNotIn("private-config-value", message)
+
+    def test_occupied_listener_is_refused_before_provisioning(self):
+        with patch.object(suite, "listening", return_value=True), patch.object(suite, "provision") as setup:
+            with self.assertRaisesRegex(suite.StartupError, "Port 4011 is in use"):
+                suite.Suite().start()
+            setup.assert_not_called()
+
+    def test_responding_application_and_headless_routes_are_distinct(self):
+        with patch.object(suite.http.client, "HTTPConnection") as connect:
+            client = connect.return_value
+            client.getresponse.return_value.status = 404
+            self.assertFalse(suite.ready("gateway", 8800))
+            self.assertTrue(suite.ready("gateway", 8800, ["gateway"]))
+            client.request.assert_called_with("GET", "/console")
+            client.getresponse.return_value.status = 200
+            self.assertTrue(suite.ready("gateway", 8800))
+            self.assertFalse(suite.ready("gateway", 8800, ["gateway"]))
+            client.request.side_effect = TimeoutError()
+            self.assertFalse(suite.ready("forge", 8801))
+
+    def test_malformed_manifest_is_never_reported_as_idle(self):
+        root = self.root / "messaging"
+        root.mkdir()
+        for value in ({}, {"agents": []}, {"agents": [None]}):
+            (root / "workspace.json").write_text(json.dumps(value))
+            with self.assertRaises(suite.StartupError):
+                suite.connectors_configured()
+
+    def test_manager_tracks_visible_apps_and_preserves_operator_edits(self):
+        selected, enabled, ports = suite.settings()
+        root = self.root / "manager"
+        old = os.umask(0o077)
+        self.addCleanup(os.umask, old)
+        self.enterContext(patch.object(suite, "command"))
+        suite.setup_manager(root, ports, selected, enabled, fresh=True)
+        app = root / "fleet.toml"
+        self.assertEqual(suite.secret(app).count("[[app]]"), 6)
+        self.assertIn("http://127.0.0.1:4012/dashboard", suite.secret(app))
+        self.assertIn("http://127.0.0.1:8081/console", suite.secret(app))
+        enabled["router"] = False
+        suite.setup_manager(root, ports, selected, enabled, fresh=False)
+        self.assertNotIn("/dashboard", suite.secret(app))
+        self.assertEqual(suite.secret(app).count("[[app]]"), 5)
+        app.write_text(suite.secret(app) + "\n# local adjustment\n")
+        before = app.read_bytes()
+        suite.setup_manager(root, ports, ["manager"], enabled, fresh=False)
+        self.assertEqual(before, app.read_bytes())
+
     def test_source_inventory(self):
         lines = Path(__file__).with_name("sources.lock").read_text().splitlines()
         products = set()

@@ -11,7 +11,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 
 FROM docker.io/library/debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS base
 LABEL org.opencontainers.image.source="https://github.com/soulsteads/soulsteads"
-# Forge uses its own private PostgreSQL cluster. No system service is installed or started.
+# Forge uses its own private PostgreSQL cluster. Do not create a distribution-managed cluster.
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends postgresql-common \
     && echo 'create_main_cluster = false' >> /etc/postgresql-common/createcluster.conf \
@@ -31,6 +31,6 @@ FROM base AS runtime
 COPY --from=products /out/ /
 COPY --chmod=0755 containers/suite.py /usr/local/bin/soulsteads-suite
 STOPSIGNAL SIGTERM
-HEALTHCHECK --start-period=60s --interval=20s --timeout=10s --retries=3 CMD ["soulsteads-suite", "health"]
+HEALTHCHECK --start-period=5m --interval=20s --timeout=10s --retries=3 CMD ["soulsteads-suite", "health"]
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/soulsteads-suite"]
 CMD ["start"]

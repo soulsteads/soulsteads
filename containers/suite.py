@@ -4,6 +4,7 @@
 import argparse
 import fcntl
 import json
+import http.client
 import os
 from pathlib import Path
 import secrets
@@ -14,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from urllib.parse import urlsplit
 
 DATA = Path("/data")
 RUNTIME = Path("/tmp/soulsteads")
@@ -23,6 +25,8 @@ DEFAULTS = {
 }
 SERVICES = ("router", "workboard", "skillstore", "forge", "gateway", "messaging", "acp", "manager")
 LOCAL = "127.0.0.1"
+PATHS = {"router": "/v1/models", "dashboard": "/dashboard", "gateway": "/console",
+         "messaging": "/login", "acp": "/acp"}
 
 
 class StartupError(Exception):
@@ -59,7 +63,7 @@ def flag(name, default):
 
 
 def settings():
-    selected = os.environ.get("SOULSTEADS_SERVICES", ",".join(SERVICES)).split(",")
+    selected = [s.strip() for s in os.environ.get("SOULSTEADS_SERVICES", ",".join(SERVICES)).split(",")]
     if not set(selected) <= set(SERVICES) or len(set(selected)) != len(selected):
         raise StartupError("Choose distinct SOULSTEADS_SERVICES from " + ", ".join(SERVICES))
     if set(selected) & {"messaging", "acp"} and "router" not in selected:
@@ -94,8 +98,11 @@ def environment(**extra):
 
 
 def command(*args, env=None, timeout=60):
-    result = subprocess.run(args, env=env or environment(), stdin=subprocess.DEVNULL,
-                            capture_output=True, text=True, timeout=timeout)
+    try:
+        result = subprocess.run(args, env=env or environment(), stdin=subprocess.DEVNULL,
+                                capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise StartupError(f"{args[0]} timed out after {timeout} seconds") from None
     if result.returncode:
         # Setup output may contain one-time codes or provider diagnostics.
         raise StartupError(f"{args[0]} {args[1]} failed (status {result.returncode}). "
@@ -109,6 +116,10 @@ def setup_router(root, port):
     if bool(address) != bool(model):
         raise StartupError("Set SOULSTEADS_MODEL_URL and SOULSTEADS_MODEL together.")
     if address:
+        url = urlsplit(address)
+        if (url.scheme != "http" or not url.hostname or not url.port or url.username is not None
+                or url.query or url.fragment or url.path.rstrip("/") not in ("", "/v1")):
+            raise StartupError("Use a local HTTP model URL with an explicit port and no credentials.")
         command("soulsteads-router", "setup", "connect", address, "--model", model,
                 "--alias", "local-chat", "--port", str(port), "--directory", root,
                 "--context", os.environ.get("SOULSTEADS_CONTEXT", "8192"),
@@ -116,6 +127,25 @@ def setup_router(root, port):
     else:
         command("soulsteads-router", "setup", "init", root, "--port", str(port))
         print("Add your model in Router as local-chat. Verify streaming and tool calling.", flush=True)
+
+
+def model_status():
+    """Read the operator's policy. No upstream calls or client credentials in status."""
+    import yaml
+
+    try:
+        with (DATA / "router/config.yaml").open() as source:
+            policy = yaml.safe_load(source)
+        alias = (policy.get("aliases") or {}).get("local-chat")
+        if not alias:
+            return "Add a local-chat alias in Router, enable tool calls and streaming, then restart the suite."
+        if "tools" not in alias.get("capabilities", []):
+            return "The local-chat alias needs tool calls to use the bundled Harness read_file tool."
+        if not alias.get("streaming"):
+            return "The local-chat alias has no stream support. Verify streaming in Router."
+        return "local-chat is configured. Verify a reply in Messaging or ACP."
+    except (OSError, AttributeError, KeyError, TypeError, ValueError, yaml.YAMLError):
+        return "Review the saved local-chat alias in Router."
 
 
 def setup_harness(ports):
@@ -146,6 +176,9 @@ def setup_acp(root, ports):
     private_dir(root)
     private_dir(root / "state")
     new_file(root / "bearer", secrets.token_hex(32) + "\n")
+    new_file(root / "client.json", json.dumps({
+        "endpoint": f"ws://{LOCAL}:{ports['acp']}/acp", "token_file": str(root / "bearer"),
+    }, indent=2) + "\n")
     new_file(root / "server.json", json.dumps({
         "listen": f"{LOCAL}:{ports['acp']}", "token_file": str(root / "bearer"),
         "workspace": "/data/workspace", "program": "/usr/local/bin/soulsteads-harness",
@@ -161,28 +194,64 @@ def setup_messaging(root, ports, env):
             "--harness-config", config, "--harness-home", state, env=env)
 
 
-def setup_manager(root, ports, selected):
-    private_dir(root)
-    new_file(root / "key", secrets.token_hex(32) + "\n")
-    new_file(root / "owner-enrollment-required", "")
-    new_file(root / "fleet.toml", '[[machine]]\nid = "local"\nlocal = "/data/manager/node.toml"\n')
+def manager_inventory(ports, selected, enabled):
+    labels = {"router": "Model Router", "workboard": "Workboard", "skillstore": "Skillstore",
+              "forge": "Forge", "gateway": "Gateway", "messaging": "Agent Messaging"}
     resources = ['id = "local"']
-    for service in selected:
-        if service == "acp":
+    fleet = ['[[machine]]', 'id = "local"', 'local = "/data/manager/node.toml"']
+    for service in SERVICES:
+        if service not in selected or service == "acp":
             continue
         name = "console" if service == "manager" else service
-        resources.append(f'[[resource]]\nid = "{name}"\nkind = "{service}"\nport = {ports[service]}')
-    new_file(root / "node.toml", "\n".join(resources) + "\n")
+        resources.extend(["[[resource]]", f'id = "{name}"', f'kind = "{service}"', f'port = {ports[service]}'])
+        if service in labels and enabled[service]:
+            target = "dashboard" if service == "router" else service
+            path = PATHS.get(target, "/") if target != "messaging" else "/"
+            fleet.extend(["", "[[app]]", 'node = "local"', f'resource = "{name}"',
+                          f'name = "{labels[service]}"', f'url = "http://{LOCAL}:{ports[target]}{path}"',
+                          "embed = false"])
+    return {"node.toml": "\n".join(resources), "fleet.toml": "\n".join(fleet)}
+
+
+def publish_inventory(root, files):
+    # Save the generated baseline. On a later start, preserve any operator edits.
+    for name, contents in {**files, ".suite-inventory.json": json.dumps(files)}.items():
+        with tempfile.NamedTemporaryFile(dir=root, mode="w", delete=False) as temp:
+            temp.write(contents + "\n")
+            temp.flush()
+            os.fsync(temp.fileno())
+        os.replace(temp.name, root / name)
+
+
+def setup_manager(root, ports, selected, enabled, *, fresh):
+    generated = manager_inventory(ports, selected, enabled)
+    if fresh:
+        private_dir(root)
+        new_file(root / "key", secrets.token_hex(32) + "\n")
+        new_file(root / "owner-enrollment-required", "")
+    else:
+        baseline = root / ".suite-inventory.json"
+        if not baseline.exists():
+            return
+        saved = json.loads(secret(baseline))
+        if any(secret(root / name) != saved.get(name) for name in generated):
+            print("Preserving customized Manager inventory. Check its application links.", flush=True)
+            return
+        if saved == generated:
+            return
+    publish_inventory(root, generated)
     command("soulsteads-agent-manager", "check-inventory", root, "--port", str(ports["manager"]))
 
 
 def setup_workboard(root):
     private_dir(root)
+
     def run(**payload):
         data = json.loads(command("soulsteads-workboard", "run", json.dumps(payload)))
         if not data.get("ok"):
             raise StartupError(f"Workboard {payload['op']} did not complete")
         return data["result"]
+
     run(op="agent_register", id="agent", name="Local operator")
     key = run(op="api_key_create", agent="agent", label="Local console")["api_key"]
     new_file(root / "console.key", key + "\n")
@@ -204,7 +273,7 @@ def setup_gateway(root):
     }, indent=2) + "\n")
 
 
-def provision(name, root, selected, ports, env):
+def provision(name, root, selected, ports, env, enabled=None):
     marker = DATA / f".{name}.json"
     own_ports = [name] + {"router": ["dashboard"], "gateway": ["workload"],
                           "messaging": ["router"], "acp": ["router"]}.get(name, [])
@@ -215,6 +284,8 @@ def provision(name, root, selected, ports, env):
         if not root.is_dir() or root.is_symlink():
             raise StartupError(f"Restore the missing {name} state before starting.")
         private_dir(root)
+        if name == "manager":
+            setup_manager(root, ports, selected, enabled, fresh=False)
         return
     if root.exists() or root.is_symlink():
         raise StartupError(f"Found unrecognized or incomplete state at {root}. Inspect it before retrying.")
@@ -226,7 +297,7 @@ def provision(name, root, selected, ports, env):
     elif name == "acp":
         setup_acp(root, ports)
     elif name == "manager":
-        setup_manager(root, ports, selected)
+        setup_manager(root, ports, selected, enabled, fresh=True)
     elif name == "workboard":
         setup_workboard(root)
     elif name == "skillstore":
@@ -235,6 +306,14 @@ def provision(name, root, selected, ports, env):
         setup_gateway(root)
     elif name == "forge":
         command("soulsteads-forge", "init")
+        # Fresh volume initialization performs synchronous schema migrations.
+        # Keep the original identity and tokens, and never rewrite an existing home.
+        config = root / "config.json"
+        policy = json.loads(secret(config))
+        policy.setdefault("database", {})["connect_timeout_seconds"] = 120
+        staged = root / ".suite-init.json"
+        new_file(staged, json.dumps(policy, indent=2) + "\n")
+        staged.replace(config)
     new_file(marker, json.dumps(expected) + "\n")
 
 
@@ -246,6 +325,7 @@ def service_spec(name, ports, enabled):
         if enabled[name]:
             env.update(SOULSTEADS_ROUTER_DASHBOARD_PORT=str(ports["dashboard"]),
                        SOULSTEADS_ROUTER_DASHBOARD_STATE_DIR=str(root / "dashboard"),
+                       SOULSTEADS_ROUTER_FIRST_ALIAS="local-chat",
                        SOULSTEADS_ROUTER_FIRST_ENDPOINT="1", SOULSTEADS_ROUTER_REQUIRE_SETUP_CODE="1")
         args = ["soulsteads-router", root / "config.yaml"]
     elif name == "workboard":
@@ -280,8 +360,22 @@ def service_spec(name, ports, enabled):
 def connectors_configured():
     manifest = json.loads((DATA / "messaging/workspace.json").read_text())
     providers = ("telegram", "slack", "discord", "matrix", "mattermost", "whatsapp")
-    return any(agent["config"].get(app, {}).get("enabled", False)
-               for agent in manifest["agents"] for app in providers)
+    # Missing, empty and malformed manifests must go through native validation.
+    # Only skip a known complete, connector-free installer configuration.
+    agents = manifest.get("agents") if isinstance(manifest, dict) else None
+    if not isinstance(agents, list) or not agents:
+        raise StartupError("Cannot determine which Messaging connectors are enabled.")
+    for agent in agents:
+        config = agent.get("config") if isinstance(agent, dict) else None
+        if not isinstance(config, dict):
+            raise StartupError("Cannot determine which Messaging connectors are enabled.")
+        for app in providers:
+            provider = config.get(app, {})
+            if not isinstance(provider, dict) or not isinstance(provider.get("enabled", False), bool):
+                return True
+            if provider.get("enabled", False):
+                return True
+    return False
 
 
 def listening(port):
@@ -290,6 +384,23 @@ def listening(port):
             return True
     except OSError:
         return False
+
+
+def ready(name, port, disabled=()):
+    if name in ("router", "acp"):
+        # Avoid generating repeated unauthorized inference requests.
+        return listening(port)
+    # A bound socket alone can precede migrations or the HTTP serving loop.
+    expected = {"workload": 404}.get(name, 404 if name in disabled else 200)
+    client = http.client.HTTPConnection(LOCAL, port, timeout=1)
+    try:
+        client.request("GET", PATHS.get(name, "/"))
+        response = client.getresponse()
+        return response.status == expected
+    except (OSError, http.client.HTTPException):
+        return False
+    finally:
+        client.close()
 
 
 def health(verbose):
@@ -306,20 +417,24 @@ def health(verbose):
         except ProcessLookupError:
             problems.append(name)
     for name, port in snapshot["ports"].items():
-        ready = listening(port)
-        if not ready:
+        available = ready(name, port, snapshot["disabled"])
+        if not available:
             problems.append(name)
         if verbose:
-            suffix = {"dashboard": "/dashboard", "gateway": "/console"}.get(name, "/")
+            suffix = PATHS.get(name, "/")
             scheme = "ws" if name == "acp" else "http"
-            if name == "acp":
-                suffix = "/acp"
-            print(f"{name:12} {'listening' if ready else 'unavailable':12} {scheme}://{LOCAL}:{port}{suffix}")
+            if name in snapshot["disabled"] and name != "router":
+                suffix = " (API only)"
+            print(f"{name:12} {'listening' if available else 'unavailable':12} {scheme}://{LOCAL}:{port}{suffix}")
     if verbose:
         for name in snapshot["disabled"]:
             print(f"{name} browser UI disabled")
         if snapshot["inactive"]:
             print("Messaging idle. No chat connector or Workspace listener is enabled.")
+        if "router" in snapshot["ports"]:
+            print(model_status())
+        if problems:
+            print("Unhealthy services: " + ", ".join(sorted(set(problems))))
     return int(bool(problems))
 
 
@@ -359,7 +474,7 @@ class Suite:
             with tempfile.TemporaryDirectory(dir=DATA) as stage:
                 tmp = Path(stage) / "cluster"
                 command("initdb", "-D", tmp, "--username=app", "--auth-local=peer",
-                        "--auth-host=reject", "--locale=C.UTF-8", "--encoding=UTF8", timeout=150)
+                        "--auth-host=reject", "--locale=C.UTF-8", "--encoding=UTF8", timeout=300)
                 tmp.rename(db)
         private_dir(db)
         self.spawn("postgres", ["postgres", "-D", db, "-k", RUNTIME, "-h", "",
@@ -385,7 +500,7 @@ class Suite:
             if name not in selected:
                 continue
             args, env = service_spec(name, ports, enabled)
-            provision(name, DATA / name, selected, ports, env)
+            provision(name, DATA / name, selected, ports, env, enabled)
             if name == "forge":
                 self.postgres()
             if name == "messaging" and not enabled[name] and not connectors_configured():
@@ -393,9 +508,11 @@ class Suite:
                 idle = True
                 continue
             self.spawn(name, args, env)
-        self.wait_for(lambda: all(map(listening, expected.values())), "A suite listener did not become ready.")
+        disabled = [s for s in selected if not enabled[s]]
+        self.wait_for(lambda: all(ready(name, port, disabled) for name, port in expected.items()),
+                      "A suite listener did not become ready.", timeout=150)
         snapshot = {"processes": {s: p.pid for s, p in self.processes.items()},
-                    "ports": expected, "disabled": [s for s in selected if not enabled[s]], "inactive": idle}
+                    "ports": expected, "disabled": disabled, "inactive": idle}
         new_file(RUNTIME / "ready.json", json.dumps(snapshot))
         print("Suite listeners ready. Check model and connector readiness separately.", flush=True)
         health(True)
@@ -436,6 +553,21 @@ def show_key(name):
     print(value)
 
 
+def enroll_messaging():
+    """Use Messaging's private, stopped-workspace CLI without retaining a copy of the code."""
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        raise StartupError("Use a private interactive terminal for Messaging owner enrollment.")
+    selected, enabled, ports = settings()
+    if "messaging" not in selected or not enabled["messaging"]:
+        raise StartupError("Enable the Messaging Workspace for owner enrollment.")
+    listeners(selected, enabled, ports)
+    for name in ("router", "messaging"):
+        _, env = service_spec(name, ports, enabled)
+        provision(name, DATA / name, selected, ports, env, enabled)
+    return subprocess.call(["soulsteads-messaging", "workspace", "issue-enrollment",
+                            "--directory", DATA / "messaging/workspace"], env=environment())
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -444,6 +576,7 @@ def main():
     actions.add_parser("health", help="Exit successfully when all expected listeners are up")
     actions.add_parser("status", help="List the active loopback listeners")
     actions.add_parser("versions", help="Show the installed source revisions")
+    actions.add_parser("enroll-messaging", help="Issue a first owner code in a private terminal while stopped")
     actions.add_parser("key", help="Show a first-use credential in a private terminal").add_argument(
         "product", choices=SERVICES)
     args = parser.parse_args()
@@ -460,11 +593,16 @@ def main():
     private_dir(DATA)
     private_dir(DATA / "home")
     private_dir(RUNTIME)
-    with (DATA / ".suite.lock").open("a") as lock:
+    with os.fdopen(os.open(DATA / ".suite.lock", os.O_NOFOLLOW | os.O_NONBLOCK | os.O_WRONLY | os.O_CREAT, 0o600), "w") as lock:
+        info = os.fstat(lock.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != os.geteuid():
+            raise StartupError("The suite lock must be an owned regular file.")
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
             raise StartupError("Another suite already holds the data volume.") from exc
+        if args.action == "enroll-messaging":
+            return enroll_messaging()
         suite = Suite()
         signal.signal(signal.SIGTERM, suite.stop)
         signal.signal(signal.SIGINT, suite.stop)

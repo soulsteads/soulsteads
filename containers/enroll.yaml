@@ -1,0 +1,5 @@
+# Keep the one-time Messaging code out of the transient engine log.
+services:
+  suite:
+    logging:
+      driver: none
