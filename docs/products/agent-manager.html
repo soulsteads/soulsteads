@@ -35,6 +35,15 @@
         <p>Native Linux and macOS archives and Linux Debian packages are available.</p>
         <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/packaged-install.md">Set up Agent Manager</a> <a href="https://github.com/soulsteads/soulsteads-agent-manager">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0">Release downloads</a></p>
       </header>
+      <button type="button" class="demo-preview" popovertarget="demo-agent-manager" aria-label="Watch Agent Manager demo — Inspect an agent across machines, 8 seconds">
+      <img src="../assets/demos/agent-manager.webp" loading="lazy" alt="" />
+      <span class="demo-label"><span aria-hidden="true">▶</span> Inspect an agent across machines <small>8s</small></span>
+    </button>
+    <div class="demo-player" id="demo-agent-manager" popover role="dialog" aria-label="Agent Manager demo">
+      <div class="demo-toolbar"><strong>Agent Manager</strong><a href="../assets/demos/agent-manager.gif">Full size</a><button type="button" popovertarget="demo-agent-manager" popovertargetaction="hide" autofocus>Close</button></div>
+      <img src="../assets/demos/agent-manager.gif" loading="lazy" alt="Inspect an agent across machines" />
+      <p>Find a missing Model Router path in the inventory and check which resources the release agent uses on each machine.</p>
+    </div>
       <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Lists enrolled profiles and the gateways they share.</li><li>Lets each machine define which profiles, services, and operations Manager may access.</li></ul></section>
       <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>Use a normal login with systemd on Linux (glibc 2.39+) or LaunchAgent on macOS to start the private console. A CLI-only install does not need a service.</li><li>For remote management, follow the published SSH and enrollment guide.</li></ul></section>
 

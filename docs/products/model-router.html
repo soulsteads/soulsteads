@@ -35,6 +35,15 @@
         <p>Linux and macOS archives for x86-64 and ARM64, plus Debian packages.</p>
         <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-model-router/blob/c4763cb5c7d020fcd781a54b7606cbc74414d723/docs/SETUP.md#prerequisites">Set up Model Router</a> <a href="https://github.com/soulsteads/soulsteads-model-router">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0">Release downloads</a></p>
       </header>
+      <button type="button" class="demo-preview" popovertarget="demo-model-router" aria-label="Watch Model Router demo — Reorder routing rules, 7 seconds">
+      <img src="../assets/demos/model-router.webp" loading="lazy" alt="" />
+      <span class="demo-label"><span aria-hidden="true">▶</span> Reorder routing rules <small>7s</small></span>
+    </button>
+    <div class="demo-player" id="demo-model-router" popover role="dialog" aria-label="Model Router demo">
+      <div class="demo-toolbar"><strong>Model Router</strong><a href="../assets/demos/model-router.gif">Full size</a><button type="button" popovertarget="demo-model-router" popovertargetaction="hide" autofocus>Close</button></div>
+      <img src="../assets/demos/model-router.gif" loading="lazy" alt="Reorder routing rules" />
+      <p>Move tool requests ahead of image requests in a draft. The running policy stays unchanged.</p>
+    </div>
       <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Puts stable model aliases in front of your own inference servers, and restricts each client key to the aliases and routes it needs.</li><li>Checks declared capabilities and available capacity before choosing a backend, with bounded retries before any response is exposed.</li><li>Opt-in routing policies (rules or a local decision model) choose among explicitly authorized local, Codex, and Copilot aliases.</li><li>Shows health, admission, and request timing without logging prompt text by default.</li></ul></section>
       <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.34 or newer. Source builds need Rust/Cargo and a C toolchain.</li><li>A running local OpenAI-compatible inference server whose exact model ID and tested limits you know</li><li>An assigned Tailnet IPv4 address in default mode, or explicit loopback mode for same-host clients. LAN and wildcard binds are rejected; port <code>4001</code> is reserved.</li><li>Python 3 for the setup guide's configuration and request examples</li></ul></section>
       <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>Request admission and placement across authorized routes</li><li>Client keys and what each key may reach</li><li>Shared capacity limits for the backends it fronts</li></ul></section>

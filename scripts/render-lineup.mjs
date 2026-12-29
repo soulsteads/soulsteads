@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { catalogEntries, formatFormula, renderAdditionalRows } from './install-catalog.mjs';
 import { loadInstallerCommon } from './platform-installer-common.mjs';
-import { renderProductPage, renderProductSitemap } from './product-pages.mjs';
+import { renderDemo, renderProductPage, renderProductSitemap } from './product-pages.mjs';
 
 const root = new URL('../', import.meta.url);
 const escape = (x) => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -128,7 +128,8 @@ ${p.journey.steps.map((s) => `    <h5>${escape(s.title)}</h5>${s.note ? `<p>${pr
   return `<article class="product-card${p.maturity === 'preview' ? ' preview-card' : ''}" data-status="${state(p)}" id="${escape(p.slug)}">
     <div class="card-top"><img class="product-mark" src="assets/product-marks/${escape(p.slug)}.png" width="40" height="40" alt="" /><h3>${escape(p.name)}</h3></div>
     <p class="card-description">${escape(productSummary(p))}</p>
-    <p class="product-status"><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span> ${p.published.releaseTag ? link({label: p.published.releaseTag, href: `${data.organization}/${p.published.repo}/releases/tag/${p.published.releaseTag}`}) + ' · ' : ''}<span>${prose(p.maturityDetail)}</span></p>
+    ${renderDemo(p)}
+    <p class="product-status"><span class="badge">${escape(data.maturityLevels[p.maturity].badge)}</span> ${p.published.releaseTag ? link({label: p.published.releaseTag, href: `${data.organization}/${p.published.repo}/releases/tag/${p.published.releaseTag}`}) : ''}<span>${prose(p.maturityDetail)}</span></p>
 ${releaseGuide ? `    <p class="card-guide">${links([p.journey?.primaryGuide, releaseGuide].filter(Boolean))}</p>` : ''}
     <details class="product-details"><summary>${p.journey ? 'Setup details and limits' : 'Direction and availability'}</summary>${details}</details>
     <div class="card-bottom"><a class="text-link" href="products/${escape(p.slug)}.html">Explore ${escape(p.name)} <span aria-hidden="true">↗</span></a>${p.links.length ? ' · ' + links(p.links) : ''}</div>

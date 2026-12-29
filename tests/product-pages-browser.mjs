@@ -15,7 +15,7 @@ const docs = await realpath(resolve(root, 'docs'));
 const catalog = JSON.parse(await readFile(resolve(root, 'data/products.json'), 'utf8'));
 const products = catalog.products.filter(p => p.published.implementation);
 const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
-  '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp',
+  '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp', '.gif':'image/gif',
   '.js':'application/javascript', '.txt':'text/plain; charset=utf-8' };
 const prefix = '/soulsteads/';
 const server = createServer(async (req, res) => {
@@ -65,6 +65,16 @@ try {
         assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(243, 245, 247)');
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), new URL('products/' + product.slug + '.html', catalog.siteUrl).href);
         assert.ok(await page.locator('.product-guide-heading img').evaluate(async img => { await img.decode(); return img.naturalWidth > 0; }));
+        const preview = page.locator('.demo-preview');
+        await preview.focus();
+        await page.keyboard.press('Enter');
+        const demo = page.getByRole('dialog', { name: product.name + ' demo' });
+        await demo.waitFor({ state: 'visible' });
+        await demo.locator('img').evaluate(img => img.decode());
+        assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth), product.slug);
+        await page.keyboard.press('Escape');
+        assert.ok(await demo.isHidden());
+        assert.ok(await preview.evaluate(el => el === document.activeElement));
         const setup = page.getByRole('link',{name:`Set up ${product.name}`,exact:true});
         assert.ok(await setup.isVisible());
         assert.ok((await setup.boundingBox()).height >= 44);

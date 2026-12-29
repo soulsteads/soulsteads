@@ -15,6 +15,21 @@ const historicalDemos = {
   'agent-harness': ['agent-harness-read-a-file-and-write-a-session-journal', 'Harness v0.1.0 source preview: real file tool and journal with a scripted model.'],
 };
 
+// Native popovers let the lineup and script-free guides share one player.
+export function renderDemo({ slug, name, demo }, prefix = '') {
+  const path = prefix + 'assets/demos/' + escape(slug);
+  const id = 'demo-' + escape(slug);
+  return `<button type="button" class="demo-preview" popovertarget="${id}" aria-label="Watch ${escape(name)} demo — ${escape(demo.title)}, ${demo.seconds} seconds">
+      <img src="${path}.webp" loading="lazy" alt="" />
+      <span class="demo-label"><span aria-hidden="true">▶</span> ${escape(demo.title)} <small>${demo.seconds}s</small></span>
+    </button>
+    <div class="demo-player" id="${id}" popover role="dialog" aria-label="${escape(name)} demo">
+      <div class="demo-toolbar"><strong>${escape(name)}</strong><a href="${path}.gif">Full size</a><button type="button" popovertarget="${id}" popovertargetaction="hide" autofocus>Close</button></div>
+      <img src="${path}.gif" loading="lazy" alt="${escape(demo.title)}" />
+      <p>${escape(demo.description)}</p>
+    </div>`;
+}
+
 export function renderProductPage(data, product, { summary, guideHref, guides, connectorLinks }) {
   const { slug, name, published } = product;
   if (!published.implementation || !published.releaseTag || !guideHref) {
@@ -66,7 +81,8 @@ export function renderProductPage(data, product, { summary, guideHref, guides, c
         <p>${prose(summary)}</p>
         <p>${prose(product.maturityDetail)}</p>
         <p class="product-guide-actions"><a class="button primary" href="${escape(guideHref)}">Set up ${escape(name)}</a> ${link(repo, 'GitHub repository')} · ${link(release, 'Release downloads')}</p>
-      </header>${connectorLinks ? `
+      </header>
+      ${renderDemo(product, '../')}${connectorLinks ? `
       <section class="product-guide-section" aria-labelledby="chat-apps">
         <h2 id="chat-apps">Choose a connector</h2>
         <p>Start with the built-in web interface or open a setup guide for your chat app. These guides match ${escape(published.releaseTag)}.</p>

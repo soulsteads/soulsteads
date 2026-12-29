@@ -47,6 +47,23 @@ test('standalone pages use the same exact release-guide pointer, public status a
   assert.ok(sitemap.includes(`<loc>${catalog.siteUrl}</loc>`));
 });
 
+test('every product has a local animated demo and a still preview on both pages', () => {
+  const homepage = read('docs/index.html');
+  for (const { slug, demo } of products) {
+    const path = `assets/demos/${slug}`;
+    const gif = readFileSync(resolve(root, 'docs', path + '.gif'));
+    assert.equal(gif.subarray(0, 6).toString(), 'GIF89a', slug);
+    assert.ok(gif.includes('NETSCAPE2.0'), `${slug} should loop`);
+    assert.ok(demo.title && demo.description && demo.seconds > 0, slug);
+    for (const [page, prefix] of [[homepage, ''], [read(`docs/products/${slug}.html`), '../']]) {
+      assert.ok(page.includes(`popovertarget="demo-${slug}"`));
+      assert.ok(page.includes(`id="demo-${slug}" popover`));
+      assert.ok(page.includes(`src="${prefix}${path}.webp"`));
+      assert.ok(page.includes(`src="${prefix}${path}.gif" loading="lazy"`));
+    }
+  }
+});
+
 test('each chat app has a direct version-matched setup link on both entry points', () => {
   const messaging = products.find(p => p.slug === 'agent-messaging');
   const standalone = read('docs/products/agent-messaging.html');

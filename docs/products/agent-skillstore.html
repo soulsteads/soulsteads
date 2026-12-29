@@ -35,6 +35,15 @@
         <p>Stable Python wheel and source distribution, native bundles and a Debian package. The separate Rust beta is opt-in.</p>
         <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-skillstore/blob/76e5f0c764350fbe12910488490e79de1abababf/docs/quickstart.md#quickstart">Set up Agent Skillstore</a> <a href="https://github.com/soulsteads/soulsteads-agent-skillstore">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0">Release downloads</a></p>
       </header>
+      <button type="button" class="demo-preview" popovertarget="demo-agent-skillstore" aria-label="Watch Agent Skillstore demo — Compare skill versions, 7 seconds">
+      <img src="../assets/demos/agent-skillstore.webp" loading="lazy" alt="" />
+      <span class="demo-label"><span aria-hidden="true">▶</span> Compare skill versions <small>7s</small></span>
+    </button>
+    <div class="demo-player" id="demo-agent-skillstore" popover role="dialog" aria-label="Agent Skillstore demo">
+      <div class="demo-toolbar"><strong>Agent Skillstore</strong><a href="../assets/demos/agent-skillstore.gif">Full size</a><button type="button" popovertarget="demo-agent-skillstore" popovertargetaction="hide" autofocus>Close</button></div>
+      <img src="../assets/demos/agent-skillstore.gif" loading="lazy" alt="Compare skill versions" />
+      <p>Open a skill in the catalog and compare a proposed edit with the reviewed instructions before installing it.</p>
+    </div>
       <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Review an exact skill version and inspect the proposed file changes before installing.</li><li>Protect local edits and roll back or restore skills from local snapshots.</li><li>Use tracking-only mode for private skill backups without a registry.</li></ul></section>
       <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>Python 3.11 or later; use a release package or a source checkout with <code>uv</code> or <code>pip</code></li></ul></section>
       <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>Skill distribution and installation records</li></ul></section>
