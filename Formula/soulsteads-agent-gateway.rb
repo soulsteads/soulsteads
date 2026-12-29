@@ -1,30 +1,30 @@
 class SoulsteadsAgentGateway < Formula
   desc "Install the Soulsteads gateway CLI"
   homepage "https://github.com/soulsteads/soulsteads-agent-gateway"
-  version "0.2.0"
+  version "0.3.1"
 
   on_linux do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.2.0/soulsteads-agent-gateway-linux-x86_64.tar.gz"
-      sha256 "4dfe628f08166abbeeb8fb5f68215ff0eb6e481d32e3700d4f14a3013c59d4dd"
+      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.3.1/soulsteads-agent-gateway-linux-x86_64.tar.gz"
+      sha256 "880421a7b0b42369f47d29f9bcad33e59597ab68a3e8c132bffb5571b56418f5"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.2.0/soulsteads-agent-gateway-linux-aarch64.tar.gz"
-      sha256 "32f12a6e0819f5f11a2a981655e8c5806429cbdff4efeb9a11946c9fcdcc5698"
+      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.3.1/soulsteads-agent-gateway-linux-aarch64.tar.gz"
+      sha256 "b5174c2fa7395a5ef160b766f0c86ad9f7dcb1c0e8afaa3f51c47db5c53ad8d0"
     end
   end
   on_macos do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.2.0/soulsteads-agent-gateway-macos-x86_64.tar.gz"
-      sha256 "63284bac1ca7840071be7d3cb2bdbbd7d25486275f5be49ce5bf5715f09f932d"
+      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.3.1/soulsteads-agent-gateway-macos-x86_64.tar.gz"
+      sha256 "da6e34eef9962db3e223c479528e0918ece1ee1cec43a28deba747c8ac93421c"
     end
   end
   on_macos do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.2.0/soulsteads-agent-gateway-macos-arm64.tar.gz"
-      sha256 "94a0610cd7b2ff3cb9dffdbfba39a00627be19cdc2c7024f91e10bcbbe924059"
+      url "https://github.com/soulsteads/soulsteads-agent-gateway/releases/download/v0.3.1/soulsteads-agent-gateway-macos-arm64.tar.gz"
+      sha256 "a34517eb9dc030f2400687ced90a24fb5452674beef032bf3d6943ace327745a"
     end
   end
 
@@ -34,11 +34,11 @@ class SoulsteadsAgentGateway < Formula
     platform = "#{kernel}-#{cpu}"
     if platform == "linux-x86_64"
       actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\Aglibc (\d+\.\d+)\s*\z/, 1]
-      odie "Requires system glibc 2.38 or newer." unless actual && Version.new(actual) >= Version.new("2.38")
+      odie "Requires system glibc 2.39 or newer." unless actual && Version.new(actual) >= Version.new("2.39")
       bin.install "soulsteads-agent-gateway"
     elsif platform == "linux-aarch64"
       actual = Utils.safe_popen_read("/usr/bin/getconf", "GNU_LIBC_VERSION")[/\Aglibc (\d+\.\d+)\s*\z/, 1]
-      odie "Requires system glibc 2.38 or newer." unless actual && Version.new(actual) >= Version.new("2.38")
+      odie "Requires system glibc 2.39 or newer." unless actual && Version.new(actual) >= Version.new("2.39")
       bin.install "soulsteads-agent-gateway"
     elsif platform == "macos-x86_64"
       bin.install "soulsteads-agent-gateway"

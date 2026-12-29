@@ -137,7 +137,7 @@ task. The release page includes Debian packages, native archives and checksums.
 
 [Agent Harness workspace setup](https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0f75c77616d772f115a5956c30812/docs/START-HERE.md#set-up-your-workspace) · [v0.3.0 release assets](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)
 
-## Agent Gateway 0.2.0
+## Agent Gateway 0.3.1
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads/main/install.sh | bash -s -- gateway
@@ -151,10 +151,10 @@ After successful installation:
 
 The matching formula is `soulsteads/tools/soulsteads-agent-gateway`. The
 native archive supports macOS Intel and Apple Silicon and Linux x86-64 or
-ARM64 with glibc 2.38 or newer. See the release notes for Debian packages and
+ARM64 with glibc 2.39 or newer. See the release notes for Debian packages and
 macOS signing information, then use the Gateway setup guide to configure it.
 
-[Agent Gateway v0.2.0 release](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.2.0) · [Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/40d2de1b687e02dfcfdade9d326dbd329b4b1ebb/README.md#try-it)
+[Agent Gateway v0.3.1 release](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) · [Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/f25507fc3e5dda22e1fa734792110382974be9ee/docs/first-run.md)
 
 ## Agent Skillstore 0.3.0
 

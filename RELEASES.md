@@ -109,9 +109,9 @@ Run a model with explicitly granted tools in a local workspace, then inspect or 
 
 Let isolated agents call named external operations while provider credentials stay with the gateway.
 
-[Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/v0.2.0/docs/native-releases.md) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.2.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
+[Agent Gateway setup](https://github.com/soulsteads/soulsteads-agent-gateway/blob/v0.3.1/docs/native-releases.md) · [Release v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
-**Before you start:** Linux x86-64 or ARM64 with glibc 2.38+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.
+**Before you start:** Linux x86-64 or ARM64 with glibc 2.39+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.
 <!-- end-release-catalog -->
 
 ## Additional downloads

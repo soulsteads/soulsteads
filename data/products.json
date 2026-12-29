@@ -1125,12 +1125,12 @@
         "repo": "soulsteads-agent-gateway",
         "repoExists": true,
         "implementation": true,
-        "ref": "40d2de1b687e02dfcfdade9d326dbd329b4b1ebb",
-        "commit": "40d2de1b687e02dfcfdade9d326dbd329b4b1ebb",
-        "version": "0.2.0",
+        "ref": "f25507fc3e5dda22e1fa734792110382974be9ee",
+        "commit": "f25507fc3e5dda22e1fa734792110382974be9ee",
+        "version": "0.3.1",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.2.0",
+        "releaseTag": "v0.3.1",
         "assets": [
           "provenance.json",
           "SHA256SUMS",
@@ -1138,14 +1138,14 @@
           "soulsteads-agent-gateway-linux-x86_64.tar.gz",
           "soulsteads-agent-gateway-macos-arm64.tar.gz",
           "soulsteads-agent-gateway-macos-x86_64.tar.gz",
-          "soulsteads-agent-gateway_0.2.0-1_amd64.deb",
-          "soulsteads-agent-gateway_0.2.0-1_arm64.deb"
+          "soulsteads-agent-gateway_0.3.1-1_amd64.deb",
+          "soulsteads-agent-gateway_0.3.1-1_arm64.deb"
         ]
       },
       "purpose": "Let isolated agents call named external operations while provider credentials stay with the gateway.",
       "taggedSetup": {
         "summary": "Let isolated agents use approved external operations without holding provider credentials.",
-        "requirements": "Linux x86-64 or ARM64 with glibc 2.38+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.",
+        "requirements": "Linux x86-64 or ARM64 with glibc 2.39+, or macOS Intel or Apple Silicon. Install the CLI first, then configure an owner-approved service and workload policy.",
         "guide": "docs/native-releases.md"
       },
       "does": [

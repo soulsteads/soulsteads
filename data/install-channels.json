@@ -181,9 +181,9 @@
       "aliases": [
         "agent-gateway"
       ],
-      "tag": "v0.2.0",
-      "commit": "40d2de1b687e02dfcfdade9d326dbd329b4b1ebb",
-      "guide": "README.md#try-it",
+      "tag": "v0.3.1",
+      "commit": "f25507fc3e5dda22e1fa734792110382974be9ee",
+      "guide": "docs/first-run.md",
       "command": "soulsteads-agent-gateway",
       "formula": "soulsteads-agent-gateway",
       "noticeFiles": [
@@ -196,27 +196,27 @@
         {
           "platform": "linux-x86_64",
           "file": "soulsteads-agent-gateway-linux-x86_64.tar.gz",
-          "digest": "4dfe628f08166abbeeb8fb5f68215ff0eb6e481d32e3700d4f14a3013c59d4dd",
+          "digest": "880421a7b0b42369f47d29f9bcad33e59597ab68a3e8c132bffb5571b56418f5",
           "member": "soulsteads-agent-gateway-linux-x86_64/soulsteads-agent-gateway",
-          "glibc": "2.38"
+          "glibc": "2.39"
         },
         {
           "platform": "linux-aarch64",
           "file": "soulsteads-agent-gateway-linux-aarch64.tar.gz",
-          "digest": "32f12a6e0819f5f11a2a981655e8c5806429cbdff4efeb9a11946c9fcdcc5698",
+          "digest": "b5174c2fa7395a5ef160b766f0c86ad9f7dcb1c0e8afaa3f51c47db5c53ad8d0",
           "member": "soulsteads-agent-gateway-linux-aarch64/soulsteads-agent-gateway",
-          "glibc": "2.38"
+          "glibc": "2.39"
         },
         {
           "platform": "macos-x86_64",
           "file": "soulsteads-agent-gateway-macos-x86_64.tar.gz",
-          "digest": "63284bac1ca7840071be7d3cb2bdbbd7d25486275f5be49ce5bf5715f09f932d",
+          "digest": "da6e34eef9962db3e223c479528e0918ece1ee1cec43a28deba747c8ac93421c",
           "member": "soulsteads-agent-gateway-macos-x86_64/soulsteads-agent-gateway"
         },
         {
           "platform": "macos-arm64",
           "file": "soulsteads-agent-gateway-macos-arm64.tar.gz",
-          "digest": "94a0610cd7b2ff3cb9dffdbfba39a00627be19cdc2c7024f91e10bcbbe924059",
+          "digest": "a34517eb9dc030f2400687ced90a24fb5452674beef032bf3d6943ace327745a",
           "member": "soulsteads-agent-gateway-macos-arm64/soulsteads-agent-gateway"
         }
       ]
