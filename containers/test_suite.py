@@ -1,8 +1,10 @@
 """Offline layout, opt-out and credential-handling tests for the suite image."""
+import io
 import json
 import os
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -105,6 +107,172 @@ class LauncherTests(unittest.TestCase):
         self.assertNotIn(str(home), server["args"])
         self.assertIn('tools = ["read_file"]', suite.secret(profile))
         self.assertNotIn(suite.secret(root / "bearer"), suite.secret(profile))
+
+    def prepare_messaging(self, *args, env):
+        root = Path(args[args.index("--directory") + 1])
+        profile = Path(args[args.index("--harness-config") + 1])
+        state = Path(args[args.index("--harness-home") + 1])
+        work = tomllib.loads(profile.read_text())["grants"]["workspace"]
+        suite.private_dir(root)
+        suite.new_file(root / "workspace.json", json.dumps({
+            "agents": [{"id": "local", "config": {"telegram": {"enabled": False}, "acp": {
+                "defaultBackend": "soulsteads", "backends": {"soulsteads": suite.harness_backend(profile, state, work)},
+            }}}], "privateWorkspace": {"agents": ["local"], "owner": "unchanged-owner"},
+        }))
+
+    def test_reviewed_messaging_is_fresh_only_and_can_be_disabled_independently(self):
+        root = self.root / "messaging"
+        os.environ[suite.REVIEWED_FILES] = "true"
+        with patch.object(suite, "command", side_effect=self.prepare_messaging) as run:
+            suite.provision("messaging", root, suite.SERVICES, suite.DEFAULTS, {})
+            run.assert_called_once()
+            path = root / "workspace.json"
+            reviewed = json.loads(suite.secret(path))
+            self.assertIs(reviewed["privateWorkspace"]["toolApprovals"], True)
+            config = self.root / "messaging-files/agent.toml"
+            profile = tomllib.loads(suite.secret(config))
+            self.assertTrue(profile["acp"]["steering"])
+            self.assertEqual(profile["grants"]["tools"], list(suite.REVIEWED_TOOLS))
+            self.assertEqual(profile["grants"]["approval"], dict.fromkeys(suite.REVIEWED_TOOLS, "ask"))
+            self.assertEqual(profile["limits"]["deadline_secs"], 900)
+            (self.root / "messaging-files/workspace/keep.txt").write_text("keep")
+
+            os.environ.pop(suite.REVIEWED_FILES)
+            suite.provision("messaging", root, suite.SERVICES, suite.DEFAULTS, {})
+            run.assert_called_once()
+            self.assertEqual(json.loads(suite.secret(path)), reviewed)
+            with patch.dict(os.environ, {suite.REVIEWED_FILES: "false"}):
+                with self.assertRaisesRegex(suite.StartupError, "disable-messaging-reviewed-files"):
+                    suite.provision("messaging", root, suite.SERVICES, suite.DEFAULTS, {})
+
+            backend = suite.messaging_harness(reviewed)
+            saved = backend["args"][:]
+            backend["args"][1] = "/operator/profile.toml"
+            path.write_text(json.dumps(reviewed))
+            with self.assertRaisesRegex(suite.StartupError, "settings differ"):
+                suite.disable_messaging_reviewed_files()
+            self.assertEqual(json.loads(suite.secret(path)), reviewed)
+            backend["args"] = saved
+            path.write_text(json.dumps(reviewed))
+
+            original_profile = config.read_text()
+            config.write_text(original_profile + "# reviewed operator edit\n")
+            with self.assertRaisesRegex(suite.StartupError, "profile was customized"):
+                suite.disable_messaging_reviewed_files()
+            self.assertEqual(json.loads(suite.secret(path)), reviewed)
+            config.write_text(original_profile)
+
+            baseline = self.root / "harness/agent.toml"
+            original_profile = baseline.read_text()
+            baseline.write_text(original_profile.replace('tools = ["read_file"]', 'tools = ["write_file"]'))
+            with self.assertRaisesRegex(suite.StartupError, "read-only Harness profile was customized"):
+                suite.disable_messaging_reviewed_files()
+            self.assertEqual(json.loads(suite.secret(path)), reviewed)
+            baseline.write_text(original_profile)
+
+            suite.disable_messaging_reviewed_files()
+            read_only = json.loads(suite.secret(path))
+            self.assertIs(read_only["privateWorkspace"]["toolApprovals"], False)
+            self.assertEqual(read_only["privateWorkspace"]["owner"], "unchanged-owner")
+            self.assertEqual(read_only["agents"][0]["config"]["telegram"], {"enabled": False})
+            expected = suite.harness_backend(self.root / "harness/agent.toml", self.root / "harness/state",
+                                             self.root / "workspace")
+            self.assertEqual(suite.messaging_harness(read_only), expected)
+            self.assertEqual((self.root / "messaging-files/workspace/keep.txt").read_text(), "keep")
+            os.environ[suite.REVIEWED_FILES] = "true"
+            suite.provision("messaging", root, suite.SERVICES, suite.DEFAULTS, {})
+            run.assert_called_once()
+            self.assertEqual(json.loads(suite.secret(path)), read_only)
+
+    def test_default_messaging_does_not_offer_file_approvals(self):
+        root = self.root / "messaging"
+        with patch.object(suite, "command", side_effect=self.prepare_messaging):
+            suite.provision("messaging", root, suite.SERVICES, suite.DEFAULTS, {})
+        manifest = json.loads(suite.secret(root / "workspace.json"))
+        self.assertNotIn("toolApprovals", manifest["privateWorkspace"])
+        self.assertFalse((self.root / "messaging-files").exists())
+        profile = tomllib.loads(suite.secret(self.root / "harness/agent.toml"))
+        self.assertEqual(profile["grants"]["tools"], ["read_file"])
+        self.assertNotIn("acp", profile)
+
+    def ready_router(self):
+        runtime = self.root / "runtime"
+        router = self.root / "router"
+        suite.private_dir(runtime)
+        suite.private_dir(router)
+        self.enterContext(patch.object(suite, "RUNTIME", runtime))
+        suite.new_file(runtime / "ready.json", json.dumps({"ports": {"router": 4011}, "processes": {"router": 123}}))
+        suite.new_file(self.root / ".router.json", '{"router":4011,"dashboard":4012}')
+        key = router / "client.key"
+        suite.new_file(key, "fixture-scoped-key\n")
+        config = router / "config.yaml"
+        suite.new_file(config, json.dumps({
+            "bind": "127.0.0.1", "port": 4011,
+            "aliases": {"local-chat": {"streaming": True, "capabilities": ["tools"]}},
+            "credentials": [{"key_file": str(key), "operator": False, "aliases": ["local-chat"],
+                             "allowed_routes": ["local-model"]}],
+        }))
+        return key, config
+
+    def test_background_start_checks_router_and_execs_with_fixed_authority(self):
+        key, config = self.ready_router()
+        os.environ.update(TELEGRAM_BOT_TOKEN="ignored", HARNESS_API_KEY="wrong", HTTPS_PROXY="ignored")
+        with patch.object(suite.os, "kill") as alive, patch.object(suite.http.client, "HTTPConnection") as http, \
+                patch.object(suite.os, "execve") as execute:
+            client = http.return_value
+            response = client.getresponse.return_value
+            response.status = 200
+            response.read.return_value = b'{"data":[{"id":"local-chat","model_info":{"mode":"chat"}}]}'
+            suite.background("start", ["--label", "review", "-"])
+            alive.assert_called_once_with(123, 0)
+            http.assert_called_once_with("127.0.0.1", 4011, timeout=2)
+            client.request.assert_called_once_with("GET", "/v1/models", headers={"Authorization": "Bearer fixture-scoped-key"})
+            executable, args, env = execute.call_args.args
+            profile = self.root / "background/agent.toml"
+            self.assertEqual(executable, suite.HARNESS)
+            self.assertEqual(args, [executable, "--config", str(profile), "--home", str(self.root / "background/state"),
+                                    "background", "start", "--label", "review", "-"])
+            self.assertEqual(set(env), {"PATH", "HOME", "HARNESS_API_KEY"})
+            self.assertEqual(env["HARNESS_API_KEY"], "fixture-scoped-key")
+            self.assertEqual(env["HOME"], str(self.root / "home"))
+            parsed = tomllib.loads(suite.secret(profile))
+            self.assertEqual(parsed["grants"]["workspace"], str(self.root / "background/workspace"))
+            self.assertEqual(parsed["grants"]["approval"], dict.fromkeys(suite.REVIEWED_TOOLS, "ask"))
+            self.assertEqual(parsed["limits"]["deadline_secs"], 7200)
+            self.assertNotIn("acp", parsed)
+            response.status = 401
+            execute.reset_mock()
+            with self.assertRaisesRegex(suite.StartupError, "did not advertise local-chat") as err:
+                suite.background("start", ["-"])
+            self.assertNotIn("fixture-scoped-key", str(err.exception))
+            execute.assert_not_called()
+            policy = json.loads(config.read_text())
+            policy["credentials"][0]["operator"] = True
+            config.write_text(json.dumps(policy))
+            client.request.reset_mock()
+            with self.assertRaisesRegex(suite.StartupError, "scoped local-chat"):
+                suite.background("start", ["-"])
+            client.request.assert_not_called()
+
+            key.unlink()
+            suite.background("cancel", ["task-id"])
+            self.assertNotIn("HARNESS_API_KEY", execute.call_args.args[2])
+            client.request.assert_not_called()
+
+    def test_background_blocks_hidden_and_authority_overriding_arguments(self):
+        with patch.object(suite, "background_router") as router:
+            for args in (["--config", "alternate"], ["--home=alternate"], ["--system"], ["-c", "alt"]):
+                with self.assertRaisesRegex(suite.StartupError, "selects the profile and home"):
+                    suite.background("start", args)
+            with patch.object(suite.sys, "argv", ["soulsteads-suite", "background", "worker"]), \
+                    patch.object(suite.sys, "stderr", io.StringIO()):
+                with self.assertRaises(SystemExit) as result:
+                    suite.main()
+                self.assertEqual(result.exception.code, 2)
+            router.assert_not_called()
+        with patch.object(suite, "RUNTIME", self.root / "unready"):
+            with self.assertRaisesRegex(suite.StartupError, "ready suite"):
+                suite.background("list", [])
 
     def test_model_inputs_and_timeouts_do_not_print_authority(self):
         for address in ("http://example.test", "http://owner:secret@127.0.0.1:8000",

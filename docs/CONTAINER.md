@@ -56,7 +56,9 @@ later leaves saved policy intact. Edit the existing route in Router.
 For owner access to connector credentials and settings, issue a one-time
 owner code **while stopped**. This initializes Router and Messaging if needed.
 The extra Compose file disables log collection for the transient enrollment
-process. Keep the printed code private.
+process. Keep the printed code private. If you want [reviewed file tools in
+Messaging](#choose-reviewed-file-tools-in-messaging), set that option before
+the first enrollment or startup.
 
 ```sh
 docker compose -f compose.yaml -f containers/enroll.yaml run --rm --no-deps suite enroll-messaging
@@ -176,6 +178,83 @@ Keep the app disabled while entering credentials and choosing allowed users
 and rooms. Verify saved authentication before enabling and restarting.
 WhatsApp requires an explicitly linked device. Only one process should use a
 given external bot or device. No external chat account is preconfigured.
+
+### Choose reviewed file tools in Messaging
+
+The suite starts Messaging and ACP with a read-only profile. To enable
+reviewed files in Messaging, set the opt-in before provisioning Messaging
+on a fresh suite volume.
+
+```sh
+export SOULSTEADS_MESSAGING_REVIEWED_FILES=true
+```
+
+Follow the [enrollment steps](#enroll-messaging-and-start-the-services),
+sign in as the Workspace owner and start a new chat with `local`. To test
+a harmless write, ask the agent to propose a new small file. Review the
+exact path and content before choosing **Approve once**. The four tools
+`read_file`, `write_file`, `edit_file` and `edit_files` each require approval.
+The profile enables in-chat steering and uses a 15-minute deadline,
+24 model turns and 32 tool calls. Files go under
+`/data/messaging-files/workspace`. The native state and profile are private
+and separate from the default ACP and suite background workspaces.
+
+Restarting preserves the saved profile. Setting the opt-in on a previously
+provisioned read-only volume leaves that volume read-only. To return a
+suite-managed reviewed installation to read-only, stop the suite and run
+the explicit opt-out below with the same Compose project and volume.
+
+```sh
+docker compose stop
+docker compose run --rm --no-deps suite disable-messaging-reviewed-files
+unset SOULSTEADS_MESSAGING_REVIEWED_FILES
+docker compose up -d --no-build --wait --wait-timeout 360
+```
+
+Start a new chat after opting out. Older conversations can retain their
+original backend bindings. The opt-out preserves the original reviewed
+files, journals and owner account. If you customized either profile or
+the reviewed launch settings, inspect those saved settings before changing
+them. ACP continues using its own read-only sessions.
+
+### Run a native background task
+
+Use `soulsteads-suite background` inside the running container after
+[connecting a model](#connect-a-model). `start` checks that the bundled
+Router advertises `local-chat` to the saved scoped client key. The selected
+model should support tool calls, streaming and usage reporting. Longer
+histories and summaries need a context limit tested with that model.
+
+```sh
+docker compose exec suite soulsteads-suite background list
+docker compose exec suite sh -ec 'umask 077; set -C; printf "%s\n" "Temporary fixture" > /data/background/workspace/notes.txt'
+printf '%s\n' 'Read notes.txt and propose a short summary in report.txt.' |
+  docker compose exec -T suite soulsteads-suite background start --label 'Review notes' -
+```
+
+With a named container, use `docker exec -i CONTAINER soulsteads-suite
+background start -` or `podman exec -i CONTAINER soulsteads-suite background
+start -` for the same piped input. Copy the returned `id`. `accepted` means
+the worker claimed its lease. If the launcher returns `unconfirmed`, inspect
+that ID before trying again. You can close the launcher and return later
+while the container remains running.
+
+```sh
+task_id=TASK_ID
+docker compose exec suite soulsteads-suite background status "$task_id" --review
+docker compose exec suite soulsteads-suite background approve "$task_id" REQUEST_ID
+docker compose exec suite soulsteads-suite background wait "$task_id" --follow --seconds 90 --result
+```
+
+Review each pending operation in full. `deny` rejects that operation,
+`steer` queues a correction for the active run and `cancel` requests a stop.
+Use `wait` or `status` to verify the resulting state. This profile asks
+for each of the four file tools and has a two-hour deadline, 96 model
+turns, 128 tool calls and a session token ceiling. The task reads and edits
+files only under `/data/background/workspace`. Its profile and receipts
+live under `/data/background`, separate from ACP and Messaging. Stopping
+the suite can interrupt active work. Inspect the receipt and journal
+before starting another run.
 
 ## Choose services, ports and browser access
 
