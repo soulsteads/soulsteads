@@ -54,8 +54,8 @@ later leaves saved policy intact. Edit the existing route in Router.
 ### Set up your account and start the suite
 
 Enter one username and password in a private terminal. This prepares the
-owners for the enabled Manager and Messaging browser interfaces. The same
-credentials sign you in to both applications. Router can connect to your
+owners for the enabled Manager, Router and Messaging browser interfaces.
+The same credentials sign you in to these applications. Router can connect to your
 model during this setup if you supplied the model variables above.
 
 If you want [reviewed file tools in Messaging](#choose-reviewed-file-tools-in-messaging),
@@ -73,8 +73,7 @@ in Router first.
 
 If setup is interrupted, run `setup-owner` again with the same credentials.
 It verifies any saved owner before continuing. Existing users keep their
-saved accounts and sign in normally. If you want to set the two owners up
-separately, use the terminal enrollment commands below.
+saved accounts and sign in normally. For separate accounts, use the terminal enrollment commands below.
 
 ### Open Manager and the other applications
 
@@ -93,7 +92,7 @@ into prompts, screenshots or logs. The launcher refuses nonterminal output.
 | --- | --- | --- |
 | `manager` | [Console](http://127.0.0.1:7810/) | Owner username and password. For separate enrollment, use `key manager` for a one-time code. |
 | `messaging` | [Private Workspace](http://127.0.0.1:8787/) | Owner username and password, or the integration access key for permitted actions |
-| `router` | [Dashboard](http://127.0.0.1:4012/dashboard) | Initial setup code, then the operator credential you create |
+| `router` | [Dashboard](http://127.0.0.1:4012/dashboard) | Operator username and password. For separate enrollment, use `key router` for the initial setup code. |
 | `workboard` | [Issue board](http://127.0.0.1:7878/) | Local console API key for the initial agent |
 | `skillstore-author` | [Registry](http://127.0.0.1:8765/) | Agent token for `local-author` to submit a candidate |
 | `skillstore` | [Registry](http://127.0.0.1:8765/) | Human token for `local-reviewer` to review the candidate |
@@ -138,9 +137,9 @@ use the [headless configuration](#choose-services-ports-and-browser-access).
 
 ### Connect a model
 
-1. Run
-   `docker compose exec suite soulsteads-suite key router`. Open the dashboard,
-   enter the code and create the operator account.
+1. Open the Router dashboard and sign in. For separate setup, run
+   `docker compose exec suite soulsteads-suite key router` and use the code
+   to create the operator account.
 2. In **Model endpoints** choose **Local / Tailnet server**, enter your server
    URL and select **Check live models**. Choose a chat model, supply a tested
    context limit and confirm the **Model alias** is exactly `local-chat`.
@@ -155,6 +154,21 @@ use the [headless configuration](#choose-services-ports-and-browser-access).
    directories, chat connectors, cooldown, agent behavior and shared settings.
    Changes marked for restart need a service restart. For this bundled
    host-managed profile, Router owns model selection.
+
+To change a local model later, open **Model endpoints** in Router and choose
+**Edit local-chat**. Check live models, keep the alias and verify any
+capabilities you want to enable. Save and restart the suite.
+
+To change the same model from a terminal, use the Router command below.
+Use `--append` in place of `--replace` if the saved config has no `local-chat`
+endpoint yet.
+
+```sh
+docker compose exec suite soulsteads-router setup connect http://127.0.0.1:8000/v1 \
+  --directory /data/router --model your-served-model-id --alias local-chat \
+  --context 8192 --stream --tools --replace
+docker compose restart --timeout 45
+```
 
 The local agent uses the native `soulsteads-harness` binary. Its initial
 profile at `/data/harness/agent.toml` grants only `read_file` under

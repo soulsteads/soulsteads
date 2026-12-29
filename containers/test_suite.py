@@ -612,7 +612,7 @@ class LauncherTests(unittest.TestCase):
                 patch.object(suite.subprocess, "run") as run:
             run.return_value.returncode = 0
             suite.setup_owner()
-            self.assertEqual(run.call_count, 2)
+            self.assertEqual(run.call_count, 3)
             for invocation in run.call_args_list:
                 self.assertNotIn(password, str(invocation.args))
                 self.assertNotIn(password, str(invocation.kwargs["env"]))

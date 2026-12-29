@@ -791,12 +791,15 @@ def setup_owner():
         raise StartupError("Use a private interactive terminal for owner setup.")
     selected, enabled, ports = settings()
     listeners(selected, enabled, ports)
-    targets = [name for name in ("messaging", "manager") if name in selected and enabled[name]]
+    app_order = ("router", "messaging", "manager")
+    targets = [name for name in app_order if name in selected and enabled[name]]
     if not targets:
-        raise StartupError("Enable the Manager or Messaging browser interface for owner setup.")
+        raise StartupError("Enable the Router, Manager or Messaging browser interface for owner setup.")
     username = input("Owner username: ").strip()
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,47}", username):
-        raise StartupError("Use 1–48 ASCII letters, digits, underscores, periods or hyphens, starting with a letter or digit.")
+    minimum = 3 if "router" in targets else 1
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,47}", username) or len(username) < minimum:
+        raise StartupError(f"Use {minimum}–48 ASCII letters, digits, underscores, periods or hyphens, "
+                           "starting with a letter or digit.")
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", getpass.GetPassWarning)
@@ -808,16 +811,21 @@ def setup_owner():
     if len(password) < 15 or len(password.encode()) > 512:
         raise StartupError("Use at least 15 characters and at most 512 UTF-8 bytes.")
     credentials = json.dumps({"username": username, "password": password}, ensure_ascii=False)
-    if "messaging" in targets:
-        targets.insert(0, "router")
-    for name in targets:
+    commands = {
+        "router": [ROUTER, "dashboard", "setup-owner-stdin", DATA / "router/dashboard"],
+        "messaging": ["soulsteads-messaging", "workspace", "setup-owner-stdin",
+                      "--directory", DATA / "messaging/workspace"],
+        "manager": ["soulsteads-agent-manager", "account-setup-stdin", DATA / "manager"],
+    }
+    for name in app_order:
+        if name not in targets and not (name == "router" and "messaging" in targets):
+            continue
         root = DATA / name
         _, env = service_spec(name, ports, enabled)
         provision(name, root, selected, ports, env, enabled)
-        if name == "router":
+        if name not in targets:
             continue
-        args = (["soulsteads-agent-manager", "account-setup-stdin", root] if name == "manager" else
-                ["soulsteads-messaging", "workspace", "setup-owner-stdin", "--directory", root / "workspace"])
+        args = commands[name]
         result = subprocess.run(args, env=environment(), input=credentials, text=True,
                                 capture_output=True, timeout=30)
         if result.returncode:
@@ -1110,7 +1118,7 @@ def main():
     actions.add_parser("health", help="Exit successfully when all expected listeners are up")
     actions.add_parser("status", help="List the active loopback listeners")
     actions.add_parser("versions", help="Show the installed source revisions")
-    actions.add_parser("setup-owner", help="Create or verify Manager and Messaging owners while stopped")
+    actions.add_parser("setup-owner", help="Create or verify browser owners while stopped")
     actions.add_parser("enroll-messaging", help="Issue a first owner code in a private terminal while stopped")
     actions.add_parser("disable-messaging-reviewed-files", help="Return suite-managed Messaging to read-only while stopped")
     background_parser = actions.add_parser(
