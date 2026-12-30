@@ -126,13 +126,6 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 
 选择以下任一任务，并使用对应发布版本的指南。
 
-<a name="create-a-local-workboard"></a>
-### 创建本地工作看板
-
-安装预构建的 Workboard，创建一个示例任务，并在浏览器中查看。内置 SQLite；不需要模型、数据库服务器或检出代码。
-
-- [从原生发布版本安装 Workboard](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
-
 <a name="chat-with-your-agent"></a>
 ### 与智能体聊天
 
@@ -143,6 +136,13 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 - [Matrix 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — 在 Linux 上的未加密房间中手动配置。
 - [Slack 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — 使用专用 Slack 应用及 Socket Mode 手动配置。
 - [Discord 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — 使用专用 Discord 机器人及 Message Content Intent 手动配置。
+
+<a name="create-a-local-workboard"></a>
+### 创建本地工作看板
+
+安装预构建的 Workboard，创建一个示例任务，并在浏览器中查看。内置 SQLite；不需要模型、数据库服务器或检出代码。
+
+- [从原生发布版本安装 Workboard](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
 <a name="run-your-first-forge-workflow"></a>
 ### 运行第一个 Forge 工作流

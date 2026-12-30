@@ -79,7 +79,11 @@ function renderStartHereHtml(data) {
 }
 
 function renderStartHereReadme(data) {
-  const cards = data.journeys.map((journey) => {
+  // Lead the profile's released quickstarts with Messaging too, while preserving
+  // the website's independently ordered quickstart cards and reviewed guide pins.
+  const journeys = [...data.journeys.filter(journey => journey.product === 'agent-messaging'),
+    ...data.journeys.filter(journey => journey.product !== 'agent-messaging')];
+  const cards = journeys.map((journey) => {
     const { product, guides, sourceLabel } = journeyContext(data, journey);
     return [
       `### ${journey.title}`,

@@ -126,13 +126,6 @@ Anda tidak perlu memasang Manager atau Messaging terlebih dahulu — [instal pro
 
 Coba salah satu tugas berikut menggunakan panduan bagi rilis yang sesuai.
 
-<a name="create-a-local-workboard"></a>
-### Buat papan kerja lokal
-
-Instal Workboard yang sudah dikompilasi, buat tugas contoh, dan lihat di browser. SQLite sudah terintegrasi; tidak perlu model, server basis data, atau checkout repositori.
-
-- [Instal Workboard dari rilis native](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
-
 <a name="chat-with-your-agent"></a>
 ### Chat dengan agen Anda
 
@@ -143,6 +136,13 @@ Pertahankan harness agen yang sudah digunakan. Pilih panduan pengaturan:
 - [Pengaturan Matrix](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Pengaturan manual di Linux pada ruang yang tidak dienkripsi.
 - [Pengaturan Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Pengaturan manual dengan aplikasi Slack khusus menggunakan Socket Mode.
 - [Pengaturan Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Pengaturan manual dengan bot Discord khusus dan Message Content Intent.
+
+<a name="create-a-local-workboard"></a>
+### Buat papan kerja lokal
+
+Instal Workboard yang sudah dikompilasi, buat tugas contoh, dan lihat di browser. SQLite sudah terintegrasi; tidak perlu model, server basis data, atau checkout repositori.
+
+- [Instal Workboard dari rilis native](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
 <a name="run-your-first-forge-workflow"></a>
 ### Jalankan alur kerja Forge pertama Anda

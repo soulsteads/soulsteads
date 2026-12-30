@@ -205,6 +205,11 @@ test('Start here stories render from shared metadata on the README and website',
 
 test('the README keeps release tags in guide links, not in visible journey labels', () => {
   const markdown = readme.split('<!-- readme-start-here -->')[1].split('<!-- end-readme-start-here -->')[0];
+  assert.equal(markdown.match(/^### (.+)$/m)?.[1], 'Chat with your agent');
+  for (const locale of ['de', 'es', 'fr', 'id', 'ja', 'pt-BR', 'ru', 'zh-CN']) {
+    const section = read(`README.${locale}.md`).split('<!-- readme-start-here -->')[1].split('<!-- end-readme-start-here -->')[0];
+    assert.match(section, /<a name="chat-with-your-agent"><\/a>[\s\S]*<a name="create-a-local-workboard"><\/a>/, locale);
+  }
   const labels = markdown.split('\n').filter(line => /· Tagged source /i.test(line));
   assert.deepEqual(labels, []);
   for (const journey of catalog.journeys.filter(({ source }) => source === 'tagged')) {

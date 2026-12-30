@@ -126,13 +126,6 @@ Du musst Manager oder Messaging nicht zuerst installieren — [installiere jedes
 
 Probiere eine der folgenden Aufgaben mit einer Anleitung für das passende Release aus.
 
-<a name="create-a-local-workboard"></a>
-### Ein lokales Workboard erstellen
-
-Installiere ein vorkompiliertes Workboard, erstelle eine Beispielaufgabe und zeige sie im Browser an. SQLite ist integriert; du brauchst weder ein Modell noch einen Datenbankserver oder einen Checkout.
-
-- [Workboard aus einem nativen Release installieren](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
-
 <a name="chat-with-your-agent"></a>
 ### Mit deinem Agenten chatten
 
@@ -143,6 +136,13 @@ Behalte dein vorhandenes Agenten-Harness bei. Wähle eine Einrichtungsanleitung:
 - [Matrix einrichten](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Manuelle Einrichtung unter Linux in einem unverschlüsselten Raum.
 - [Slack einrichten](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Manuelle Einrichtung mit einer dedizierten Slack-App im Socket Mode.
 - [Discord einrichten](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Manuelle Einrichtung mit einem dedizierten Discord-Bot und Message Content Intent.
+
+<a name="create-a-local-workboard"></a>
+### Ein lokales Workboard erstellen
+
+Installiere ein vorkompiliertes Workboard, erstelle eine Beispielaufgabe und zeige sie im Browser an. SQLite ist integriert; du brauchst weder ein Modell noch einen Datenbankserver oder einen Checkout.
+
+- [Workboard aus einem nativen Release installieren](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
 <a name="run-your-first-forge-workflow"></a>
 ### Den ersten Forge-Workflow ausführen
