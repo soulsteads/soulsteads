@@ -26,7 +26,7 @@ export function renderDemo({ slug, name, demo }, prefix = '') {
     <div class="demo-player" id="${id}" popover role="dialog" aria-label="${escape(name)} demo">
       <div class="demo-toolbar"><strong>${escape(name)}</strong><a href="${path}.gif">Full size</a><button type="button" popovertarget="${id}" popovertargetaction="hide" autofocus>Close</button></div>
       <img src="${path}.gif" loading="lazy" alt="${escape(demo.title)}" />
-      <p>${escape(demo.description)}</p>
+      <p>${escape(demo.description)}<br><small>Example workflow. The interface may differ from the linked release.</small></p>
     </div>`;
 }
 

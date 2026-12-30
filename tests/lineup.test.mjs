@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { renderDiagramMarks, renderLineup, renderReadme, renderReleases, renderSetupSkill } from "../scripts/render-lineup.mjs";
+import { renderDiagramMarks, renderLineup, renderReadme, renderReleases, renderSetupSkill, readmeReleaseVersions, readmeVersionCells, renderLocalizedReadmeVersions } from "../scripts/render-lineup.mjs";
 const data=JSON.parse(readFileSync(new URL("../data/products.json",import.meta.url),"utf8"));
 const html=readFileSync(new URL("../docs/index.html",import.meta.url),"utf8");
 const readme=readFileSync(new URL("../README.md",import.meta.url),"utf8");
@@ -98,7 +98,11 @@ test('README and public site point to a separate release catalog', () => {
   assert.doesNotMatch(readme, /^## Released on GitHub$/m, 'the full release catalog stays out of the README');
   assert.match(readme, /\]\(RELEASES\.md\)/);
   assert.match(readme, /<a name="released-on-github"><\/a>/, 'preserve old catalog bookmarks');
-  assert.doesNotMatch(readme, /\/releases\/tag\//);
+  const outsideLineup = readme.replace(/<!-- readme-lineup -->[\s\S]*?<!-- end-readme-lineup -->/, "");
+  assert.doesNotMatch(outsideLineup, /\/releases\/tag\//);
+  assert.doesNotMatch(readme, /^## Latest releases$/m);
+  assert.doesNotMatch(readme, /<!-- readme-releases -->/);
+  assert.match(readme, /<a name="latest-releases"><\/a>/);
 
   const catalogUrl = `${data.organization}/soulsteads/blob/main/RELEASES.md`;
   const siteCatalogLinks = [...html.matchAll(/href="([^"]+)">release catalog<\/a>/g)].map(([, href]) => href);
@@ -113,15 +117,48 @@ test('Tools at a glance links each product name to its GitHub repository', () =>
   assert.ok(lineup, 'the README keeps the product overview');
   const products = data.products.filter(p => p.published.implementation);
   const [header, divider, ...rows] = lineup.trim().split('\n');
-  assert.equal(header, '|  | Tool | What it does |');
-  assert.equal(divider, '|---|---|---|');
+  assert.equal(header, '|  | Tool | Latest release | What it does |');
+  assert.equal(divider, '|---|---|---|---|');
+  const versions = readmeVersionCells(data);
   assert.deepEqual(rows, products.map(p => {
     const icon = `<img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28">`;
     const name = `[${p.name}](${data.organization}/${p.published.repo})`;
-    if (!p.published.releaseTag) return `| ${icon} | ${name} (source preview) | ${p.purpose} |`;
+    if (!p.published.releaseTag) return `| ${icon} | ${name} (source preview) | ${versions.get(p.slug)} | ${p.purpose} |`;
     const suffix = p.maturity === 'preview' ? ' (source preview)' : '';
-    return `| ${icon} | ${name}${suffix} | ${p.taggedSetup.summary} |`;
+    return `| ${icon} | ${name}${suffix} | ${versions.get(p.slug)} | ${p.taggedSetup.summary} |`;
   }));
+});
+
+test('README release display distinguishes verified stable and newer prerelease links without repinning', () => {
+  const pinnedTag = data.products.find(p => p.slug === 'agent-messaging').published.releaseTag;
+  for (const p of data.products.filter(p => p.published.implementation && p.published.releaseTag)) {
+    const {stable, prerelease} = readmeReleaseVersions[p.slug];
+    const prefix = `${data.organization}/${p.published.repo}/releases/tag/`;
+    assert.ok(readme.includes(`[${stable}](${prefix}${stable})`), p.name);
+    if (prerelease) assert.match(readmeVersionCells(data).get(p.slug), /\(.*prerelease\)/);
+    if (prerelease) assert.ok(readme.includes(`[${prerelease}](${prefix}${prerelease})`), p.name);
+  }
+  const updated = structuredClone(readmeReleaseVersions);
+  updated['agent-messaging'].stable = 'v9.8.7';
+  assert.match(renderReadme(data, readme, updated), /agent-messaging\/releases\/tag\/v9\.8\.7/);
+  assert.equal(data.products.find(p => p.slug === 'agent-messaging').published.releaseTag, pinnedTag);
+  assert.equal(renderReleases(data, releasesDoc), releasesDoc);
+  assert.equal(renderLineup(data, html), html);
+  updated['agent-messaging'].prerelease = 'v9.0.0';
+  assert.throws(() => renderReadme(data, readme, updated), /Invalid display-only release versions/);
+  delete updated['agent-messaging'];
+  assert.throws(() => renderReadme(data, readme, updated), /does not match published product lineup/);
+});
+
+test('all eight translations use the same release display and preserve the single table', () => {
+  for (const locale of ['zh-CN', 'es', 'pt-BR', 'ja', 'de', 'id', 'ru', 'fr']) {
+    const localized = readFileSync(new URL(`../README.${locale}.md`, import.meta.url), 'utf8');
+    assert.equal(renderLocalizedReadmeVersions(data, localized, locale), localized, locale);
+    assert.doesNotMatch(localized, /<!-- readme-releases -->/, locale);
+    assert.match(localized, /<a name="latest-releases"><\/a>/, locale);
+    assert.match(localized, /<!-- Soulsteads project concept and direction: Scott Glover /, locale);
+    for (const cell of readmeVersionCells(data, locale).values()) assert.ok(localized.includes(cell), locale);
+  }
 });
 
 test('the separate catalog gives each tagged tool a purpose and matching links', () => {

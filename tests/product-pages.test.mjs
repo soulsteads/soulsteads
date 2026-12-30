@@ -60,6 +60,8 @@ test('every product has a local animated demo and a still preview on both pages'
       assert.ok(page.includes(`id="demo-${slug}" popover`));
       assert.ok(page.includes(`src="${prefix}${path}.webp"`));
       assert.ok(page.includes(`src="${prefix}${path}.gif" loading="lazy"`));
+      const player = page.match(new RegExp(`id="demo-${slug}" popover[\\s\\S]*?<p>([\\s\\S]*?)</p>\\s*</div>`));
+      assert.ok(player?.[1]?.includes("Example workflow. The interface may differ from the linked release."), slug);
     }
   }
 });

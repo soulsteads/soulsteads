@@ -188,29 +188,85 @@ export function renderLineup(data, html) {
   return block(html, 'faq-items', faq);
 }
 
-export function renderReadme(data, markdown) {
+// Display-only published versions. Reviewed installer/source pins in products.json
+// and install-channels.json remain independent of this README presentation.
+export const readmeReleaseVersions = JSON.parse(readFileSync(new URL('data/readme-release-versions.json', root), 'utf8'));
+const numericTag = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+const tagTuple = tag => numericTag.exec(tag)?.slice(1).map(Number);
+const newerTag = (a, b) => {
+  const left = tagTuple(a), right = tagTuple(b);
+  if (!left || !right) return false;
+  for (let i = 0; i < 3; i++) {
+    if (left[i] !== right[i]) return left[i] > right[i];
+  }
+  return false;
+};
+const releaseLabels = {
+  en: ['Latest release', 'prerelease', 'native prerelease'],
+  'zh-CN': ['最新版本', '预发布', '原生预发布'],
+  es: ['Última versión', 'versión preliminar', 'versión nativa preliminar'],
+  'pt-BR': ['Versão mais recente', 'pré-lançamento', 'pré-lançamento nativo'],
+  ja: ['最新リリース', 'プレリリース', 'ネイティブプレリリース'],
+  de: ['Neueste Version', 'Vorabversion', 'native Vorabversion'],
+  id: ['Rilis terbaru', 'prarilis', 'prarilis native'],
+  ru: ['Последний выпуск', 'предварительный выпуск', 'нативный предварительный выпуск'],
+  fr: ['Dernière version', 'préversion', 'préversion native'],
+};
+export function readmeVersionCells(data, locale = 'en', versions = readmeReleaseVersions) {
+  const products = publicProducts(data);
+  const labels = releaseLabels[locale];
+  if (!labels || !versions || typeof versions !== 'object' || Array.isArray(versions)) throw Error('Invalid README release display');
+  const expected = products.filter(p => p.published.releaseTag).map(p => p.slug).sort();
+  if (JSON.stringify(Object.keys(versions).sort()) !== JSON.stringify(expected)) throw Error('README release display does not match published product lineup');
+  return new Map(products.map(p => {
+    if (!p.published.releaseTag) return [p.slug, '—'];
+    const entry = versions[p.slug];
+    if (!entry || typeof entry.stable !== 'string' || !tagTuple(entry.stable) ||
+        Object.keys(entry).some(key => !['stable', 'prerelease'].includes(key)) ||
+        (entry.prerelease !== undefined && (typeof entry.prerelease !== 'string' || !newerTag(entry.prerelease, entry.stable)))) {
+      throw Error(`Invalid display-only release versions for ${p.slug}`);
+    }
+    const url = `${data.organization}/${p.published.repo}/releases/tag/`;
+    const stable = `[${entry.stable}](${url}${entry.stable})`;
+    const preview = entry.prerelease ? `<br>[${entry.prerelease}](${url}${entry.prerelease}) (${p.slug === 'agent-skillstore' ? labels[2] : labels[1]})` : '';
+    return [p.slug, stable + preview];
+  }));
+}
+
+export function renderReadme(data, markdown, versions = readmeReleaseVersions) {
   markdown = block(markdown, 'readme-start-here', renderStartHereReadme(data));
-  const versions = publicProducts(data).filter(p => p.published.releaseTag).map(p => {
-    const anchor = p.name.toLowerCase().replaceAll(' ', '-');
-    return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | [${p.name}](RELEASES.md#${anchor}) | ${p.published.releaseTag} |`;
-  });
-  markdown = block(markdown, 'readme-releases', [
-    '|  | Product | Version |',
-    '|---|---|---|',
-    ...versions,
-    '',
-    'See the [release catalog](RELEASES.md) for downloads, checksums, and matching setup guides.',
-  ].join('\n'));
+  const cells = readmeVersionCells(data, 'en', versions);
   const entries = publicProducts(data).map(p => {
     const name = `[${p.name}](${data.organization}/${p.published.repo})`;
     const label = p.maturity === 'preview' || !p.published.releaseTag ? ' (source preview)' : '';
-    return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | ${name}${label} | ${productSummary(p)} |`;
+    return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | ${name}${label} | ${cells.get(p.slug)} | ${productSummary(p)} |`;
   });
   return block(markdown, 'readme-lineup', [
-    '|  | Tool | What it does |',
-    '|---|---|---|',
+    '|  | Tool | Latest release | What it does |',
+    '|---|---|---|---|',
     ...entries,
   ].join('\n'));
+}
+
+// Preserve each existing translated tool name, heading and purpose while synchronizing
+// only the release display cells. Translations retain their own prose and links.
+export function renderLocalizedReadmeVersions(data, markdown, locale, versions = readmeReleaseVersions) {
+  const cells = readmeVersionCells(data, locale, versions);
+  const marker = /<!-- readme-lineup -->\n([\s\S]+?)\n<!-- end-readme-lineup -->/;
+  const match = marker.exec(markdown);
+  if (!match) throw Error(`Missing localized lineup for ${locale}`);
+  const [header, divider, ...rows] = match[1].split('\n');
+  const seen = new Set();
+  const result = rows.map(row => {
+    const parts = row.split(' | ');
+    const slug = /product-marks\/([a-z-]+)\.png/.exec(parts[0])?.[1];
+    if (parts.length !== 4 || !cells.has(slug) || seen.has(slug)) throw Error(`Invalid localized lineup row: ${locale}`);
+    seen.add(slug);
+    parts[2] = cells.get(slug);
+    return parts.join(' | ');
+  });
+  if (seen.size !== cells.size || !header.includes(` | ${releaseLabels[locale][0]} | `) || divider !== '|---|---|---|---|') throw Error(`Incomplete localized lineup: ${locale}`);
+  return block(markdown, 'readme-lineup', [header, divider, ...result].join('\n'));
 }
 
 export function renderReleases(data, markdown) {
@@ -397,6 +453,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const catalog = JSON.parse(readFileSync(new URL('data/install-channels.json', root), 'utf8'));
   for (const [path, render] of [
     ['docs/index.html', renderLineup], ['README.md', renderReadme],
+    ...Object.keys(releaseLabels).filter(locale => locale !== 'en').map(locale =>
+      [`README.${locale}.md`, (site, readme) => renderLocalizedReadmeVersions(site, readme, locale)]),
     ...[...renderStandalonePages(data)].map(([path, page]) => [path, () => page]),
     ['RELEASES.md', renderReleases],
     ['.agents/skills/soulsteads-setup/SKILL.md', renderSetupSkill],

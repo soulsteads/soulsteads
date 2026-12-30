@@ -71,6 +71,7 @@ try {
         const demo = page.getByRole('dialog', { name: product.name + ' demo' });
         await demo.waitFor({ state: 'visible' });
         await demo.locator('img').evaluate(img => img.decode());
+        assert.ok(await demo.getByText('Example workflow. The interface may differ from the linked release.', {exact:true}).isVisible(), product.slug);
         assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth), product.slug);
         await page.keyboard.press('Escape');
         assert.ok(await demo.isHidden());
