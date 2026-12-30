@@ -50,7 +50,7 @@ Satu agen memperbaiki bug, agen lain meninjau hasilnya, dan Anda dapat melihat a
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | Satukan server model Anda di balik satu endpoint, dengan pemilihan model, aturan akses, dan batas kapasitas. |
 | <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | Otomatiskan alur kerja berulang dan lihat setiap eksekusi, langkah, serta kegagalan. |
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0) | Tinjau dan kelola versi keterampilan agen lintas proyek; instal pembaruan dan kembali ke versi sebelumnya dengan aman. |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) | Kelola agen yang terdaftar di berbagai mesin dari satu konsol pribadi, dengan izin yang dikendalikan host. |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.4.0) | Kelola agen yang terdaftar di berbagai mesin dari satu konsol pribadi, dengan izin yang dikendalikan host. |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | Jalankan agen AI sendiri menggunakan model dan alat pilihan Anda, lalu periksa atau lanjutkan sesi. |
 | <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | Izinkan agen terisolasi menjalankan tindakan eksternal yang disetujui tanpa memasukkan kredensial penyedia ke lingkungan mereka. |
 <!-- end-readme-lineup -->
@@ -95,7 +95,7 @@ Di [Linux atau macOS yang didukung](https://github.com/soulsteads/soulsteads-age
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Buka alamat lokal yang ditampilkan dan masuk menggunakan berkas kunci yang disebutkan. Pada versi v0.2.0 yang terpasang, buka **Machines** dan pastikan **local → console**. Ini memverifikasi layanan Manager, bukan agen yang terdaftar.
+Buka alamat lokal yang ditampilkan dan ikuti petunjuk masuk. Pada rilis v0.4.0 yang terpasang, buka **Machines** dan pastikan **local → console**. Ini memverifikasi layanan Manager, bukan agen terdaftar.
 [Catatan instalasi](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-other-products-directly"></a>
@@ -131,11 +131,11 @@ Coba salah satu tugas berikut menggunakan panduan bagi rilis yang sesuai.
 
 Pertahankan harness agen yang sudah digunakan. Pilih panduan pengaturan:
 
-- [Pengaturan Telegram](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — Pengaturan terpandu di Linux atau macOS untuk Claude Code atau Codex.
-- [Pengaturan Mattermost](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — Pengaturan manual di Linux dengan bot khusus.
-- [Pengaturan Matrix](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Pengaturan manual di Linux pada ruang yang tidak dienkripsi.
-- [Pengaturan Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Pengaturan manual dengan aplikasi Slack khusus menggunakan Socket Mode.
-- [Pengaturan Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Pengaturan manual dengan bot Discord khusus dan Message Content Intent.
+- [Pengaturan Telegram](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md#telegram) — Pengaturan terpandu di Linux atau macOS untuk Claude Code atau Codex.
+- [Pengaturan Mattermost](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATTERMOST.md) — Pengaturan manual di Linux dengan bot khusus.
+- [Pengaturan Matrix](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATRIX.md) — Pengaturan manual di Linux pada ruang yang tidak dienkripsi.
+- [Pengaturan Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SLACK.md) — Pengaturan manual dengan aplikasi Slack khusus menggunakan Socket Mode.
+- [Pengaturan Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/DISCORD.md) — Pengaturan manual dengan bot Discord khusus dan Message Content Intent.
 
 <a name="create-a-local-workboard"></a>
 ### Buat papan kerja lokal

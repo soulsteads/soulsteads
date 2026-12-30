@@ -50,7 +50,7 @@ Soulsteads — это набор инструментов с открытым и
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | Объедините серверы моделей за одной точкой доступа с выбором моделей, правилами доступа и ограничениями нагрузки. |
 | <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | Автоматизируйте повторяющиеся рабочие процессы и просматривайте каждый запуск, этап и сбой. |
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0) | Проверяйте навыки агентов и управляйте их версиями в разных проектах; устанавливайте обновления и безопасно откатывайтесь. |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) | Управляйте зарегистрированными агентами на разных машинах из одной приватной консоли с разрешениями, контролируемыми хостом. |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.4.0) | Управляйте зарегистрированными агентами на разных машинах из одной приватной консоли с разрешениями, контролируемыми хостом. |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | Запускайте собственных ИИ-агентов с выбранными моделями и инструментами, просматривайте или возобновляйте сеансы. |
 | <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | Разрешайте изолированным агентам одобренные внешние действия, не помещая учетные данные провайдеров в их окружения. |
 <!-- end-readme-lineup -->
@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-Откройте выведенный локальный адрес и войдите с помощью указанного файла ключа. В установленном релизе v0.2.0 откройте **Machines** и убедитесь, что отображается **local → console**. Это проверка службы Manager, а не зарегистрированного агента.
+Откройте выведенный локальный адрес и следуйте инструкциям по входу. В установленном релизе v0.4.0 откройте **Machines** и убедитесь, что отображается **local → console**. Это проверяет службу Manager, а не зарегистрированного агента.
 [Примечания по установке](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-other-products-directly"></a>
@@ -131,11 +131,11 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 
 Сохраните существующую harness-среду агента. Выберите руководство по настройке:
 
-- [Настройка Telegram](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — Пошаговая настройка в Linux или macOS для Claude Code или Codex.
-- [Настройка Mattermost](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — Ручная настройка в Linux с выделенным ботом.
-- [Настройка Matrix](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Ручная настройка в Linux в комнате без шифрования.
-- [Настройка Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Ручная настройка с выделенным приложением Slack в Socket Mode.
-- [Настройка Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Ручная настройка с выделенным ботом Discord и Message Content Intent.
+- [Настройка Telegram](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md#telegram) — Пошаговая настройка в Linux или macOS для Claude Code или Codex.
+- [Настройка Mattermost](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATTERMOST.md) — Ручная настройка в Linux с выделенным ботом.
+- [Настройка Matrix](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATRIX.md) — Ручная настройка в Linux в комнате без шифрования.
+- [Настройка Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SLACK.md) — Ручная настройка с выделенным приложением Slack в Socket Mode.
+- [Настройка Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/DISCORD.md) — Ручная настройка с выделенным ботом Discord и Message Content Intent.
 
 <a name="create-a-local-workboard"></a>
 ### Создать локальную рабочую доску

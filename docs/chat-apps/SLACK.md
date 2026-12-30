@@ -1,5 +1,7 @@
 # Connect Slack to Soulsteads
 
+> Historical v0.7.0 walkthrough. For current installations, use the [v0.9.1 Slack guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SLACK.md). Do not downgrade an active service.
+
 [Back to Soulsteads](../../README.md#connect-slack-or-discord) · [Install Agent Messaging](README.md#1-install-the-cli-and-prepare-your-agent) · [Discord](DISCORD.md)
 
 Talk to your agent from a Slack channel and receive its response in the thread.

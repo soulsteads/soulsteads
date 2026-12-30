@@ -26,12 +26,12 @@ These are reviewed public source pins for this skill, not claims that the pinned
 | Product | Public repository / release tag | Reviewed commit | Read first |
 | --- | --- | --- | --- |
 | Agent Home | `https://github.com/soulsteads/soulsteads-agent-home.git` / `v0.4.2` | `72f1781e06f9` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-home/blob/v0.4.2/README.md#get-started) |
-| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.7.0` | `0bc73955341f` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#before-you-start) |
+| Agent Messaging | `https://github.com/soulsteads/soulsteads-agent-messaging.git` / `v0.9.1` | `2d2636a19e4c` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md#before-you-start) |
 | Agent Workboard | `https://github.com/soulsteads/soulsteads-agent-workboard.git` / `v0.5.0` | `0f531205e95c` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md) |
 | Model Router | `https://github.com/soulsteads/soulsteads-model-router.git` / `v0.4.0` | `c4763cb5c7d0` | [Setup guide](https://github.com/soulsteads/soulsteads-model-router/blob/v0.4.0/docs/SETUP.md#prerequisites) |
 | Agent Forge | `https://github.com/soulsteads/soulsteads-agent-forge.git` / `v0.4.0` | `c11f3904dbe9` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-forge/blob/v0.4.0/README.md#release-packages) |
 | Agent Skillstore | `https://github.com/soulsteads/soulsteads-agent-skillstore.git` / `v0.3.0` | `76e5f0c76435` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-skillstore/blob/v0.3.0/docs/quickstart.md#quickstart) |
-| Agent Manager | `https://github.com/soulsteads/soulsteads-agent-manager.git` / `v0.2.0` | `db227114cf81` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) |
+| Agent Manager | `https://github.com/soulsteads/soulsteads-agent-manager.git` / `v0.4.0` | `aca74ec2a8e4` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.4.0/docs/packaged-install.md) |
 | Agent Harness | `https://github.com/soulsteads/soulsteads-agent-harness.git` / `v0.3.0` | `83362bfecdc0` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/START-HERE.md#set-up-your-workspace) |
 | Agent Gateway | `https://github.com/soulsteads/soulsteads-agent-gateway.git` / `v0.3.1` | `f25507fc3e5d` | [Setup guide](https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce854349/docs/native-releases.md) |
 <!-- end-setup-pins -->

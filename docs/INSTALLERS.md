@@ -12,7 +12,7 @@ after the installed CLI starts successfully.
 |---|---|
 | Install using the shared script | [Bash](#bash) |
 | Install with a package manager | [Homebrew](#homebrew) |
-| Find a particular product, version and platform | [Agent Messaging](#agent-messaging-070) through [Agent Manager](#agent-manager-020) below |
+| Find a particular product, version and platform | [Agent Messaging](#agent-messaging-091) through [Agent Manager](#agent-manager-040) below |
 | Update or restore an earlier version | [Upgrades and rollback](#upgrades-and-rollback) |
 | Maintain the shared asset catalog | [Maintainer checks](#maintainer-checks) |
 
@@ -56,7 +56,9 @@ Use [the Homebrew guide](HOMEBREW.md) to select a published formula. Available
 platforms depend on that release's exact assets. The shared installer catalog
 tracks native Linux x86-64 and ARM64 and macOS Intel and Apple Silicon.
 
-## Agent Messaging 0.7.0
+<a name="agent-messaging-070"></a>
+
+## Agent Messaging 0.9.1
 
 ```sh
 bash install.sh messaging
@@ -75,11 +77,12 @@ Debian packages and macOS signing. The setup guide covers provider credentials
 and sender allowlists before starting the connector.
 
 For a first local reply, sign in to your coding agent and follow the
-[Private Workspace quickstart](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot).
-The Workspace installer can reuse the CLI in the shared bin directory. If
-you set a different bin directory, add it to `PATH` first.
+[Private Workspace quickstart](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot).
+Follow the printed owner enrollment instructions. Saved backend changes may
+require a restart. The current Workspace installer can explicitly reuse the
+shared CLI with `--reuse-existing`; keep any existing Workspace intact.
 
-[Agent Messaging v0.7.0 release](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) · [Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/0bc73955341f/docs/SETUP.md#before-you-start)
+[Agent Messaging v0.9.1 release](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) · [Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/2d2636a19e4c/docs/SETUP.md#before-you-start)
 
 ## Agent Home 0.4.2 and Model Router 0.4.0
 
@@ -302,7 +305,9 @@ SQLite is bundled. Running the installer leaves the dashboard stopped. Use Ubunt
 
 [Agent Workboard release](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) · [Version-matched setup](https://github.com/soulsteads/soulsteads-agent-workboard/blob/0f531205e95c/docs/native-releases.md)
 
-## Agent Manager 0.2.0
+<a name="agent-manager-020"></a>
+
+## Agent Manager 0.4.0
 
 For the pinned CLI package without a service, run this from the suite checkout:
 
@@ -321,8 +326,8 @@ For Homebrew, run `brew install --formula soulsteads/tools/soulsteads-agent-mana
 after tapping. Both installers support macOS Intel and Apple Silicon, and
 Linux x86-64 and ARM64 with glibc 2.39 or newer. Debian users can also download the
 published package for their architecture and verify it against the release
-manifest. See the [packaged installation guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md)
-and the [v0.2.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0).
+manifest. See the [packaged installation guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.4.0/docs/packaged-install.md)
+and the [v0.4.0 assets](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.4.0).
 
 To start a local console, follow the [Manager service guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install).
 Use `--binary "$HOME/.soulsteads/bin/soulsteads-agent-manager"` with the

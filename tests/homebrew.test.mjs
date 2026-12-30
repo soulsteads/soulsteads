@@ -11,7 +11,7 @@ test('Homebrew tap keeps the established Messaging formula and pins the same Age
   assert.match(messaging, /class SoulsteadsAgentMessaging < Formula/);
   assert.ok(messaging.includes('license "Apache-2.0"'));
   assert.ok(messaging.includes('assert_path_exists pkgshare/"dependency-notices/INDEX.tsv"'));
-  assert.match(messaging, /v0\.7\.0/);
+  assert.match(messaging, /v0\.9\.1/);
   assert.match(messaging, /on_linux do[\s\S]*?on_arm do[\s\S]*?-linux-aarch64\.tar\.gz/);
   assert.match(messaging, /soulsteads-messaging/);
   assert.match(home, /class SoulsteadsAgentHome < Formula/);

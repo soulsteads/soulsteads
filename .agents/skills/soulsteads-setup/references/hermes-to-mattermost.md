@@ -1,6 +1,8 @@
 # Move a Hermes profile to an isolated Mattermost test
 
-This is a side-by-side migration, not a cutover. Keep Hermes, its credentials, conversations, and schedules running under their current owners. Plan the import, harness configuration, and connector separately. Use the reviewed release pins in the [setup skill](../SKILL.md); a fix on a PR or on `main` is not a released capability.
+> **Historical qualification:** This controlled workflow was verified with Messaging v0.7.0. Current installs use the pinned v0.9.1 guide in the setup skill; do not treat this walkthrough as a new-version compatibility test or downgrade an existing bridge.
+
+This is a side-by-side migration, not a cutover. Keep Hermes, its credentials, conversations, and schedules running under their current owners. Plan the import, harness configuration, and connector separately. For this historical fixture, use the exact versions below; use the [setup skill](../SKILL.md)’s current pins only for a new, separately qualified journey. A fix on a PR or on `main` is not a released capability.
 
 ## 1. Inspect the definition without writing a Home
 

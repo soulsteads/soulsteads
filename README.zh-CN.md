@@ -50,7 +50,7 @@ Soulsteads 是一套开源、自托管的工具，帮助 AI 智能体完成你�
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | 让模型服务器统一接入一个端点，并管理模型选择、访问规则和容量限制。 |
 | <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | 自动运行重复性工作流，查看每次执行、每个步骤和每项故障。 |
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0) | 跨项目审核智能体技能并管理版本；安装更新并安全回退。 |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) | 在一个私有控制台中跨机器管理已登记的智能体，权限由主机控制。 |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.4.0) | 在一个私有控制台中跨机器管理已登记的智能体，权限由主机控制。 |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | 使用自选模型和工具运行自己的 AI 智能体，并查看或恢复会话。 |
 | <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | 让隔离的智能体执行已批准的外部操作，同时避免服务商凭据进入其运行环境。 |
 <!-- end-readme-lineup -->
@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-打开命令输出的本地地址，使用其指定的密钥文件登录。在已安装的 v0.2.0 版本中打开 **Machines**，确认 **local → console**。这验证的是 Manager 服务，而不是已注册的智能体。
+打开显示的本地地址，按照登录提示操作。在已安装的 v0.4.0 版本中打开 **Machines**，确认 **local → console**。这验证的是 Manager 服务，而不是已注册的智能体。
 [安装说明](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-other-products-directly"></a>
@@ -131,11 +131,11 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 
 保留现有的智能体 harness。选择配置指南：
 
-- [Telegram 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — 在 Linux 或 macOS 上为 Claude Code 或 Codex 进行引导式配置。
-- [Mattermost 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — 在 Linux 上使用专用机器人手动配置。
-- [Matrix 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — 在 Linux 上的未加密房间中手动配置。
-- [Slack 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — 使用专用 Slack 应用及 Socket Mode 手动配置。
-- [Discord 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — 使用专用 Discord 机器人及 Message Content Intent 手动配置。
+- [Telegram 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md#telegram) — 在 Linux 或 macOS 上为 Claude Code 或 Codex 进行引导式配置。
+- [Mattermost 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATTERMOST.md) — 在 Linux 上使用专用机器人手动配置。
+- [Matrix 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATRIX.md) — 在 Linux 上的未加密房间中手动配置。
+- [Slack 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SLACK.md) — 使用专用 Slack 应用及 Socket Mode 手动配置。
+- [Discord 配置](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/DISCORD.md) — 使用专用 Discord 机器人及 Message Content Intent 手动配置。
 
 <a name="create-a-local-workboard"></a>
 ### 创建本地工作看板

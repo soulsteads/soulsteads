@@ -63,14 +63,11 @@ See the [additional downloads](../RELEASES.md#additional-downloads) for supporte
 Run the installer from your own login session on [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install). It starts Manager as a user service.
 For a foreground trial, use the installer's [prepare mode](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#if-the-service-installer-cannot-start) and run the printed startup command.
 
-1. Open the address printed by the installer and sign in using the key file it names.
+1. Open the address or private setup launcher printed by the installer and follow the sign-in instructions.
 2. Next, open **Machines** and look for **local** and its **console** resource.
-3. The installed v0.2.0 release uses **Setup** to guide you through registering machines and components.
+3. The installed v0.4.0 release uses **Setup** to guide you through registering machines and components.
 
-**What the installed v0.2.0 release can do:** Setup guides give you owner-run instructions, not a general product installer. **Setup → Install Skillstore** is the exception for a [prepared native build on an enrolled Linux machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/operations.md#install-and-manage-skillstore). Install other products directly, then register their resources in Manager.
-
-> [!NOTE]
-> The Software tab in newer source builds is not part of the v0.2.0 release.
+**What the installed v0.4.0 release can do:** Setup guides give you owner-run instructions, not a general product installer. **Software** lists the reviewed release snapshot and registered resources. Supported native Linux installs and service controls require explicit host staging, enrollment and owner review; they do not automatically track newer releases. See the [released managed software guide](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.4.0/docs/managed-software.md). Install other products directly, then register their resources in Manager.
 
 [Install Manager with Homebrew](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#homebrew-macos-and-linux) · [Connect another machine](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/operations.md#additional-machines)
 
@@ -78,9 +75,9 @@ For a foreground trial, use the installer's [prepare mode](https://github.com/so
 
 Install and sign in to one coding agent first, then set up a local browser
 Workspace on x86-64 or ARM64 Linux (glibc 2.39+) or Intel or Apple Silicon macOS.
-Use the [private Workspace installer](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#private-workspace-installer-linux).
+Use the [private Workspace installer](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/install-and-deploy.md#private-workspace-installer-linux-and-macos).
 
-Open the address it prints, use the workspace key file it names, and send your agent a message. [Install Messaging with Homebrew](https://github.com/soulsteads/soulsteads-agent-messaging/blob/main/docs/install-and-deploy.md#homebrew-macos-and-linux) · [Connect a chat app](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
+Open the address or private setup launcher it prints and follow the owner sign-in or enrollment instructions. On macOS, if the installer prints an enrollment code or setup file, complete that step manually. After saving backend settings that require a restart, restart the existing Workspace as directed before asking for a first reply. [Install Messaging with Homebrew](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/install-and-deploy.md#homebrew-macos-and-linux) · [Connect a chat app](https://github.com/soulsteads/soulsteads-agent-messaging#get-started)
 
 Once your local chat works, add Manager if you want to register the agent or
 open the existing Workspace from a console. Messaging keeps its own Workspace
@@ -90,9 +87,9 @@ state and login. [Register a Workspace in Manager](https://github.com/soulsteads
 
 Use these step-by-step guides to create a dedicated bot, grant only the permissions it needs, configure Agent Messaging, and verify a first reply. No public webhook or source checkout is required.
 
-- **[Slack setup guide](chat-apps/SLACK.md)** — Socket Mode, app and bot tokens, channel mentions, and optional DMs.
-- **[Discord setup guide](chat-apps/DISCORD.md)** — Developer Portal, bot invite and permissions, Message Content Intent, and a first message.
-- [Shared CLI installation and user-service setup](chat-apps/README.md) · [All supported chat apps](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#find-your-platform)
+- **[Slack setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SLACK.md)** — Socket Mode, app and bot tokens, channel mentions, and optional DMs.
+- **[Discord setup guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/DISCORD.md)** — Developer Portal, bot invite and permissions, Message Content Intent, and a first message.
+- [Historical v0.7.0 walkthroughs](chat-apps/README.md) · [All supported chat apps](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md#find-your-platform)
 
 ### Install other products directly
 

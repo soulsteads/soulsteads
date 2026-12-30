@@ -135,9 +135,8 @@ Do not pass `--private-executable` to the reattachment helper.
 ### Keep or update a private executable
 
 Check `service install --help` on the CLI you intend to install. Continue
-only if it explicitly lists `--private-executable`. Messaging 0.7.0,
-Workboard 0.5.0 and Model Router 0.4.0 lack this option and the service
-control commands below. With those versions, use the reattachment and
+only if it explicitly lists `--private-executable`. Workboard 0.5.0 and Model Router 0.4.0 lack this
+option and the service control commands below. With those versions, use the reattachment and
 `systemctl --user` instructions above.
 
 On builds that offer this option, fresh Linuxbrew Messaging Workspace setup
@@ -185,7 +184,7 @@ plus Linux x86-64 and ARM64. On Linux, check the glibc floor for the product you
 
 | Native package | Linux minimum | What to check after installation |
 |---|---|---|
-| Agent Messaging 0.7.0 | glibc 2.39 | Homebrew tests each native runner; package share retains `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index. |
+| Agent Messaging 0.9.1 | glibc 2.39 | Homebrew tests each native runner; package share retains `LICENSE`, `NOTICE`, `MPL-SOURCE.md`, and dependency notice index. |
 | Chat Connector developer fixtures 0.2.0 | glibc 2.34 | [Release notes](https://github.com/soulsteads/soulsteads-chat-connector/releases/tag/v0.2.0): developer setup and macOS signing. |
 | Agent Computer 0.3.0 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-agent-computer/releases/tag/v0.3.0): CLI/package scope only; guest persistence and browser takeover are not qualified. |
 | ACP CLI 0.2.1 | glibc 2.39 | [Release notes](https://github.com/soulsteads/soulsteads-acp/releases/tag/v0.2.1): setup and macOS signing. |
@@ -194,7 +193,7 @@ plus Linux x86-64 and ARM64. On Linux, check the glibc floor for the product you
 | Agent Gateway 0.3.1 | glibc 2.39 | Installs `soulsteads-agent-gateway` and retains the release notices. |
 | Agent Harness 0.3.0 | glibc 2.39 | Installs `soulsteads-harness` and retains the release notices. |
 | Model Router 0.4.0 | glibc 2.34 | Package share retains the project license, notice, LiteLLM license and dependency notices. |
-| Agent Manager 0.2.0 | glibc 2.39 | Installs the CLI and retains its license, notice and dependency notices under package share. Use the tagged Manager guide to set up a service or enroll machines. |
+| Agent Manager 0.4.0 | glibc 2.39 | Installs the CLI and retains its license, notice and dependency notices under package share. Use the tagged Manager guide to set up a service or enroll machines. |
 
 **Python packages and the separate Rust preview**
 
