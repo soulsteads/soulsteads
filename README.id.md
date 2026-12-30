@@ -30,8 +30,6 @@ Satu agen memperbaiki bug. Agen lain memeriksa hasilnya. Anda dapat melihat siap
 | Papan tugas bersama tanpa akun model atau basis data terpisah | [Coba Workboard lokal](#create-a-local-workboard) |
 | Alat tertentu yang sudah Anda pilih | [Instal langsung](docs/OVERVIEW.md#install-other-products-directly) |
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 <a name="what-you-can-do"></a>
 ## Yang bisa Anda lakukan
 

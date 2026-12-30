@@ -9,7 +9,7 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs"
-SITE_TYPES = {".css", ".html", ".jpg", ".jpeg", ".js", ".md", ".png", ".svg", ".txt", ".webp", ".xml"}
+SITE_TYPES = {".css", ".gif", ".html", ".jpg", ".jpeg", ".js", ".md", ".png", ".svg", ".txt", ".webp", ".xml"}
 
 
 def files():

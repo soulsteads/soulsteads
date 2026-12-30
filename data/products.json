@@ -114,6 +114,11 @@
   "products": [
     {
       "slug": "agent-home",
+      "demo": {
+        "title": "Switch from Pi to Codex",
+        "seconds": 13,
+        "description": "Switch the reviewer’s runtime and check the Git diff. Only the configuration file changed."
+      },
       "name": "Agent Home",
       "icon": "\u2302",
       "tone": "mint",
@@ -229,6 +234,11 @@
     },
     {
       "slug": "agent-messaging",
+      "demo": {
+        "title": "Run a check from chat",
+        "seconds": 11,
+        "description": "The agent runs a shell script in a private workspace and reports back. The activity log shows the command and its status."
+      },
       "name": "Agent Messaging",
       "icon": "\u2194",
       "tone": "blue",
@@ -398,6 +408,11 @@
     },
     {
       "slug": "agent-workboard",
+      "demo": {
+        "title": "Claim a task",
+        "seconds": 7,
+        "description": "Docs Agent claims a ready task. The card moves to In Progress and shows who owns the next step."
+      },
       "name": "Agent Workboard",
       "icon": "\u25a4",
       "tone": "teal",
@@ -555,6 +570,11 @@
     },
     {
       "slug": "model-router",
+      "demo": {
+        "title": "Reorder routing rules",
+        "seconds": 7,
+        "description": "Move tool requests ahead of image requests in a draft. The running policy stays unchanged."
+      },
       "name": "Model Router",
       "icon": "\u2442",
       "tone": "amber",
@@ -672,6 +692,11 @@
     },
     {
       "slug": "agent-forge",
+      "demo": {
+        "title": "Inspect a workflow run",
+        "seconds": 10,
+        "description": "Run a two-step release checklist, then open each step to see how its output became the final report."
+      },
       "name": "Agent Forge",
       "icon": "\u2733",
       "tone": "violet",
@@ -802,6 +827,11 @@
     },
     {
       "slug": "agent-skillstore",
+      "demo": {
+        "title": "Compare skill versions",
+        "seconds": 7,
+        "description": "Open a skill in the catalog and compare a proposed edit with the reviewed instructions before installing it."
+      },
       "name": "Agent Skillstore",
       "icon": "\u2756",
       "tone": "slate",
@@ -914,6 +944,11 @@
     },
     {
       "slug": "agent-manager",
+      "demo": {
+        "title": "Inspect an agent across machines",
+        "seconds": 8,
+        "description": "Find a missing Model Router path in the inventory and check which resources the release agent uses on each machine."
+      },
       "name": "Agent Manager",
       "icon": "\u25a6",
       "tone": "teal",
@@ -1004,6 +1039,11 @@
     },
     {
       "slug": "agent-harness",
+      "demo": {
+        "title": "Find a release blocker",
+        "seconds": 9,
+        "description": "A local model spots a missing macOS sign-off. Expand the turn to see that Harness read the checklist."
+      },
       "name": "Agent Harness",
       "icon": "\u2318",
       "need": "Run a local agent session with your own model endpoint",
@@ -1104,6 +1144,11 @@
     },
     {
       "slug": "agent-gateway",
+      "demo": {
+        "title": "Check approval rules",
+        "seconds": 9,
+        "description": "A build status check can run automatically. Promoting a release requires approval. The rule explorer shows both without running either."
+      },
       "name": "Agent Gateway",
       "icon": "\u25c7",
       "tone": "blue",

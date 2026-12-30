@@ -30,8 +30,6 @@
 | Общая доска задач без учётной записи модели или отдельной базы данных | [Попробовать локальный Workboard](#create-a-local-workboard) |
 | Конкретный инструмент, который вы уже выбрали | [Установить его напрямую](docs/OVERVIEW.md#install-other-products-directly) |
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 <a name="what-you-can-do"></a>
 ## Что можно сделать
 

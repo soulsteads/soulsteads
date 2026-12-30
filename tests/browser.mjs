@@ -115,6 +115,13 @@ try {
   assert.equal(await page.locator(".product-card:visible").count(), 9);
   for (const card of await page.locator(".product-card").all()) {
     await card.locator(".product-mark").evaluate(img => img.decode());
+    const preview = card.locator(".demo-preview");
+    await preview.click();
+    const demo = card.getByRole("dialog");
+    await demo.locator("img").evaluate(img => img.decode());
+    assert.equal(await demo.locator("img").getAttribute("src"), `assets/demos/${await card.getAttribute("id")}.gif`);
+    await demo.getByRole("button", { name: "Close" }).click();
+    assert.ok(await demo.isHidden());
     assert.ok(await card.locator(".card-description").evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 16));
   }
   assert.equal(await page.getByRole('button', { name: /Source previews/ }).count(), 0);

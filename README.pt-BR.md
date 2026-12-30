@@ -30,8 +30,6 @@ Um agente corrige um bug. Outro verifica o resultado. Você vê quem é respons�
 | Um quadro de tarefas compartilhado sem conta de modelo ou banco de dados separado | [Experimentar um Workboard local](#create-a-local-workboard) |
 | Uma ferramenta específica que você já escolheu | [Instalá-la diretamente](docs/OVERVIEW.md#install-other-products-directly) |
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 <a name="what-you-can-do"></a>
 ## O que você pode fazer
 

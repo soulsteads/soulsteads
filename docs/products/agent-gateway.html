@@ -35,6 +35,15 @@
         <p>Native Linux and macOS archives for x86-64 and ARM64, plus Debian packages.</p>
         <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-gateway/blob/8c1fce8543496ef1335ecfd77a6af84e5804eecd/docs/native-releases.md">Set up Agent Gateway</a> <a href="https://github.com/soulsteads/soulsteads-agent-gateway">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1">Release downloads</a></p>
       </header>
+      <button type="button" class="demo-preview" popovertarget="demo-agent-gateway" aria-label="Watch Agent Gateway demo — Check approval rules, 9 seconds">
+      <img src="../assets/demos/agent-gateway.webp" loading="lazy" alt="" />
+      <span class="demo-label"><span aria-hidden="true">▶</span> Check approval rules <small>9s</small></span>
+    </button>
+    <div class="demo-player" id="demo-agent-gateway" popover role="dialog" aria-label="Agent Gateway demo">
+      <div class="demo-toolbar"><strong>Agent Gateway</strong><a href="../assets/demos/agent-gateway.gif">Full size</a><button type="button" popovertarget="demo-agent-gateway" popovertargetaction="hide" autofocus>Close</button></div>
+      <img src="../assets/demos/agent-gateway.gif" loading="lazy" alt="Check approval rules" />
+      <p>A build status check can run automatically. Promoting a release requires approval. The rule explorer shows both without running either.<br><small>Example workflow. The interface may differ from the linked release.</small></p>
+    </div>
       <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Allows, denies, or asks for approval for individually configured external operations.</li><li>Keeps service credentials out of agent environments and lets the operator revoke one workload independently.</li></ul></section>
       <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>A supported host and a private Gateway service.</li><li>An operator-approved external account and explicit grants before sending a live request.</li></ul></section>
       <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>Operation policy, scoped workload access, and audit records.</li></ul></section>

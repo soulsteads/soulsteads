@@ -35,6 +35,15 @@
         <p>Native archives for Linux and macOS, plus Linux Debian packages.</p>
         <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-workboard/blob/0f531205e95c93ebf9b0315d888373fef56da2ba/docs/native-releases.md">Set up Agent Workboard</a> <a href="https://github.com/soulsteads/soulsteads-agent-workboard">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0">Release downloads</a></p>
       </header>
+      <button type="button" class="demo-preview" popovertarget="demo-agent-workboard" aria-label="Watch Agent Workboard demo — Claim a task, 7 seconds">
+      <img src="../assets/demos/agent-workboard.webp" loading="lazy" alt="" />
+      <span class="demo-label"><span aria-hidden="true">▶</span> Claim a task <small>7s</small></span>
+    </button>
+    <div class="demo-player" id="demo-agent-workboard" popover role="dialog" aria-label="Agent Workboard demo">
+      <div class="demo-toolbar"><strong>Agent Workboard</strong><a href="../assets/demos/agent-workboard.gif">Full size</a><button type="button" popovertarget="demo-agent-workboard" popovertargetaction="hide" autofocus>Close</button></div>
+      <img src="../assets/demos/agent-workboard.gif" loading="lazy" alt="Claim a task" />
+      <p>Docs Agent claims a ready task. The card moves to In Progress and shows who owns the next step.<br><small>Example workflow. The interface may differ from the linked release.</small></p>
+    </div>
       <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>A Rust issue board for agents: projects, epics, stories, tasks, and bugs, with dependencies, priorities, and acceptance criteria.</li><li>Gives each claim one owner: expiring leases, heartbeats, and tokens that reject stale workers. Required revisions stop silent overwrites.</li><li>Agents work through MCP, a JSON CLI, or an authenticated HTTP API. People follow progress in a live, read-only web dashboard.</li><li>One binary and one SQLite database. An optional idempotency key makes a retried change safe.</li></ul></section>
       <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>A supported Linux or macOS system. The prebuilt binary includes SQLite.</li><li>A terminal and browser. You do not need an agent to try the example.</li></ul></section>
       <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>Issue, dependency, and claim lifecycles</li><li>The audit trail of which agent changed what</li><li>Per-agent API keys for access to the board</li></ul></section>

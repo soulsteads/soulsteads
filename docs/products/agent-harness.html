@@ -35,6 +35,15 @@
         <p>Linux and macOS native archives for x86-64 and ARM64, plus Debian packages.</p>
         <p class="product-guide-actions"><a class="button primary" href="https://github.com/soulsteads/soulsteads-agent-harness/blob/83362bfecdc0f75c77616d772f115a5956c30812/docs/START-HERE.md#set-up-your-workspace">Set up Agent Harness</a> <a href="https://github.com/soulsteads/soulsteads-agent-harness">GitHub repository</a> · <a href="https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0">Release downloads</a></p>
       </header>
+      <button type="button" class="demo-preview" popovertarget="demo-agent-harness" aria-label="Watch Agent Harness demo — Find a release blocker, 9 seconds">
+      <img src="../assets/demos/agent-harness.webp" loading="lazy" alt="" />
+      <span class="demo-label"><span aria-hidden="true">▶</span> Find a release blocker <small>9s</small></span>
+    </button>
+    <div class="demo-player" id="demo-agent-harness" popover role="dialog" aria-label="Agent Harness demo">
+      <div class="demo-toolbar"><strong>Agent Harness</strong><a href="../assets/demos/agent-harness.gif">Full size</a><button type="button" popovertarget="demo-agent-harness" popovertargetaction="hide" autofocus>Close</button></div>
+      <img src="../assets/demos/agent-harness.gif" loading="lazy" alt="Find a release blocker" />
+      <p>A local model spots a missing macOS sign-off. Expand the turn to see that Harness read the checklist.<br><small>Example workflow. The interface may differ from the linked release.</small></p>
+    </div>
       <section class="product-guide-section"><h2>Published capabilities</h2><ul class="feature-list"><li>Runs local CLI tasks with explicitly granted tools and approval rules.</li><li>Records the session in a local journal for inspection and recovery.</li></ul></section>
       <section class="product-guide-section"><h2>Before you start</h2><ul class="feature-list"><li>macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer.</li><li>An operator-configured model endpoint for the first task</li></ul></section>
       <section class="product-guide-section"><h2>What it owns</h2><ul class="feature-list"><li>The agent turn loop and its local session journal</li></ul></section>
