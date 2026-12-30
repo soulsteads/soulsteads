@@ -114,12 +114,6 @@ Ready to do more? You can [install any other product directly](docs/OVERVIEW.md#
 
 Try one of these tasks with a guide for the matching release.
 
-### Create a local workboard
-
-Install a prebuilt Workboard, create a sample task, and see it in your browser. SQLite is built in; no model, database server, or checkout needed.
-
-- [Install Workboard from a native release](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
-
 ### Chat with your agent
 
 Get a first reply from your existing agent harness in a private local Workspace. Add a chat connector when you want to reach it from another app.
@@ -130,6 +124,12 @@ Get a first reply from your existing agent harness in a private local Workspace.
 - [Matrix setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Manual Linux setup in an unencrypted room.
 - [Slack setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Manual setup with a dedicated Slack app using Socket Mode.
 - [Discord setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Manual setup with a dedicated Discord bot and Message Content Intent.
+
+### Create a local workboard
+
+Install a prebuilt Workboard, create a sample task, and see it in your browser. SQLite is built in; no model, database server, or checkout needed.
+
+- [Install Workboard from a native release](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
 ### Run your first Forge workflow
 

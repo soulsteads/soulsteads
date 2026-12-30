@@ -126,13 +126,6 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 
 Попробуйте одну из этих задач с руководством для соответствующего релиза.
 
-<a name="create-a-local-workboard"></a>
-### Создать локальную рабочую доску
-
-Установите готовый Workboard, создайте пример задачи и просмотрите её в браузере. SQLite встроен; модель, сервер базы данных или клонирование репозитория не нужны.
-
-- [Установить Workboard из нативного релиза](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
-
 <a name="chat-with-your-agent"></a>
 ### Общаться со своим агентом
 
@@ -143,6 +136,13 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager
 - [Настройка Matrix](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Ручная настройка в Linux в комнате без шифрования.
 - [Настройка Slack](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — Ручная настройка с выделенным приложением Slack в Socket Mode.
 - [Настройка Discord](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — Ручная настройка с выделенным ботом Discord и Message Content Intent.
+
+<a name="create-a-local-workboard"></a>
+### Создать локальную рабочую доску
+
+Установите готовый Workboard, создайте пример задачи и просмотрите её в браузере. SQLite встроен; модель, сервер базы данных или клонирование репозитория не нужны.
+
+- [Установить Workboard из нативного релиза](https://github.com/soulsteads/soulsteads-agent-workboard/blob/v0.5.0/docs/native-releases.md)
 
 <a name="run-your-first-forge-workflow"></a>
 ### Запустить первый рабочий процесс Forge
