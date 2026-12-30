@@ -37,21 +37,23 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 <a name="tools-at-a-glance"></a>
 
+<a name="latest-releases"></a>
+
 <!-- readme-lineup -->
-|  | Alat | Kegunaan |
-|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | Simpan instruksi, keterampilan, dan pengaturan agen dalam berkas yang Anda kendalikan. |
-| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | Berbicara dengan agen pemrograman yang sudah ada melalui aplikasi chat yang didukung atau browser. |
-| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | Sediakan satu papan bersama bagi agen untuk mengambil tugas dan melacak kemajuan. |
-| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | Berikan satu alamat kepada aplikasi yang kompatibel untuk server model yang sudah Anda jalankan. |
-| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | Jadwalkan alur kerja dan lihat apa yang terjadi di setiap langkah. |
-| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | Tinjau, instal, dan kembalikan versi keterampilan agen. |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | Lihat tempat agen dijalankan dan kelola profil terdaftar melalui konsol privat. |
-| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | Hubungkan model, pilih alatnya, dan lanjutkan sesi dari log lokal. |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | Izinkan agen yang terisolasi menggunakan operasi eksternal yang disetujui tanpa menyimpan kredensial penyedia. |
+|  | Alat | Rilis terbaru | Kegunaan |
+|---|---|---|---|
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | Simpan instruksi, keterampilan, dan pengaturan agen dalam berkas yang Anda kendalikan. |
+| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | Berbicara dengan agen pemrograman yang sudah ada melalui aplikasi chat yang didukung atau browser. |
+| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0)<br>[v0.6.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.6.0) (prarilis) | Sediakan satu papan bersama bagi agen untuk mengambil tugas dan melacak kemajuan. |
+| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.5.0) (prarilis) | Berikan satu alamat kepada aplikasi yang kompatibel untuk server model yang sudah Anda jalankan. |
+| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.5.0) (prarilis) | Jadwalkan alur kerja dan lihat apa yang terjadi di setiap langkah. |
+| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.4.0) (prarilis native) | Tinjau, instal, dan kembalikan versi keterampilan agen. |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0)<br>[v0.3.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.3.0) (prarilis) | Lihat tempat agen dijalankan dan kelola profil terdaftar melalui konsol privat. |
+| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.4.0) (prarilis) | Hubungkan model, pilih alatnya, dan lanjutkan sesi dari log lokal. |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | Izinkan agen yang terisolasi menggunakan operasi eksternal yang disetujui tanpa menyimpan kredensial penyedia. |
 <!-- end-readme-lineup -->
 
-Lihat [katalog rilis](RELEASES.md) untuk versi terkini, platform, dan panduan yang sesuai. Katalog ini mencakup [CLI ACP, Agent Computer, dan fixture pengembangan Chat Connector](RELEASES.md#additional-downloads).
+Tabel menampilkan rilis terbaru yang telah diterbitkan; prarilis ditandai. Lihat [katalog rilis](RELEASES.md) untuk panduan terverifikasi dan unduhan suite dengan versi tetap. Katalog ini mencakup [CLI ACP, Agent Computer, dan fixture pengembangan Chat Connector](RELEASES.md#additional-downloads).
 
 <a name="how-the-tools-fit-together"></a>
 ## Cara alat-alat ini bekerja bersama
@@ -158,24 +160,5 @@ Gunakan Agent Home untuk memeriksa impor Hermes dalam mode hanya baca. Tidak ada
 <!-- end-readme-start-here -->
 
 [Cetak rencana pengaturan](docs/OVERVIEW.md#print-a-setup-plan) · [Lakukan pengaturan bersama agen](docs/OVERVIEW.md#set-up-with-an-agent)
-
-<a name="latest-releases"></a>
-## Rilis terbaru
-
-<!-- readme-releases -->
-|  | Produk | Versi |
-|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](RELEASES.md#agent-home) | v0.4.0 |
-| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](RELEASES.md#agent-messaging) | v0.7.0 |
-| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](RELEASES.md#agent-workboard) | v0.5.0 |
-| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](RELEASES.md#model-router) | v0.4.0 |
-| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](RELEASES.md#agent-forge) | v0.4.0 |
-| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](RELEASES.md#agent-skillstore) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](RELEASES.md#agent-manager) | v0.2.0 |
-| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](RELEASES.md#agent-harness) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.3.1 |
-
-Lihat [katalog rilis](RELEASES.md) untuk unduhan, checksum, dan panduan pengaturan yang sesuai.
-<!-- end-readme-releases -->
 
 <!-- Soulsteads project concept and direction: Scott Glover (scottgl@gmail.com). -->

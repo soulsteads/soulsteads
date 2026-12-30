@@ -37,21 +37,23 @@ https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
 
 <a name="tools-at-a-glance"></a>
 
+<a name="latest-releases"></a>
+
 <!-- readme-lineup -->
-|  | Outil | Fonction |
-|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | Conservez les instructions, compétences et réglages de votre agent dans des fichiers que vous contrôlez. |
-| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | Communiquez avec votre agent de programmation existant depuis une application de chat compatible ou votre navigateur. |
-| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | Donnez à vos agents un tableau commun pour prendre en charge des tâches et suivre leur avancement. |
-| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | Fournissez aux applications compatibles une adresse unique pour les serveurs de modèles que vous utilisez déjà. |
-| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | Planifiez des workflows et observez ce qui s’est passé à chaque étape. |
-| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | Vérifiez, installez et restaurez des versions antérieures des compétences des agents. |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | Voyez où vos agents s’exécutent et gérez les profils enregistrés depuis une console privée. |
-| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | Connectez un modèle, choisissez ses outils et reprenez les sessions à partir d’un journal local. |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | Permettez aux agents isolés d’effectuer des opérations externes approuvées sans détenir les identifiants du fournisseur. |
+|  | Outil | Dernière version | Fonction |
+|---|---|---|---|
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | Conservez les instructions, compétences et réglages de votre agent dans des fichiers que vous contrôlez. |
+| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | Communiquez avec votre agent de programmation existant depuis une application de chat compatible ou votre navigateur. |
+| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0)<br>[v0.6.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.6.0) (préversion) | Donnez à vos agents un tableau commun pour prendre en charge des tâches et suivre leur avancement. |
+| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.5.0) (préversion) | Fournissez aux applications compatibles une adresse unique pour les serveurs de modèles que vous utilisez déjà. |
+| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.5.0) (préversion) | Planifiez des workflows et observez ce qui s’est passé à chaque étape. |
+| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.4.0) (préversion native) | Vérifiez, installez et restaurez des versions antérieures des compétences des agents. |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0)<br>[v0.3.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.3.0) (préversion) | Voyez où vos agents s’exécutent et gérez les profils enregistrés depuis une console privée. |
+| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.4.0) (préversion) | Connectez un modèle, choisissez ses outils et reprenez les sessions à partir d’un journal local. |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | Permettez aux agents isolés d’effectuer des opérations externes approuvées sans détenir les identifiants du fournisseur. |
 <!-- end-readme-lineup -->
 
-Consultez le [catalogue des releases](RELEASES.md) pour connaître les versions actuelles, les plateformes et les guides correspondants. Il inclut également la [CLI ACP, Agent Computer et les composants de test pour développeurs de Chat Connector](RELEASES.md#additional-downloads).
+Le tableau présente les dernières versions publiées et signale les préversions. Consultez le [catalogue des releases](RELEASES.md) pour les guides vérifiés et les téléchargements aux versions fixées de la suite. Il inclut également la [CLI ACP, Agent Computer et les composants de test pour développeurs de Chat Connector](RELEASES.md#additional-downloads).
 
 <a name="how-the-tools-fit-together"></a>
 ## Comment les outils fonctionnent ensemble
@@ -157,24 +159,5 @@ Utilisez Agent Home pour examiner un import Hermes en lecture seule. Aucun fichi
 <!-- end-readme-start-here -->
 
 [Imprimer un plan de configuration](docs/OVERVIEW.md#print-a-setup-plan) · [Configurer avec un agent](docs/OVERVIEW.md#set-up-with-an-agent)
-
-<a name="latest-releases"></a>
-## Dernières releases
-
-<!-- readme-releases -->
-|  | Produit | Version |
-|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](RELEASES.md#agent-home) | v0.4.0 |
-| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](RELEASES.md#agent-messaging) | v0.7.0 |
-| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](RELEASES.md#agent-workboard) | v0.5.0 |
-| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](RELEASES.md#model-router) | v0.4.0 |
-| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](RELEASES.md#agent-forge) | v0.4.0 |
-| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](RELEASES.md#agent-skillstore) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](RELEASES.md#agent-manager) | v0.2.0 |
-| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](RELEASES.md#agent-harness) | v0.3.0 |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](RELEASES.md#agent-gateway) | v0.3.1 |
-
-Consultez le [catalogue des releases](RELEASES.md) pour les téléchargements, les sommes de contrôle et les guides de configuration correspondants.
-<!-- end-readme-releases -->
 
 <!-- Soulsteads project concept and direction: Scott Glover (scottgl@gmail.com). -->
