@@ -253,9 +253,9 @@
         "repo": "soulsteads-agent-messaging",
         "repoExists": true,
         "implementation": true,
-        "ref": "0bc73955341f8702fa385a3b9320f077fe4d006a",
-        "commit": "0bc73955341f8702fa385a3b9320f077fe4d006a",
-        "version": "0.7.0",
+        "ref": "2d2636a19e4cd4ac839599bbda09ce0950159911",
+        "commit": "2d2636a19e4cd4ac839599bbda09ce0950159911",
+        "version": "0.9.1",
         "license": "Apache-2.0",
         "otherRefs": [
           {
@@ -264,22 +264,22 @@
             "version": "0.1.0"
           }
         ],
-        "releaseTag": "v0.7.0",
+        "releaseTag": "v0.9.1",
         "assets": [
           "provenance.json",
           "SHA256SUMS",
           "SHA256SUMS-macos-arm64",
           "SHA256SUMS-macos-x86_64",
-          "soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz",
-          "soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz",
-          "soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz",
-          "soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz",
-          "soulsteads-agent-messaging_0.7.0-1_amd64.deb",
-          "soulsteads-agent-messaging_0.7.0-1_arm64.deb"
+          "soulsteads-agent-messaging-v0.9.1-linux-aarch64.tar.gz",
+          "soulsteads-agent-messaging-v0.9.1-linux-x86_64.tar.gz",
+          "soulsteads-agent-messaging-v0.9.1-macos-arm64.tar.gz",
+          "soulsteads-agent-messaging-v0.9.1-macos-x86_64.tar.gz",
+          "soulsteads-agent-messaging_0.9.1-1_amd64.deb",
+          "soulsteads-agent-messaging_0.9.1-1_arm64.deb"
         ],
         "installer": {
-          "asset": "soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz",
-          "sha256": "700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275",
+          "asset": "soulsteads-agent-messaging-v0.9.1-linux-x86_64.tar.gz",
+          "sha256": "ffeb4a079c8596792c6eb388aa7a4c04f5ca472a7ca60962c9f5a7fdf88b93bc",
           "commands": [
             "soulsteads-messaging"
           ],
@@ -287,19 +287,19 @@
           "variants": [
             {
               "platform": "linux-aarch64",
-              "asset": "soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz",
-              "sha256": "0165108b622331833ca8f58ad2670880b4e03433f4ca31fcf4dd3bef1e89816f",
+              "asset": "soulsteads-agent-messaging-v0.9.1-linux-aarch64.tar.gz",
+              "sha256": "d56af1b47762fdf6e88f7b49973996a4f23a5cb57276d403e308e17c7bb869d3",
               "glibc": "2.39"
             },
             {
               "platform": "macos-arm64",
-              "asset": "soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz",
-              "sha256": "fd0f6ba3b84f0f63273bda1ed6455c7b4becad8218099c8140ca7558eefe6317"
+              "asset": "soulsteads-agent-messaging-v0.9.1-macos-arm64.tar.gz",
+              "sha256": "5674b672e9b07a6d598939bd381131543bb0ce944b559b1fc4489fe7220e70b1"
             },
             {
               "platform": "macos-x86_64",
-              "asset": "soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz",
-              "sha256": "694ca39b668aed1d73420b4dc3dec76a4aeec54d3c512250f348a6149b2d57dc"
+              "asset": "soulsteads-agent-messaging-v0.9.1-macos-x86_64.tar.gz",
+              "sha256": "6bd16dfbc7ada0f4c0597411a276b61dbf679e81606bff306619550a59348648"
             }
           ]
         }
@@ -390,8 +390,8 @@
             "releasePath": "docs/SETUP.md"
           },
           {
-            "label": "Know before you connect",
-            "releasePath": "README.md#know-before-you-connect"
+            "label": "What works with it?",
+            "releasePath": "README.md#what-works-with-it"
           }
         ]
       },
@@ -969,20 +969,20 @@
         "repoExists": true,
         "implementation": true,
         "ref": "main",
-        "commit": "db227114cf811850c6fab4c31192de4901bdf235",
-        "version": "0.2.0",
+        "commit": "aca74ec2a8e4b18dceeb6246cdc799d2be107c8b",
+        "version": "0.4.0",
         "license": "Apache-2.0",
         "otherRefs": [],
-        "releaseTag": "v0.2.0",
+        "releaseTag": "v0.4.0",
         "assets": [
           "GLIBC-MINIMUM",
           "SHA256SUMS",
-          "soulsteads-agent-manager-v0.2.0-linux-aarch64.tar.gz",
-          "soulsteads-agent-manager-v0.2.0-linux-x86_64.tar.gz",
-          "soulsteads-agent-manager-v0.2.0-macos-arm64.tar.gz",
-          "soulsteads-agent-manager-v0.2.0-macos-x86_64.tar.gz",
-          "soulsteads-agent-manager_0.2.0_amd64.deb",
-          "soulsteads-agent-manager_0.2.0_arm64.deb"
+          "soulsteads-agent-manager-v0.4.0-linux-aarch64.tar.gz",
+          "soulsteads-agent-manager-v0.4.0-linux-x86_64.tar.gz",
+          "soulsteads-agent-manager-v0.4.0-macos-arm64.tar.gz",
+          "soulsteads-agent-manager-v0.4.0-macos-x86_64.tar.gz",
+          "soulsteads-agent-manager_0.4.0_amd64.deb",
+          "soulsteads-agent-manager_0.4.0_arm64.deb"
         ]
       },
       "purpose": "Manage enrolled Hermes, OpenClaw, and Soulsteads agents across machines through a private web console.",
@@ -1025,12 +1025,12 @@
         "guides": [
           {
             "label": "Packaged installation",
-            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/packaged-install.md",
+            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/aca74ec2a8e4b18dceeb6246cdc799d2be107c8b/docs/packaged-install.md",
             "releasePath": "docs/packaged-install.md"
           },
           {
             "label": "Released first sign-in and service setup",
-            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/db227114cf811850c6fab4c31192de4901bdf235/docs/service.md#first-sign-in",
+            "href": "https://github.com/soulsteads/soulsteads-agent-manager/blob/aca74ec2a8e4b18dceeb6246cdc799d2be107c8b/docs/service.md#first-sign-in",
             "releasePath": "docs/service.md#first-sign-in"
           }
         ]

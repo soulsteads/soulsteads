@@ -52,7 +52,7 @@ Keep your agent’s identity, instructions, skills, and configuration in files y
 
 Use your existing coding agent from Telegram, Matrix, Mattermost, Slack, Discord, WhatsApp, or the built-in web interface.
 
-[Agent Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#before-you-start) · [Release v0.7.0](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
+[Agent Messaging setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md#before-you-start) · [Release v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
 **Before you start:** A supported, authenticated coding agent. The private browser Workspace runs locally. A chat connector needs its own credentials and a nonempty sender allowlist. Guided Telegram setup needs Git, Rust/Cargo, Python 3.11+, and a Linux systemd user session or a logged-in macOS GUI session.
 
@@ -94,7 +94,7 @@ Share reviewed, versioned Agent Skills across projects and harnesses. Preview an
 
 Manage enrolled Hermes, OpenClaw, and Soulsteads agents across machines through a private web console.
 
-[Agent Manager setup](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.2.0/docs/packaged-install.md) · [Release v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
+[Agent Manager setup](https://github.com/soulsteads/soulsteads-agent-manager/blob/v0.4.0/docs/packaged-install.md) · [Release v0.4.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.4.0) · Linux x86-64, Linux ARM64, macOS Apple Silicon, macOS Intel archives · Debian packages
 
 **Before you start:** macOS Intel or Apple Silicon, or Linux x86-64 or ARM64 with glibc 2.39 or newer.
 

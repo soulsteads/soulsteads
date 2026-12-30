@@ -1,30 +1,30 @@
 class SoulsteadsAgentManager < Formula
   desc "Install the Soulsteads manager CLI"
   homepage "https://github.com/soulsteads/soulsteads-agent-manager"
-  version "0.2.0"
+  version "0.4.0"
 
   on_linux do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.2.0/soulsteads-agent-manager-v0.2.0-linux-x86_64.tar.gz"
-      sha256 "ed6a8909dd91202e614bde276e9f262c8b04ba536f5a14aa838315c5ee4ec511"
+      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.4.0/soulsteads-agent-manager-v0.4.0-linux-x86_64.tar.gz"
+      sha256 "140014dee22c051c4c3a109127d9d11d7a60aed65ffc25755227c672782a5052"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.2.0/soulsteads-agent-manager-v0.2.0-linux-aarch64.tar.gz"
-      sha256 "52b5c415b0681326f94d2474ae7510d6c6db7727a0e8ad0b68e8d1b47de960f8"
+      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.4.0/soulsteads-agent-manager-v0.4.0-linux-aarch64.tar.gz"
+      sha256 "f7ad107ad75b53aabc913d8c1a2e9bb8bf3694c4b19379508fe96d762f29c3e2"
     end
   end
   on_macos do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.2.0/soulsteads-agent-manager-v0.2.0-macos-arm64.tar.gz"
-      sha256 "d1d8066027a811296483696d458a0c98e1b42fdd6aea14ab670b647f0307bce3"
+      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.4.0/soulsteads-agent-manager-v0.4.0-macos-arm64.tar.gz"
+      sha256 "1bb388164e79fad48c8cf988e8002ae2897f27523c855f806674df0135dff259"
     end
   end
   on_macos do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.2.0/soulsteads-agent-manager-v0.2.0-macos-x86_64.tar.gz"
-      sha256 "c5e6e61624dcd4f1ba2a1e711589e8701d6014ec689e936d7a6ee12a1e1a28d6"
+      url "https://github.com/soulsteads/soulsteads-agent-manager/releases/download/v0.4.0/soulsteads-agent-manager-v0.4.0-macos-x86_64.tar.gz"
+      sha256 "9ca1d0591fbd6614ca17e4cdac419c3250b8de4cc3a613d2336f6b14d78c94b3"
     end
   end
 

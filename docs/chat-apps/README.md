@@ -1,8 +1,10 @@
 # Connect a chat app to Agent Messaging
 
-[Back to Soulsteads](../../README.md#connect-slack-or-discord) · [Slack](SLACK.md) · [Discord](DISCORD.md)
+[Back to Soulsteads](../OVERVIEW.md#connect-slack-or-discord) · [Slack](SLACK.md) · [Discord](DISCORD.md)
 
-These guides are for the published **Agent Messaging v0.7.0**: connect an agent you already use to a dedicated bot in a private test channel. You do not need Agent Manager, Agent Home, a public callback URL, or a source checkout.
+**Historical walkthrough (Agent Messaging v0.7.0 only).** Current installations use [v0.9.1's private Workspace quickstart](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/PRIVATE-WORKSPACE.md#quickstart-private-browser-no-chat-bot), [Slack guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SLACK.md), or [Discord guide](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/DISCORD.md). Do not downgrade an active service to follow these historical instructions.
+
+This older walkthrough covers how to connect an agent you already use to a dedicated bot in a private test channel. You do not need Agent Manager, Agent Home, a public callback URL, or a source checkout.
 
 ### What success looks like
 
@@ -18,28 +20,7 @@ These guides are for the published **Agent Messaging v0.7.0**: connect an agent 
 
 Install and authenticate one supported agent (Codex, Claude Code, OpenCode, Pi, or GitHub Copilot CLI) as the same normal user who will run Messaging. Verify that its own CLI works before connecting it to chat. The examples choose Codex; use the [release-specific backend setup](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#how-manual-configuration-works) if you use a different one.
 
-The Messaging installer offers to start a private Workspace. It does not create a chat bot. On Linux x86-64/ARM64 (glibc 2.39+) or macOS Intel/Apple Silicon:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash
-```
-
-After installation succeeds, check the CLI in a new terminal:
-
-```bash
-export PATH="$HOME/.soulsteads/bin:$PATH" &&
-  soulsteads-messaging --version
-```
-
-Alternatively, with Homebrew:
-
-```bash
-brew tap soulsteads/tools https://github.com/soulsteads/soulsteads.git &&
-  brew install --formula soulsteads/tools/soulsteads-agent-messaging &&
-  soulsteads-messaging --version
-```
-
-Resolve any download or installation error before continuing to the separate version check. A version from an existing installation does not prove this install succeeded.
+If you already have the historical CLI installed in an isolated test environment, verify its version with `soulsteads-messaging --version`. The current rolling installer and Homebrew formula no longer select v0.7.0. The [historical v0.7.0 release page](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.7.0) retains its original archives and checksum manifest for reference.
 
 Expect version `0.7.0` for these instructions. If your version differs, use the [corresponding release guide](https://github.com/soulsteads/soulsteads-agent-messaging/releases). If you already installed the correct CLI, skip installation. The separate browser-workspace installer configures a gateway manifest; v0.7.0 does not support Slack or Discord in a multi-agent gateway manifest. These guides use an independent single-agent configuration instead. Do not overwrite your existing workspace or reuse a bot already served by another process.
 

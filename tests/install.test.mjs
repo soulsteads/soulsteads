@@ -362,10 +362,15 @@ test('installer generation rejects duplicate and mismatched platform variants', 
 test('selects the published native artifact for the current OS and architecture', (t) => {
   const { env, stub } = fixture(t);
   for (const [kernel, arch, selector, asset] of [
-    ['Darwin', 'arm64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz'],
-    ['Darwin', 'x86_64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz'],
+    ['Linux', 'x86_64', 'manager', 'soulsteads-agent-manager-v0.4.0-linux-x86_64.tar.gz'],
+    ['Linux', 'aarch64', 'manager', 'soulsteads-agent-manager-v0.4.0-linux-aarch64.tar.gz'],
+    ['Darwin', 'arm64', 'manager', 'soulsteads-agent-manager-v0.4.0-macos-arm64.tar.gz'],
+    ['Darwin', 'x86_64', 'manager', 'soulsteads-agent-manager-v0.4.0-macos-x86_64.tar.gz'],
+    ['Linux', 'x86_64', 'messaging', 'soulsteads-agent-messaging-v0.9.1-linux-x86_64.tar.gz'],
+    ['Darwin', 'arm64', 'messaging', 'soulsteads-agent-messaging-v0.9.1-macos-arm64.tar.gz'],
+    ['Darwin', 'x86_64', 'messaging', 'soulsteads-agent-messaging-v0.9.1-macos-x86_64.tar.gz'],
     ['Linux', 'aarch64', 'forge', 'soulsteads-agent-forge-linux-aarch64.tar.gz'],
-    ['Linux', 'aarch64', 'messaging', 'soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz'],
+    ['Linux', 'aarch64', 'messaging', 'soulsteads-agent-messaging-v0.9.1-linux-aarch64.tar.gz'],
     ['Darwin', 'arm64', 'forge', 'soulsteads-agent-forge-macos-arm64.tar.gz'],
     ['Linux', 'x86_64', 'skillstore-rust', 'soulsteads-agent-skillstore-rust-0.2.0-beta.1-linux-amd64.tar.gz'],
     ['Linux', 'aarch64', 'computer', 'agent-computer-v0.3.0-aarch64-unknown-linux-gnu.tar.gz'],

@@ -65,7 +65,7 @@ async function qualifyManagerOnboarding(binary, tag, home, env) {
     });
     const login = await request('/');
     assert.equal(login.status, 200);
-    assert.match(await login.text(), /<label for="key">Access key<\/label>/);
+    assert.match(await login.text(), /<label for="key"(?: id="key-label")?>Access key<\/label>/);
     const denied = await request('/api/fleet');
     assert.equal(denied.status, 401, 'inventory must require sign-in');
     await denied.body?.cancel();
@@ -89,8 +89,8 @@ async function qualifyManagerOnboarding(binary, tag, home, env) {
     const doc = readFileSync('docs/OVERVIEW.md', 'utf8').split(/^### Agent Manager$/m)[1]
       ?.split(/^#{1,3}[ \t]+/m)[0];
     assert.ok(doc?.includes('installed ' + tag + ' release'), 'Manager install notes and tested release differ');
-    if (tag === 'v0.2.0') {
-      assert.ok(!tabs.includes('Software'), 'v0.2.0 profile must not direct users to Software');
+    if (tag === 'v0.4.0') {
+      assert.ok(tabs.includes('Software'), 'v0.4.0 must expose the documented reviewed Software catalog');
     }
     const setupAsset = await request('/setup.js');
     assert.equal(setupAsset.status, 200);

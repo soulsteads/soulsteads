@@ -152,7 +152,7 @@ test('Messaging working directory is not treated as Home translation or a histor
   assert.match(overview, /working directory, not an Agent Home import/);
 });
 
-test('both onboarding skills link to the same current release-pinned Hermes-to-Mattermost workflow', () => {
+test('both onboarding skills link to the same explicitly historical Hermes-to-Mattermost workflow', () => {
   for (const [name, ref] of [
     ['soulsteads-setup', 'references/hermes-to-mattermost.md'],
     ['soulsteads-connect', '../soulsteads-setup/references/hermes-to-mattermost.md'],
@@ -168,8 +168,10 @@ test('both onboarding skills link to the same current release-pinned Hermes-to-M
     ['agent-messaging', 'MANUAL-SERVICE.md'],
   ]) {
     const { published } = catalog.products.find(product => product.slug === slug);
-    assert.ok(guide.includes(`/${published.repo}/blob/${published.releaseTag}/docs/${path})`), path);
+    const fixtureTag = slug === "agent-messaging" ? "v0.7.0" : published.releaseTag;
+    assert.ok(guide.includes(`/${published.repo}/blob/${fixtureTag}/docs/${path})`), path);
   }
+  assert.match(guide, /Historical qualification/);
   assert.match(guide, /\*\*v0\.7\.0 credential location:\*\*[^\n]*`\$ROOT\/work\/\.env`[^\n]*`credentials\.env`/);
   assert.match(guide, /--apply-reviewed PLAN_ID/);
   assert.match(guide, /`!agent \/status` and `!agent \/resume`/);
@@ -255,7 +257,7 @@ test('main README links to local Slack and Discord setup with restricted single-
   for (const name of ['SLACK', 'DISCORD']) {
     const path = `docs/chat-apps/${name}.md`;
     const guide = read(path);
-    assert.ok(readme.includes('](docs/OVERVIEW.md)') && overview.includes(`](chat-apps/${name}.md)`), `${name} guide must be reachable from the README via the overview`);
+    assert.ok(readme.includes('](docs/OVERVIEW.md)') && overview.includes(`soulsteads-agent-messaging/blob/v0.9.1/docs/${name}.md`) && overview.includes(`](chat-apps/README.md)`) && shared.includes(`](${name}.md)`), `${name} guide must be reachable from the README via the overview`);
     const config = JSON.parse(guide.match(/```json\n([\s\S]*?)\n```/)[1]);
     const connector = config[name.toLowerCase()];
     assert.equal(connector.enabled, true);
@@ -281,18 +283,22 @@ test('main README links to local Slack and Discord setup with restricted single-
   }
 });
 
-test('chat guide streams the product installer and separates verification from installation', () => {
+test('current Messaging quickstart streams the installer; historical guide does not', () => {
   const guide = read('docs/chat-apps/README.md');
-  const [bashInstall, versionCheck, brewInstall] = [...guide.matchAll(/```bash\n([\s\S]*?)\n```/g)].map(([, block]) => block);
+  assert.match(guide, /Historical walkthrough/);
+  assert.match(guide, /Do not downgrade an active service/);
+  assert.match(guide, /current rolling installer and Homebrew formula no longer select v0\.7\.0/);
+  assert.doesNotMatch(guide, /curl -fsSL|brew install --formula/);
+  const bashInstall = readme.split('### Install Agent Messaging')[1].match(/```bash\n([\s\S]*?)\n```/)[1];
+  const versionCheck = read('docs/INSTALLERS.md').split('## Agent Messaging 0.9.1')[1].match(/```sh\n([^\n]*--version)\n```/)[1];
   assert.equal(bashInstall, 'curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messaging/main/install.sh | bash');
-  assert.match(guide, /After installation succeeds, check the CLI in a new terminal:/);
   const home = mkdtempSync(join(tmpdir(), 'chat-guide-'));
   try {
     const bin = join(home, '.soulsteads', 'bin');
     const temp = join(home, 'temp');
     mkdirSync(bin, { recursive: true });
     mkdirSync(temp);
-    writeFileSync(join(bin, 'soulsteads-messaging'), '#!/bin/sh\ntest "$#:$1" = "1:--version" || exit 41\nprintf "soulsteads-messaging 0.7.0\\n"\n', { mode: 0o700 });
+    writeFileSync(join(bin, 'soulsteads-messaging'), '#!/bin/sh\ntest "$#:$1" = "1:--version" || exit 41\nprintf "soulsteads-messaging 0.9.1\\n"\n', { mode: 0o700 });
     const installer = '{\ntest "$#" = 0 || exit 42\nprintf "Installed fixture\\n"\n}\n';
     const run = (block, stubs) => {
       const result = spawnSync('bash', ['--noprofile', '--norc', '-c', `${stubs}\n${block}`], {
@@ -316,13 +322,9 @@ test('chat guide streams the product installer and separates verification from i
     assert.equal(truncated[1], '');
     assert.deepEqual(run(bashInstall, curl(0, '{\nexit 37\n}\n')), [37, '']);
     assert.deepEqual(run(bashInstall, curl(0, installer)), [0, 'Installed fixture\n']);
-    assert.deepEqual(run(versionCheck, ''), [0, 'soulsteads-messaging 0.7.0\n']);
+    assert.deepEqual(run(versionCheck, ''), [0, 'soulsteads-messaging 0.9.1\n']);
     assert.deepEqual(readdirSync(temp), [], 'no installer staging in the user example');
 
-    const brew = (tap, install) => `brew() { printf '%s\\n' "$1"; case "$1" in tap) return ${tap};; install) return ${install};; *) return 43;; esac; }`;
-    assert.deepEqual(run(brewInstall, brew(31, 0)), [31, 'tap\n']);
-    assert.deepEqual(run(brewInstall, brew(0, 32)), [32, 'tap\ninstall\n']);
-    assert.deepEqual(run(brewInstall, brew(0, 0)), [0, 'tap\ninstall\nsoulsteads-messaging 0.7.0\n']);
   } finally {
     rmSync(home, { recursive: true, force: true });
   }
@@ -532,10 +534,9 @@ test('GitHub profile recommends Messaging first, Manager second, and permits sta
   assert.match(manager, /open \*\*Machines\*\* and look for \*\*local\*\* and its \*\*console\*\*/);
   assert.match(manager, /uses \*\*Setup\*\* to guide you through registering/);
   assert.match(manager, /owner-run instructions, not a general product installer/);
-  assert.match(manager, /\*\*Setup → Install Skillstore\*\* is the exception/);
-  assert.ok(manager.includes(`/blob/${release}/docs/operations.md#install-and-manage-skillstore`));
-  assert.match(manager, /Software tab in newer source builds is not part of the v0\.2\.0 release/);
-  assert.doesNotMatch(manager, /Under \*\*Software\*\*/);
+  assert.match(manager, /\*\*Software\*\* lists the reviewed release snapshot/);
+  assert.ok(manager.includes(`/blob/${release}/docs/managed-software.md`));
+  assert.match(manager, /explicit host staging, enrollment and owner review/);
   assert.match(manager, /Install other products directly/);
   const standalone = overview.split('### Install other products directly\n')[1];
   assert.match(standalone, /soulsteads-agent-workboard#quickstart/);

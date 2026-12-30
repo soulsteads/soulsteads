@@ -11,7 +11,7 @@ Soulsteads builds independent, self-hosted tools. A project can ship without wai
 - **Agent Forge:** run and schedule inspectable workflows against a dedicated PostgreSQL database.
 - **Agent Skillstore:** review, install, and restore versioned skills. Select the stable Python release or explicitly opt in to the separate Rust preview; verify the matching setup and upgrade guide.
 - **Agent Harness v0.3.0:** run native local sessions, inspect a journal and grant tools explicitly. Released Linux and macOS packages do not imply parity for every execution-control or protocol feature; see [start here](https://github.com/soulsteads/soulsteads-agent-harness/blob/v0.3.0/docs/START-HERE.md).
-- **Agent Manager v0.2.0:** inspect explicitly enrolled local and remote agents in a private console. Current source onboarding and native managed installation work are separate from the pinned release.
+- **Agent Manager v0.4.0:** inspect explicitly enrolled local and remote agents, review the bundled software catalog and manage supported, explicitly staged native installations. The catalog is a reviewed snapshot, not a live upgrade check.
 - **Agent Gateway v0.2.0:** expose named owner-approved external operations without sharing provider credentials.
 
 See the [release catalog](../RELEASES.md) for exact versions and setup guides, including the separate ACP, Chat Connector and Agent Computer developer downloads.

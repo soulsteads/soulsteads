@@ -12,7 +12,7 @@ Soulsteads is a set of independently installable tools. [Hermes Agent](https://h
 
 ## Standalone coding agents
 
-If you work on one machine and prefer your current terminal or editor, you do not need Soulsteads. Keep Codex, Claude Code, OpenCode, or Pi for execution. Add Home for portable identity, [Messaging for a supported chat and harness combination](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md), or Workboard for task claims and independent review. An adapter for one harness does not certify every chat platform, permission setting, or model. The same identity files do not guarantee identical agent behavior.
+If you work on one machine and prefer your current terminal or editor, you do not need Soulsteads. Keep Codex, Claude Code, OpenCode, or Pi for execution. Add Home for portable identity, [Messaging for a supported chat and harness combination](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md), or Workboard for task claims and independent review. An adapter for one harness does not certify every chat platform, permission setting, or model. The same identity files do not guarantee identical agent behavior.
 
 ## LiteLLM and Soulsteads Model Router
 

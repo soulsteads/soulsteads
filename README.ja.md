@@ -50,7 +50,7 @@ Soulsteads は、AI エージェントに任せたい仕事のためのオープ
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | モデルサーバーを一つのエンドポイントにまとめ、モデル選択、アクセスルール、容量制限を管理できます。 |
 | <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | 繰り返しのワークフローを自動化し、すべての実行、手順、失敗を確認できます。 |
 | <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0) | プロジェクトをまたいでエージェントのスキルをレビューし、バージョン管理できます。更新のインストールや安全なロールバックも可能です。 |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) | 一つのプライベートなコンソールから複数のマシンの登録済みエージェントを管理できます。権限はホストが制御します。 |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.4.0) | 一つのプライベートなコンソールから複数のマシンの登録済みエージェントを管理できます。権限はホストが制御します。 |
 | <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | 自分で選んだモデルとツールで AI エージェントを実行し、セッションの確認や再開ができます。 |
 | <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | プロバイダーの認証情報を実行環境に入れずに、隔離されたエージェントによる承認済みの外部操作を可能にします。 |
 <!-- end-readme-lineup -->
@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
 ```
 
-表示されたローカルアドレスを開き、指定されたキーファイルでサインインしてください。インストール済みの v0.2.0 リリースで **Machines** を開き、**local → console** を確認します。これは Manager サービスの確認であり、登録済みエージェントの確認ではありません。
+表示されたローカルアドレスを開き、サインインの案内に従ってください。インストール済みの v0.4.0 リリースで **Machines** を開き、**local → console** を確認してください。これは Manager サービスの確認であり、登録済みエージェントの確認ではありません。
 [インストールの注意事項](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-other-products-directly"></a>
@@ -131,11 +131,11 @@ Manager や Messaging を先にインストールする必要はありません�
 
 既存のエージェントハーネスを維持できます。セットアップガイドを選んでください：
 
-- [Telegram セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SETUP.md#telegram) — Linux または macOS で Claude Code や Codex のガイド付きセットアップを行います。
-- [Mattermost セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATTERMOST.md) — Linux で専用ボットを使った手動セットアップを行います。
-- [Matrix セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/MATRIX.md) — Linux で暗号化されていないルームの手動セットアップを行います。
-- [Slack セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/SLACK.md) — 専用 Slack アプリと Socket Mode による手動セットアップを行います。
-- [Discord セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.7.0/docs/DISCORD.md) — 専用 Discord ボットと Message Content Intent による手動セットアップを行います。
+- [Telegram セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SETUP.md#telegram) — Linux または macOS で Claude Code や Codex のガイド付きセットアップを行います。
+- [Mattermost セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATTERMOST.md) — Linux で専用ボットを使った手動セットアップを行います。
+- [Matrix セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/MATRIX.md) — Linux で暗号化されていないルームの手動セットアップを行います。
+- [Slack セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/SLACK.md) — 専用 Slack アプリと Socket Mode による手動セットアップを行います。
+- [Discord セットアップ](https://github.com/soulsteads/soulsteads-agent-messaging/blob/v0.9.1/docs/DISCORD.md) — 専用 Discord ボットと Message Content Intent による手動セットアップを行います。
 
 <a name="create-a-local-workboard"></a>
 ### ローカルの作業ボードを作る

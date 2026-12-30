@@ -1,31 +1,31 @@
 class SoulsteadsAgentMessaging < Formula
   desc "Install the Soulsteads messaging CLI"
   homepage "https://github.com/soulsteads/soulsteads-agent-messaging"
-  version "0.7.0"
+  version "0.9.1"
   license "Apache-2.0"
 
   on_linux do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-linux-x86_64.tar.gz"
-      sha256 "700fc449de731091f72675c21985e68a0847ce11c74e040301b8b49a72d42275"
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.9.1/soulsteads-agent-messaging-v0.9.1-linux-x86_64.tar.gz"
+      sha256 "ffeb4a079c8596792c6eb388aa7a4c04f5ca472a7ca60962c9f5a7fdf88b93bc"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-linux-aarch64.tar.gz"
-      sha256 "0165108b622331833ca8f58ad2670880b4e03433f4ca31fcf4dd3bef1e89816f"
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.9.1/soulsteads-agent-messaging-v0.9.1-linux-aarch64.tar.gz"
+      sha256 "d56af1b47762fdf6e88f7b49973996a4f23a5cb57276d403e308e17c7bb869d3"
     end
   end
   on_macos do
     on_arm do
-      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-macos-arm64.tar.gz"
-      sha256 "fd0f6ba3b84f0f63273bda1ed6455c7b4becad8218099c8140ca7558eefe6317"
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.9.1/soulsteads-agent-messaging-v0.9.1-macos-arm64.tar.gz"
+      sha256 "5674b672e9b07a6d598939bd381131543bb0ce944b559b1fc4489fe7220e70b1"
     end
   end
   on_macos do
     on_intel do
-      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.7.0/soulsteads-agent-messaging-v0.7.0-macos-x86_64.tar.gz"
-      sha256 "694ca39b668aed1d73420b4dc3dec76a4aeec54d3c512250f348a6149b2d57dc"
+      url "https://github.com/soulsteads/soulsteads-agent-messaging/releases/download/v0.9.1/soulsteads-agent-messaging-v0.9.1-macos-x86_64.tar.gz"
+      sha256 "6bd16dfbc7ada0f4c0597411a276b61dbf679e81606bff306619550a59348648"
     end
   end
 
