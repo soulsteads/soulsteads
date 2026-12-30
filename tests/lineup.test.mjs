@@ -117,7 +117,7 @@ test('Tools at a glance links each product name to its GitHub repository', () =>
   assert.ok(lineup, 'the README keeps the product overview');
   const products = data.products.filter(p => p.published.implementation);
   const [header, divider, ...rows] = lineup.trim().split('\n');
-  assert.equal(header, '|  | Tool | Latest release | What it does |');
+  assert.equal(header, '|  | Tool | Latest stable release | What it does |');
   assert.equal(divider, '|---|---|---|---|');
   const versions = readmeVersionCells(data);
   assert.deepEqual(rows, products.map(p => {
@@ -125,18 +125,18 @@ test('Tools at a glance links each product name to its GitHub repository', () =>
     const name = `[${p.name}](${data.organization}/${p.published.repo})`;
     if (!p.published.releaseTag) return `| ${icon} | ${name} (source preview) | ${versions.get(p.slug)} | ${p.purpose} |`;
     const suffix = p.maturity === 'preview' ? ' (source preview)' : '';
-    return `| ${icon} | ${name}${suffix} | ${versions.get(p.slug)} | ${p.taggedSetup.summary} |`;
+    return `| ${icon} | ${name}${suffix} | ${versions.get(p.slug)} | ${p.readmeSummary} |`;
   }));
 });
 
-test('README release display distinguishes verified stable and newer prerelease links without repinning', () => {
+test('README release display contains one stable release per tool without repinning', () => {
   const pinnedTag = data.products.find(p => p.slug === 'agent-messaging').published.releaseTag;
   for (const p of data.products.filter(p => p.published.implementation && p.published.releaseTag)) {
-    const {stable, prerelease} = readmeReleaseVersions[p.slug];
+    const {stable} = readmeReleaseVersions[p.slug];
     const prefix = `${data.organization}/${p.published.repo}/releases/tag/`;
     assert.ok(readme.includes(`[${stable}](${prefix}${stable})`), p.name);
-    if (prerelease) assert.match(readmeVersionCells(data).get(p.slug), /\(.*prerelease\)/);
-    if (prerelease) assert.ok(readme.includes(`[${prerelease}](${prefix}${prerelease})`), p.name);
+    assert.equal(readmeVersionCells(data).get(p.slug), `[${stable}](${prefix}${stable})`);
+    assert.deepEqual(Object.keys(readmeReleaseVersions[p.slug]), ['stable']);
   }
   const updated = structuredClone(readmeReleaseVersions);
   updated['agent-messaging'].stable = 'v9.8.7';
@@ -144,7 +144,7 @@ test('README release display distinguishes verified stable and newer prerelease 
   assert.equal(data.products.find(p => p.slug === 'agent-messaging').published.releaseTag, pinnedTag);
   assert.equal(renderReleases(data, releasesDoc), releasesDoc);
   assert.equal(renderLineup(data, html), html);
-  updated['agent-messaging'].prerelease = 'v9.0.0';
+  updated['agent-messaging'].prerelease = 'v10.0.0';
   assert.throws(() => renderReadme(data, readme, updated), /Invalid display-only release versions/);
   delete updated['agent-messaging'];
   assert.throws(() => renderReadme(data, readme, updated), /does not match published product lineup/);

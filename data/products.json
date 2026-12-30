@@ -114,6 +114,7 @@
   "products": [
     {
       "slug": "agent-home",
+      "readmeSummary": "Own your agent’s portable identity, instructions and skills, with version history you control.",
       "demo": {
         "title": "Switch from Pi to Codex",
         "seconds": 13,
@@ -234,6 +235,7 @@
     },
     {
       "slug": "agent-messaging",
+      "readmeSummary": "Reach your existing coding agents from your browser or supported chat apps, wherever you work.",
       "demo": {
         "title": "Run a check from chat",
         "seconds": 11,
@@ -408,6 +410,7 @@
     },
     {
       "slug": "agent-workboard",
+      "readmeSummary": "Give agents a shared task board with dependencies, clear ownership and progress you can follow.",
       "demo": {
         "title": "Claim a task",
         "seconds": 7,
@@ -570,6 +573,7 @@
     },
     {
       "slug": "model-router",
+      "readmeSummary": "Put your model servers behind one endpoint, with model selection, access rules and capacity limits.",
       "demo": {
         "title": "Reorder routing rules",
         "seconds": 7,
@@ -692,6 +696,7 @@
     },
     {
       "slug": "agent-forge",
+      "readmeSummary": "Automate recurring workflows and see every run, step and failure.",
       "demo": {
         "title": "Inspect a workflow run",
         "seconds": 10,
@@ -827,6 +832,7 @@
     },
     {
       "slug": "agent-skillstore",
+      "readmeSummary": "Review and version agent skills across projects; install updates and roll back safely.",
       "demo": {
         "title": "Compare skill versions",
         "seconds": 7,
@@ -944,6 +950,7 @@
     },
     {
       "slug": "agent-manager",
+      "readmeSummary": "Manage enrolled agents across machines from one private console, with host-controlled permissions.",
       "demo": {
         "title": "Inspect an agent across machines",
         "seconds": 8,
@@ -1039,6 +1046,7 @@
     },
     {
       "slug": "agent-harness",
+      "readmeSummary": "Run your own AI agents with models and tools you choose, and inspect or resume sessions.",
       "demo": {
         "title": "Find a release blocker",
         "seconds": 9,
@@ -1144,6 +1152,7 @@
     },
     {
       "slug": "agent-gateway",
+      "readmeSummary": "Let isolated agents perform approved external actions while keeping provider credentials out of their environments.",
       "demo": {
         "title": "Check approval rules",
         "seconds": 9,

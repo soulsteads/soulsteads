@@ -4,7 +4,7 @@
 
 🌐 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Bahasa Indonesia](README.id.md) · [Русский](README.ru.md) · [Français](README.fr.md)
 
-![Soulsteads — 必要なツールを選びましょう。](assets/masthead.svg)
+![Soulsteads — エージェントスタックを自分の手に](assets/masthead.svg)
 
 **AI エージェントチームに共同作業の場を提供します。**
 
@@ -38,20 +38,20 @@
 <a name="latest-releases"></a>
 
 <!-- readme-lineup -->
-|  | ツール | 最新リリース | 用途 |
+|  | ツール | 最新の安定版 | 用途 |
 |---|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | エージェントの指示、スキル、設定を自分で管理できるファイルに保存します。 |
-| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | 対応するチャットアプリやブラウザーから、既存のコーディングエージェントと会話します。 |
-| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0)<br>[v0.6.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.6.0) (プレリリース) | エージェントがタスクを引き受け、進捗を追うための共通のボードを提供します。 |
-| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.5.0) (プレリリース) | 現在稼働中のモデルサーバーに対し、対応アプリが利用できる単一の接続先を提供します。 |
-| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.5.0) (プレリリース) | ワークフローをスケジュールし、各ステップで起きたことを確認します。 |
-| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.4.0) (ネイティブプレリリース) | エージェントスキルのバージョンをレビュー、インストール、ロールバックします。 |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0)<br>[v0.3.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.3.0) (プレリリース) | プライベートコンソールからエージェントの実行場所を確認し、登録済みのプロファイルを管理します。 |
-| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.4.0) (プレリリース) | モデルを接続し、ツールを選び、ローカルログからセッションを再開します。 |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | 隔離されたエージェントがプロバイダーの認証情報を保持せずに、承認済みの外部操作を利用できるようにします。 |
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | エージェントの持ち運び可能なアイデンティティ、指示、スキルを所有し、バージョン履歴も自分で管理できます。 |
+| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | 働く場所を問わず、ブラウザーや対応するチャットアプリから既存のコーディングエージェントに連絡できます。 |
+| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) | 依存関係、担当者、進捗が分かる共有タスクボードをエージェントに提供します。 |
+| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | モデルサーバーを一つのエンドポイントにまとめ、モデル選択、アクセスルール、容量制限を管理できます。 |
+| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | 繰り返しのワークフローを自動化し、すべての実行、手順、失敗を確認できます。 |
+| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0) | プロジェクトをまたいでエージェントのスキルをレビューし、バージョン管理できます。更新のインストールや安全なロールバックも可能です。 |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) | 一つのプライベートなコンソールから複数のマシンの登録済みエージェントを管理できます。権限はホストが制御します。 |
+| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | 自分で選んだモデルとツールで AI エージェントを実行し、セッションの確認や再開ができます。 |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | プロバイダーの認証情報を実行環境に入れずに、隔離されたエージェントによる承認済みの外部操作を可能にします。 |
 <!-- end-readme-lineup -->
 
-表には最新の公開リリースを示し、プレリリースを明記しています。[リリースカタログ](RELEASES.md)では確認済みのガイドとスイートの固定バージョンのダウンロードを案内しています。次の製品も含まれます：[ACP CLI、Agent Computer、Chat Connector の開発用フィクスチャ](RELEASES.md#additional-downloads)。
+表には公開済みの最新安定版のみを掲載しています。[リリースカタログ](RELEASES.md)では確認済みのガイドとスイートの固定バージョンのダウンロードを案内しています。次の製品も含まれます：[ACP CLI、Agent Computer、Chat Connector の開発用フィクスチャ](RELEASES.md#additional-downloads)。
 
 <a name="how-the-tools-fit-together"></a>
 ## ツールの組み合わせ方
