@@ -6,7 +6,7 @@
 
 ![Soulsteads — エージェントスタックを自分の手に](assets/masthead.svg)
 
-**AI エージェントチームに共同作業の場を提供します。**
+**一人の AI アシスタントから、エージェントのチーム全体まで。自分のやり方で。**
 
 [ツールを選ぶ](#what-you-can-do) · [使い始める](#try-it) · [詳細](docs/OVERVIEW.md) · [ガイド](#guides) · [アーキテクチャ](docs/ARCHITECTURE.md)
 
@@ -19,14 +19,18 @@
 
 <!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
-一人のエージェントがバグを修正し、別のエージェントが結果を確認します。次の作業を誰が担当し、翌日どこから再開すればよいかが分かります。Soulsteads は共同作業のためのオープンソース、セルフホスト型の基盤です。今使っているエージェントを維持するか、Agent Harness で独自のエージェントを実行できます。まず一つのツールから始め、必要に応じて追加してください。
+Soulsteads は、AI エージェントに任せたい仕事のためのオープンソースでセルフホスト型のツールキットです。今使っているコーディングエージェントをそのまま利用することも、Agent Harness で独自のエージェントを実行することもできます。チャットで連絡し、共有タスクボードで作業を追跡し、再利用可能なスキルを管理して、ワークフローを自動化できます。
+
+**自分のインフラは、自分で選択するものです。** 自分のマシンでツールを実行し、対応するモデルを接続し、エージェントに与えるアクセス権を管理できます。まずは現在の問題を解決するツールから始め、必要に応じて他のツールを追加しましょう。
+
+一つのエージェントがバグを修正し、別のエージェントが結果をレビューします。次に何をすべきかは、あなた自身が確認できます。
 
 **ここから始めましょう。一つ選んでください：**
 
 | やりたいこと | 最初に使うツール |
 |---|---|
-| エージェントの実行場所の確認とマシン・サービスの管理を、一つのプライベート Web コンソールで行いたい | [Agent Manager をインストール](#install-agent-manager) |
 | すでに使用しているコーディングエージェントとブラウザーやチャットアプリから会話したい | [Agent Messaging をインストール](#install-agent-messaging) |
+| エージェントの実行場所の確認とマシン・サービスの管理を、一つのプライベート Web コンソールで行いたい | [Agent Manager をインストール](#install-agent-manager) |
 | モデルアカウントや別のデータベースを必要としない共有タスクボード | [ローカル Workboard を試す](#create-a-local-workboard) |
 | 使いたいツールが決まっている | [直接インストールする](docs/OVERVIEW.md#install-other-products-directly) |
 
@@ -40,8 +44,8 @@
 <!-- readme-lineup -->
 |  | ツール | 最新の安定版 | 用途 |
 |---|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | エージェントの持ち運び可能なアイデンティティ、指示、スキルを所有し、バージョン履歴も自分で管理できます。 |
 | <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | 働く場所を問わず、ブラウザーや対応するチャットアプリから既存のコーディングエージェントに連絡できます。 |
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | エージェントの持ち運び可能なアイデンティティ、指示、スキルを所有し、バージョン履歴も自分で管理できます。 |
 | <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) | 依存関係、担当者、進捗が分かる共有タスクボードをエージェントに提供します。 |
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | モデルサーバーを一つのエンドポイントにまとめ、モデル選択、アクセスルール、容量制限を管理できます。 |
 | <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | 繰り返しのワークフローを自動化し、すべての実行、手順、失敗を確認できます。 |
@@ -70,18 +74,6 @@
 <a name="try-it"></a>
 ## 試してみる
 
-<a name="install-agent-manager"></a>
-### Agent Manager をインストール
-
-[対応する Linux または macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install)で、ご自身のログインセッションから実行します：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
-```
-
-表示されたローカルアドレスを開き、指定されたキーファイルでサインインしてください。インストール済みの v0.2.0 リリースで **Machines** を開き、**local → console** を確認します。これは Manager サービスの確認であり、登録済みエージェントの確認ではありません。
-[インストールの注意事項](docs/OVERVIEW.md#agent-manager)
-
 <a name="install-agent-messaging"></a>
 ### Agent Messaging をインストール
 
@@ -93,6 +85,18 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 
 表示されたアドレスを開き、指定されたワークスペースのキーファイルを使い、エージェントにメッセージを送信してください。
 [インストールの注意事項](docs/OVERVIEW.md#agent-messaging) · [Slack または Discord を接続](docs/OVERVIEW.md#connect-slack-or-discord)
+
+<a name="install-agent-manager"></a>
+### Agent Manager をインストール
+
+[対応する Linux または macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install)で、ご自身のログインセッションから実行します：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
+```
+
+表示されたローカルアドレスを開き、指定されたキーファイルでサインインしてください。インストール済みの v0.2.0 リリースで **Machines** を開き、**local → console** を確認します。これは Manager サービスの確認であり、登録済みエージェントの確認ではありません。
+[インストールの注意事項](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-other-products-directly"></a>
 Manager や Messaging を先にインストールする必要はありません。 [他の製品を直接インストール](docs/OVERVIEW.md#install-other-products-directly)。

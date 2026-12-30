@@ -500,17 +500,19 @@ test('the Manager quickstart streams standard input and leaves the CLI check sep
   }
 });
 
-test('GitHub profile offers Manager and Messaging before standalone software', () => {
+test('GitHub profile recommends Messaging first, Manager second, and permits standalone software', () => {
   const intro = readme.split(/^## /m)[0];
-  assert.match(intro, /\[Install Agent Manager\]\(#install-agent-manager\)[\s\S]*\[Install Agent Messaging\]\(#install-agent-messaging\)/);
+  assert.match(intro, /\[Install Agent Messaging\]\(#install-agent-messaging\)[\s\S]*\[Install Agent Manager\]\(#install-agent-manager\)/);
   const install = readme.split('## Try it\n')[1].split('## Guides\n')[0];
-  assert.match(install, /### Install Agent Manager[\s\S]*### Install Agent Messaging[\s\S]*install any other product directly/);
+  assert.match(install, /### Install Agent Messaging[\s\S]*### Install Agent Manager[\s\S]*install any other product directly/);
   for (const product of ['manager', 'messaging']) {
     const url = `https://raw.githubusercontent.com/soulsteads/soulsteads-agent-${product}/main/install.sh`;
     const command = `curl -fsSL ${url} | bash`;
     assert.ok(install.includes(command));
     for (const locale of ['de', 'es', 'fr', 'id', 'ja', 'pt-BR', 'ru', 'zh-CN']) {
-      assert.ok(read(`README.${locale}.md`).includes(command), `${locale}: same installer command`);
+      const localized = read(`README.${locale}.md`);
+      assert.ok(localized.includes(command), `${locale}: same installer command`);
+      assert.ok(localized.indexOf('<a name="install-agent-messaging"></a>') < localized.indexOf('<a name="install-agent-manager"></a>'), locale);
     }
   }
   assert.match(install, /first local reply, start with \[Agent Messaging\]/);
