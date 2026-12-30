@@ -1,0 +1,7 @@
+id = "services"
+
+[[resource]]
+id = "workflows"
+kind = "mcp"
+mcp_transport = "streamable-http"
+agents = ["atlas", "scout"]

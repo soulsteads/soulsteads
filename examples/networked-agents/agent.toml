@@ -1,0 +1,17 @@
+# Offline example only. No real provider, subprocess or tool grants.
+[agent]
+id = "atlas"
+
+[provider]
+model = "example-model"
+base_url = "https://router.example.invalid/v1"
+
+[[mcp_servers]]
+name = "notes"
+transport = "stdio"
+command = "/nonexistent/notes-mcp"
+
+[[mcp_servers]]
+name = "workflows"
+transport = "http"
+url = "https://workflows.example.invalid/mcp"

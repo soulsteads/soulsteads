@@ -2,6 +2,9 @@
 
 This is the target for Soulsteads products with network-facing services. It is not a claim that every current release satisfies it. Check the product guide for supported modes in the version you are installing.
 
+For a local rehearsal, [check an agent split across machines](NETWORKED-AGENTS.md).
+The example compares client settings and MCP registrations before a live test.
+
 ## Required deployment modes
 
 Every endpoint intended for remote clients or operators must support these three modes through the product's own listener configuration. A reverse proxy can remain an option, but using one to reach a loopback-only listener does not qualify as native support.

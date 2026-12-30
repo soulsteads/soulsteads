@@ -1,0 +1,7 @@
+id = "worker"
+
+[[resource]]
+id = "notes"
+kind = "mcp"
+mcp_transport = "stdio"
+agents = ["atlas"]
