@@ -6,7 +6,7 @@
 
 ![Soulsteads — 掌控你的智能体技术栈](assets/masthead.svg)
 
-**给你的 AI 智能体团队一个协作空间。**
+**从一个 AI 助手到一整支智能体团队。一切由你决定。**
 
 [选择工具](#what-you-can-do) · [开始使用](#try-it) · [详细信息](docs/OVERVIEW.md) · [指南](#guides) · [架构](docs/ARCHITECTURE.md)
 
@@ -19,14 +19,18 @@
 
 <!-- English source: README.md at e558bd50d23e (blob 396e9c67cc21). -->
 
-一个智能体修复缺陷，另一个检查结果。你可以看到谁负责下一步，以及明天应从哪里继续。Soulsteads 是用于协作的开源、自托管基础设施。继续使用现有智能体，或通过 Agent Harness 运行自己的智能体。从一个工具开始，按需添加其他工具。
+Soulsteads 是一套开源、自托管的工具，帮助 AI 智能体完成你希望它们做的工作。保留你已经在使用的编程智能体，或者通过 Agent Harness 运行自己的智能体。通过聊天与它们联系，在共享任务看板上跟踪工作，管理可复用的技能，并自动化工作流。
+
+**你的基础设施，由你选择。** 在自己的机器上运行工具，连接兼容模型，并控制授予智能体的访问权限。从能解决当前问题的工具入手，随着需求增长再添加其他工具。
+
+一个智能体修复缺陷，另一个审核结果，而你能看到接下来还需要完成什么。
 
 **从这里开始，选择一项：**
 
 | 如果你想…… | 从这里开始 |
 |---|---|
-| 通过一个私有 Web 控制台查看智能体在哪里运行，并管理机器和服务 | [安装 Agent Manager](#install-agent-manager) |
 | 通过浏览器或聊天应用与已在使用的编程智能体交流 | [安装 Agent Messaging](#install-agent-messaging) |
+| 通过一个私有 Web 控制台查看智能体在哪里运行，并管理机器和服务 | [安装 Agent Manager](#install-agent-manager) |
 | 一个无需模型账户或独立数据库的共享任务看板 | [试用本地 Workboard](#create-a-local-workboard) |
 | 使用你已经选定的某个工具 | [直接安装](docs/OVERVIEW.md#install-other-products-directly) |
 
@@ -40,8 +44,8 @@
 <!-- readme-lineup -->
 |  | 工具 | 最新稳定版本 | 用途 |
 |---|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | 掌握智能体可迁移的身份、指令和技能，并自行管理版本历史。 |
 | <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | 无论在哪里工作，都能通过浏览器或受支持的聊天应用联系现有的编程智能体。 |
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | 掌握智能体可迁移的身份、指令和技能，并自行管理版本历史。 |
 | <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) | 为智能体提供共享任务看板，清晰展示依赖关系、负责人和进度。 |
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | 让模型服务器统一接入一个端点，并管理模型选择、访问规则和容量限制。 |
 | <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | 自动运行重复性工作流，查看每次执行、每个步骤和每项故障。 |
@@ -70,18 +74,6 @@
 <a name="try-it"></a>
 ## 试用
 
-<a name="install-agent-manager"></a>
-### 安装 Agent Manager
-
-在[支持的 Linux 或 macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install)上，从你自己的登录会话中执行：
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
-```
-
-打开命令输出的本地地址，使用其指定的密钥文件登录。在已安装的 v0.2.0 版本中打开 **Machines**，确认 **local → console**。这验证的是 Manager 服务，而不是已注册的智能体。
-[安装说明](docs/OVERVIEW.md#agent-manager)
-
 <a name="install-agent-messaging"></a>
 ### 安装 Agent Messaging
 
@@ -93,6 +85,18 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 
 打开命令输出的地址，使用其指定的工作区密钥文件登录，再向智能体发送一条消息。
 [安装说明](docs/OVERVIEW.md#agent-messaging) · [连接 Slack 或 Discord](docs/OVERVIEW.md#connect-slack-or-discord)
+
+<a name="install-agent-manager"></a>
+### 安装 Agent Manager
+
+在[支持的 Linux 或 macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install)上，从你自己的登录会话中执行：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
+```
+
+打开命令输出的本地地址，使用其指定的密钥文件登录。在已安装的 v0.2.0 版本中打开 **Machines**，确认 **local → console**。这验证的是 Manager 服务，而不是已注册的智能体。
+[安装说明](docs/OVERVIEW.md#agent-manager)
 
 <a name="install-other-products-directly"></a>
 不必先安装 Manager 或 Messaging：[直接安装任何其他产品](docs/OVERVIEW.md#install-other-products-directly)。

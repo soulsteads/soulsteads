@@ -120,7 +120,9 @@ test('Tools at a glance links each product name to its GitHub repository', () =>
   assert.equal(header, '|  | Tool | Latest stable release | What it does |');
   assert.equal(divider, '|---|---|---|---|');
   const versions = readmeVersionCells(data);
-  assert.deepEqual(rows, products.map(p => {
+  assert.match(rows[0], /Agent Messaging/);
+  const ordered = [...products.filter(p => p.slug === 'agent-messaging'), ...products.filter(p => p.slug !== 'agent-messaging')];
+  assert.deepEqual(rows, ordered.map(p => {
     const icon = `<img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28">`;
     const name = `[${p.name}](${data.organization}/${p.published.repo})`;
     if (!p.published.releaseTag) return `| ${icon} | ${name} (source preview) | ${versions.get(p.slug)} | ${p.purpose} |`;

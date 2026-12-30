@@ -204,8 +204,13 @@ const releaseLabels = {
   ru: 'Последняя стабильная версия',
   fr: 'Dernière version stable',
 };
-export function readmeVersionCells(data, locale = 'en', versions = readmeReleaseVersions) {
+// The profile recommends Messaging as the first tool; the website and catalog retain their own order.
+const readmeProducts = data => {
   const products = publicProducts(data);
+  return [...products.filter(p => p.slug === 'agent-messaging'), ...products.filter(p => p.slug !== 'agent-messaging')];
+};
+export function readmeVersionCells(data, locale = 'en', versions = readmeReleaseVersions) {
+  const products = readmeProducts(data);
   const label = releaseLabels[locale];
   if (!label || !versions || typeof versions !== 'object' || Array.isArray(versions)) throw Error('Invalid README release display');
   const expected = products.filter(p => p.published.releaseTag).map(p => p.slug).sort();
@@ -225,7 +230,7 @@ export function readmeVersionCells(data, locale = 'en', versions = readmeRelease
 export function renderReadme(data, markdown, versions = readmeReleaseVersions) {
   markdown = block(markdown, 'readme-start-here', renderStartHereReadme(data));
   const cells = readmeVersionCells(data, 'en', versions);
-  const entries = publicProducts(data).map(p => {
+  const entries = readmeProducts(data).map(p => {
     const name = `[${p.name}](${data.organization}/${p.published.repo})`;
     const label = p.maturity === 'preview' || !p.published.releaseTag ? ' (source preview)' : '';
     return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | ${name}${label} | ${cells.get(p.slug)} | ${p.readmeSummary ?? productSummary(p)} |`;
@@ -246,16 +251,16 @@ export function renderLocalizedReadmeVersions(data, markdown, locale, versions =
   if (!match) throw Error(`Missing localized lineup for ${locale}`);
   const [header, divider, ...rows] = match[1].split('\n');
   const seen = new Set();
-  const result = rows.map(row => {
+  const result = new Map(rows.map(row => {
     const parts = row.split(' | ');
     const slug = /product-marks\/([a-z-]+)\.png/.exec(parts[0])?.[1];
     if (parts.length !== 4 || !cells.has(slug) || seen.has(slug)) throw Error(`Invalid localized lineup row: ${locale}`);
     seen.add(slug);
     parts[2] = cells.get(slug);
-    return parts.join(' | ');
-  });
+    return [slug, parts.join(' | ')];
+  }));
   if (seen.size !== cells.size || !header.includes(` | ${releaseLabels[locale]} | `) || divider !== '|---|---|---|---|') throw Error(`Incomplete localized lineup: ${locale}`);
-  return block(markdown, 'readme-lineup', [header, divider, ...result].join('\n'));
+  return block(markdown, 'readme-lineup', [header, divider, ...[...cells.keys()].map(slug => result.get(slug))].join('\n'));
 }
 
 export function renderReleases(data, markdown) {

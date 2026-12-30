@@ -6,20 +6,24 @@
 
 ![Soulsteads — Own your agent stack](assets/masthead.svg)
 
-**Give your team of AI agents a place to work.**
+**From one AI assistant to an entire team of agents. On your terms.**
 
-[Choose a tool](#what-you-can-do) · [Get started](#try-it) · [Details](docs/OVERVIEW.md) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)
+[Start with Agent Messaging](#install-agent-messaging) · [Explore the suite](#what-you-can-do) · [Details](docs/OVERVIEW.md) · [Guides](#guides) · [Architecture](docs/ARCHITECTURE.md)
 
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![GitHub Actions checks](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/soulsteads/soulsteads/actions/workflows/check.yml)
 
 </div>
 
-One agent fixes a bug. Another checks the result. You see who owns the next step and where to pick up tomorrow. Soulsteads is open-source, self-hosted infrastructure for shared work. Keep the agents you already use, or run your own with Agent Harness. Start with one tool and add others when you need them.
+Soulsteads is an open-source, self-hosted toolkit for the work you want your AI agents to do. Keep the coding agents you already use, or run your own with Agent Harness. Reach them from chat, track work in a shared task board, manage reusable skills and automate workflows.
+
+**Your infrastructure, your choices.** Run the tools on your machines, connect compatible models, and control the access you give your agents. Start with the tool that solves your problem; add others as your needs grow.
+
+One agent fixes a bug, another reviews the result, and you can see what needs to happen next.
 
 [![Can we ship today? Messaging sends the question to Harness. With Model Router, Workboard and Gateway, the agent finds that the build passed but two tasks still need review. Messaging returns the answer.](assets/assistant-flow.gif)](docs/assets/agent-connections.svg)
 
-[Static diagram](docs/assets/agent-connections.svg) · [Install Agent Manager](#install-agent-manager) · [Install Agent Messaging](#install-agent-messaging) · [Create a board](#create-a-local-workboard) · [Run the suite in a container](docs/CONTAINER.md)
+[Static diagram](docs/assets/agent-connections.svg) · [Install Agent Messaging](#install-agent-messaging) · [Install Agent Manager](#install-agent-manager) · [Create a board](#create-a-local-workboard) · [Run the suite in a container](docs/CONTAINER.md)
 
 ## What you can do
 
@@ -30,8 +34,8 @@ One agent fixes a bug. Another checks the result. You see who owns the next step
 <!-- readme-lineup -->
 |  | Tool | Latest stable release | What it does |
 |---|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | Own your agent’s portable identity, instructions and skills, with version history you control. |
 | <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | Reach your existing coding agents from your browser or supported chat apps, wherever you work. |
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | Own your agent’s portable identity, instructions and skills, with version history you control. |
 | <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) | Give agents a shared task board with dependencies, clear ownership and progress you can follow. |
 | <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | Put your model servers behind one endpoint, with model selection, access rules and capacity limits. |
 | <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | Automate recurring workflows and see every run, step and failure. |
@@ -49,31 +53,16 @@ The table shows the latest stable releases only. See the [release catalog](RELEA
 
 | Question | Answer |
 |---|---|
-| Talk to an agent, or run one? | **Messaging** brings your agent into chat. **Harness** runs sessions itself. |
-| One agent's setup, or shared skills? | **Home** keeps setup in files you control. **Skillstore** reviews and publishes skill versions. |
-| Track work, or run it automatically? | **Workboard** holds tasks and progress. **Forge** executes repeatable workflows. |
-| Route models, or control outside actions? | **Model Router** forwards inference requests. **Gateway** controls external service operations. |
+| Talk to an agent, or run one? | **Messaging** connects your existing agent to chat. **Harness** runs your own agent sessions with the models and tools you choose. |
+| One agent's setup, or shared skills? | **Home** makes your agent setup portable. **Skillstore** lets you review, version and reuse skills. |
+| Track work, or run it automatically? | **Workboard** makes work, ownership and progress visible. **Forge** automates repeatable workflows. |
+| Route models, or control outside actions? | **Model Router** directs model requests to your servers. **Gateway** controls approved external actions while protecting provider credentials. |
 
 [How they differ, in detail](docs/OVERVIEW.md#how-the-tools-fit-together) · [Architecture guide](docs/ARCHITECTURE.md)
 
 ## Try it
 
-For a first local reply, start with [Agent Messaging](#install-agent-messaging)
-and one coding agent you already use. Add Manager when you want to see your
-registered agents and services in one console. Each tool runs in your own
-account and has its own setup.
-
-### Install Agent Manager
-
-On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install), from your own login session:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
-```
-
-Open the printed address, follow the sign-in prompt and check that **Machines**
-shows **local → console**.
-For other setup options, see the [Manager install notes](docs/OVERVIEW.md#agent-manager).
+For your first local reply, start with [Agent Messaging](#install-agent-messaging) and a coding agent you already use. Reach it from a private browser workspace or supported chat apps. Add Manager when you want one console for your enrolled agents and services. Each tool runs in your own account and has its own setup: there is no need to install the entire suite to get started.
 
 ### Install Agent Messaging
 
@@ -87,9 +76,20 @@ curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-messagi
 Follow the terminal prompt, open the Workspace address and sign in.
 Ask your agent a question about a project you know. [Install notes](docs/OVERVIEW.md#agent-messaging) · [Connect Slack or Discord](docs/OVERVIEW.md#connect-slack-or-discord)
 
+### Install Agent Manager
+
+On [supported Linux or macOS](https://github.com/soulsteads/soulsteads-agent-manager/blob/main/docs/service.md#first-install), from your own login session:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-manager/main/install.sh | bash
+```
+
+Open the printed address, follow the sign-in prompt and check that **Machines**
+shows **local → console**.
+For other setup options, see the [Manager install notes](docs/OVERVIEW.md#agent-manager).
+
 <a name="install-other-products-directly"></a>
-To add a component, [install any other product directly](docs/OVERVIEW.md#install-other-products-directly)
-and follow its own setup guide.
+Ready to do more? You can [install any other product directly](docs/OVERVIEW.md#install-other-products-directly) and follow its own setup guide when you need it.
 
 ## Guides
 
