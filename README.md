@@ -4,7 +4,7 @@
 
 🌐 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Bahasa Indonesia](README.id.md) · [Русский](README.ru.md) · [Français](README.fr.md)
 
-![Soulsteads — Pick the tools you need.](assets/masthead.svg)
+![Soulsteads — Own your agent stack](assets/masthead.svg)
 
 **Give your team of AI agents a place to work.**
 
@@ -28,20 +28,20 @@ One agent fixes a bug. Another checks the result. You see who owns the next step
 <a name="latest-releases"></a>
 
 <!-- readme-lineup -->
-|  | Tool | Latest release | What it does |
+|  | Tool | Latest stable release | What it does |
 |---|---|---|---|
-| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | Keep your agent’s instructions, skills, and settings in files you control. |
-| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | Talk to your existing coding agent from a supported chat app or your browser. |
-| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0)<br>[v0.6.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.6.0) (prerelease) | Give your agents one board to claim tasks and track progress. |
-| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.5.0) (prerelease) | Give compatible apps one address for the model servers you already run. |
-| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0)<br>[v0.5.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.5.0) (prerelease) | Schedule workflows and see what happened at each step. |
-| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.4.0) (native prerelease) | Review, install, and roll back versions of agent skills. |
-| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0)<br>[v0.3.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.3.0) (prerelease) | See where your agents run and manage enrolled profiles from a private console. |
-| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0)<br>[v0.4.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.4.0) (prerelease) | Connect a model, choose its tools, and resume sessions from a local log. |
-| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | Let isolated agents use approved external operations without holding provider credentials. |
+| <img src="docs/assets/product-marks/agent-home.png" alt="" width="28" height="28"> | [Agent Home](https://github.com/soulsteads/soulsteads-agent-home) | [v0.4.2](https://github.com/soulsteads/soulsteads-agent-home/releases/tag/v0.4.2) | Own your agent’s portable identity, instructions and skills, with version history you control. |
+| <img src="docs/assets/product-marks/agent-messaging.png" alt="" width="28" height="28"> | [Agent Messaging](https://github.com/soulsteads/soulsteads-agent-messaging) | [v0.9.1](https://github.com/soulsteads/soulsteads-agent-messaging/releases/tag/v0.9.1) | Reach your existing coding agents from your browser or supported chat apps, wherever you work. |
+| <img src="docs/assets/product-marks/agent-workboard.png" alt="" width="28" height="28"> | [Agent Workboard](https://github.com/soulsteads/soulsteads-agent-workboard) | [v0.5.0](https://github.com/soulsteads/soulsteads-agent-workboard/releases/tag/v0.5.0) | Give agents a shared task board with dependencies, clear ownership and progress you can follow. |
+| <img src="docs/assets/product-marks/model-router.png" alt="" width="28" height="28"> | [Model Router](https://github.com/soulsteads/soulsteads-model-router) | [v0.4.0](https://github.com/soulsteads/soulsteads-model-router/releases/tag/v0.4.0) | Put your model servers behind one endpoint, with model selection, access rules and capacity limits. |
+| <img src="docs/assets/product-marks/agent-forge.png" alt="" width="28" height="28"> | [Agent Forge](https://github.com/soulsteads/soulsteads-agent-forge) | [v0.4.0](https://github.com/soulsteads/soulsteads-agent-forge/releases/tag/v0.4.0) | Automate recurring workflows and see every run, step and failure. |
+| <img src="docs/assets/product-marks/agent-skillstore.png" alt="" width="28" height="28"> | [Agent Skillstore](https://github.com/soulsteads/soulsteads-agent-skillstore) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-skillstore/releases/tag/v0.3.0) | Review and version agent skills across projects; install updates and roll back safely. |
+| <img src="docs/assets/product-marks/agent-manager.png" alt="" width="28" height="28"> | [Agent Manager](https://github.com/soulsteads/soulsteads-agent-manager) | [v0.2.0](https://github.com/soulsteads/soulsteads-agent-manager/releases/tag/v0.2.0) | Manage enrolled agents across machines from one private console, with host-controlled permissions. |
+| <img src="docs/assets/product-marks/agent-harness.png" alt="" width="28" height="28"> | [Agent Harness](https://github.com/soulsteads/soulsteads-agent-harness) | [v0.3.0](https://github.com/soulsteads/soulsteads-agent-harness/releases/tag/v0.3.0) | Run your own AI agents with models and tools you choose, and inspect or resume sessions. |
+| <img src="docs/assets/product-marks/agent-gateway.png" alt="" width="28" height="28"> | [Agent Gateway](https://github.com/soulsteads/soulsteads-agent-gateway) | [v0.3.1](https://github.com/soulsteads/soulsteads-agent-gateway/releases/tag/v0.3.1) | Let isolated agents perform approved external actions while keeping provider credentials out of their environments. |
 <!-- end-readme-lineup -->
 
-The table shows the latest published releases; prereleases are marked. See the [release catalog](RELEASES.md) for reviewed setup guides and the suite’s pinned downloads. It includes the [ACP CLI, Agent Computer, and the Chat Connector developer fixtures](RELEASES.md#additional-downloads).
+The table shows the latest stable releases only. See the [release catalog](RELEASES.md) for reviewed setup guides and the suite’s pinned downloads. It includes the [ACP CLI, Agent Computer, and the Chat Connector developer fixtures](RELEASES.md#additional-downloads).
 
 ## How the tools fit together
 

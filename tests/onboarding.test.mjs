@@ -47,9 +47,18 @@ test('both public surfaces explain the lineup and share the diagrams', () => {
   assert.match(overview, /\]\(\.\.\/\.agents\/skills\/soulsteads-connect\/SKILL\.md\)/);
 });
 
-test('the README opens with the embedded video, then the lineup and connection diagram', () => {
+test('the README opens with the ownership banner and workflow illustration, then the lineup and connection diagram', () => {
   const [intro, ...sections] = readme.split(/^## /m);
-  assert.match(intro, /\n\nhttps:\/\/github\.com\/user-attachments\/assets\/[0-9a-f-]+\n\n$/);
+  assert.match(intro, /!\[Soulsteads — Own your agent stack\]\(assets\/masthead\.svg\)/);
+  assert.match(intro, /assets\/assistant-flow\.gif/);
+  const banner = read('assets/masthead.svg');
+  assert.match(banner, /<title id="title">Soulsteads — Own your agent stack<\/title>/);
+  assert.match(banner, /<text\b[^>]*>Own your agent stack<\/text>/);
+  for (const name of ['README.md', ...['zh-CN', 'es', 'pt-BR', 'ja', 'de', 'id', 'ru', 'fr'].map(locale => `README.${locale}.md`)]) {
+    const localized = read(name);
+    assert.match(localized, /!\[Soulsteads — [^\]]+\]\(assets\/masthead\.svg\)/, name);
+    assert.ok(!localized.includes('e30302ce-2081-4378-b44b-42ccc40e52e7'), name);
+  }
   assert.doesNotMatch(readme, /watch the demo|#watch-the-demo|follow a Telegram request|from Telegram to Done/i);
   assert.match(sections[0] ?? '', /^What you can do\n/);
   assert.match(sections[0] ?? '', /<a name="tools-at-a-glance"><\/a>/);

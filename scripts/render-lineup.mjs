@@ -193,43 +193,32 @@ export function renderLineup(data, html) {
 export const readmeReleaseVersions = JSON.parse(readFileSync(new URL('data/readme-release-versions.json', root), 'utf8'));
 const numericTag = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const tagTuple = tag => numericTag.exec(tag)?.slice(1).map(Number);
-const newerTag = (a, b) => {
-  const left = tagTuple(a), right = tagTuple(b);
-  if (!left || !right) return false;
-  for (let i = 0; i < 3; i++) {
-    if (left[i] !== right[i]) return left[i] > right[i];
-  }
-  return false;
-};
 const releaseLabels = {
-  en: ['Latest release', 'prerelease', 'native prerelease'],
-  'zh-CN': ['最新版本', '预发布', '原生预发布'],
-  es: ['Última versión', 'versión preliminar', 'versión nativa preliminar'],
-  'pt-BR': ['Versão mais recente', 'pré-lançamento', 'pré-lançamento nativo'],
-  ja: ['最新リリース', 'プレリリース', 'ネイティブプレリリース'],
-  de: ['Neueste Version', 'Vorabversion', 'native Vorabversion'],
-  id: ['Rilis terbaru', 'prarilis', 'prarilis native'],
-  ru: ['Последний выпуск', 'предварительный выпуск', 'нативный предварительный выпуск'],
-  fr: ['Dernière version', 'préversion', 'préversion native'],
+  en: 'Latest stable release',
+  'zh-CN': '最新稳定版本',
+  es: 'Última versión estable',
+  'pt-BR': 'Versão estável mais recente',
+  ja: '最新の安定版',
+  de: 'Neueste stabile Version',
+  id: 'Rilis stabil terbaru',
+  ru: 'Последняя стабильная версия',
+  fr: 'Dernière version stable',
 };
 export function readmeVersionCells(data, locale = 'en', versions = readmeReleaseVersions) {
   const products = publicProducts(data);
-  const labels = releaseLabels[locale];
-  if (!labels || !versions || typeof versions !== 'object' || Array.isArray(versions)) throw Error('Invalid README release display');
+  const label = releaseLabels[locale];
+  if (!label || !versions || typeof versions !== 'object' || Array.isArray(versions)) throw Error('Invalid README release display');
   const expected = products.filter(p => p.published.releaseTag).map(p => p.slug).sort();
   if (JSON.stringify(Object.keys(versions).sort()) !== JSON.stringify(expected)) throw Error('README release display does not match published product lineup');
   return new Map(products.map(p => {
     if (!p.published.releaseTag) return [p.slug, '—'];
     const entry = versions[p.slug];
     if (!entry || typeof entry.stable !== 'string' || !tagTuple(entry.stable) ||
-        Object.keys(entry).some(key => !['stable', 'prerelease'].includes(key)) ||
-        (entry.prerelease !== undefined && (typeof entry.prerelease !== 'string' || !newerTag(entry.prerelease, entry.stable)))) {
+        Object.keys(entry).some(key => key !== 'stable')) {
       throw Error(`Invalid display-only release versions for ${p.slug}`);
     }
     const url = `${data.organization}/${p.published.repo}/releases/tag/`;
-    const stable = `[${entry.stable}](${url}${entry.stable})`;
-    const preview = entry.prerelease ? `<br>[${entry.prerelease}](${url}${entry.prerelease}) (${p.slug === 'agent-skillstore' ? labels[2] : labels[1]})` : '';
-    return [p.slug, stable + preview];
+    return [p.slug, `[${entry.stable}](${url}${entry.stable})`];
   }));
 }
 
@@ -239,10 +228,10 @@ export function renderReadme(data, markdown, versions = readmeReleaseVersions) {
   const entries = publicProducts(data).map(p => {
     const name = `[${p.name}](${data.organization}/${p.published.repo})`;
     const label = p.maturity === 'preview' || !p.published.releaseTag ? ' (source preview)' : '';
-    return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | ${name}${label} | ${cells.get(p.slug)} | ${productSummary(p)} |`;
+    return `| <img src="docs/assets/product-marks/${p.slug}.png" alt="" width="28" height="28"> | ${name}${label} | ${cells.get(p.slug)} | ${p.readmeSummary ?? productSummary(p)} |`;
   });
   return block(markdown, 'readme-lineup', [
-    '|  | Tool | Latest release | What it does |',
+    '|  | Tool | Latest stable release | What it does |',
     '|---|---|---|---|',
     ...entries,
   ].join('\n'));
@@ -265,7 +254,7 @@ export function renderLocalizedReadmeVersions(data, markdown, locale, versions =
     parts[2] = cells.get(slug);
     return parts.join(' | ');
   });
-  if (seen.size !== cells.size || !header.includes(` | ${releaseLabels[locale][0]} | `) || divider !== '|---|---|---|---|') throw Error(`Incomplete localized lineup: ${locale}`);
+  if (seen.size !== cells.size || !header.includes(` | ${releaseLabels[locale]} | `) || divider !== '|---|---|---|---|') throw Error(`Incomplete localized lineup: ${locale}`);
   return block(markdown, 'readme-lineup', [header, divider, ...result].join('\n'));
 }
 
