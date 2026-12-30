@@ -30,8 +30,6 @@ Un agente corrige un error. Otro comprueba el resultado. Tú ves quién se encar
 | Un tablero de tareas compartido sin cuenta de modelo ni base de datos independiente | [Probar un Workboard local](#create-a-local-workboard) |
 | Una herramienta específica que ya has elegido | [Instalarla directamente](docs/OVERVIEW.md#install-other-products-directly) |
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 <a name="what-you-can-do"></a>
 ## Qué puedes hacer
 

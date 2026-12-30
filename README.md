@@ -21,8 +21,6 @@ One agent fixes a bug. Another checks the result. You see who owns the next step
 
 [Static diagram](docs/assets/agent-connections.svg) · [Install Agent Manager](#install-agent-manager) · [Install Agent Messaging](#install-agent-messaging) · [Create a board](#create-a-local-workboard) · [Run the suite in a container](docs/CONTAINER.md)
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 ## What you can do
 
 <a name="tools-at-a-glance"></a>

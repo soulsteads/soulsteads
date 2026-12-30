@@ -30,8 +30,6 @@ Ein Agent behebt einen Fehler. Ein anderer prüft das Ergebnis. Du siehst, wer d
 | Ein gemeinsames Aufgabenboard ohne Modellkonto oder separate Datenbank | [Ein lokales Workboard ausprobieren](#create-a-local-workboard) |
 | Ein bestimmtes, bereits ausgewähltes Tool | [Direkt installieren](docs/OVERVIEW.md#install-other-products-directly) |
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 <a name="what-you-can-do"></a>
 ## Was du damit tun kannst
 

@@ -30,8 +30,6 @@ Un agent corrige un bogue. Un autre vérifie le résultat. Vous voyez qui est re
 | Un tableau de tâches partagé sans compte de modèle ni base de données séparée | [Essayer un Workboard local](#create-a-local-workboard) |
 | Un outil précis que vous avez déjà choisi | [L’installer directement](docs/OVERVIEW.md#install-other-products-directly) |
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 <a name="what-you-can-do"></a>
 ## Ce que vous pouvez faire
 

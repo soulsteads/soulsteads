@@ -30,8 +30,6 @@
 | モデルアカウントや別のデータベースを必要としない共有タスクボード | [ローカル Workboard を試す](#create-a-local-workboard) |
 | 使いたいツールが決まっている | [直接インストールする](docs/OVERVIEW.md#install-other-products-directly) |
 
-https://github.com/user-attachments/assets/e30302ce-2081-4378-b44b-42ccc40e52e7
-
 <a name="what-you-can-do"></a>
 ## できること
 
