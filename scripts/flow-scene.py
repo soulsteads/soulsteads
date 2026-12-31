@@ -96,7 +96,7 @@ shell('Bezel', .50, 1, -.033, -.17, .23, .102, alloy)
 shell('Face', .45, .94, 0, .055, .12, .058, glass)
 for key, rgb in {
     'ice': (.14, .47, 1), 'jade': (.06, 1, .72), 'gold': (1, .47, .06),
-    'iris': (.53, .24, 1), 'aqua': (.05, .92, 1)
+    'iris': (.53, .24, 1), 'aqua': (.05, .92, 1), 'rose': (1, .20, .52)
 }.items():
     band.data.materials[0] = surface(key, rgb, .12, .23, 3.0)
     scene.render.filepath = str(out / f'{key}.png')

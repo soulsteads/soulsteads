@@ -527,6 +527,10 @@ test('GitHub profile recommends Messaging first, Manager second, and permits sta
   assert.ok(intro.includes('](assets/assistant-flow.gif)'));
   const gif = readFileSync(new URL('assets/assistant-flow.gif', repoUrl));
   assert.equal(gif.subarray(0, 6).toString(), 'GIF89a');
+  const width = gif.readUInt16LE(6);
+  const height = gif.readUInt16LE(8);
+  assert.equal(width / height, 16 / 9, 'keep the profile animation widescreen');
+  assert.ok(intro.includes('Illustrative workflow with configured tools and a checklist previously installed from Skillstore.'));
   assert.ok(gif.includes('NETSCAPE2.0'), 'profile animation should loop');
   const manager = overview.split('### Agent Manager\n')[1].split('### Agent Messaging\n')[0];
   const release = catalog.products.find(({ slug }) => slug === 'agent-manager').published.releaseTag;

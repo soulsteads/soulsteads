@@ -21,7 +21,9 @@ Soulsteads is an open-source, self-hosted toolkit for the work you want your AI 
 
 One agent fixes a bug, another reviews the result, and you can see what needs to happen next.
 
-[![Can we ship today? Messaging sends the question to Harness. With Model Router, Workboard and Gateway, the agent finds that the build passed but two tasks still need review. Messaging returns the answer.](assets/assistant-flow.gif)](docs/assets/agent-connections.svg)
+[![Open Messaging from Agent Manager and ask “Can we ship today?” Harness uses a checklist installed from Skillstore, consults a model through Model Router, checks Workboard and reads the build through Gateway. Messaging replies that the build passed but two tasks still need review.](assets/assistant-flow.gif)](docs/assets/agent-connections.svg)
+
+*Illustrative workflow with configured tools and a checklist previously installed from Skillstore.*
 
 [Static diagram](docs/assets/agent-connections.svg) · [Install Agent Messaging](#install-agent-messaging) · [Install Agent Manager](#install-agent-manager) · [Create a board](#create-a-local-workboard) · [Run the suite in a container](docs/CONTAINER.md)
 
